@@ -13,6 +13,7 @@
 import { computed, onBeforeUnmount, ref } from "vue";
 import { RUST_SYMBOL_ROUNDS } from "./expedition.js";
 import RustDiagram from "./RustDiagram.vue";
+import WindowHeader from "./WindowHeader.vue";
 
 const ADVANCE_DELAY = 450; // ms the correct flash shows before the next round
 const INCORRECT_FLASH = 600;
@@ -53,66 +54,309 @@ onBeforeUnmount(() => clearTimeout(timer));
 <template>
   <div class="item-match-activity">
     <div class="item-match-row">
-      <!-- the highlighted part of the experiment to match -->
-      <div class="dd-reference item-match-reference">
-        <span class="dd-caption">
-          <span>{{ complete ? "All parts matched" : round.label }}</span>
-          ·
-          <span>{{
+      <!-- the part of the experiment to match -->
+      <section class="im-window im-photo-window" aria-live="polite">
+        <WindowHeader light center>
+          {{
             complete
-              ? `${rounds.length} of ${rounds.length} · complete`
-              : `${index + 1} of ${rounds.length}`
-          }}</span>
-        </span>
-        <div
-          v-if="!complete"
-          data-im-prompt-content
-          v-html="round.promptHtml"
-        ></div>
-        <p v-else class="item-match-done">🎉 Diagram complete!</p>
-      </div>
+              ? "All parts matched"
+              : `${index + 1} of ${rounds.length} - ${round.label}`
+          }}
+        </WindowHeader>
+        <div class="im-window-body im-photo">
+          <div
+            v-if="!complete"
+            class="im-photo-art"
+            v-html="round.promptHtml"
+          ></div>
+          <p v-else class="im-done">Diagram complete!</p>
+        </div>
+      </section>
 
       <!-- this round's symbol choices -->
-      <div
-        class="item-match-options"
-        role="group"
-        aria-label="Scientific symbol choices"
-      >
-        <template v-if="!complete">
-          <button
-            v-for="(option, i) in round.options"
-            :key="round.id + option.id"
-            type="button"
-            class="item-match-option"
-            :class="{
-              correct: correctId === option.id,
-              incorrect: wrongId === option.id,
-            }"
-            :disabled="Boolean(correctId)"
-            :aria-label="'Choice ' + (i + 1) + ': ' + option.label"
-            @click="choose(option)"
-          >
-            <span class="item-match-art" v-html="option.html"></span>
-            <span class="item-match-pick">{{
-              correctId === option.id ? "✓ Yes!" : "Choose " + (i + 1)
-            }}</span>
-          </button>
-        </template>
-      </div>
+      <section class="im-window">
+        <WindowHeader light center>Symbols</WindowHeader>
+        <div
+          class="im-window-body im-options"
+          role="group"
+          aria-label="Scientific symbol choices"
+        >
+          <template v-if="!complete">
+            <button
+              v-for="(option, i) in round.options"
+              :key="round.id + option.id"
+              type="button"
+              class="im-option"
+              :class="{
+                correct: correctId === option.id,
+                incorrect: wrongId === option.id,
+              }"
+              :disabled="Boolean(correctId)"
+              :aria-label="'Choice ' + (i + 1) + ': ' + option.label"
+              @click="choose(option)"
+              v-html="option.html"
+            ></button>
+          </template>
+          <p v-else class="im-done">✓</p>
+        </div>
+      </section>
     </div>
 
-    <!-- the diagram fills in with each correctly matched symbol -->
-    <div class="item-match-diagram-frame">
-      <span class="item-match-diagram-title">Your scientific diagram</span>
+    <!-- the notebook page: the diagram fills in with each matched symbol -->
+    <div class="im-notebook">
+      <div class="im-rings" aria-hidden="true">
+        <span v-for="n in 28" :key="n"></span>
+      </div>
+      <p class="im-notebook-title">
+        <u>Title</u>: The effect of different liquids and the rate of rusting of
+        steel wool
+      </p>
       <RustDiagram
-        class="item-match-diagram"
+        class="im-diagram"
         view-box="0 0 240 220"
         :pieces="index"
         aria-label="Rust experiment diagram, built up as parts are matched"
       />
-      <p v-if="index === 0" class="item-match-diagram-placeholder">
-        Pick the right symbol above to start building the diagram.
+      <p v-if="index === 0" class="im-placeholder">
+        Pick the right symbol to start drawing the diagram.
       </p>
     </div>
   </div>
 </template>
+
+<style scoped>
+.item-match-activity {
+  --im-ink: var(--charcoal, #30332f);
+  margin-top: 18px;
+}
+
+.item-match-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+/* ---------- the two little windows ---------- */
+
+.im-window {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid var(--im-ink);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* the photo window is outlined in purple, like the mock-up */
+.im-photo-window {
+  border-color: var(--purple);
+  box-shadow:
+    0 0 0 2px var(--im-ink),
+    0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.im-window-body {
+  flex: 1 1 auto;
+  min-height: 190px;
+  padding: 14px;
+}
+
+.im-photo {
+  display: grid;
+  place-items: center;
+}
+
+.im-photo-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.im-photo-art :deep(img) {
+  display: block;
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+/* ---------- round symbol buttons ---------- */
+
+.im-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.im-option {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  padding: 14px;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: #d8eefc;
+  color: var(--im-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.im-option :deep(svg),
+.im-option :deep(img) {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.im-option :deep(img) {
+  border-radius: 8px;
+  mix-blend-mode: multiply; /* white photo backgrounds sit on the blue */
+}
+
+.im-option:hover:not(:disabled) {
+  transform: scale(1.08);
+  border-color: var(--purple);
+  background: #c3e4fb;
+}
+
+.im-option:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+
+/* the picked symbol changes colour: green if right, red if not */
+.im-option.correct {
+  border-color: #2fae66;
+  background: #c9f2d9;
+  color: #1d7a45;
+}
+
+.im-option.incorrect {
+  border-color: #d64545;
+  background: #ffd9d3;
+  color: #b23232;
+  animation: im-wobble 0.4s ease;
+}
+
+.im-option:disabled:not(.correct) {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.im-done {
+  margin: 0;
+  color: var(--im-ink);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+/* ---------- spiral notebook ---------- */
+
+.im-notebook {
+  position: relative;
+  margin-top: 30px;
+  padding: 26px 20px 16px;
+  border: 3px solid var(--im-ink);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* the wire rings hang over the top edge, each through a punched hole */
+.im-rings {
+  position: absolute;
+  top: -16px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  height: 34px;
+  pointer-events: none;
+}
+
+.im-rings span {
+  position: relative;
+  flex: 0 0 auto;
+  width: 10px;
+  height: 24px;
+  border: 3px solid var(--im-ink);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.im-rings span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 11px;
+  height: 11px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--im-ink);
+}
+
+.im-notebook-title {
+  margin: 0 0 6px;
+  color: var(--im-ink);
+  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.im-diagram {
+  display: block;
+  width: 100%;
+  height: 240px;
+  color: var(--im-ink); /* the pieces draw in currentColor */
+}
+
+.im-placeholder {
+  position: absolute;
+  inset: 60px 20px 20px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--im-ink);
+  font-weight: 600;
+  opacity: 0.55;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .item-match-row {
+    grid-template-columns: 1fr;
+  }
+  .im-option {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+@keyframes im-wobble {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -6deg;
+  }
+  75% {
+    rotate: 6deg;
+  }
+}
+</style>

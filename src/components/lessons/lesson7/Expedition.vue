@@ -34,6 +34,7 @@ import DropSlot from "@/components/activities/DropSlot.vue";
 import StudentEntry from "@/components/ui/StudentEntry.vue";
 import SelectItems from "@/components/activities/SelectItems.vue";
 import Media from "@/components/ui/Media.vue";
+import Grid from "@/components/layout/Grid.vue";
 import MissionStage from "./MissionStage.vue";
 import RustSymbolMatch from "./RustSymbolMatch.vue";
 import RustDiagram from "./RustDiagram.vue";
@@ -1437,7 +1438,6 @@ onBeforeUnmount(() => {
           <div class="mission-nav-footer">
             <strong>Expedition depth</strong>
             <div class="depth-meter">
-              <span class="depth-value">{{ depthMetres }} m</span>
               <div class="depth-track" aria-hidden="true">
                 <div
                   class="depth-fill"
@@ -1446,7 +1446,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
             <div class="depth-scale" aria-hidden="true">
-              <span>0 m</span
+              <span class="depth-value">{{ depthMetres }} m</span
               ><span>{{ MAX_DEPTH.toLocaleString("en-AU") }} m</span>
             </div>
           </div>
@@ -1462,10 +1462,13 @@ onBeforeUnmount(() => {
                 <p class="start-eyebrow">Expedition Log · Deep Sea Explorers</p>
                 <h3>Click start to dive into the deep</h3>
                 <p>
-                  Explore one stage at a time! Press <strong>CHECK</strong> to
-                  see how you did. Press <strong>RESET</strong> to start your
-                  answer again. <strong>NEXT</strong> unlocks when the stage is
-                  done.
+                  Explore one stage at a time! Press
+                  <strong style="color: var(--green)">CHECK</strong>
+                  to see how you did. Press
+                  <strong style="color: var(--orange)">RESET</strong> to start
+                  your answer again.
+                  <strong style="color: var(--blue)">NEXT</strong> unlocks when
+                  the stage is done.
                 </p>
                 <button
                   type="button"
@@ -1560,7 +1563,7 @@ onBeforeUnmount(() => {
                     <strong>biological taxonomists</strong>. They find, name and
                     describe new species. On this expedition, you are one too!
                   </p>
-                  <div class="story-grid story-grid-equal">
+                  <Grid cols="2" gap="lg">
                     <Media
                       class="media-card"
                       :framed="false"
@@ -1604,7 +1607,7 @@ onBeforeUnmount(() => {
                       alt="Remotely operated vehicle Hercules exploring underwater"
                       caption="Remotely operated vehicle “Hercules”"
                     />
-                  </div>
+                  </Grid>
                 </MissionStage>
 
                 <MissionStage
@@ -2795,264 +2798,11 @@ onBeforeUnmount(() => {
      One reference image at a time, buttons below it instead of a side tray.
      ================================================== */
 
-  .item-match-activity {
-    --dd-item-size: 150px;
-    --dd-ink: var(--charcoal, #30332f);
-    --dd-accent: var(--exp-cyan, #39d3ff);
-    margin-top: 18px;
-  }
-
-  .item-match-reference {
-    position: relative;
-    box-sizing: border-box; /* so padding counts toward aspect-ratio/max-width instead of inflating past them */
-    max-width: 350px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    aspect-ratio: 4 / 3;
-    padding: 16px;
-    text-align: center;
-    background: white;
-  }
-
-  /* Wraps the prompt image. Without min-width/min-height: 0 a flex item won't
-     shrink below its content's intrinsic size, so a large source image could
-     force this div wider/taller than .item-match-reference - which, combined
-     with .dd-reference's overflow: hidden on the same element, is what was
-     clipping the image instead of letting object-fit below do its job. */
-  .item-match-reference [data-im-prompt-content] {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-width: 0;
-    min-height: 0;
-    flex: 1 1 auto;
-  }
-
-  .item-match-reference img {
-    display: block;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  .item-match-options {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 20px;
-  }
-
-  .item-match-option {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    box-sizing: border-box;
-    min-height: 100px;
-    justify-content: center;
-    padding: 10px 10px 12px;
-    overflow: hidden; /* belt-and-suspenders: nothing can visually poke past the rounded border */
-    border: 4px solid var(--purple);
-    border-radius: 24px;
-    background: linear-gradient(180deg, #ffffff 0%, #eef6ff 100%);
-    box-shadow: 0 6px 0 var(--purple);
-    cursor: pointer;
-    font: inherit;
-    /* So plain-text option content (no wrapping <span>, e.g. "Jug") is
-       visible instead of inheriting the page's default text colour. */
-    color: var(--dd-ink);
-    font-size: 0.85rem;
-    font-weight: 700;
-    transition:
-      transform 0.12s ease,
-      box-shadow 0.12s ease,
-      background 0.15s ease,
-      border-color 0.15s ease;
-  }
-
-  /* max-width/max-height (not width/height) so these shrink with the button
-     instead of forcing it wider - a flex item's cross-axis size (width, here,
-     since .item-match-option is a column flex container) isn't shrunk to fit
-     by default, so a fixed width/height just overflows a narrower button.
-     --dd-item-size is now only the upper bound, not the fixed size. */
-  .item-match-option svg,
-  .item-match-option img {
-    max-width: 100%;
-    max-height: min(100%, var(--dd-item-size));
-    width: auto;
-    height: auto;
-    object-fit: contain;
-  }
-
-  .item-match-art {
-    display: grid;
-    place-items: center;
-    flex: 1 1 auto;
-    min-height: 0;
-    width: 100%;
-  }
-
-  .item-match-art img {
-    border-radius: 12px;
-  }
-
-  /* the "Choose 1" pill: makes each card read as a button */
-  .item-match-pick {
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: var(--purple);
-    color: white;
-    font-size: 0.85rem;
-    font-weight: 800;
-    letter-spacing: 0.03em;
-  }
-
-  .item-match-option:hover:not(:disabled) {
-    transform: translateY(-4px) rotate(-1deg);
-    border-color: var(--yellow);
-    background: linear-gradient(180deg, #ffffff 0%, var(--soft-yellow) 100%);
-    box-shadow: 0 10px 0 var(--purple);
-  }
-
-  .item-match-option:focus-visible {
-    outline: 3px solid var(--dd-accent);
-    outline-offset: 3px;
-  }
-
-  /* the chosen symbol turns green (the symbols draw in currentColor) */
-  .item-match-option.correct {
-    color: #1d7a45;
-    border-color: #2fae66;
-    background: #d7f5e9;
-    box-shadow: 0 6px 0 #2fae66;
-  }
-
-  .item-match-option.correct .item-match-pick {
-    background: #2fae66;
-  }
-
-  .item-match-option.incorrect {
-    color: #b23232;
-    border-color: #d64545;
-    background: #ffe1dc;
-    box-shadow: 0 6px 0 #d64545;
-    animation: item-match-wobble 0.4s ease;
-  }
-
-  .item-match-option:disabled:not(.correct) {
-    cursor: default;
-    opacity: 0.55;
-  }
-
-  @media (max-width: 640px) {
-    .item-match-options {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  /* ==================================================
-     ITEM MATCH - SETS MODE
-     Main diagram frame (collects solved rounds) + a row with the current
-     round's prompt on the left and that round's own options on the right.
-     ================================================== */
-
-  /* Wraps the <svg data-im-diagram> and overlays the empty-state placeholder
-     on top of it, so the placeholder can be plain, centred HTML text while the
-     diagram underneath stays pure SVG coordinate space. */
-  .item-match-diagram-frame {
-    --dd-ink: var(--charcoal, #30332f);
-    position: relative;
-    min-height: 220px;
-    margin-top: 22px;
-    border: 3px solid var(--dd-ink);
-    border-radius: 18px;
-    background: white;
-    overflow: hidden;
-  }
-
-  /* The diagram's own coordinate system comes entirely from its viewBox
-     attribute in the markup - this just makes it fill the frame. */
-  .item-match-diagram {
-    display: block;
-    width: 100%;
-    height: 220px;
-    color: var(
-      --dd-ink
-    ); /* available to pieces that use fill/stroke="currentColor" */
-  }
-
-  .item-match-diagram-title {
-    position: absolute;
-    top: 10px;
-    left: 14px;
-    color: var(--dd-ink);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .item-match-done {
-    margin: 0;
-    color: var(--dd-ink);
-    font-size: 1.2rem;
-    font-weight: 800;
-  }
-
-  .item-match-diagram-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--dd-ink);
-    opacity: 0.6;
-    text-align: center;
-    pointer-events: none;
-  }
-
-  /* A solved piece is a <g transform="translate(x,y)"> inside the diagram's
-     own coordinate space - size any <svg>/<image> you put inside it with
-     explicit width/height attributes (in that same coordinate space), not
-     CSS, so nested-SVG sizing stays predictable across browsers. */
+  /* Pieces of the rust diagram (RustDiagram): the jar labels. */
   .im-diagram-piece text {
     font-size: 13px;
     font-weight: 700;
     fill: var(--dd-ink, #30332f);
-  }
-
-  .item-match-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    gap: 18px;
-    align-items: center;
-  }
-
-  .item-match-row .item-match-reference {
-    margin: 0;
-  }
-
-  .item-match-row .item-match-options {
-    margin-top: 0;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  @media (max-width: 640px) {
-    .item-match-row {
-      grid-template-columns: 1fr;
-    }
-
-    .item-match-row .item-match-options {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 }
 
@@ -4481,15 +4231,16 @@ onBeforeUnmount(() => {
   .damage-question {
     margin: 0;
     padding: 16px;
-    border: 3px solid var(--charcoal);
+    border: 3px solid var(--mission-border);
     border-radius: 18px;
-    background: var(--soft-blue);
+    background: var(--exp-panel);
     color: var(--charcoal);
   }
 
   .damage-question legend {
     float: left;
     width: 100%;
+    color: var(--text);
     margin-bottom: 4px;
     font-weight: 800;
     font-size: 1.05rem;
@@ -4497,6 +4248,7 @@ onBeforeUnmount(() => {
 
   .damage-question > p {
     clear: both;
+    color: var(--text);
     margin: 0 0 10px;
   }
 
@@ -4511,7 +4263,7 @@ onBeforeUnmount(() => {
     gap: 10px;
     width: 100%;
     padding: 9px 12px;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--mission-border);
     border-radius: 12px;
     background: white;
     color: var(--charcoal);
@@ -5030,7 +4782,7 @@ onBeforeUnmount(() => {
         }
 
         .checkpoint-list {
-          grid-template-columns: repeat(2, minmax(0, 1fr)); 
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }*/
   }
 
