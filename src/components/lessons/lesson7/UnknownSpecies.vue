@@ -14,6 +14,7 @@
   m5 is the saved mission-5 state (reactive); this component updates it.
 */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import DrawingUpload from "./DrawingUpload.vue";
 import {
   MISSION5_OBSERVE_SECONDS,
   gifSrc,
@@ -224,19 +225,15 @@ defineExpose({ clearTimers });
           ></button>
         </div>
         <article class="sonar-instructions">
-          <h4>Multiple contacts detected</h4>
+          <h4>Sonar signals found!</h4>
           <p>
-            The sonar cannot identify what is moving through the water. Choose
-            one contact to investigate.
+            Sonar cannot tell what is moving in the water. Pick one signal to
+            investigate.
           </p>
           <p>
-            Once a contact is acquired, that organism stays assigned to your
-            expedition even if the page is refreshed or the mission is reset.
+            Once you pick, that creature is yours for the whole dive, even if
+            you refresh the page or restart the mission.
           </p>
-          <div class="sonar-legend">
-            <span>● Yellow pulse = possible biological contact</span>
-            <span>◎ Sweep = active sonar scan</span>
-          </div>
         </article>
       </div>
     </div>
@@ -268,10 +265,10 @@ defineExpose({ clearTimers });
           />
         </div>
         <article v-if="!lost" class="camera-side-card">
-          <h4>Visual contact acquired</h4>
+          <h4>Creature spotted!</h4>
           <p>
-            Observe the organism carefully. Try to capture a photograph for the
-            expedition record before it moves away.
+            Look at the creature closely. Try to take a photo for your
+            expedition log before it swims away!
           </p>
           <button
             type="button"
@@ -279,14 +276,14 @@ defineExpose({ clearTimers });
             :disabled="m5.observeEnded"
             @click="takePhoto"
           >
-            <span>Capture image</span>
+            <span>Take Photo</span>
           </button>
         </article>
         <article v-else class="camera-side-card">
-          <h4>Contact lost</h4>
+          <h4>Signal lost</h4>
           <p>
-            The organism swam out of range before an image could be captured.
-            Return to the sonar to find another animal.
+            The creature swam away before you could take a photo. Go back to
+            the sonar to find another animal.
           </p>
           <button
             type="button"
@@ -318,16 +315,16 @@ defineExpose({ clearTimers });
         />
       </div>
       <article class="drawing-instructions-card">
-        <h4>Create the expedition record</h4>
+        <h4>Make your expedition record</h4>
         <p>
-          Draw the organism from observation. Use the
-          <strong>Science Check</strong> panel to review the same
-          scientific-drawing rules.
+          Draw the creature you observed. Check your drawing against the rules
+          in the <strong>Checklist</strong> panel.
         </p>
         <p>
-          The computer is not judging your drawing. The checklist is your
-          self-assessment before you complete the expedition.
+          The computer will not mark it, so check it yourself before you
+          finish.
         </p>
+        <DrawingUpload label="Upload a Photo" />
         <label class="drawing-finish-check">
           <input
             ref="drawingCheck"
@@ -547,7 +544,7 @@ defineExpose({ clearTimers });
 
 .sonar-instructions :deep(p) {
   margin: 0 0 12px;
-  color: var(--muted);
+  color: var(--charcoal);
   line-height: 1.55;
 }
 
@@ -729,9 +726,9 @@ defineExpose({ clearTimers });
 
 .capture-button {
   width: 100%;
-  --background-colour: var(--blue);
-  color: var(--charcoal) !important;
-  font-size: 1rem;
+  --background-colour: var(--green);
+  color: white !important;
+  font-size: 1.05rem;
 }
 
 .capture-button::before {

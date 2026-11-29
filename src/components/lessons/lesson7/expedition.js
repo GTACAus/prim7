@@ -5,12 +5,15 @@
   time.
 
   Stage types (what CHECK validates):
-    read             nothing to do; CHECK reveals successMessage (if any)
+    read             nothing to do; CHECK reveals successMessage (if any).
+                     autoComplete: true marks it done as soon as it opens
+    damage-check     exactly the right camera damage picked (Mission 2)
+    short-answer     something typed in state.selections[selectionKey]
     multiple-choice  one pick (state.selections[selectionKey]) must equal answer
     item-match       every scientific-symbol round matched
     dragdrop         every label on the right line end
     button-reveal    the button has been pressed
-    text-response    all six frogfish labels typed
+    text-response    every frogfish label typed (the lure is given)
     finale           Mission 4's sonar -> observe -> drawing, drawing ticked
 */
 import { asset } from "@/utils/asset.js";
@@ -21,48 +24,93 @@ export const missionConfig = [
     title: "Briefing",
     nav: { number: "01", title: "Mission 1", subtitle: "Briefing" },
     stages: [
-      { id: "m1-exploration", label: "What is deep sea exploration?", type: "read" },
-      { id: "m1-failure", label: "What to do when it goes wrong?", type: "read" },
+      {
+        id: "m1-exploration",
+        label: "What is deep sea exploration?",
+        type: "read",
+        prompt: "Explorer, read the briefing carefully. When you’re done, press <strong>CHECK</strong>!",
+      },
+      {
+        id: "m1-failure",
+        label: "What can go wrong?",
+        type: "read",
+        prompt: "Think about it: why do scientists need a back-up way to record what they see? When you know, press <strong>CHECK</strong>.",
+      },
     ],
   },
   {
     id: "mission-2",
     title: "Rust Investigation",
-    nav: { number: "02", title: "Mission 2", subtitle: "Experiment Set-Up: Rust Prevention" },
+    nav: { number: "02", title: "Mission 2", subtitle: "Rust Investigation" },
     stages: [
       {
         id: "m2-rust-alert",
-        label: "Inspect the damaged camera",
-        type: "read",
+        label: "Inspect the camera",
+        type: "damage-check",
+        selectionKey: "cameraDamage",
+        prompt: "Watch the ROV footage and choose the damage you see. Then press <strong>CHECK</strong>.",
         successTitle: "Answer",
         successMessage:
-          "Rust forms on iron metal when it reacts with oxygen and water. " +
-          "This chemical reaction can weaken the metal and cause devices to malfunction. " +
-          "The camera contains iron parts.",
+          "The lens is cracked, the camera is covered in rust and it has broken down completely! " +
+          "Rust forms on iron when it meets oxygen and water. It makes the metal weak, so the camera stops working.",
       },
-      { id: "m2-rust-experiment", label: "Rust experiment", type: "read" },
-      { id: "m2-symbol-match", label: "Select scientific symbols", type: "item-match" },
-      { id: "m2-drag-and-drop", label: "Label the scientific diagram", type: "dragdrop", selectionKey: "diagramLabels" },
-      { id: "m2-draw-rust-experiment", label: "Draw the experiment", type: "read" },
+      {
+        id: "m2-rust-experiment",
+        label: "Rust Experiment",
+        type: "read",
+        prompt: "Explorer, look closely at the experiment set-up. When you’re ready, press <strong>CHECK</strong>.",
+        successTitle: "Nailed it!",
+        successMessage: "Press NEXT to dive deeper.",
+      },
+      {
+        id: "m2-symbol-match",
+        label: "Draw the experiment using scientific symbols",
+        type: "item-match",
+        prompt: "Match all four parts of the experiment. When all four are done, press <strong>CHECK</strong>.",
+      },
+      {
+        id: "m2-drag-and-drop",
+        label: "Label the scientific diagram",
+        type: "dragdrop",
+        selectionKey: "diagramLabels",
+        prompt: "Place all three labels, then press <strong>CHECK</strong>.",
+      },
+      {
+        id: "m2-draw-rust-experiment",
+        label: "Draw the rust experiment",
+        type: "read",
+        prompt: "When you have finished your scientific drawing, press <strong>CHECK</strong>.",
+      },
       {
         id: "m2-choose-scientific-drawing",
-        label: "Choose the scientific drawing",
+        label: "Which is the correct scientific diagram?",
         type: "multiple-choice",
         selectionKey: "rustScientificDrawing",
         answer: "option-2",
+        prompt: "Pick one drawing, then press <strong>CHECK</strong>.",
         tryAgainMessage:
-          "Look again at the Science Check. A scientific drawing should use simple clear lines, accurate proportions, appropriate labels and no unnecessary colour or decorative detail.",
+          "Look again at the Checklist. A scientific drawing uses clear, simple lines, the main parts only, clear labels and no extra colour or decoration.",
       },
       {
         id: "m2-rust-results",
-        label: "Rust experiment results",
-        type: "read",
+        label: "The results are in",
+        type: "short-answer",
+        selectionKey: "rustConclusion",
+        prompt: "Done? Press <strong>CHECK</strong> to see the answer.",
+        tryAgainMessage: "Type your answer in the box before you press CHECK.",
         successTitle: "Conclusion",
         successMessage:
-          "Saltwater is most likely to cause iron to rust in the deep sea. " +
-          "Oil can help prevent rust from forming on the camera.",
+          "Saltwater caused the most rust, so the deep sea is a rusty place for iron! " +
+          "Oil helped protect the iron wool from rusting.",
       },
-      { id: "m2-camera-fixed", label: "The camera is fixed", type: "button-reveal" },
+      {
+        id: "m2-camera-fixed",
+        label: "Mission 2 Complete",
+        type: "read",
+        // nothing to do here: the stage is complete as soon as it opens
+        autoComplete: true,
+        prompt: "First, a camera test! Use the camera to view the animals in the shallow water. Then we will deep dive!",
+      },
     ],
   },
   {
@@ -72,31 +120,39 @@ export const missionConfig = [
     stages: [
       {
         id: "m4-identify",
-        label: "Identify from visible features",
+        label: "Camera's back on! Time to test",
         type: "multiple-choice",
         selectionKey: "shallowFish1",
         answer: "rudd",
+        prompt: "Pick the fish that matches the footage, then press <strong>CHECK</strong>.",
         tryAgainMessage:
-          "Compare the visible evidence again: body shape, fin shape and position, mouth shape and markings.",
+          "Look again at the main features: body shape, fin shape and position, mouth shape and markings.",
       },
       {
         id: "m4-clownfish",
-        label: "Choose a scientific drawing",
+        label: "Which clownfish is drawn like a scientist?",
         type: "multiple-choice",
         selectionKey: "clownfishDiagram",
         answer: "scientific",
+        prompt: "Choose the best scientific drawing, then press <strong>CHECK</strong>.",
         tryAgainMessage:
-          "A strong scientific drawing uses clear simple lines, shows the important observable features, and avoids colour, decorative shading and unnecessary detail.",
+          "A good scientific drawing has clear, simple lines. It shows the important parts you can see. It has no colour, no shading and no extra detail.",
       },
       {
         id: "m4-batfish-labels",
-        label: "Guided batfish labelling",
+        label: "Label the red-lipped batfish",
         type: "dragdrop",
         selectionKey: "batfishLabels",
+        prompt: "Drag all five labels to the ends of the label lines. Then press <strong>CHECK</strong>.",
         tryAgainMessage:
-          "Follow each leader line back to the structure it points to, then place all five labels in the matching boxes.",
+          "Follow each label line back to the part it points to, then put all five labels in the right boxes.",
       },
-      { id: "m4-frogfish-labels", label: "Independent frogfish labelling", type: "text-response" },
+      {
+        id: "m4-frogfish-labels",
+        label: "Your turn: label the frogfish",
+        type: "text-response",
+        prompt: "Type a label in each box. Press <strong>ENTER</strong> or click somewhere else to save each one. Then press <strong>CHECK</strong> to compare with an example.",
+      },
     ],
   },
   {
@@ -104,19 +160,28 @@ export const missionConfig = [
     title: "Unknown Species",
     nav: { number: "04", title: "Mission 4", subtitle: "Unknown Species Detected" },
     stages: [
-      { id: "m5-finale", label: "Unknown species detected", type: "finale" },
+      { id: "m5-finale", label: "Unknown Species Detected", type: "finale" },
       {
         id: "m5-identify",
-        label: "Identify the species",
+        label: "Which animal did you see?",
         type: "multiple-choice",
         selectionKey: "species",
+        prompt: "When your partner has picked an animal, press <strong>CHECK</strong>.",
         tryAgainMessage:
-          "That is not the animal in the image. Look at the shape and colours again and try another option.",
+          "That is not the animal in the drawing. Look at its shape again and try another option.",
       },
-      { id: "m5-field-guide", label: "Deep-Sea Field Guide", type: "read" },
+      {
+        id: "m5-field-guide",
+        label: "Deep-Sea Field Guide",
+        type: "read",
+        prompt: "Meet the ocean creatures! Find out how their special features help them survive. Click a picture to read more. Click it again to hide the info.",
+      },
     ],
   },
 ];
+
+/* How many animals the "Which animal did you see?" stage offers. */
+export const SPECIES_OPTION_COUNT = 6;
 
 export function createFreshState() {
   return {
@@ -128,9 +193,12 @@ export function createFreshState() {
     unlockedStageIndices: [0, 0, 0, 0],
     completedMissions: [false, false, false, false],
     completedStages: {},
+    seenMissionIntros: [], // missions whose "new mission unlocked" video has played
     selections: {
       rustSymbolMatchTest: { index: 0 },
+      cameraDamage: [],
       rustScientificDrawing: "",
+      rustConclusion: "",
       diagramLabels: {},
       shallowFish1: "",
       clownfishDiagram: "",
@@ -151,7 +219,7 @@ export function createFreshState() {
   };
 }
 
-/* Rules shown in the Science Check panel (visual reference only). */
+/* Rules shown in the Checklist panel (visual reference only). */
 export const SCIENCE_CHECK_RULES = [
   "Use clear, simple lines",
   "Draw main features only",
@@ -159,14 +227,16 @@ export const SCIENCE_CHECK_RULES = [
   "Include clear labels",
 ];
 
-/* The frogfish leader lines students label in their own words. */
+/* The frogfish leader lines students label in their own words. "given"
+   is filled in for them (they have not met a lure before); "example" is
+   the label shown in the comparison example afterwards. */
 export const FROGFISH_LABELS = [
-  { key: "caudal-fin", left: "1.6%", top: "28.0%", width: "19%", aria: "Label the fin at the back of the frogfish" },
-  { key: "dorsal-fin", left: "17.0%", top: "11.9%", width: "20%", aria: "Label the fin along the top of the frogfish" },
-  { key: "lure", left: "80.0%", top: "7.7%", width: "19%", aria: "Label the frogfish lure" },
-  { key: "eye", left: "79.0%", top: "45.2%", width: "20%", aria: "Label the frogfish eye" },
-  { key: "mouth", left: "82.0%", top: "68.4%", width: "18%", aria: "Label the frogfish mouth" },
-  { key: "pectoral-fin", left: "2.0%", top: "90.7%", width: "20%", aria: "Label the frogfish pectoral fin" },
+  { key: "caudal-fin", example: "Tail", left: "1.6%", top: "28.0%", width: "19%", aria: "Label the fin at the back of the frogfish" },
+  { key: "dorsal-fin", example: "Dorsal fin", left: "17.0%", top: "11.9%", width: "20%", aria: "Label the fin along the top of the frogfish" },
+  { key: "lure", example: "Lure", given: "Lure", left: "80.0%", top: "7.7%", width: "19%", aria: "The frogfish lure (already labelled)" },
+  { key: "eye", example: "Eye", left: "79.0%", top: "45.2%", width: "20%", aria: "Label the frogfish eye" },
+  { key: "mouth", example: "Mouth", left: "82.0%", top: "68.4%", width: "18%", aria: "Label the frogfish mouth" },
+  { key: "pectoral-fin", example: "Pectoral fin", left: "2.0%", top: "90.7%", width: "20%", aria: "Label the frogfish pectoral fin" },
 ];
 
 /* ==================================================
@@ -185,21 +255,29 @@ export const staticSrc = (species) =>
 export const gifSrc = (species) =>
   asset("images/lesson7/mission5/animations/") + species.id + ".gif";
 
-// guideText is what the field guide shows
+// guideText is what the field guide shows: one fact per array entry
+// (a plain string is split into one fact per sentence)
 export const mission5SpeciesPool = [
 
   {
     id: "goblin-shark-3",
     ext: "png",
     name: "Goblin Shark",
+    scientificName: "Mitsukurina owstoni",
     note: "A deep-sea shark found at depths of around 270 m and deeper.",
-    guideText: "Deep underwater, there is little sunlight. The goblin shark's long snout contains special sensors that detect tiny electrical signals from nearby animals, helping it find prey even when seeing is difficult. Once prey is close enough, its jaws can shoot forwards to grab it. Its unusual snout and jaws are not just strange-looking features: they work together to help this shark hunt in dim water."
+    guideText: [
+      "Deep underwater, there is very little sunlight.",
+      "The goblin shark has a long snout with special sensors. These sensors help it detect tiny electrical signals from nearby animals, even in the dark.",
+      "When prey is close, the shark can push its jaws forwards to catch it.",
+      "Its long snout and special jaws help it find and catch food in dark water.",
+    ],
   },
 
   {
     id: "dumbo-octopus-2",
     ext: "png",
     name: "Dumbo Octopus",
+    scientificName: "Grimpoteuthis species",
     note: "Some dumbo octopus species live at depths of several thousand metres.",
     guideText: "The dumbo octopus lives in deep water, where pressure is enormous and food may be scarce. It flaps two ear-like fins to swim and spreads the webbing between its arms to move and catch small animals. Its mostly water-filled body has no large gas-filled spaces for pressure to squeeze. Gentle swimming can also help it conserve energy. Unlike a fast-moving reef hunter, it can travel slowly through the deep ocean."
   },
@@ -208,14 +286,21 @@ export const mission5SpeciesPool = [
     id: "sea-pig-2",
     ext: "png",
     name: "Sea Pig",
+    scientificName: "Scotoplanes globosa",
     note: "A deep-ocean sea cucumber commonly found around 1,000 m and deeper.",
-    guideText: "Sea pigs are actually sea cucumbers that live on the deep seafloor. They use tube-like feet to walk across the mud and feeding tentacles to collect tiny scraps of dead plants and animals. Much of this food sinks from the upper ocean as part of marine snow. Where sunlight is absent and fresh food is limited, sea pigs survive by gathering nutritious material from the sediment instead of chasing prey."
+    guideText: [
+      "Sea pigs are sea cucumbers that live on the deep ocean floor.",
+      "They use tiny feet to move across the muddy seafloor. They also use special tentacles to collect tiny pieces of dead plants and animals.",
+      "Much of this food falls from the ocean above. This falling food is called marine snow.",
+      "Sea pigs live where there is no sunlight and very little food. They survive by collecting food from the seafloor instead of hunting other animals.",
+    ],
   },
 
   {
     id: "sea-angel-2",
     ext: "png",
     name: "Sea Angel",
+    scientificName: "Clione limacina",
     note: "A swimming sea slug found from near the surface into deep water.",
     guideText: "A sea angel is not a fish: it is a swimming sea slug. Its nearly transparent body can be hard for predators to spot in dim water, while two wing-like fins help it swim. It hunts tiny swimming snails called sea butterflies and uses hidden hooks to pull them from their shells. Sea angels occur from near the surface into deep water, but this does not mean every sea angel travels up and down each day."
   },
@@ -224,40 +309,73 @@ export const mission5SpeciesPool = [
     id: "pink-seethrough-fantasia-2",
     ext: "png",
     name: "Pink Seethrough Fantasia",
+    scientificName: "Enypniastes eximia",
     note: "A deep-sea swimming sea cucumber found at depths of over 1,000 m.",
-    guideText: "The pink see-through fantasia is a swimming sea cucumber. Its partly transparent body lets us see its digestive system! It settles on the seafloor to collect food from the sediment, then uses broad flaps to swim to another feeding area. When disturbed, it can produce light and may shed glowing pieces of skin. Scientists think this glowing defence could distract predators or attract attention to an attacker."
+    guideText: [
+      "The pink see-through fantasia is a type of sea cucumber that can swim.",
+      "Its body is see-through, so we can see its digestive system inside!",
+      "It rests on the seafloor and collects food from the mud. It then uses wide flaps on its body to swim to a new feeding spot.",
+      "When it feels threatened, it can make light and may release glowing pieces of its skin.",
+      "Scientists think the glowing skin may confuse predators or distract them from the sea cucumber.",
+    ],
   },
 
   {
     id: "blobfish-2",
     ext: "png",
     name: "Blobfish",
+    scientificName: "Psychrolutes marcidus",
     note: "Found at depths of roughly 600–1,200 m.",
-    guideText: "The blobfish lives near the deep seafloor, where water pressure is much higher than at the surface. It has soft, jelly-like tissues and no gas-filled swim bladder, so it has no large air pocket for pressure to squeeze. Its low-density body also helps it float with little effort, saving energy when food is scarce. Its famous droopy face mostly appears after it is brought to the surface."
+    guideText: [
+      "The blobfish lives deep in the ocean, where the water pressure is much stronger than near the surface.",
+      "Its body is soft and jelly-like. It also has no air-filled sac inside its body, which helps it live under high water pressure.",
+      "Its body helps it float without using much energy. This is useful because food is hard to find deep underwater.",
+      "The blobfish's famous droopy face mostly appears when it is brought up to the surface.",
+    ],
   },
 
   {
     id: "barreleye-fish-2",
     ext: "png",
     name: "Barreleye Fish",
+    scientificName: "Macropinna microstoma",
     note: "A deep-water fish commonly found around 600–800 m in the twilight zone.",
-    guideText: "The barreleye fish has a transparent, fluid-filled covering over its head, with two large green eyes inside. At twilight-zone depths, the eyes usually point upwards to spot faint shapes of prey against the light above. They can also turn forwards when the fish feeds. Those unusual eyes are extremely sensitive to dim light. The two small dark spots near its mouth are actually smell organs, not eyes!"
+    guideText: [
+      "The barreleye fish has a clear covering over its head. Inside are two large, green eyes.",
+      "It lives deep underwater, where there is very little light. Its eyes usually point upwards to look for food swimming above.",
+      "The fish can also turn its eyes forwards when it is ready to eat.",
+      "Its eyes are very good at seeing in dark water.",
+      "The two small dark spots near its mouth are not eyes. They are used to smell things in the water!",
+    ],
   },
 
   {
     id: "deepsea-anglerfish-2",
     ext: "png",
     name: "Deep-sea Anglerfish",
+    scientificName: "Melanocetus johnsonii",
     note: "Deep-sea anglerfish live in dark ocean waters, with different species occupying different depths.",
-    guideText: "Many female deep-sea anglerfish have a rod-like fin tipped with a glowing lure. In many species, special bacteria make the light. Curious animals approach the glow, bringing them close to the anglerfish's large mouth and sharp teeth. Waiting for prey to come near can save energy in a place where meals are rare. The light is used to attract food, not because sunlight reaches the deep ocean."
+    guideText: [
+      "Many female deep-sea anglerfish have a long fin with a glowing lure. This lure is used to attract food.",
+      "In many types of anglerfish, tiny bacteria help make the light.",
+      "Small animals are attracted to the glowing light and swim closer. The anglerfish then catches them with its large mouth and sharp teeth.",
+      "Waiting for food to come close helps the anglerfish save energy because food is hard to find deep underwater.",
+      "The glowing light helps the anglerfish catch food. It does not come from sunlight.",
+    ],
   },
 
   {
     id: "flapjack-octopus-2",
     ext: "png",
     name: "Flapjack Octopus",
-    note: "Different flapjack octopus species have been recorded from around 130 m to over 2,000 m.",
-    guideText: "The flapjack octopus has webbing between its arms and small fins that help it swim or gently drift down to the seafloor. It can spread out flat like a pancake and search the mud for small animals. Although its body looks bright orange under a camera light, red and orange colours appear much darker in deep water because those colours of sunlight do not reach far down. This helps it blend into its surroundings."
+    scientificName: "Opisthoteuthis californiana",
+    note: "How deep can flapjack octopuses live? Scientists have found different kinds from about 130 metres to over 2,000 metres down.",
+    guideText: [
+      "The flapjack octopus has skin between its arms and small fins that help it swim and slowly move down to the seafloor.",
+      "It can spread its arms out flat, like a pancake, to search the mud for small animals to eat.",
+      "Its body looks bright orange under a camera light. But deep underwater, red and orange colours look very dark because sunlight cannot reach that far down.",
+      "Its dark colour helps it hide from other animals.",
+    ],
   },
 
   // { id: "lumpfish", ext: "jpg", name: "Lumpfish", note: "Some are found at depths reaching about 1,700 m." },
@@ -267,16 +385,28 @@ export const mission5SpeciesPool = [
     id: "telescopefish",
     ext: "png",
     name: "Telescope Fish",
+    scientificName: "Gigantura chuni",
     note: "A deep-water fish with large, tube-shaped eyes.",
-    guideText: "The telescope fish often swims almost upright, with large, forward-pointing, tube-shaped eyes aimed towards the water above. In the twilight zone, these eyes help it spot the faint outlines of prey against the remaining light. Its jaws can open very wide, allowing it to swallow fish surprisingly large for its size. It shows that excellent eyesight can be an advantage in deep water, even when very little sunlight remains."
+    guideText: [
+      "The telescope fish often swims with its body pointing upwards. Its large, tube-shaped eyes look towards the water above.",
+      "It lives deep underwater, where there is very little light. Its eyes help it spot the shapes of animals swimming above.",
+      "It has a very wide mouth that allows it to swallow fish that are quite large compared to its own body.",
+      "Its large eyes help it find food, even in deep water where there is very little sunlight.",
+    ],
   },
 
   {
     id: "fangtooth",
     ext: "png",
     name: "Fangtooth",
+    scientificName: "Anoplogaster cornuta",
     note: "A deep-sea fish with unusually large, sharp teeth.",
-    guideText: "The fangtooth has small eyes, a large mouth and enormous pointed teeth for catching fish. Its longest lower fangs fit into special pockets in the roof of its mouth. A sensitive line along its body also helps it detect movements in the water when seeing is difficult. Some fangtooth move into shallower water at night to feed, showing that even animals mainly found in deep water may travel between depths."
+    guideText: [
+      "The fangtooth has small eyes, a large mouth and very long, sharp teeth for catching fish.",
+      "Its two longest lower teeth fit into special pockets in the roof of its mouth.",
+      "It also has a special line along its body that helps it feel movements in the water when it is too dark to see clearly.",
+      "Some fangtooth swim closer to the surface at night to find food. This shows that deep-sea animals can move between different depths.",
+    ],
   }
 
 ];
@@ -289,14 +419,21 @@ export const shallowGuideSpecies = [
     id: "clownfish",
     ext: "png",
     name: "Clownfish",
+    scientificName: "Amphiprion ocellaris",
     note: "Lives among sea anemones on shallow coral reefs.",
-    guideText: "In shallow, sunlit reefs, clownfish live among the stinging tentacles of sea anemones. A protective coating on their skin helps them avoid being stung, while the anemone provides shelter from predators. This close relationship is called symbiosis: two different animals living closely together. Sunlight makes the clownfish's orange-and-white stripes easy for us to see, but its safest place is among the anemone's tentacles."
+    guideText: [
+      "Clownfish live on shallow, sunny reefs. They hide in the stinging tentacles of sea anemones.",
+      "A special coating on their skin stops the stings. The anemone keeps them safe from animals that want to eat them.",
+      "This is called symbiosis. Two different animals live together and help each other.",
+      "In the sun, the orange and white stripes are easy to see. But the safest place is hiding in the tentacles.",
+    ],
   },
 
   {
     id: "parrotfish",
     ext: "jpg",
     name: "Parrotfish",
+    scientificName: "Scarus species",
     note: "Uses its beak-like teeth to scrape algae from reefs.",
     guideText: "Sunlight helps algae grow on shallow reefs. Parrotfish have strong teeth joined into a beak, which they use to scrape algae from rocks and coral. Some species also bite into hard reef material, grind it up and produce sand. By feeding on algae, parrotfish can help stop it from covering living corals. The shape of their mouth tells us a lot about what they eat."
   },
@@ -305,6 +442,7 @@ export const shallowGuideSpecies = [
     id: "butterflyfish",
     ext: "jpg",
     name: "Butterflyfish",
+    scientificName: "Chaetodon species",
     note: "Its flattened body helps it swim around coral.",
     guideText: "Coral reefs have narrow gaps and many places to hide. A butterflyfish's thin, flattened body helps it turn and move between coral branches. Many butterflyfish have small, pointed mouths for picking tiny animals or coral polyps from the reef. Their colours and markings are easier to see in shallow sunlight than in the deep ocean. Their body shape and mouth are clues to where they live and how they feed."
   },
@@ -313,6 +451,7 @@ export const shallowGuideSpecies = [
     id: "bluetang",
     ext: "jpg",
     name: "Blue Tang",
+    scientificName: "Paracanthurus hepatus",
     note: "Lives on coral reefs and has a sharp spine near its tail.",
     guideText: "Blue tangs live on bright tropical reefs. Their flattened bodies help them move around coral, and a sharp spine near the tail helps defend them against predators. They eat algae and other small food found around the reef, where sunlight supports algae growth. Their bright blue colour stands out to us in shallow water, but their body shape, feeding mouth and tail spine are equally important survival features."
   }
@@ -326,22 +465,36 @@ export const travellerGuideSpecies = [
     id: "lanternfish",
     ext: "png",
     name: "Lanternfish",
+    scientificName: "Family Myctophidae",
     note: "Many move towards the surface at night to feed.",
-    guideText: "Many lanternfish spend the day in darker, deeper water, then swim towards the surface at night to eat tiny drifting animals called zooplankton. Moving after sunset may help them avoid predators that hunt by sight. Lanternfish also have rows of light-producing organs called photophores. Some lights help hide the fish's outline from predators looking up, while others may help it recognise members of its own species."
+    guideText: [
+      "Lanternfish spend the day in deep, dark water. At night, they swim closer to the surface to eat tiny animals called zooplankton.",
+      "Swimming at night helps them hide from animals that hunt using their eyes.",
+      "Lanternfish have special parts on their bodies called photophores that make light.",
+      "Some lights help lanternfish hide from predators swimming below them. Other lights may help them find and recognise other lanternfish.",
+    ],
   },
 
   {
     id: "humboldt-squid",
     ext: "png",
     name: "Humboldt Squid",
+    scientificName: "Dosidicus gigas",
     note: "Often travels between deep and shallow water.",
-    guideText: "Humboldt squid are hunters with large eyes and two long feeding tentacles for grabbing fish and other prey. Many move between deeper daytime waters and shallower water at night, following opportunities to feed. Special skin cells called chromatophores let them rapidly flash between reddish and pale colours. Scientists think these changing patterns help squid signal to one another. Both their behaviour and their bodies help them survive at different depths."
+    guideText: [
+      "Humboldt squid are hunters with large eyes and two long tentacles. They use their tentacles to catch fish and other animals.",
+      "They often swim in deep water during the day and move closer to the surface at night to find food.",
+      "Humboldt squid have special skin cells called chromatophores that help them quickly change colour from red to pale.",
+      "Scientists think squid use these colour changes to send messages to each other.",
+      "Their bodies and behaviours help them survive in different parts of the ocean.",
+    ],
   },
 
   {
     id: "sunfish",
     ext: "png",
     name: "Ocean Sunfish",
+    scientificName: "Mola mola",
     note: "Visits the surface but also dives hundreds of metres.",
     guideText: "The ocean sunfish has a huge, flattened body and no ordinary tail fin. Instead, it swims by moving the tall fins on its top and bottom. Although it is often seen near the sunny surface, it also makes deep dives to find jelly-like prey. Returning to warmer surface water may help it warm up after a cold dive. Unlike some fish that migrate every night, sunfish move between depths as they search for food."
   }
@@ -485,7 +638,7 @@ export const RUST_SYMBOL_ROUNDS = [
         diagramHtml: steelWool,
       },
       { id: "steel-wool-image", label: "Steel Wool Image", html: img("steel-wool.png", "Image of Steel Wool") },
-      { id: "steel-wool-drawing", label: "Jar Lid Drawing", html: img("steel-wool-drawing.png", "Drawing of steel wool") },
+      { id: "steel-wool-drawing", label: "Steel Wool Drawing", html: img("steel-wool-drawing.png", "Drawing of steel wool") },
     ],
   },
   {

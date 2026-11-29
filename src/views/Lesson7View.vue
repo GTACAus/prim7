@@ -17,21 +17,14 @@ const glossary = {
 
 // Learning objective and success criteria shown in the lesson intro
 const objective =
-  "We are learning how to create <strong>scientific drawings</strong> of specimens.";
+  "We are learning to record experiment setups and observations using <strong>scientific drawings</strong>.";
 const criteria = [
-  "I am learning how to observe and record details in my drawings.",
-  "I can label parts of a specimen in my drawing.",
-  "I can use a scientific drawing to communicate my observations.",
+  "I can identify the features of a good scientific drawing.",
+  "I can draw an experiment setup using the correct equipment symbols.",
+  "I can make a scientific drawing to record what I observe.",
 ];
 
-// The steps in the intro's "Constructing a scientific drawing" card
-const drawingSteps = [
-  "Identify the specimen",
-  "Observe and record details",
-  "Label the parts of the specimen",
-];
-
-document.title = "Lesson 7 - Drawing Scientific Diagrams";
+document.title = "Lesson 7 - Drawing Scientifically";
 </script>
 
 <template>
@@ -39,33 +32,23 @@ document.title = "Lesson 7 - Drawing Scientific Diagrams";
     <div class="expedition-intro">
       <LessonIntro
         label="Lesson 7"
-        title="Drawing Scientific Diagrams"
+        title="Drawing Scientifically"
         :worksheet="asset('worksheets/l7-worksheet.pdf')"
         :objective="objective"
         :criteria="criteria"
       >
-        Scientific drawings help scientists to record and communicate their
-        observations. In this lesson, we will learn how to create a scientific
-        drawing of a specimen.
+        Scientists use drawings to share what they see. In this lesson, you
+        will learn two drawing skills. First, you will draw a diagram of an
+        experiment set-up. Then, you will draw what you observe.
 
         <template #observation>
-          <h2>Constructing a scientific drawing</h2>
+          <h2>Meet the species hunters</h2>
           <p>
-            How to construct a <strong>scientific drawing</strong> to represent
-            observations:
+            <strong>Biological taxonomists</strong> are scientists who find and
+            name new species. They use drawings to show the key features that
+            make each species different. A drawing can even show how an animal
+            looked in life.
           </p>
-          <div class="formula-card">
-            <div
-              v-for="(step, i) in drawingSteps"
-              :key="step"
-              class="formula-step"
-            >
-              <div class="formula-step-number">{{ i + 1 }}</div>
-              <div>
-                <strong>{{ step }}</strong>
-              </div>
-            </div>
-          </div>
         </template>
       </LessonIntro>
     </div>

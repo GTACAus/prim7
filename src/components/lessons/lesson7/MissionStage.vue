@@ -4,11 +4,15 @@
   the "Mission 02 · Stage 3 of 8" row and the stage's feedback box (filled
   by CHECK).
 
-    <MissionStage id="m2-symbol-match" bar="mission 2: scientific symbols"
-                  label="Mission 02" chip="Stage 3 of 8" :feedback="feedback">
+    <MissionStage id="m2-symbol-match" bar="Mission 2"
+                  label="Mission 02" chip="Stage 3 of 8"
+                  prompt="Match all four parts, then press CHECK."
+                  :feedback="feedback">
       ...stage content...
     </MissionStage>
 
+  The title bar reads "Expedition Log // <bar>". prompt (HTML) is the
+  yellow instruction box under the content.
   feedback: { variant: "success" | "try-again", title, text } or null.
   Only the current stage is shown (.active, set by <Expedition>).
 */
@@ -20,6 +24,7 @@ defineProps({
   dots: { type: Boolean, default: true },
   active: { type: Boolean, default: false },
   feedback: { type: Object, default: null },
+  prompt: { type: String, default: "" },
 });
 </script>
 
@@ -27,7 +32,7 @@ defineProps({
   <div class="mission-stage" :class="{ active }" :data-stage-id="id">
     <div class="mission-window">
       <div class="mission-window-bar">
-        <strong>Deep field terminal // {{ bar }}</strong>
+        <strong>Expedition Log // {{ bar }}</strong>
         <div v-if="dots" class="window-dots" aria-hidden="true">
           <span></span><span></span><span></span>
         </div>
@@ -40,6 +45,8 @@ defineProps({
         </div>
 
         <slot />
+
+        <p v-if="prompt" class="activity-prompt" v-html="prompt"></p>
 
         <div
           class="variable-feedback stage-feedback"
@@ -64,7 +71,7 @@ defineProps({
 .mission-window {
   --border-colour: var(--mission-border);
 
-  width: min(920px, 100%);
+  width: 100%;
   margin: 0 auto;
   overflow: hidden;
   border: 3px solid var(--mission-border);
@@ -141,7 +148,7 @@ defineProps({
 }
 
 .ball-pair-feedback-text {
-  color: var(--muted);
+  color: var(--charcoal);
 }
 
 .mission-stage {

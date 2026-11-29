@@ -67,7 +67,7 @@ const lessons = [
     to: "/lesson7",
     img: lesson4CardImg,
     accent: "var(--green)",
-    subtitle: "Drawing Scientific Diagrams",
+    subtitle: "Drawing Scientifically",
     description:
       "Learn how to represent experiments as a diagram and observations as scientific drawings.",
     experiment: "Deep Sea Exploration + Rust experiment",
@@ -551,6 +551,11 @@ onBeforeUnmount(() => {
   width: 100%;
   perspective: 1200px;
   touch-action: pan-y;
+}
+/* Ring mode: the pointer handlers own every touch on the wheel, so a drag
+   never scrolls the page or triggers the browser's pull-to-refresh. */
+.carousel-track.is-ring {
+  touch-action: none;
 }
 /* Grid mode: hide arrows, let the track size to its cards */
 .carousel:has(.carousel-track.is-grid) {

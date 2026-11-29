@@ -18,19 +18,30 @@ defineProps({
   lessonNumber: { type: [Number, String], required: true },
   // the skills listed under "In Lesson N, you practiced:"
   practiced: { type: Array, default: () => [] },
+  // optional wording overrides (defaults are the standard text)
+  title: { type: String, default: "" },
+  practicedIntro: { type: String, default: "" },
+  closing: { type: Array, default: null },
 });
 </script>
 
 <template>
   <div class="lesson-completion-card" role="status" aria-live="polite">
-    <strong>Well done! You have completed Lesson {{ lessonNumber }}.</strong>
-    <p>In Lesson {{ lessonNumber }}, you practiced:</p>
+    <strong>{{
+      title || `Well done! You have completed Lesson ${lessonNumber}.`
+    }}</strong>
+    <p>{{ practicedIntro || `In Lesson ${lessonNumber}, you practiced:` }}</p>
     <ol class="lesson-recap-list">
       <li v-for="item in practiced" :key="item">{{ item }}</li>
       <slot name="list" />
     </ol>
-    <p>You can save your work using the button here.</p>
-    <p>Click the Home button to choose your next lesson.</p>
+    <template v-if="closing">
+      <p v-for="line in closing" :key="line">{{ line }}</p>
+    </template>
+    <template v-else>
+      <p>You can save your work using the button here.</p>
+      <p>Click the Home button to choose your next lesson.</p>
+    </template>
     <div class="lesson-completion-actions">
       <Button class="save-work-button" symbol="💾" @click="downloadLessonPDF">
         Save my work

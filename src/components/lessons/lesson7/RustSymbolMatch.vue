@@ -52,19 +52,6 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <template>
   <div class="item-match-activity">
-    <!-- the diagram fills in with each correctly matched symbol -->
-    <div class="item-match-diagram-frame">
-      <RustDiagram
-        class="item-match-diagram"
-        view-box="0 0 240 220"
-        :pieces="index"
-        aria-label="Rust experiment diagram, built up as parts are matched"
-      />
-      <p v-if="index === 0" class="item-match-diagram-placeholder">
-        Match each highlighted part to build the diagram.
-      </p>
-    </div>
-
     <div class="item-match-row">
       <!-- the highlighted part of the experiment to match -->
       <div class="dd-reference item-match-reference">
@@ -82,6 +69,7 @@ onBeforeUnmount(() => clearTimeout(timer));
           data-im-prompt-content
           v-html="round.promptHtml"
         ></div>
+        <p v-else class="item-match-done">🎉 Diagram complete!</p>
       </div>
 
       <!-- this round's symbol choices -->
@@ -92,7 +80,7 @@ onBeforeUnmount(() => clearTimeout(timer));
       >
         <template v-if="!complete">
           <button
-            v-for="option in round.options"
+            v-for="(option, i) in round.options"
             :key="round.id + option.id"
             type="button"
             class="item-match-option"
@@ -101,12 +89,30 @@ onBeforeUnmount(() => clearTimeout(timer));
               incorrect: wrongId === option.id,
             }"
             :disabled="Boolean(correctId)"
-            :aria-label="option.label"
+            :aria-label="'Choice ' + (i + 1) + ': ' + option.label"
             @click="choose(option)"
-            v-html="option.html"
-          ></button>
+          >
+            <span class="item-match-art" v-html="option.html"></span>
+            <span class="item-match-pick">{{
+              correctId === option.id ? "✓ Yes!" : "Choose " + (i + 1)
+            }}</span>
+          </button>
         </template>
       </div>
+    </div>
+
+    <!-- the diagram fills in with each correctly matched symbol -->
+    <div class="item-match-diagram-frame">
+      <span class="item-match-diagram-title">Your scientific diagram</span>
+      <RustDiagram
+        class="item-match-diagram"
+        view-box="0 0 240 220"
+        :pieces="index"
+        aria-label="Rust experiment diagram, built up as parts are matched"
+      />
+      <p v-if="index === 0" class="item-match-diagram-placeholder">
+        Pick the right symbol above to start building the diagram.
+      </p>
     </div>
   </div>
 </template>

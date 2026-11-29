@@ -1,8 +1,8 @@
 <script setup>
 /*
   The Deep-Sea Field Guide: every animal of the expedition, grouped by
-  depth. Clicking one opens its species file below its group, with the
-  description split into one fact per sentence.
+  depth. Clicking one opens its species file below its group (one fact per
+  bullet); clicking it again closes the file.
 
     <FieldGuide v-model:selected="openFish" />   (a species id, or null)
 */
@@ -20,8 +20,13 @@ const fish = computed(() =>
 
 const facts = computed(() => {
   const text = fish.value?.guideText || fish.value?.note || "Information coming soon.";
+  if (Array.isArray(text)) return text;
   return text.split(/(?<=[.!?])\s+/).filter(Boolean);
 });
+
+// clicking the open animal again closes its file
+const toggle = (id) =>
+  emit("update:selected", props.selected === id ? null : id);
 
 const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 </script>
@@ -36,10 +41,13 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
             v-for="item in group.species"
             :key="item.id"
             type="button"
-            @click="emit('update:selected', item.id)"
+            :class="{ open: item.id === selected }"
+            :aria-pressed="item.id === selected"
+            @click="toggle(item.id)"
           >
             <img :src="staticSrc(item)" alt="" />
             <span>{{ item.name }}</span>
+            <em v-if="item.scientificName">{{ item.scientificName }}</em>
           </button>
         </div>
       </section>
@@ -50,6 +58,9 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
         <div class="creature-info">
           <span class="creature-info-kicker">Species file // Field notes</span>
           <h4>{{ fish.name }}</h4>
+          <p v-if="fish.scientificName" class="creature-scientific-name">
+            {{ fish.scientificName }}
+          </p>
           <ul class="creature-facts">
             <li v-for="fact in facts" :key="fact">{{ fact }}</li>
           </ul>
@@ -99,6 +110,23 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   color: white;
   padding: 10px;
   cursor: pointer;
+}
+
+#creatureGrid .creature-zone-grid :deep(button > span),
+#creatureGrid .creature-zone-grid :deep(button > em) {
+  display: block;
+}
+
+#creatureGrid .creature-zone-grid :deep(button > em) {
+  margin-top: 3px;
+  color: #aee9ff;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+#creatureGrid .creature-zone-grid :deep(button.open) {
+  border-color: #ffcd1d;
+  background: #16476a;
 }
 
 #creatureGrid .creature-zone-grid :deep(button:hover) {
@@ -156,6 +184,12 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #39d3ff;
+}
+
+#creaturePanel .creature-scientific-name {
+  margin: -8px 0 12px;
+  color: #aee9ff;
+  font-style: italic;
 }
 
 #creaturePanel :deep(h4) {
