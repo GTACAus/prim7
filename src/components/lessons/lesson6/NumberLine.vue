@@ -765,7 +765,10 @@ onBeforeUnmount(() => {
             @close="closePanel"
           />
 
-          <div class="line-stage">
+          <div
+            class="line-stage"
+            :style="{ backgroundImage: `url('${ROCK_PLATFORM}')` }"
+          >
             <img
               class="person-marker noselect"
               :src="PERSON_IMAGES[person.state]"
@@ -1091,7 +1094,6 @@ onBeforeUnmount(() => {
   grid-row: 2;
   grid-column: 2;
   width: 100%;
-  background-image: url("/images/lesson6/number_line_activity/Rockplatform.png");
   background-size: cover;
   background-repeat: no-repeat;
 }
@@ -1199,7 +1201,7 @@ onBeforeUnmount(() => {
   left: 50%;
   width: max-content;
   color: white;
-
+  text-shadow: -1px -1px 1px var(--charcoal), 1px 1px 1px var(--charcoal), 0 0 3px var(--charcoal);
   font-size: 0.88rem;
   font-weight: 700;
   transform: translateX(-50%);
