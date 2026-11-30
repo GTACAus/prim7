@@ -1666,9 +1666,10 @@ onBeforeUnmount(() => {
                     <h4>What happens if the image is lost?</h4>
                     <p>
                       Deep-sea cameras are built tough. They sit inside a strong
-                      metal case, such as iron. A glass window lets the lens see
-                      out. The deep sea squeezes very hard. If water leaks in,
-                      or air spaces inside get crushed, the camera can break.
+                      metal case, such as steel. A glass window lets the lens
+                      see out. The deep sea squeezes very hard. If water leaks
+                      in, or air spaces inside get crushed, the camera can
+                      break.
                     </p>
                     <p>
                       Scientists still need to keep what they saw. Careful
@@ -1778,12 +1779,12 @@ onBeforeUnmount(() => {
                     class="media-card"
                     :framed="false"
                     :src="IMG + 'mission2/rust-experiment.png'"
-                    alt="Three jars containing iron wool in water, saltwater and oil"
-                    caption="Iron wool in water, saltwater and oil"
+                    alt="Three jars containing steel wool in water, saltwater and oil"
+                    caption="Steel wool in water, saltwater and oil"
                   />
                   <div class="story-copy" style="margin-top: 16px">
                     <p>
-                      In this experiment, <strong>iron wool</strong> stands in
+                      In this experiment, <strong>steel wool</strong> stands in
                       for the metal on the deep-sea camera. You will watch what
                       happens to it in <strong>three different liquids</strong>
                       over time.
@@ -1922,7 +1923,7 @@ onBeforeUnmount(() => {
                       class="media-card"
                       :framed="false"
                       :src="IMG + 'mission2/rust-experiment.png'"
-                      alt="Rust experiment showing iron wool in water, saltwater and oil"
+                      alt="Rust experiment showing steel wool in water, saltwater and oil"
                       caption="Use this experiment set-up for your drawing."
                     />
                     <div class="story-copy">
@@ -1959,7 +1960,7 @@ onBeforeUnmount(() => {
                   <div class="mission-image-container">
                     <img
                       :src="IMG + 'mission2/rust-experiment.png'"
-                      alt="Reference image of the rust experiment with iron wool in water, saltwater and oil"
+                      alt="Reference image of the rust experiment with steel wool in water, saltwater and oil"
                       style="max-width: 420px"
                     />
                   </div>
@@ -1998,14 +1999,14 @@ onBeforeUnmount(() => {
                 >
                   <h3>The results are in</h3>
                   <p class="mission-subtitle">
-                    Here is what happened to the iron wool after
+                    Here is what happened to the steel wool after
                     <strong>24 hours</strong>.
                   </p>
                   <Media
                     class="media-card"
                     :framed="false"
                     :src="IMG + 'mission2/rust-experiment-after.png'"
-                    alt="Rust experiment after 24 hours showing iron wool in water, saltwater and oil"
+                    alt="Rust experiment after 24 hours showing steel wool in water, saltwater and oil"
                     caption="Rust experiment after 24 hours"
                   />
                   <div class="story-copy" style="margin-top: 16px">
@@ -2020,11 +2021,11 @@ onBeforeUnmount(() => {
                       ></textarea>
                     </label>
                     <p>
-                      Compare the iron wool in the three jars. Which liquid
+                      Compare the steel wool in the three jars. Which liquid
                       caused the most rust?
                     </p>
                     <p style="margin-top: 10px">
-                      Which liquid appears to protect the iron from rusting?
+                      Which liquid appears to protect the steel from rusting?
                     </p>
                   </div>
                 </MissionStage>
