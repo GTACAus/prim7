@@ -1458,7 +1458,9 @@ onBeforeUnmount(() => {
             </div>
             <div class="depth-scale" aria-hidden="true">
               <span class="depth-value">{{ depthMetres }} m</span
-              ><span>{{ MAX_DEPTH.toLocaleString("en-AU") }} m</span>
+              ><span class="depth-value"
+                >{{ MAX_DEPTH.toLocaleString("en-AU") }} m</span
+              >
             </div>
           </div>
         </aside>
@@ -2496,10 +2498,40 @@ onBeforeUnmount(() => {
           :class="{ unlocked: scienceUnlocked }"
           aria-label="Checklist and mission controls"
         >
-          <h2 class="console-heading">🔬 Checklist</h2>
+          <h2 class="console-heading">Checklist</h2>
           <div class="science-body">
             <div class="science-lock">
-              <div class="lock-icon" aria-hidden="true">🔒</div>
+              <div class="lock-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 80" width="64" height="80">
+                  <defs>
+                    <mask id="keyhole-mask">
+                      <rect width="64" height="80" fill="white" />
+                      <circle cx="32" cy="49" r="4" fill="black" />
+                      <path d="M30 51L28 60H36L34 51Z" fill="black" />
+                    </mask>
+                  </defs>
+
+                  <!-- Shackle -->
+                  <path
+                    d="M16 34V22a16 16 0 0 1 32 0v12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Body with transparent keyhole -->
+                  <rect
+                    x="8"
+                    y="32"
+                    width="48"
+                    height="40"
+                    rx="7"
+                    fill="currentColor"
+                    mask="url(#keyhole-mask)"
+                  />
+                </svg>
+              </div>
               <strong>Checklist locked</strong>
               <p>Unlocks after you label the scientific diagram.</p>
             </div>
@@ -3241,8 +3273,15 @@ onBeforeUnmount(() => {
   /* ---------- Left mission log ---------- */
 
   .mission-nav {
+    --mission-nav-bg: color-mix(in srgb, var(--mission-bg) 85%, transparent);
+
+    position: relative;
     display: flex;
     flex-direction: column;
+    background-image: url("@/assets/lesson7/side-panel-background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
   /* The list keeps its full height; it only scrolls if the panel is too
@@ -3254,32 +3293,38 @@ onBeforeUnmount(() => {
     min-height: 0;
     padding: 10px;
     overflow-y: auto;
+    background: var(--mission-nav-bg);
+    border-bottom: 2px solid rgba(117, 221, 232, 0.35);
   }
 
-  /* The diver only takes the space left over under the list (up to 130px)
-     and shrinks to nothing before the list would be cut off. */
+  /* The diver box fills exactly the gap between the mission list and the
+     depth footer. The image keeps its own size (full width, natural height)
+     and is pinned to the box's bottom edge, which sits on the footer and never
+     moves, so the list growing or shrinking only covers or reveals the top.
+     In the PNG the diver is in the middle third (fins end about 66% down), so
+     the image is pushed down 31% of its height: the fins land just above the
+     footer and the diver fills the gap instead of the empty water below him. */
   .mission-nav .mission-nav-diver {
     display: flex;
     flex: 1 1 0;
+    align-items: flex-end;
     justify-content: center;
     min-height: 0;
     overflow: hidden;
-    border: 2px solid rgba(117, 221, 232, 0.18);
-    border-radius: var(--radius-small);
-    margin: 5px 10px;
+    container-type: size; /* for the "too little room" rule below */
   }
 
-  /* fills the panel's width; the top and bottom are cropped to fit */
   .mission-nav .mission-nav-diver > img {
+    flex: none;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    transform: translateY(31%);
+    filter: drop-shadow(
+      1px 0 0 color-mix(in srgb, var(--exp-white) 85%, transparent)
+    );
   }
 
   /* too little room for a recognisable diver: hide it rather than show a sliver */
-  .mission-nav .mission-nav-diver {
-    container-type: size;
-  }
 
   @container (max-height: 60px) {
     .mission-nav .mission-nav-diver > img {
@@ -3378,10 +3423,11 @@ onBeforeUnmount(() => {
     border-top: 2px solid rgba(117, 221, 232, 0.18);
   }
 
+  /* just the bar now (the metre labels are in .depth-scale below), so one
+     full-width column: an "auto" column would shrink the bar to 0px */
   .depth-meter {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 8px;
+    grid-template-columns: 1fr;
     align-items: center;
     margin-top: 10px;
   }
@@ -3389,13 +3435,18 @@ onBeforeUnmount(() => {
   .depth-track {
     height: 8px;
     overflow: hidden;
+    border: 1px solid var(--exp-white);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
   }
 
   .depth-value {
+    background: var(--mission-nav-bg);
+    padding: 5px;
+    border: 1px solid var(--exp-white);
     color: white;
     font-weight: 800;
+    border-radius: 99px;
   }
 
   .depth-scale {
@@ -3411,9 +3462,9 @@ onBeforeUnmount(() => {
     border-radius: inherit;
     background: linear-gradient(
       90deg,
-      var(--green),
       var(--blue),
-      var(--purple)
+      var(--purple),
+      var(--orange)
     );
     transition: width 0.35s ease;
   }
