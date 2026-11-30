@@ -54,6 +54,7 @@ import {
   missionConfig,
   staticSrc,
 } from "./expedition.js";
+import sidePanelDiverImg from "@/assets/lesson7/side-panel-diver.png";
 
 const props = defineProps({
   glossary: { type: Object, default: null },
@@ -1439,6 +1440,12 @@ onBeforeUnmount(() => {
               {{ s.label }}
             </button>
           </div>
+          <Media
+            class="mission-nav-diver"
+            :framed="false"
+            :src="sidePanelDiverImg"
+            alt="Diver swimming upwards"
+          />
           <div class="mission-nav-footer">
             <strong>Expedition depth</strong>
             <div class="depth-meter">
@@ -3238,18 +3245,52 @@ onBeforeUnmount(() => {
     flex-direction: column;
   }
 
+  /* The list keeps its full height; it only scrolls if the panel is too
+     short for it even after the diver below has shrunk away. */
   .mission-list {
     display: grid;
+    flex: 0 1 auto;
     gap: 6px;
+    min-height: 0;
     padding: 10px;
-    max-height: 80%;
-    overflow-y: scroll;
+    overflow-y: auto;
+  }
+
+  /* The diver only takes the space left over under the list (up to 130px)
+     and shrinks to nothing before the list would be cut off. */
+  .mission-nav .mission-nav-diver {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+    border: 2px solid rgba(117, 221, 232, 0.18);
+    border-radius: var(--radius-small);
+    margin: 5px 10px;
+  }
+
+  /* fills the panel's width; the top and bottom are cropped to fit */
+  .mission-nav .mission-nav-diver > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* too little room for a recognisable diver: hide it rather than show a sliver */
+  .mission-nav .mission-nav-diver {
+    container-type: size;
+  }
+
+  @container (max-height: 60px) {
+    .mission-nav .mission-nav-diver > img {
+      visibility: hidden;
+    }
   }
 
   .mission-button {
     position: relative;
     width: 100%;
-    padding: 11px 12px 11px 50px;
+    padding: 7px 12px 7px 50px;
     border: 2px solid transparent;
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.04);
@@ -3330,7 +3371,7 @@ onBeforeUnmount(() => {
 
   .mission-nav-footer {
     margin-top: auto;
-    padding: 14px;
+    padding: 10px 14px;
     color: var(--exp-muted);
     font-size: 0.78rem;
     line-height: 1.45;
@@ -4047,12 +4088,16 @@ onBeforeUnmount(() => {
     display: none !important;
   }
 
+  /* inside the list it already has the list's padding: no extra side margin,
+     so the stage names get the full width and wrap less */
   .mission-list .substage-nav {
     grid-column: 1 / -1;
+    margin: 0;
+    padding: 8px;
   }
 
   .substage-nav-title {
-    margin: 0 0 7px;
+    margin: 0 0 4px;
     color: var(--exp-cyan);
     font-size: 0.68rem;
     font-weight: 800;
@@ -4064,8 +4109,8 @@ onBeforeUnmount(() => {
     position: relative;
     display: block;
     width: 100%;
-    margin: 0 0 5px;
-    padding: 8px 9px 8px 28px;
+    margin: 0 0 2px;
+    padding: 5px 8px 5px 26px;
     border: 0;
     border-radius: 9px;
     background: transparent;
