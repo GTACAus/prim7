@@ -194,8 +194,8 @@ onBeforeUnmount(() => clearTimeout(timer));
 .im-option {
   display: grid;
   place-items: center;
-  width: 96px;
-  height: 96px;
+  width: clamp(96px, 7vw, 140px);
+  height: clamp(96px, 7vw, 140px);
   padding: 14px;
   overflow: hidden;
   border: 3px solid transparent;

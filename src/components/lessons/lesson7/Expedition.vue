@@ -351,7 +351,7 @@ const DAMAGE_OPTIONS = [
   { id: "parts-missing", label: "Parts missing" },
   { id: "cracked-lens", label: "Cracked lens", correct: true },
   { id: "rust", label: "Rust", correct: true },
-  { id: "broken", label: "Broken down completely", correct: true },
+  { id: "broken", label: "Broken down completely" },
   { id: "fish", label: "Fish ate it" },
 ];
 const DAMAGE_ANSWERS = DAMAGE_OPTIONS.filter((o) => o.correct).map((o) => o.id);
@@ -833,7 +833,11 @@ const controls = computed(() => {
       label: s.type === "finale" ? "Complete" : "Check",
       disabled: reopensExample ? false : completed || !hasInput(s),
     },
-    reset: { label: "Reset", disabled: !hasResettableInput(s) && !completed },
+    // stages with nothing to do (autoComplete) have nothing to reset either
+    reset: {
+      label: "Reset",
+      disabled: s.autoComplete || (!hasResettableInput(s) && !completed),
+    },
     next: { disabled: !completed || (isLast && finalMission) },
     status,
   };
@@ -1663,6 +1667,22 @@ onBeforeUnmount(() => {
                       if photos or videos are lost.
                     </p>
                   </div>
+                  <div class="story-copy" style="margin-top: 16px">
+                    <h4>Think about it</h4>
+                    <p>
+                      Why do scientists need a back-up way to record what they
+                      see?
+                    </p>
+                    <label class="terminal-input">
+                      <span class="visually-hidden">Your answer</span>
+                      <textarea
+                        v-model="state.selections.backupAnswer"
+                        rows="2"
+                        maxlength="300"
+                        placeholder="Type your answer here..."
+                      ></textarea>
+                    </label>
+                  </div>
                 </MissionStage>
               </template>
 
@@ -2434,22 +2454,21 @@ onBeforeUnmount(() => {
                 <MissionStage
                   id="m5-field-guide"
                   bar="Mission 4"
-                  :dots="false"
-                  :prompt="promptOf('m5-field-guide')"
+                  :dots="true"
                   :active="isActive('m5-field-guide')"
                   :feedback="feedback['m5-field-guide']"
                 >
                   <h3>Deep-Sea Field Guide</h3>
+                  <p
+                    class="activity-prompt"
+                    v-html="promptOf('m5-field-guide')"
+                  ></p>
+
                   <FieldGuide v-model:selected="openFish" />
                   <LessonEndCard
                     class="expedition-end-card"
                     :lesson-number="7"
-                    title="Well done! You finished Lesson 7."
                     practiced-intro="You practised how to:"
-                    :closing="[
-                      'Press the button here to save your work.',
-                      'Then click Home to pick your next lesson.',
-                    ]"
                     :practiced="[
                       'Look closely and write down what you see',
                       'Draw and label a scientific drawing',
@@ -4362,7 +4381,7 @@ onBeforeUnmount(() => {
     font-family: "Share Tech Mono", "Courier New", monospace;
     font-size: 1.05rem;
     resize: vertical;
-    animation: terminal-pulse 1.1s steps(2, jump-none) infinite;
+    animation: terminal-pulse 1.1s ease-in-out infinite alternate;
   }
 
   .terminal-input textarea:focus {
@@ -5231,14 +5250,6 @@ onBeforeUnmount(() => {
   .species-choice-grid .choice-card.media-choice .choice-image {
     height: 150px;
     object-fit: contain;
-  }
-
-  /* "Well done" card: plain dark text on its light background */
-  .expedition-end-card,
-  .expedition-end-card > strong,
-  .expedition-end-card > p,
-  .expedition-end-card li {
-    color: var(--charcoal) !important;
   }
 
   /* Frogfish example modal shown after CHECK. */

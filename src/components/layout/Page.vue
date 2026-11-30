@@ -209,7 +209,6 @@ function unregisterSection(name) {
 }
 function getController(name) {
   const s = sections.value[indexOfSection(name)];
-  console.log(s);
   return s && (mountedSections.get(s.id) || mountedSections.get(s.name));
 }
 
