@@ -27,28 +27,39 @@ defineProps({
 
 <template>
   <div class="lesson-completion-card" role="status" aria-live="polite">
-    <strong>{{
-      title || `Well done! You have completed Lesson ${lessonNumber}.`
-    }}</strong>
-    <p>{{ practicedIntro || `In Lesson ${lessonNumber}, you practiced:` }}</p>
-    <ol class="lesson-recap-list">
-      <li v-for="item in practiced" :key="item">{{ item }}</li>
-      <slot name="list" />
-    </ol>
-    <template v-if="closing">
-      <p v-for="line in closing" :key="line">{{ line }}</p>
-    </template>
-    <template v-else>
-      <p>You can save your work using the button here.</p>
-      <p>Click the Home button to choose your next lesson.</p>
-    </template>
-    <div class="lesson-completion-actions">
-      <Button class="save-work-button" symbol="💾" @click="downloadLessonPDF">
-        Save my work
-      </Button>
-      <Button class="home-button lesson-completion-home" to="/" symbol="🏠">
-        Home
-      </Button>
+    <header class="lesson-completion-banner">
+      <h2>
+        {{ title || `You have completed Lesson ${lessonNumber}` }}
+      </h2>
+      <h3 v-if="!title">Well Done!</h3>
+    </header>
+    <div class="lesson-completion-body">
+      <p class="lesson-recap-intro">
+        {{ practicedIntro || `In Lesson ${lessonNumber}, you practiced:` }}
+      </p>
+      <ol class="lesson-recap-list">
+        <li v-for="item in practiced" :key="item">{{ item }}</li>
+        <slot name="list" />
+      </ol>
+      <div class="lesson-completion-closing">
+        <template v-if="closing">
+          <p v-for="line in closing" :key="line">{{ line }}</p>
+        </template>
+        <template v-else>
+          <p>You can save your work using the button below.</p>
+          <p>
+            Click the <strong>Home button</strong> to choose your next lesson.
+          </p>
+        </template>
+      </div>
+      <div class="lesson-completion-actions">
+        <Button class="save-work-button" symbol="💾" @click="downloadLessonPDF">
+          Save my work
+        </Button>
+        <Button class="home-button lesson-completion-home" to="/" symbol="🏠">
+          Home
+        </Button>
+      </div>
     </div>
   </div>
 </template>
@@ -56,47 +67,127 @@ defineProps({
 <style scoped>
 .lesson-completion-card {
   margin-top: 28px;
-  padding: 20px;
+  overflow: hidden;
 
-  background: var(--soft-green);
-  border: 3px solid var(--green);
+  background: var(--paper);
+  border: 3px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 4px 0 var(--green);
+  box-shadow: var(--shadow-medium);
 
   color: var(--text);
   text-align: center;
 
+  --banner-bg: var(--soft-green);
+  --pill-bg: var(--soft-purple);
+  --pill-border: var(--purple);
+  --heading-color: var(--text);
+
   animation: pop-fade-in 0.5s ease;
 }
 
-.lesson-completion-card > strong {
-  display: block;
-  margin-bottom: 7px;
-
-  color: var(--purple);
-  font-size: 1.2rem;
+/* dark theme: the soft pastels would clash with white text */
+:root[data-theme="dark"] .lesson-completion-card {
+  --banner-bg: var(--accent);
+  --pill-bg: var(--surface);
+  --heading-color: var(--accent-text);
 }
 
-.lesson-completion-card > p {
+.lesson-completion-banner {
+  padding: 22px 20px 18px;
+
+  background: var(--banner-bg);
+  border-bottom: 3px solid var(--line);
+}
+
+.lesson-completion-banner h2 {
+  display: block;
+  margin: 0 0 4px;
+
+  text-transform: capitalize;
+  color: var(--heading-color);
+  font-size: 2rem;
+  letter-spacing: 0.01em;
+}
+
+.lesson-completion-banner h3 {
+  display: block;
+  margin: 0;
+
+  color: var(--accent-text);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lesson-completion-body {
+  padding: 20px 24px 24px;
+}
+
+.lesson-recap-intro {
   margin: 0;
   color: var(--text);
+  font-weight: 700;
   line-height: 1.5;
 }
 
 .lesson-recap-list {
   display: grid;
   width: fit-content;
-  gap: 4px;
-  margin: 8px auto 14px;
-  padding-left: 1.4rem;
+  max-width: 100%;
+  gap: 8px;
+  margin: 12px auto 16px;
+  padding: 0;
 
   color: var(--text);
   text-align: left;
-  line-height: 1.45;
+  line-height: 1.4;
+  list-style: none;
+  counter-reset: recap;
 }
 
-.lesson-recap-list li {
+.lesson-recap-list :deep(li) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
   margin: 0;
+  padding: 8px 14px 8px 8px;
+
+  border: 2px solid var(--pill-border);
+  color: var(--text);
+  font-weight: 700;
+  border-radius: 999px;
+  counter-increment: recap;
+}
+
+.lesson-recap-list :deep(li)::before {
+  content: counter(recap);
+
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+
+  background: var(--soft-yellow);
+  border: 2px solid var(--marker);
+  border-radius: 50%;
+
+  color: var(--on-marker, var(--charcoal));
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.lesson-completion-closing {
+  padding-top: 16px;
+  border-top: 2px dashed var(--green);
+}
+
+.lesson-completion-closing p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.5;
 }
 
 .lesson-completion-actions {

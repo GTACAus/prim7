@@ -164,7 +164,6 @@ defineExpose({ reset });
             </div>
 
             <div v-if="done" class="done-message visible">
-              <span>🎉</span>
               <p>All Sorted!</p>
             </div>
           </div>
@@ -353,10 +352,6 @@ defineExpose({ reset });
 
 .done-message.visible {
   display: flex;
-}
-
-.done-message span {
-  font-size: 3.75rem;
 }
 
 .done-message p {
