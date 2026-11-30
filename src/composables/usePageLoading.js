@@ -10,11 +10,16 @@
   App.vue calls it when the new page starts to enter, after the old page has
   finished its leave transition, so the old page keeps its styles while it
   fades out. The very first page is applied straight away.
+
+  shownRoute: the route of the page on screen, updated by applyPage at the same
+  moment as the theme. App.vue builds the page header from it (not the live
+  route), so the header only changes along with the theme and the page.
 */
-import { ref } from "vue";
+import { ref, shallowRef } from "vue";
 import { START_LOCATION } from "vue-router";
 
 export const pageLoading = ref(false);
+export const shownRoute = shallowRef(null);
 
 const SPINNER_DELAY = 0; // ms
 
@@ -32,6 +37,7 @@ export function applyPage(route) {
   // colour theme for the page (see src/styles/themes.css)
   if (route.meta.theme) html.dataset.theme = route.meta.theme;
   else delete html.dataset.theme;
+  shownRoute.value = route;
 }
 
 export function trackPageLoading(router) {
