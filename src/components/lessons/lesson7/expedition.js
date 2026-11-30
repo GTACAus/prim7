@@ -29,7 +29,8 @@ export const missionConfig = [
         label: "What is deep sea exploration?",
         type: "read",
         autoComplete: true,
-        prompt: "Explorer, read the briefing carefully. When you’re done, press <strong>NEXT</strong>!",
+        prompt:
+          "Explorer, read the briefing carefully. When you’re done, press <strong>NEXT</strong>!",
       },
       {
         id: "m1-failure",
@@ -39,7 +40,8 @@ export const missionConfig = [
         prompt: "Write down your answer, then press <strong>CHECK</strong>.",
         tryAgainMessage: "Type your answer in the box before you press CHECK.",
         successTitle: "Answer",
-        successMessage: "If a remote camera breaks, scientists can still use their drawings.",
+        successMessage:
+          "If a remote camera breaks, scientists can still use their drawings.",
       },
     ],
   },
@@ -53,10 +55,11 @@ export const missionConfig = [
         label: "Inspect the camera",
         type: "damage-check",
         selectionKey: "cameraDamage",
-        prompt: "Watch the ROV footage and choose the damage you see. Then press <strong>CHECK</strong>.",
+        prompt:
+          "Watch the ROV footage and choose the damage you see. Then press <strong>CHECK</strong>.",
         successTitle: "Answer",
         successMessage:
-          "The lens is cracked, the camera is covered in rust and it has broken down completely! " +
+          "The lens is cracked, the camera is covered in rust! " +
           "Rust forms on iron when it meets oxygen and water. It makes the metal weak, so the camera stops working.",
       },
       {
@@ -64,13 +67,15 @@ export const missionConfig = [
         label: "Rust Experiment",
         type: "read",
         autoComplete: true,
-        prompt: "Explorer, look closely at the experiment set-up. When you’re ready, press <strong>NEXT</strong> to dive deeper.",
+        prompt:
+          "Explorer, look closely at the experiment set-up. When you’re ready, press <strong>NEXT</strong> to dive deeper.",
       },
       {
         id: "m2-symbol-match",
         label: "Draw the experiment using scientific symbols",
         type: "item-match",
-        prompt: "Match all four parts of the experiment. When all four are done, press <strong>CHECK</strong>.",
+        prompt:
+          "Match all four parts of the experiment. When all four are done, press <strong>CHECK</strong>.",
       },
       {
         id: "m2-drag-and-drop",
@@ -83,7 +88,8 @@ export const missionConfig = [
         id: "m2-draw-rust-experiment",
         label: "Draw the rust experiment",
         type: "read",
-        prompt: "When you have finished your scientific drawing, press <strong>CHECK</strong>.",
+        prompt:
+          "When you have finished your scientific drawing, press <strong>CHECK</strong>.",
       },
       {
         id: "m2-choose-scientific-drawing",
@@ -113,14 +119,19 @@ export const missionConfig = [
         type: "read",
         // nothing to do here: the stage is complete as soon as it opens
         autoComplete: true,
-        prompt: "First, a camera test! Use the camera to view the animals in the shallow water. Then we will deep dive!",
+        prompt:
+          "First, a camera test! Use the camera to view the animals in the shallow water. Then we will deep dive!",
       },
     ],
   },
   {
     id: "mission-4",
     title: "Shallow-Water Camera Trials",
-    nav: { number: "03", title: "Mission 3", subtitle: "Shallow-Water Camera Trials" },
+    nav: {
+      number: "03",
+      title: "Mission 3",
+      subtitle: "Shallow-Water Camera Trials",
+    },
     stages: [
       {
         id: "m4-identify",
@@ -128,7 +139,8 @@ export const missionConfig = [
         type: "multiple-choice",
         selectionKey: "shallowFish1",
         answer: "rudd",
-        prompt: "Pick the fish that matches the footage, then press <strong>CHECK</strong>.",
+        prompt:
+          "Pick the fish that matches the footage, then press <strong>CHECK</strong>.",
         tryAgainMessage:
           "Look again at the main features: body shape, fin shape and position, mouth shape and markings.",
       },
@@ -138,7 +150,8 @@ export const missionConfig = [
         type: "multiple-choice",
         selectionKey: "clownfishDiagram",
         answer: "scientific",
-        prompt: "Choose the best scientific drawing, then press <strong>CHECK</strong>.",
+        prompt:
+          "Choose the best scientific drawing, then press <strong>CHECK</strong>.",
         tryAgainMessage:
           "A good scientific drawing has clear, simple lines. It shows the important parts you can see. It has no colour, no shading and no extra detail.",
       },
@@ -147,7 +160,8 @@ export const missionConfig = [
         label: "Label the red-lipped batfish",
         type: "dragdrop",
         selectionKey: "batfishLabels",
-        prompt: "Drag all five labels to the ends of the label lines. Then press <strong>CHECK</strong>.",
+        prompt:
+          "Drag all five labels to the ends of the label lines. Then press <strong>CHECK</strong>.",
         tryAgainMessage:
           "Follow each label line back to the part it points to, then put all five labels in the right boxes.",
       },
@@ -155,14 +169,19 @@ export const missionConfig = [
         id: "m4-frogfish-labels",
         label: "Your turn: label the frogfish",
         type: "text-response",
-        prompt: "Type a label in each box. Press <strong>ENTER</strong> or click somewhere else to save each one. Then press <strong>CHECK</strong> to compare with an example.",
+        prompt:
+          "Type a label in each box. Press <strong>ENTER</strong> or click somewhere else to save each one. Then press <strong>CHECK</strong> to compare with an example.",
       },
     ],
   },
   {
     id: "mission-5",
     title: "Unknown Species",
-    nav: { number: "04", title: "Mission 4", subtitle: "Unknown Species Detected" },
+    nav: {
+      number: "04",
+      title: "Mission 4",
+      subtitle: "Unknown Species Detected",
+    },
     stages: [
       { id: "m5-finale", label: "Unknown Species Detected", type: "finale" },
       {
@@ -170,7 +189,8 @@ export const missionConfig = [
         label: "Which animal did you see?",
         type: "multiple-choice",
         selectionKey: "species",
-        prompt: "When your partner has picked an animal, press <strong>CHECK</strong>.",
+        prompt:
+          "When your partner has picked an animal, press <strong>CHECK</strong>.",
         tryAgainMessage:
           "That is not the animal in the drawing. Look at its shape again and try another option.",
       },
@@ -178,7 +198,8 @@ export const missionConfig = [
         id: "m5-field-guide",
         label: "Deep-Sea Field Guide",
         type: "read",
-        prompt: "Meet the ocean creatures! Find out how their special features help them survive. Click a picture to read more. Click it again to hide the info.",
+        prompt:
+          "Meet the ocean creatures! Find out how their special features help them survive. Click a picture to read more. Click it again to hide the info.",
       },
     ],
   },
@@ -236,12 +257,55 @@ export const SCIENCE_CHECK_RULES = [
    is filled in for them (they have not met a lure before); "example" is
    the label shown in the comparison example afterwards. */
 export const FROGFISH_LABELS = [
-  { key: "caudal-fin", example: "Tail", left: "1.6%", top: "28.0%", width: "19%", aria: "Label the fin at the back of the frogfish" },
-  { key: "dorsal-fin", example: "Dorsal fin", left: "17.0%", top: "11.9%", width: "20%", aria: "Label the fin along the top of the frogfish" },
-  { key: "lure", example: "Lure", given: "Lure", left: "80.0%", top: "7.7%", width: "19%", aria: "The frogfish lure (already labelled)" },
-  { key: "eye", example: "Eye", left: "79.0%", top: "45.2%", width: "20%", aria: "Label the frogfish eye" },
-  { key: "mouth", example: "Mouth", left: "82.0%", top: "68.4%", width: "18%", aria: "Label the frogfish mouth" },
-  { key: "pectoral-fin", example: "Pectoral fin", left: "2.0%", top: "90.7%", width: "20%", aria: "Label the frogfish pectoral fin" },
+  {
+    key: "caudal-fin",
+    example: "Tail",
+    left: "1.6%",
+    top: "28.0%",
+    width: "19%",
+    aria: "Label the fin at the back of the frogfish",
+  },
+  {
+    key: "dorsal-fin",
+    example: "Dorsal fin",
+    left: "17.0%",
+    top: "11.9%",
+    width: "20%",
+    aria: "Label the fin along the top of the frogfish",
+  },
+  {
+    key: "lure",
+    example: "Lure",
+    given: "Lure",
+    left: "80.0%",
+    top: "7.7%",
+    width: "19%",
+    aria: "The frogfish lure (already labelled)",
+  },
+  {
+    key: "eye",
+    example: "Eye",
+    left: "79.0%",
+    top: "45.2%",
+    width: "20%",
+    aria: "Label the frogfish eye",
+  },
+  {
+    key: "mouth",
+    example: "Mouth",
+    left: "82.0%",
+    top: "68.4%",
+    width: "18%",
+    aria: "Label the frogfish mouth",
+  },
+  {
+    key: "pectoral-fin",
+    example: "Pectoral fin",
+    left: "2.0%",
+    top: "90.7%",
+    width: "20%",
+    aria: "Label the frogfish pectoral fin",
+  },
 ];
 
 /* ==================================================
@@ -263,7 +327,6 @@ export const gifSrc = (species) =>
 // guideText is what the field guide shows: one fact per array entry
 // (a plain string is split into one fact per sentence)
 export const mission5SpeciesPool = [
-
   {
     id: "goblin-shark-3",
     ext: "png",
@@ -284,7 +347,8 @@ export const mission5SpeciesPool = [
     name: "Dumbo Octopus",
     scientificName: "Grimpoteuthis species",
     note: "Some dumbo octopus species live at depths of several thousand metres.",
-    guideText: "The dumbo octopus lives in deep water, where pressure is enormous and food may be scarce. It flaps two ear-like fins to swim and spreads the webbing between its arms to move and catch small animals. Its mostly water-filled body has no large gas-filled spaces for pressure to squeeze. Gentle swimming can also help it conserve energy. Unlike a fast-moving reef hunter, it can travel slowly through the deep ocean."
+    guideText:
+      "The dumbo octopus lives in deep water, where pressure is enormous and food may be scarce. It flaps two ear-like fins to swim and spreads the webbing between its arms to move and catch small animals. Its mostly water-filled body has no large gas-filled spaces for pressure to squeeze. Gentle swimming can also help it conserve energy. Unlike a fast-moving reef hunter, it can travel slowly through the deep ocean.",
   },
 
   {
@@ -307,7 +371,8 @@ export const mission5SpeciesPool = [
     name: "Sea Angel",
     scientificName: "Clione limacina",
     note: "A swimming sea slug found from near the surface into deep water.",
-    guideText: "A sea angel is not a fish: it is a swimming sea slug. Its nearly transparent body can be hard for predators to spot in dim water, while two wing-like fins help it swim. It hunts tiny swimming snails called sea butterflies and uses hidden hooks to pull them from their shells. Sea angels occur from near the surface into deep water, but this does not mean every sea angel travels up and down each day."
+    guideText:
+      "A sea angel is not a fish: it is a swimming sea slug. Its nearly transparent body can be hard for predators to spot in dim water, while two wing-like fins help it swim. It hunts tiny swimming snails called sea butterflies and uses hidden hooks to pull them from their shells. Sea angels occur from near the surface into deep water, but this does not mean every sea angel travels up and down each day.",
   },
 
   {
@@ -412,14 +477,10 @@ export const mission5SpeciesPool = [
       "It also has a special line along its body that helps it feel movements in the water when it is too dark to see clearly.",
       "Some fangtooth swim closer to the surface at night to find food. This shows that deep-sea animals can move between different depths.",
     ],
-  }
-
+  },
 ];
 
-
-
 export const shallowGuideSpecies = [
-
   {
     id: "clownfish",
     ext: "png",
@@ -440,7 +501,8 @@ export const shallowGuideSpecies = [
     name: "Parrotfish",
     scientificName: "Scarus species",
     note: "Uses its beak-like teeth to scrape algae from reefs.",
-    guideText: "Sunlight helps algae grow on shallow reefs. Parrotfish have strong teeth joined into a beak, which they use to scrape algae from rocks and coral. Some species also bite into hard reef material, grind it up and produce sand. By feeding on algae, parrotfish can help stop it from covering living corals. The shape of their mouth tells us a lot about what they eat."
+    guideText:
+      "Sunlight helps algae grow on shallow reefs. Parrotfish have strong teeth joined into a beak, which they use to scrape algae from rocks and coral. Some species also bite into hard reef material, grind it up and produce sand. By feeding on algae, parrotfish can help stop it from covering living corals. The shape of their mouth tells us a lot about what they eat.",
   },
 
   {
@@ -449,7 +511,8 @@ export const shallowGuideSpecies = [
     name: "Butterflyfish",
     scientificName: "Chaetodon species",
     note: "Its flattened body helps it swim around coral.",
-    guideText: "Coral reefs have narrow gaps and many places to hide. A butterflyfish's thin, flattened body helps it turn and move between coral branches. Many butterflyfish have small, pointed mouths for picking tiny animals or coral polyps from the reef. Their colours and markings are easier to see in shallow sunlight than in the deep ocean. Their body shape and mouth are clues to where they live and how they feed."
+    guideText:
+      "Coral reefs have narrow gaps and many places to hide. A butterflyfish's thin, flattened body helps it turn and move between coral branches. Many butterflyfish have small, pointed mouths for picking tiny animals or coral polyps from the reef. Their colours and markings are easier to see in shallow sunlight than in the deep ocean. Their body shape and mouth are clues to where they live and how they feed.",
   },
 
   {
@@ -458,14 +521,12 @@ export const shallowGuideSpecies = [
     name: "Blue Tang",
     scientificName: "Paracanthurus hepatus",
     note: "Lives on coral reefs and has a sharp spine near its tail.",
-    guideText: "Blue tangs live on bright tropical reefs. Their flattened bodies help them move around coral, and a sharp spine near the tail helps defend them against predators. They eat algae and other small food found around the reef, where sunlight supports algae growth. Their bright blue colour stands out to us in shallow water, but their body shape, feeding mouth and tail spine are equally important survival features."
-  }
-
+    guideText:
+      "Blue tangs live on bright tropical reefs. Their flattened bodies help them move around coral, and a sharp spine near the tail helps defend them against predators. They eat algae and other small food found around the reef, where sunlight supports algae growth. Their bright blue colour stands out to us in shallow water, but their body shape, feeding mouth and tail spine are equally important survival features.",
+  },
 ];
 
-
 export const travellerGuideSpecies = [
-
   {
     id: "lanternfish",
     ext: "png",
@@ -501,29 +562,28 @@ export const travellerGuideSpecies = [
     name: "Ocean Sunfish",
     scientificName: "Mola mola",
     note: "Visits the surface but also dives hundreds of metres.",
-    guideText: "The ocean sunfish has a huge, flattened body and no ordinary tail fin. Instead, it swims by moving the tall fins on its top and bottom. Although it is often seen near the sunny surface, it also makes deep dives to find jelly-like prey. Returning to warmer surface water may help it warm up after a cold dive. Unlike some fish that migrate every night, sunfish move between depths as they search for food."
-  }
-
+    guideText:
+      "The ocean sunfish has a huge, flattened body and no ordinary tail fin. Instead, it swims by moving the tall fins on its top and bottom. Although it is often seen near the sunny surface, it also makes deep dives to find jelly-like prey. Returning to warmer surface water may help it warm up after a cold dive. Unlike some fish that migrate every night, sunfish move between depths as they search for food.",
+  },
 ];
 
-
 export const guideGroups = [
-      {
-        title: "01 // Shallow Waters",
-        species: shallowGuideSpecies
-      },
-      {
-        title: "02 // Ocean Travellers",
-        species: [
-          ...travellerGuideSpecies,
-          mission5SpeciesPool.find(s => s.id === "sea-angel-2")
-        ]
-      },
-      {
-        title: "03 // Deep Sea",
-        species: mission5SpeciesPool.filter(s => s.id !== "sea-angel-2")
-      }
-    ];
+  {
+    title: "01 // Shallow Waters",
+    species: shallowGuideSpecies,
+  },
+  {
+    title: "02 // Ocean Travellers",
+    species: [
+      ...travellerGuideSpecies,
+      mission5SpeciesPool.find((s) => s.id === "sea-angel-2"),
+    ],
+  },
+  {
+    title: "03 // Deep Sea",
+    species: mission5SpeciesPool.filter((s) => s.id !== "sea-angel-2"),
+  },
+];
 
 export const ALL_SPECIES = [
   ...mission5SpeciesPool,
@@ -612,8 +672,16 @@ export const RUST_SYMBOL_ROUNDS = [
         html: '<svg width="72" height="72" viewBox="0 0 60 60" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 10 V50 H50 V10" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
         diagramHtml: emptyJars,
       },
-      { id: "jar-image", label: "Jar Image", html: img("jar.png", "Image of a jar") },
-      { id: "jar-drawing", label: "Jar Drawing", html: img("jar-drawing.png", "Drawing of a jar") },
+      {
+        id: "jar-image",
+        label: "Jar Image",
+        html: img("jar.png", "Image of a jar"),
+      },
+      {
+        id: "jar-drawing",
+        label: "Jar Drawing",
+        html: img("jar-drawing.png", "Drawing of a jar"),
+      },
     ],
   },
   {
@@ -623,7 +691,13 @@ export const RUST_SYMBOL_ROUNDS = [
     // answered with a volume, not a symbol
     options: [
       { id: "liquid-50ml", label: "50 ml", html: "50 ml" },
-      { id: "liquid-150ml", label: "150 ml", html: "150 ml", correct: true, diagramHtml: liquidFill("150 ml") },
+      {
+        id: "liquid-150ml",
+        label: "150 ml",
+        html: "150 ml",
+        correct: true,
+        diagramHtml: liquidFill("150 ml"),
+      },
       { id: "liquid-500ml", label: "500 ml", html: "500 ml" },
     ],
   },
@@ -642,8 +716,16 @@ export const RUST_SYMBOL_ROUNDS = [
           "</svg>",
         diagramHtml: steelWool,
       },
-      { id: "steel-wool-image", label: "Steel Wool Image", html: img("steel-wool.png", "Image of Steel Wool") },
-      { id: "steel-wool-drawing", label: "Steel Wool Drawing", html: img("steel-wool-drawing.png", "Drawing of steel wool") },
+      {
+        id: "steel-wool-image",
+        label: "Steel Wool Image",
+        html: img("steel-wool.png", "Image of Steel Wool"),
+      },
+      {
+        id: "steel-wool-drawing",
+        label: "Steel Wool Drawing",
+        html: img("steel-wool-drawing.png", "Drawing of steel wool"),
+      },
     ],
   },
   {
@@ -658,8 +740,16 @@ export const RUST_SYMBOL_ROUNDS = [
         html: '<svg width="72" height="72" viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="24" width="44" height="10" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
         diagramHtml: jarLids,
       },
-      { id: "jar-lid-image", label: "Jar Lid Image", html: img("jar-lid.png", "Image of a jar lid") },
-      { id: "jar-lid-drawing", label: "Jar Lid Drawing", html: img("jar-lid-drawing.png", "Drawing of a jar lid") },
+      {
+        id: "jar-lid-image",
+        label: "Jar Lid Image",
+        html: img("jar-lid.png", "Image of a jar lid"),
+      },
+      {
+        id: "jar-lid-drawing",
+        label: "Jar Lid Drawing",
+        html: img("jar-lid-drawing.png", "Drawing of a jar lid"),
+      },
     ],
   },
 ].map((round) => {
