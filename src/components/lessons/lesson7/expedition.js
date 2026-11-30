@@ -60,7 +60,7 @@ export const missionConfig = [
         successTitle: "Answer",
         successMessage:
           "The lens is cracked, the camera is covered in rust! " +
-          "Rust forms on iron when it meets oxygen and water. It makes the metal weak, so the camera stops working.",
+          "Rust forms on steel when it meets oxygen and water. It makes the metal weak, so the camera stops working.",
       },
       {
         id: "m2-rust-experiment",
@@ -110,8 +110,8 @@ export const missionConfig = [
         tryAgainMessage: "Type your answer in the box before you press CHECK.",
         successTitle: "Conclusion",
         successMessage:
-          "Saltwater caused the most rust, so the deep sea is a rusty place for iron! " +
-          "Oil helped protect the iron wool from rusting.",
+          "Saltwater caused the most rust, so the deep sea is a rusty place for steel! " +
+          "Oil helped protect the steel wool from rusting.",
       },
       {
         id: "m2-camera-fixed",
