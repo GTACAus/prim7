@@ -209,6 +209,7 @@ function unregisterSection(name) {
 }
 function getController(name) {
   const s = sections.value[indexOfSection(name)];
+  console.log(s);
   return s && (mountedSections.get(s.id) || mountedSections.get(s.name));
 }
 
@@ -327,11 +328,13 @@ defineExpose({
   <Modal ref="modalRef" :label="title" :glossary="glossary" />
   <main class="page">
     <slot name="lesson-intro" />
-    <div class="page-sections"><slot name="sections" /></div>
+    <div class="page-sections">
+      <slot name="sections" />
+    </div>
     <div class="return-to-top">
-      <Button class="return-to-top-button" href="#" symbol="↑"
-        >Return to Top</Button
-      >
+      <Button class="return-to-top-button" href="#" symbol="↑">
+        Return to Top
+      </Button>
     </div>
   </main>
 </template>
