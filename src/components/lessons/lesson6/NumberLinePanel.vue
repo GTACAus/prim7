@@ -14,7 +14,6 @@
 */
 import { computed, onMounted, ref } from "vue";
 import { PANELS, SPECIES } from "./numberLine.js";
-import Button from "@/components/ui/Button.vue";
 
 const props = defineProps({
   distance: { type: Number, required: true },
@@ -23,6 +22,7 @@ const props = defineProps({
   highlighted: { type: Array, default: () => [] },
   clueAvailable: { type: Boolean, default: false },
   cluesUsed: { type: Number, default: 0 },
+  searchCoach: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(["find", "close", "clue", "ready"]);
@@ -96,54 +96,41 @@ function overlayStyle(spot) {
   <div
     class="stage-panel is-open"
     role="region"
-    aria-label="Selected distance details"
+    tabindex="-1"
+    :aria-label="`${distance} metre quadrat photo`"
   >
-    <button
-      class="panel-close"
-      type="button"
-      aria-label="Close panel"
-      @click="emit('close')"
-    >
-      ×
-    </button>
-
     <div class="panel-body">
       <div class="survey-panel-heading">
-        <h3>{{ distance }} m</h3>
-        <p v-if="!species">Choose an animal on the left to start searching.</p>
-        <p v-else-if="progress.total === 0">
-          None of this animal here — zero is still data!
-        </p>
-        <p v-else>Find and click each {{ species.toLowerCase() }} you spot.</p>
+        <div class="quadrat-toolbar">
+          <h3 class="quadrat-location">{{ distance }} m quadrat</h3>
+          <button
+            class="panel-close"
+            type="button"
+            aria-label="Close photo and return to the number line"
+            @click="emit('close')"
+          ><span aria-hidden="true">×</span> Close photo</button>
+        </div>
+        <div v-if="species" class="quadrat-task-row">
+          <div class="quadrat-task-copy">
+            <p v-if="progress.total === 0" class="quadrat-task-text">No {{ species.toLowerCase() }}s here — zero is data!</p>
+            <p v-else-if="progress.found === progress.total" class="quadrat-task-text is-complete">✓ All found!</p>
+            <p v-else class="quadrat-task-text">Click each {{ species.toLowerCase() }} you find.</p>
+            <p v-if="hasGlowingAnimal && progress.found < progress.total" class="survey-clue-note">Look for the glowing animal.</p>
+          </div>
+          <div v-if="progress.total > 0" class="quadrat-task-tools">
+            <button v-if="clueAvailable" type="button" class="survey-clue-button" @click="emit('clue')">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-1 .8-1 2-1 2H9s0-1.2-1-2Z" />
+              </svg>
+              {{ cluesUsed > 0 ? "Another clue?" : "Need a clue?" }}
+            </button>
+            <span class="quadrat-count" :class="{ 'is-complete': progress.found === progress.total }" role="status" :aria-label="`${progress.found} of ${progress.total} found`">
+              <strong :key="progress.found" class="species-progress-count">{{ progress.found }}</strong> / {{ progress.total }} found
+            </span>
+          </div>
+        </div>
       </div>
-      <div v-if="species && progress.total > 0" class="survey-progress-row">
-        <p
-          class="species-progress"
-          :class="{ 'is-complete': progress.found === progress.total }"
-          role="status"
-        >
-          <span v-if="progress.found === progress.total" aria-hidden="true">✓ </span>
-          <span class="species-progress-title">{{ species }}: found </span>
-          <span
-            :key="progress.found + '/' + progress.total"
-            class="species-progress-count"
-            >{{ progress.found }} of {{ progress.total }}</span
-          >
-          <span v-if="progress.found === progress.total"> — complete!</span>
-        </p>
-        <button
-          v-if="clueAvailable"
-          type="button"
-          class="survey-clue-button"
-          @click="emit('clue')"
-        >
-          {{ cluesUsed > 0 ? "Another clue?" : "Need a clue?" }}
-        </button>
-        <span v-if="hasGlowingAnimal && progress.found < progress.total" class="survey-clue-note">
-          Look for the glowing animal.
-        </span>
-      </div>
-      <div class="animal-stage-wrap">
+      <div class="animal-stage-wrap" :class="{ 'is-search-coached': searchCoach }">
         <div
           class="animal-stage"
           :class="{ 'is-ready': ready, 'has-load-error': failed }"
@@ -187,9 +174,28 @@ function overlayStyle(spot) {
 
 <style scoped>
 /* Keep guidance compact so the survey photo has more of the available space. */
-.survey-panel-heading h3 {
-  margin: 0 0 3px;
-  font-size: 1.12rem;
+.survey-panel-heading {
+  width: 96%;
+  margin-inline: auto;
+}
+.quadrat-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+.survey-panel-heading .quadrat-location {
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--charcoal);
+  border-radius: 999px;
+  background: var(--soft-blue, #d8eef3);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 .survey-panel-heading p {
   margin: 0;
@@ -201,7 +207,8 @@ function overlayStyle(spot) {
   flex-wrap: wrap;
   align-items: center;
   gap: 7px 12px;
-  margin-top: 8px;
+  width: 96%;
+  margin: 8px auto 0;
 }
 .survey-progress-row .species-progress {
   margin: 0;
@@ -248,26 +255,34 @@ function overlayStyle(spot) {
 }
 
 .panel-close {
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  padding: 2px 6px;
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 9px;
   color: var(--muted);
   cursor: pointer;
-  font-size: 1.5rem;
-  line-height: 1;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
   border: 1px solid var(--charcoal);
-  border-radius: 50%;
-  background: var(--soft-orange);
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
+  border-radius: 999px;
+  background: var(--paper);
+  transition: color 0.2s ease, background 0.2s ease;
 }
-.panel-close:hover,
+.panel-close span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.panel-close:hover {
+  color: var(--text);
+  background: var(--soft-orange);
+}
 .panel-close:focus-visible {
-  color: var(--paper);
-  background: var(--orange);
-  outline: none;
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
 }
 
 /* the count pops each time it changes */
@@ -301,6 +316,40 @@ function overlayStyle(spot) {
   border-radius: 14px;
   overflow: hidden;
   justify-self: center;
+}
+
+/* A one-time prompt uses the SAME instruction space before and after
+   the first find, so the photo doesn't jump under the student's cursor.
+   The ring highlights the search area without giving an animal away. */
+.survey-panel-heading .quadrat-search-instruction {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 3px 0 0;
+  padding: 6px 10px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.survey-panel-heading .quadrat-search-instruction.is-coaching {
+  background: var(--soft-yellow, #fff0a8);
+  border-color: var(--charcoal, #30332f);
+  color: var(--text, #30332f);
+  box-shadow: 0 2px 0 var(--charcoal, #30332f);
+}
+.animal-stage-wrap.is-search-coached {
+  border-color: var(--yellow, #ffcc25);
+  box-shadow: 0 0 0 4px var(--soft-yellow, #fff0a8);
+  animation: quadrat-coach-pulse 1.4s ease-out 3;
+}
+@keyframes quadrat-coach-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--soft-yellow, #fff0a8); }
+  50% { box-shadow: 0 0 0 8px var(--soft-yellow, #fff0a8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animal-stage-wrap.is-search-coached { animation: none; }
 }
 
 /* =================================================================
@@ -448,6 +497,8 @@ function overlayStyle(spot) {
 }
 
 @media (max-width: 900px) {
+  .survey-panel-heading,
+  .survey-progress-row { width: 100%; }
   .stage-panel {
     grid-column: 1;
     grid-row: 2;
@@ -457,5 +508,62 @@ function overlayStyle(spot) {
     width: 100%;
     margin-top: 8px;
   }
+}
+/* Trial 4: a single, concise instruction + count above the photo. */
+.quadrat-task-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+  margin-top: 6px;
+}
+.survey-panel-heading .quadrat-task-text {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text, #30332f);
+  font-size: 0.93rem;
+}
+.quadrat-task-copy { flex: 1 1 220px; min-width: 0; }
+.quadrat-task-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 9px; max-width: 100%; }
+.survey-panel-heading .survey-clue-note { margin-top: 4px; font-size: 0.78rem; color: var(--muted); }
+.quadrat-task-tools .survey-clue-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 9px;
+  background: var(--soft-blue, #d8eef3);
+  white-space: nowrap;
+}
+.quadrat-task-tools .survey-clue-button:hover,
+.quadrat-task-tools .survey-clue-button:focus-visible { background: #b7e5ef; }
+.quadrat-task-row { min-height: 34px; }
+.quadrat-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid var(--charcoal, #30332f);
+  border-radius: 999px;
+  background: var(--paper, #fffdfa);
+  font-size: 0.88rem;
+  color: var(--text, #30332f);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.quadrat-count strong { font-size: 1rem; }
+.quadrat-count.is-complete { background: var(--soft-green, #d9f4ea); }
+.stage-panel { scroll-margin-top: 16px; }
+.stage-panel:focus { outline: none; }
+.stage-panel:focus-visible { outline: 2px solid var(--purple, #754bff); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .quadrat-task-row { justify-content: flex-start; }
+  .quadrat-task-tools { justify-content: flex-start; }
 }
 </style>
