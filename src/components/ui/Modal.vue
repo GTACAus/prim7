@@ -53,7 +53,7 @@ const modalTitle = computed(() => {
     case "teacher":
       return "Jump to an activity";
     case "glossary":
-      return props.title;
+      return "Glossary";
     default:
       return modal.options.title;
   }
@@ -431,7 +431,6 @@ defineExpose({ open: show, close });
   font-size: 0.98rem;
   font-weight: 600;
   --box-shadow-hover: none;
-
 }
 .teacher-section-list :deep(button:hover) {
   background: var(--soft-yellow);

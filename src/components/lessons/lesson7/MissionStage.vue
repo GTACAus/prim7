@@ -1,4 +1,6 @@
 <script setup>
+import WindowHeader from "./WindowHeader.vue";
+
 /*
   One stage of an expedition mission: the terminal-window frame around it,
   the "Mission 02 · Stage 3 of 8" row and the stage's feedback box (filled
@@ -31,13 +33,7 @@ defineProps({
 <template>
   <div class="mission-stage" :class="{ active }" :data-stage-id="id">
     <div class="mission-window">
-      <div class="mission-window-bar">
-        <strong>Expedition Log // {{ bar }}</strong>
-        <div v-if="dots" class="window-dots" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
-
+      <WindowHeader :dots="dots">Expedition Log // {{ bar }}</WindowHeader>
       <div class="mission-window-body">
         <div v-if="label || chip" class="stage-progress-row">
           <p class="mission-label">{{ label }}</p>
@@ -46,8 +42,6 @@ defineProps({
 
         <slot />
 
-        <p v-if="prompt" class="activity-prompt" v-html="prompt"></p>
-
         <div
           class="variable-feedback stage-feedback"
           :class="feedback ? 'feedback-' + feedback.variant : null"
@@ -55,10 +49,13 @@ defineProps({
           aria-live="polite"
         >
           <template v-if="feedback">
-            <strong class="ball-pair-feedback-title">{{ feedback.title }}</strong>
+            <strong class="ball-pair-feedback-title">{{
+              feedback.title
+            }}</strong>
             <span class="ball-pair-feedback-text">{{ feedback.text }}</span>
           </template>
         </div>
+        <p v-if="prompt" class="activity-prompt" v-html="prompt"></p>
       </div>
     </div>
   </div>
@@ -80,42 +77,42 @@ defineProps({
   color: var(--mission-text);
   box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
   animation: border-pulse 3s ease-in-out infinite;
-}
 
-.mission-window-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 10px 13px;
-  background: var(--mission-bg-alt);
-  border-bottom: 3px solid var(--mission-border);
-}
+  .mission-window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 13px;
+    background: var(--mission-bg-alt);
+    border-bottom: 3px solid var(--mission-border);
+  }
 
-.mission-window-bar :deep(strong) {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
+  .mission-window-bar :deep(strong) {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 
-.window-dots {
-  display: flex;
-  gap: 5px;
-}
+  .window-dots {
+    display: flex;
+    gap: 5px;
+  }
 
-.window-dots :deep(span) {
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--mission-border);
-  border-radius: 50%;
-  background: var(--green);
-}
+  .window-dots :deep(span) {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--mission-border);
+    border-radius: 50%;
+    background: var(--green);
+  }
 
-.window-dots :deep(span:nth-child(2)) {
-  background: var(--yellow);
-}
-.window-dots :deep(span:nth-child(3)) {
-  background: var(--orange);
+  .window-dots :deep(span:nth-child(2)) {
+    background: var(--yellow);
+  }
+  .window-dots :deep(span:nth-child(3)) {
+    background: var(--orange);
+  }
 }
 
 .mission-window-body {

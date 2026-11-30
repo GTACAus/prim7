@@ -250,10 +250,17 @@
   font-weight: inherit;
 }
 :root[data-theme="simple"] .lesson-summary {
-  max-width: 760px;
+  max-width: fit-content;
   margin: 10px 0 0;
+  padding: 5px;
+
+  color: var(--text);
   font-size: 1rem;
-  line-height: 1.5;
+  font-weight: 700;
+
+  background: var(--soft-yellow);
+  border: 2px solid var(--line);
+  border-radius: 99px;
 }
 @media (max-width: 800px) {
   :root[data-theme="simple"] .lesson-intro {
@@ -265,19 +272,12 @@
     font-size: 0.94rem;
   }
 }
-:root[data-theme="simple"] .section {
-  border: none;
-  box-shadow: none;
-  background: none;
-  padding: 0;
-}
 
 :root[data-theme="simple"] .section-title {
-  background: none;
-  padding: 5px;
-  padding-left: 15px;
-  border: none;
-  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  padding: 5px 15px;
+  border: 2px solid var(--line);
+  border-left: 6px solid var(--accent);
   box-shadow: none;
   margin: 0 0 10px 0;
   font-size: clamp(1.3rem, 2vw, 1.7rem);

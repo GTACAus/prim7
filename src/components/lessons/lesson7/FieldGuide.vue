@@ -8,6 +8,7 @@
 */
 import { computed } from "vue";
 import { guideGroups, staticSrc } from "./expedition.js";
+import Grid from "@/components/layout/Grid.vue";
 
 const props = defineProps({
   selected: { type: String, default: null },
@@ -19,7 +20,8 @@ const fish = computed(() =>
 );
 
 const facts = computed(() => {
-  const text = fish.value?.guideText || fish.value?.note || "Information coming soon.";
+  const text =
+    fish.value?.guideText || fish.value?.note || "Information coming soon.";
   if (Array.isArray(text)) return text;
   return text.split(/(?<=[.!?])\s+/).filter(Boolean);
 });
@@ -36,7 +38,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
     <template v-for="group in guideGroups" :key="group.title">
       <section class="creature-zone">
         <h4>{{ group.title }}</h4>
-        <div class="creature-zone-grid">
+        <Grid cols="5" gap="md" min="110px" class="creature-zone-grid">
           <button
             v-for="item in group.species"
             :key="item.id"
@@ -49,7 +51,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
             <span>{{ item.name }}</span>
             <em v-if="item.scientificName">{{ item.scientificName }}</em>
           </button>
-        </div>
+        </Grid>
       </section>
 
       <!-- one information panel, under the group of the chosen animal -->
@@ -94,13 +96,6 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 .creature-zone :deep(h4) {
   color: #d8f7ff;
   margin: 0 0 14px;
-}
-
-/* Creature buttons within each section */
-.creature-zone-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 12px;
 }
 
 #creatureGrid .creature-zone-grid :deep(button) {

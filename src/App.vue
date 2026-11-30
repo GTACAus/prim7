@@ -1,10 +1,11 @@
 <script setup>
-import { useRoute } from "vue-router";
 import PageHeader from "./components/layout/PageHeader.vue";
 import LoadSpinner from "./components/ui/LoadSpinner.vue";
-import { applyPage, pageLoading } from "./composables/usePageLoading.js";
-
-const route = useRoute();
+import {
+  applyPage,
+  pageLoading,
+  shownRoute,
+} from "./composables/usePageLoading.js";
 </script>
 
 <template>
@@ -14,11 +15,18 @@ const route = useRoute();
       <LoadSpinner show-label />
     </div>
   </Transition>
-  <PageHeader v-if="route.meta.header !== false" :save="route.meta.save" />
+  <!-- follows the page on screen (shownRoute), not the route being navigated to,
+       so it changes together with the page's theme -->
+  <Transition name="header">
+    <PageHeader
+      v-if="shownRoute && shownRoute.meta.header !== false"
+      :save="shownRoute.meta.save"
+    />
+  </Transition>
   <RouterView v-slot="{ Component, route }">
-    <!-- the new page's data-page / theme are switched as it starts to enter,
-         so the old page keeps its styles while it fades out -->
     <Transition name="page" mode="out-in" @before-enter="applyPage(route)">
+      <!-- the new page's data-page / theme are switched as it starts to enter,
+         so the old page keeps its styles while it fades out -->
       <div :key="route.path" class="page-transition">
         <component :is="Component" />
       </div>
@@ -27,6 +35,18 @@ const route = useRoute();
 </template>
 
 <style>
+.header-enter-active,
+.header-leave-active {
+  transition: transform 0.2s ease;
+}
+
+.header-enter-from {
+  transform: translateY(-100px);
+}
+.header-leave-to {
+  transform: translateY(-120px);
+}
+
 .page-enter-active {
   transition:
     transform 0.5s ease,
@@ -71,6 +91,10 @@ const route = useRoute();
 @media (prefers-reduced-motion: reduce) {
   .page-enter-active,
   .page-leave-active {
+    transition: none;
+  }
+  .header-enter-active,
+  .header-leave-active {
     transition: none;
   }
 }

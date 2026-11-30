@@ -77,11 +77,7 @@ const style = computed(() => {
   <component
     :is="tag"
     class="grid"
-    :class="[
-      `grid--gap-${gap}`,
-      `grid--align-${align}`,
-      `grid--${mode}`,
-    ]"
+    :class="[`grid--gap-${gap}`, `grid--align-${align}`, `grid--${mode}`]"
     :style="style"
   >
     <slot />

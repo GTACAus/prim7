@@ -140,10 +140,8 @@ defineExpose({ reset, isComplete });
     <div ref="completion" v-show="isComplete">
       <LessonEndCard :lesson-number="1">
         <template #list>
-          <ol>
-            <li>Writing a testable question</li>
-            <li>'Making a prediction and giving a reason for your choice</li>
-          </ol>
+          <li>Writing a testable question</li>
+          <li>'Making a prediction and giving a reason for your choice</li>
         </template>
       </LessonEndCard>
     </div>
