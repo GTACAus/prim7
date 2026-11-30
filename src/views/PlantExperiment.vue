@@ -11,7 +11,6 @@ import { computed, ref, watch } from "vue";
 import Page from "@/components/layout/Page.vue";
 import Section from "@/components/layout/Section.vue";
 import LessonIntro from "@/components/content/LessonIntro.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
 import Button from "@/components/ui/Button.vue";
 import Activity from "@/components/activities/Activity.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
@@ -233,6 +232,7 @@ watch(questionMatchesPlan, (valid, wasValid) => {
   border: 2px dashed var(--line);
   border-radius: 14px;
   color: var(--text);
+  text-align: center;
 }
 
 .pk-writing-feedback {

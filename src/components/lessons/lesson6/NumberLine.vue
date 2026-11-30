@@ -31,9 +31,9 @@ import {
   ref,
   watch,
 } from "vue";
-import Activity from "../../activities/Activity.vue";
-import Button from "../../ui/Button.vue";
-import ContentBox from "../../ui/ContentBox.vue";
+import Activity from "@/components/activities/Activity.vue";
+import Button from "@/components/ui/Button.vue";
+import ContentBox from "@/components/ui/ContentBox.vue";
 import NumberLinePanel from "./NumberLinePanel.vue";
 import {
   DISTANCES,
@@ -61,8 +61,8 @@ const ANOTHER_CLUE_DELAY_MS = 25 * 1000;
 // making progress. The invisible meter rises during active searching and
 // each NEW find reduces it. Students still get their individual photo clues.
 const STRUGGLE_THRESHOLD_MS = 3 * 60 * 1000; // enough accumulated difficulty
-const SUCCESS_RELIEF_MS = 60 * 1000;         // each new find pushes help back
-const POST_FIND_PAUSE_MS = 45 * 1000;        // no shortcut just after a find
+const SUCCESS_RELIEF_MS = 60 * 1000; // each new find pushes help back
+const POST_FIND_PAUSE_MS = 45 * 1000; // no shortcut just after a find
 const CLOSE_MS = 260; // gap between closing one quadrat and opening the next
 const STANDING_MS = 1300; // length of person_standing.gif
 const INVESTIGATE_MS = 1300; // length of person_investigating.gif
@@ -155,29 +155,31 @@ const allFound = computed(() => {
    hotspots, so refreshes, clues and recorded-counts mode stay in sync.
 */
 const surveyProgressBySpecies = computed(() =>
-  Object.fromEntries(SPECIES.map((species) => [
-    species.name,
-    DISTANCES.map((distance) => {
-      const spots = spotsOf(species.name, distance);
-      const total = spots.length;
-      const foundCount = spots.filter((spot) => found[spot.id]).length;
-      return {
-        distance,
-        found: foundCount,
-        total,
-        complete: total === 0 || foundCount === total,
-        percent: total === 0 ? 100 : Math.round(100 * foundCount / total),
-      };
-    }),
-  ])),
+  Object.fromEntries(
+    SPECIES.map((species) => [
+      species.name,
+      DISTANCES.map((distance) => {
+        const spots = spotsOf(species.name, distance);
+        const total = spots.length;
+        const foundCount = spots.filter((spot) => found[spot.id]).length;
+        return {
+          distance,
+          found: foundCount,
+          total,
+          complete: total === 0 || foundCount === total,
+          percent: total === 0 ? 100 : Math.round((100 * foundCount) / total),
+        };
+      }),
+    ]),
+  ),
 );
 
-const surveySites = computed(() =>
-  surveyProgressBySpecies.value[selectedSpecies.value] || [],
+const surveySites = computed(
+  () => surveyProgressBySpecies.value[selectedSpecies.value] || [],
 );
 
-const completedSurveySites = computed(() =>
-  surveySites.value.filter((site) => site.complete).length,
+const completedSurveySites = computed(
+  () => surveySites.value.filter((site) => site.complete).length,
 );
 
 function surveyPointLabel(distance, site) {
@@ -385,9 +387,17 @@ const missingInPanel = computed(() => {
 // Null while browsing another area, when the photograph is loading, when
 // the tab is hidden, or when this search is already finished.
 function activeSearchKey() {
-  if (!pageVisible.value || document.hidden || !panelReady.value || !selectedSpecies.value ||
-      panelDistance.value === null || panelDistance.value !== activePoint.value ||
-      missingInPanel.value.length === 0 || isGraphMode.value) return null;
+  if (
+    !pageVisible.value ||
+    document.hidden ||
+    !panelReady.value ||
+    !selectedSpecies.value ||
+    panelDistance.value === null ||
+    panelDistance.value !== activePoint.value ||
+    missingInPanel.value.length === 0 ||
+    isGraphMode.value
+  )
+    return null;
   return clueKey(selectedSpecies.value, panelDistance.value);
 }
 
@@ -423,7 +433,8 @@ function onTabVisibilityChange() {
 
 function onPanelReady() {
   // An old photo can finish decoding while the person is walking away.
-  if (panelDistance.value === null || panelDistance.value !== activePoint.value) return;
+  if (panelDistance.value === null || panelDistance.value !== activePoint.value)
+    return;
   panelReady.value = true;
   lastTickAt = Date.now();
 }
@@ -436,9 +447,10 @@ const cluesUsedInPanel = computed(() => {
 const clueAvailable = computed(() => {
   const key = activeSearchKey();
   if (!key) return false;
-  const delay = cluesUsedInPanel.value > 0
-    ? ANOTHER_CLUE_DELAY_MS
-    : (FIRST_CLUE_DELAY_MS[selectedSpecies.value] || 60 * 1000);
+  const delay =
+    cluesUsedInPanel.value > 0
+      ? ANOTHER_CLUE_DELAY_MS
+      : FIRST_CLUE_DELAY_MS[selectedSpecies.value] || 60 * 1000;
   return (searchIdleMs[key] || 0) >= delay;
 });
 
@@ -449,8 +461,9 @@ function showClue() {
   if (!key) return;
   const oldIds = previouslyClued[key] || [];
   // Don't repeatedly reveal the same animal until all remaining have had a clue.
-  const next = missingInPanel.value.find((spot) => !oldIds.includes(spot.id))
-    || missingInPanel.value[0];
+  const next =
+    missingInPanel.value.find((spot) => !oldIds.includes(spot.id)) ||
+    missingInPanel.value[0];
   if (!next) return;
   cluesShown[key] = (cluesShown[key] || 0) + 1;
   previouslyClued[key] = [...new Set([...oldIds, next.id])];
@@ -465,11 +478,15 @@ function showClue() {
 // Eligibility is survey-wide: once earned, the shortcut beside the graph
 // remains available even if the student closes the photo or visits a zero/
 // completed site. Suppress it when the selected species is ready to graph.
-const canRevealAllCounts = computed(() =>
-  Boolean(selectedSpecies.value) && !surveyCountsRevealed.value &&
-  !allSurveyCountsFound.value && !allFound.value && !isGraphMode.value &&
-  struggleMs.value >= STRUGGLE_THRESHOLD_MS &&
-  timeSinceLastFindMs.value >= POST_FIND_PAUSE_MS,
+const canRevealAllCounts = computed(
+  () =>
+    Boolean(selectedSpecies.value) &&
+    !surveyCountsRevealed.value &&
+    !allSurveyCountsFound.value &&
+    !allFound.value &&
+    !isGraphMode.value &&
+    struggleMs.value >= STRUGGLE_THRESHOLD_MS &&
+    timeSinceLastFindMs.value >= POST_FIND_PAUSE_MS,
 );
 
 // Keep the existing explicit confirmation, now beside the graph rather
@@ -493,7 +510,8 @@ function revealAllSurveyCounts() {
   clearConnections();
   closePanel();
   nextTick(() => {
-    document.querySelector(".number-line-workspace .graph-build-prompt")
+    document
+      .querySelector(".number-line-workspace .graph-build-prompt")
       ?.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 }
@@ -534,7 +552,8 @@ function moveTo(distance) {
   tickSearch();
   // Re-clicking the already-open quadrat must not clear panelReady: the
   // keyed child is reused and will not emit another image-ready event.
-  if (activePoint.value === distance && panelDistance.value === distance) return;
+  if (activePoint.value === distance && panelDistance.value === distance)
+    return;
   // Do not let a pending close/open transition reopen an older target.
   clearTimeout(panelTimer);
   // Mark the beginning of the search; the struggle meter only accumulates
@@ -671,7 +690,7 @@ onMounted(() => {
   lastTickAt = Date.now();
   clock = setInterval(tickSearch, 500);
   pageVisible.value = !document.hidden;
-  document.addEventListener('visibilitychange', onTabVisibilityChange);
+  document.addEventListener("visibilitychange", onTabVisibilityChange);
 });
 
 onBeforeUnmount(() => {
@@ -679,7 +698,7 @@ onBeforeUnmount(() => {
   clearTimeout(panelTimer);
   clearTimeout(personTimer);
   clearInterval(clock);
-  document.removeEventListener('visibilitychange', onTabVisibilityChange);
+  document.removeEventListener("visibilitychange", onTabVisibilityChange);
   cancelAnimationFrame(tweenFrame);
 });
 </script>
@@ -701,7 +720,9 @@ onBeforeUnmount(() => {
         class="activity-note"
         role="status"
         aria-live="polite"
-      >{{ note }}</p>
+      >
+        {{ note }}
+      </p>
 
       <div class="line-frame">
         <div class="line-panel-box">
@@ -745,7 +766,8 @@ onBeforeUnmount(() => {
                   }"
                   :title="`${site.distance} m: ${site.complete ? 'complete' : 'not yet complete'}`"
                   aria-hidden="true"
-                >{{ site.complete ? '✓' : '' }}</span>
+                  >{{ site.complete ? "✓" : "" }}</span
+                >
               </span>
             </div>
           </div>
@@ -799,7 +821,12 @@ onBeforeUnmount(() => {
                 :aria-expanded="activePoint === distance"
                 @click="moveTo(distance)"
               >
-                <span v-if="surveySites[i]?.complete" class="line-point-completion" aria-hidden="true">{{ surveySites[i].total === 0 ? '0' : '✓' }}</span>
+                <span
+                  v-if="surveySites[i]?.complete"
+                  class="line-point-completion"
+                  aria-hidden="true"
+                  >{{ surveySites[i].total === 0 ? "0" : "✓" }}</span
+                >
                 <span class="line-point-label">{{ distance }} m</span>
               </button>
             </div>
@@ -814,8 +841,11 @@ onBeforeUnmount(() => {
                 >Step 2 · Count by distance</span
               >
               <p>
-                Counts appear under the matching distance.<template v-if="selectedSpecies">
-                  {{ completedSurveySites }} of {{ DISTANCES.length }} locations complete.
+                Counts appear under the matching distance.<template
+                  v-if="selectedSpecies"
+                >
+                  {{ completedSurveySites }} of {{ DISTANCES.length }} locations
+                  complete.
                 </template>
               </p>
             </div>
@@ -927,26 +957,50 @@ onBeforeUnmount(() => {
                 </div>
               </div>
 
-              <div v-if="canRevealAllCounts" class="survey-data-option" role="group" aria-label="Optional recorded survey data">
+              <div
+                v-if="canRevealAllCounts"
+                class="survey-data-option"
+                role="group"
+                aria-label="Optional recorded survey data"
+              >
                 <template v-if="!confirmRecordedCounts">
                   <div class="survey-data-copy">
                     <strong>Ready to make your line graph?</strong>
-                    <small>Keep searching, or use the recorded counts to move on to graphing.</small>
+                    <small
+                      >Keep searching, or use the recorded counts to move on to
+                      graphing.</small
+                    >
                   </div>
-                  <button type="button" class="survey-data-button" @click="confirmRecordedCounts = true">
+                  <button
+                    type="button"
+                    class="survey-data-button"
+                    @click="confirmRecordedCounts = true"
+                  >
                     Show all animal counts
                   </button>
                 </template>
                 <template v-else>
                   <div class="survey-data-copy">
                     <strong>Use the recorded survey counts?</strong>
-                    <small>This fills in the remaining counts for all three molluscs at all five distances. You will still make the line graph yourself.</small>
+                    <small
+                      >This fills in the remaining counts for all three molluscs
+                      at all five distances. You will still make the line graph
+                      yourself.</small
+                    >
                   </div>
                   <div class="survey-data-actions">
-                    <button type="button" class="survey-data-cancel" @click="confirmRecordedCounts = false">
+                    <button
+                      type="button"
+                      class="survey-data-cancel"
+                      @click="confirmRecordedCounts = false"
+                    >
                       Keep searching
                     </button>
-                    <button type="button" class="survey-data-button" @click="revealAllSurveyCounts">
+                    <button
+                      type="button"
+                      class="survey-data-button"
+                      @click="revealAllSurveyCounts"
+                    >
                       Yes, use recorded counts
                     </button>
                   </div>
@@ -1201,7 +1255,10 @@ onBeforeUnmount(() => {
   left: 50%;
   width: max-content;
   color: white;
-  text-shadow: -1px -1px 1px var(--charcoal), 1px 1px 1px var(--charcoal), 0 0 3px var(--charcoal);
+  text-shadow:
+    -1px -1px 1px var(--charcoal),
+    1px 1px 1px var(--charcoal),
+    0 0 3px var(--charcoal);
   font-size: 0.88rem;
   font-weight: 700;
   transform: translateX(-50%);
