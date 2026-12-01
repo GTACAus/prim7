@@ -37,6 +37,7 @@ import {
   formatNumber,
   numberWord,
 } from "./lineGraphs.js";
+import Button from "@/components/ui/Button.vue";
 
 const props = defineProps({
   graph: { type: Object, required: true },
@@ -540,14 +541,9 @@ defineExpose({ complete, predictionComplete });
         </div>
 
         <div class="reset-button-container">
-          <button
-            type="button"
-            class="general-button"
-            :disabled="calculated[ti]"
-            @click="calculate(ti)"
-          >
+          <Button :disabled="calculated[ti]" @click="calculate(ti)">
             Calculate averages
-          </button>
+          </Button>
         </div>
 
         <div
@@ -556,9 +552,8 @@ defineExpose({ complete, predictionComplete });
           role="status"
           aria-live="polite"
         >
-          <strong>{{ tableFeedback(table, ti).title }}</strong>{{
-            tableFeedback(table, ti).text
-          }}
+          <strong>{{ tableFeedback(table, ti).title }}</strong
+          >{{ tableFeedback(table, ti).text }}
         </div>
       </div>
     </div>
@@ -613,23 +608,17 @@ defineExpose({ complete, predictionComplete });
             role="status"
             aria-live="polite"
           >
-            <strong>{{ feedback.title }}</strong>{{ feedback.text }}
+            <strong>{{ feedback.title }}</strong
+            >{{ feedback.text }}
           </div>
 
           <div v-else class="challenge-complete">
-            <strong>{{ g.completeMessage.title }}</strong>{{
-              g.completeMessage.text
-            }}
+            <strong>{{ g.completeMessage.title }}</strong
+            >{{ g.completeMessage.text }}
           </div>
 
           <div class="reset-button-container">
-            <button
-              type="button"
-              class="general-button reset-btn"
-              @click="emit('reset')"
-            >
-              Reset line graph activity
-            </button>
+            <Button is-reset @click="emit('reset')" />
           </div>
         </div>
 
@@ -916,7 +905,7 @@ defineExpose({ complete, predictionComplete });
             <DropSlot
               name="y-variable"
               :answer="g.slots.yVariable"
-              class="axis-slot axis-slot-rot"
+              class="axis-slot axis-slot-y"
               :class="{ 'axis-complete': axisReady('y') }"
               style="left: 4.47%; top: 56.09%; width: 25%; height: 9.57%"
               aria-label="Drop the y-axis variable here"
@@ -926,7 +915,7 @@ defineExpose({ complete, predictionComplete });
             <DropSlot
               name="y-unit"
               :answer="g.slots.yUnit"
-              class="axis-slot axis-slot-rot"
+              class="axis-slot axis-slot-y"
               :class="{ 'axis-complete': axisReady('y') }"
               style="left: 4.47%; top: 20.65%; width: 11.84%; height: 9.57%"
               aria-label="Drop the y-axis unit here"
@@ -952,7 +941,6 @@ defineExpose({ complete, predictionComplete });
 </template>
 
 <style scoped>
-
 /* Keep the badge on the right without pushing the title off-centre */
 .graph-stage-heading .graph-badge {
   position: absolute;
@@ -978,11 +966,6 @@ defineExpose({ complete, predictionComplete });
   border-radius: 14px;
   font-weight: 700;
   line-height: 1.45;
-}
-
-/* Slots whose position is set inline (lesson4-2): -rot ones are centred on that point and turned to read upwards. */
-.axis-slot-rot {
-  transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 .partc-data-table :deep(tr.partc-current-row td) {

@@ -297,8 +297,6 @@
     box-shadow: 0 3px 0 var(--charcoal);
     font: inherit;
     font-weight: 700;
-    cursor: grab;
-    user-select: none;
   }
 
   .axis-card:hover {
@@ -306,13 +304,8 @@
   }
 
   .axis-card:active {
-    cursor: grabbing;
     transform: translateY(2px);
     box-shadow: 0 1px 0 var(--charcoal);
-  }
-
-  .axis-card.is-dragging {
-    opacity: 0.55;
   }
 
   .partb-builder-prompt {
@@ -355,25 +348,23 @@
     font-weight: 700;
     text-align: center;
     line-height: 1.1;
-    cursor: pointer;
   }
 
-  /* Centre of the old rotated y box: (32, 205) in the viewBox. */
+  /* Centre of the old rotated y box: (32, 205) in the viewBox. Turned with
+     DragDrop's --translate-x/-y and --rotation (not `transform`) so its hover scale
+     and reject shake keep the rotation. */
   .axis-slot-y {
+    --translate-x: -50%;
+    --translate-y: -50%;
+    --rotation: -90deg;
     left: 4.21%;
     top: 41%;
     width: 30.26%;
     height: 8.8%;
-    transform: translate(-50%, -50%) rotate(-90deg);
   }
 
   .axis-slot.dd-hover {
-    transform: translate(0, 0) scale(var(--dd-slot-hover-scale));
-  }
-
-  .axis-slot-y.dd-hover {
-    transform: translate(-50%, -50%) rotate(-90deg)
-      scale(var(--dd-slot-hover-scale));
+    background: var(--dd-slot-hover-bg);
   }
 
   .axis-slot.dd-rejected {
@@ -385,11 +376,6 @@
     background: var(--soft-green);
     border-color: var(--green);
     border-style: solid;
-  }
-
-  .axis-slot-rot.dd-hover {
-    transform: translate(-50%, -50%) rotate(-90deg)
-      scale(var(--dd-slot-hover-scale));
   }
 
   .axis-slot.axis-complete {
@@ -408,7 +394,6 @@
     box-shadow: none;
     color: var(--text);
     font-size: inherit;
-    cursor: grab;
   }
 
   #partBGraphSvg .partb-final-axis-label,
@@ -723,12 +708,6 @@
     background: var(--soft-green);
   }
 
-  .axis-card.placed {
-    opacity: 0.28;
-    box-shadow: none;
-    cursor: default;
-  }
-
   #partCGraphSvg .partc-category-label.active {
     fill: var(--purple);
     font-weight: 800;
@@ -832,7 +811,9 @@
     );
   }
 
-  #bar-compare .partd-builder-controls input[type="range"]::-webkit-slider-thumb {
+  #bar-compare
+    .partd-builder-controls
+    input[type="range"]::-webkit-slider-thumb {
     width: 15px;
     height: 15px;
     margin-top: -3.5px;
@@ -853,7 +834,9 @@
     );
   }
 
-  #bar-compare .partd-builder-controls input[type="range"]::-moz-range-progress {
+  #bar-compare
+    .partd-builder-controls
+    input[type="range"]::-moz-range-progress {
     background: transparent;
   }
 

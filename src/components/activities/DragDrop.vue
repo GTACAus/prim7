@@ -46,172 +46,183 @@
   item back, Escape cancels). Dropping on an occupied slot swaps; dropping
   anywhere else returns the item to the tray.
 */
-import { computed, provide, reactive, ref } from 'vue'
-import Activity from './Activity.vue'
+import { computed, provide, reactive, ref } from "vue";
+import Activity from "./Activity.vue";
 
 const props = defineProps({
-  tag: { type: String, default: 'div' },
+  tag: { type: String, default: "div" },
   // send items dropped on the wrong slot straight back
   strict: { type: Boolean, default: false },
-})
+});
 
-const emit = defineEmits(['change', 'incorrect'])
+const emit = defineEmits(["change", "incorrect"]);
 
-const DRAG_THRESHOLD = 5 // px of movement before a press becomes a drag
+const DRAG_THRESHOLD = 5; // px of movement before a press becomes a drag
 
 /* ---------- state ---------- */
 
-const placements = reactive({}) // slot name -> item name
-const saved = { placements } // saved / restored through <Activity :state>
-const slots = reactive(new Map()) // slot name -> { answers, el }
-const items = reactive(new Map()) // item name -> { reusable }
+const placements = reactive({}); // slot name -> item name
+const saved = { placements }; // saved / restored through <Activity :state>
+const slots = reactive(new Map()); // slot name -> { answers, el }
+const items = reactive(new Map()); // item name -> { reusable }
 
 /* A "piece" is one rendered item: { item, from } where from is the slot it
    sits in, or null for the tray. A reusable item has one piece in the tray
    plus one copy per slot holding it. */
-const selected = ref(null)
-const dragging = ref(null)
-const hoverSlot = ref(null)
-const rejectedSlot = ref(null)
+const selected = ref(null);
+const dragging = ref(null);
+const hoverSlot = ref(null);
+const rejectedSlot = ref(null);
 
-const activity = ref(null)
+const activity = ref(null);
 
 /* ---------- derived ---------- */
 
 function isReusable(item) {
-  return Boolean(items.get(item)?.reusable)
+  return Boolean(items.get(item)?.reusable);
 }
 
 function slotOf(item) {
-  return Object.keys(placements).find((slot) => placements[slot] === item) ?? null
+  return (
+    Object.keys(placements).find((slot) => placements[slot] === item) ?? null
+  );
 }
 
 function slotsHolding(item) {
-  return Object.keys(placements).filter((slot) => placements[slot] === item)
+  return Object.keys(placements).filter((slot) => placements[slot] === item);
 }
 
 function accepts(slot, item) {
-  const answers = slots.get(slot)?.answers ?? []
-  return answers.length === 0 || answers.includes(item)
+  const answers = slots.get(slot)?.answers ?? [];
+  return answers.length === 0 || answers.includes(item);
 }
 
 // another slot with the same multi-value answer already holds this item
 // (ignoring `leaving`, the slot the item is being moved out of)
 function isDuplicateInGroup(slot, item, leaving = null) {
-  const group = slots.get(slot)?.answers.join(' ')
+  const group = slots.get(slot)?.answers.join(" ");
   return [...slots.keys()].some(
     (other) =>
       other !== slot &&
       other !== leaving &&
-      slots.get(other).answers.join(' ') === group &&
-      placements[other] === item
-  )
+      slots.get(other).answers.join(" ") === group &&
+      placements[other] === item,
+  );
 }
 
-const filled = computed(() => slots.size > 0 && [...slots.keys()].every((slot) => placements[slot]))
+const filled = computed(
+  () => slots.size > 0 && [...slots.keys()].every((slot) => placements[slot]),
+);
 
 const correct = computed(() =>
   [...slots.keys()].every((slot) => {
-    if (!slots.get(slot).answers.length) return true
-    const item = placements[slot]
-    return Boolean(item) && accepts(slot, item) && !isDuplicateInGroup(slot, item)
-  })
-)
+    if (!slots.get(slot).answers.length) return true;
+    const item = placements[slot];
+    return (
+      Boolean(item) && accepts(slot, item) && !isDuplicateInGroup(slot, item)
+    );
+  }),
+);
 
-const done = computed(() => filled.value && correct.value)
+const done = computed(() => filled.value && correct.value);
 
 const trayEmpty = computed(() =>
-  [...items.keys()].every((item) => !isReusable(item) && slotOf(item))
-)
+  [...items.keys()].every((item) => !isReusable(item) && slotOf(item)),
+);
 
 /* ---------- placing ---------- */
 
 function changed() {
-  emit('change', { ...placements })
+  emit("change", { ...placements });
 }
 
 function rejects(slot, item, from) {
-  if (!props.strict || !slots.get(slot)?.answers.length) return false
-  return !accepts(slot, item) || isDuplicateInGroup(slot, item, from)
+  if (!props.strict || !slots.get(slot)?.answers.length) return false;
+  return !accepts(slot, item) || isDuplicateInGroup(slot, item, from);
 }
 
-let rejectTimer = null
+let rejectTimer = null;
 function reject(item, slot) {
   // off for a frame, so a repeated wrong drop restarts the animation
-  rejectedSlot.value = null
-  clearTimeout(rejectTimer)
+  rejectedSlot.value = null;
+  clearTimeout(rejectTimer);
   requestAnimationFrame(() => {
-    rejectedSlot.value = slot
-    rejectTimer = setTimeout(() => (rejectedSlot.value = null), 500)
-  })
-  emit('incorrect', { item, slot })
+    rejectedSlot.value = slot;
+    rejectTimer = setTimeout(() => (rejectedSlot.value = null), 500);
+  });
+  emit("incorrect", { item, slot });
 }
 
 // move a piece to a slot (null = back to the tray)
 function place({ item, from }, target) {
   if (target && rejects(target, item, from)) {
-    reject(item, target)
-    return
+    reject(item, target);
+    return;
   }
-  if (target === from) return
+  if (target === from) return;
 
   if (isReusable(item)) {
-    if (from) delete placements[from] // a copy leaves its slot (or is discarded)
-    if (target) placements[target] = item // the tray source stays; a copy goes in
+    if (from) delete placements[from]; // a copy leaves its slot (or is discarded)
+    if (target) placements[target] = item; // the tray source stays; a copy goes in
   } else {
     // an occupant swaps into the slot this item came from, or goes to the tray
-    const occupant = target ? placements[target] : null
+    const occupant = target ? placements[target] : null;
     if (from) {
-      if (occupant) placements[from] = occupant
-      else delete placements[from]
+      if (occupant) placements[from] = occupant;
+      else delete placements[from];
     }
-    if (target) placements[target] = item
+    if (target) placements[target] = item;
   }
 
-  changed()
+  changed();
 }
 
 /* ---------- click / keyboard ---------- */
 
 function isSelected(piece) {
-  return selected.value?.item === piece.item && selected.value?.from === piece.from
+  return (
+    selected.value?.item === piece.item && selected.value?.from === piece.from
+  );
 }
 
 function toggleSelect(piece) {
-  selected.value = isSelected(piece) ? null : piece
+  selected.value = isSelected(piece) ? null : piece;
 }
 
 function slotActivate(event, slot) {
-  if (!selected.value) return
-  if (event.target.closest('[data-dd-item]')) return // a click on an item inside is its own
-  const piece = selected.value
-  selected.value = null
-  place(piece, slot)
+  if (!selected.value) return;
+  if (event.target.closest("[data-dd-item]")) return; // a click on an item inside is its own
+  const piece = selected.value;
+  selected.value = null;
+  place(piece, slot);
 }
 
 function itemKey(event, piece) {
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault()
-    toggleSelect(piece)
-  } else if ((event.key === 'Delete' || event.key === 'Backspace') && piece.from) {
-    event.preventDefault()
-    selected.value = null
-    place(piece, null)
-  } else if (event.key === 'Escape') {
-    selected.value = null
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    toggleSelect(piece);
+  } else if (
+    (event.key === "Delete" || event.key === "Backspace") &&
+    piece.from
+  ) {
+    event.preventDefault();
+    selected.value = null;
+    place(piece, null);
+  } else if (event.key === "Escape") {
+    selected.value = null;
   }
 }
 
 /* ---------- pointer dragging ---------- */
 
-let drag = null
+let drag = null;
 
 function pointerDown(event, piece) {
-  if (event.button !== undefined && event.button !== 0) return
-  if (drag) return
+  if (event.button !== undefined && event.button !== 0) return;
+  if (drag) return;
 
-  const el = event.currentTarget
-  const rect = el.getBoundingClientRect()
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
   drag = {
     piece,
     el,
@@ -224,121 +235,135 @@ function pointerDown(event, piece) {
     height: rect.height,
     moved: false,
     ghost: null,
-  }
+  };
 
-  document.addEventListener('pointermove', pointerMove)
-  document.addEventListener('pointerup', pointerUp)
-  document.addEventListener('pointercancel', pointerUp)
+  document.addEventListener("pointermove", pointerMove);
+  document.addEventListener("pointerup", pointerUp);
+  document.addEventListener("pointercancel", pointerUp);
 }
 
 function pointerMove(event) {
-  if (!drag || event.pointerId !== drag.pointerId) return
+  if (!drag || event.pointerId !== drag.pointerId) return;
 
   if (!drag.moved) {
-    if (Math.abs(event.clientX - drag.startX) + Math.abs(event.clientY - drag.startY) < DRAG_THRESHOLD) return
-    drag.moved = true
-    selected.value = null
-    dragging.value = drag.piece
-    startGhost()
+    if (
+      Math.abs(event.clientX - drag.startX) +
+        Math.abs(event.clientY - drag.startY) <
+      DRAG_THRESHOLD
+    )
+      return;
+    drag.moved = true;
+    selected.value = null;
+    dragging.value = drag.piece;
+    startGhost();
   }
 
-  event.preventDefault()
-  drag.ghost.style.left = event.clientX - drag.offsetX + 'px'
-  drag.ghost.style.top = event.clientY - drag.offsetY + 'px'
-  hoverSlot.value = slotAt(event.clientX, event.clientY)
-  drag.ghost.classList.toggle('dd-ghost-hover', Boolean(hoverSlot.value))
+  event.preventDefault();
+  drag.ghost.style.left = event.clientX - drag.offsetX + "px";
+  drag.ghost.style.top = event.clientY - drag.offsetY + "px";
+  hoverSlot.value = slotAt(event.clientX, event.clientY);
+  drag.ghost.classList.toggle("dd-ghost-hover", Boolean(hoverSlot.value));
 }
 
 function pointerUp(event) {
-  if (!drag || event.pointerId !== drag.pointerId) return
+  if (!drag || event.pointerId !== drag.pointerId) return;
 
-  document.removeEventListener('pointermove', pointerMove)
-  document.removeEventListener('pointerup', pointerUp)
-  document.removeEventListener('pointercancel', pointerUp)
-  const finished = drag
-  drag = null
+  document.removeEventListener("pointermove", pointerMove);
+  document.removeEventListener("pointerup", pointerUp);
+  document.removeEventListener("pointercancel", pointerUp);
+  const finished = drag;
+  drag = null;
 
   if (!finished.moved) {
-    toggleSelect(finished.piece) // plain click / tap
-    return
+    toggleSelect(finished.piece); // plain click / tap
+    return;
   }
 
-  const target = event.type === 'pointercancel' ? null : slotAt(event.clientX, event.clientY)
-  finished.ghost.remove()
-  dragging.value = null
-  hoverSlot.value = null
-  place(finished.piece, target)
+  const target =
+    event.type === "pointercancel"
+      ? null
+      : slotAt(event.clientX, event.clientY);
+  finished.ghost.remove();
+  dragging.value = null;
+  hoverSlot.value = null;
+  place(finished.piece, target);
 }
 
 /* The ghost following the pointer is a throwaway copy of the item's element,
    outside the Vue tree (on <body>, or the fullscreen element, which is the only
    thing rendered in fullscreen). It keeps data-dd-item so item styles apply. */
 function startGhost() {
-  const ghost = drag.el.cloneNode(true)
-  ghost.removeAttribute('tabindex')
-  ghost.classList.remove('dd-selected', 'dd-placed', 'dd-dragging')
-  ghost.classList.add('dd-ghost')
+  const ghost = drag.el.cloneNode(true);
+  ghost.removeAttribute("tabindex");
+  ghost.classList.remove("dd-selected", "dd-placed", "dd-dragging");
+  ghost.classList.add("dd-ghost");
 
   // a placed item is sized to its slot: let the ghost take its natural size, held by its centre
-  const wasPlaced = Boolean(drag.piece.from)
+  const wasPlaced = Boolean(drag.piece.from);
   if (!wasPlaced) {
-    ghost.style.width = drag.width + 'px'
-    ghost.style.height = drag.height + 'px'
+    ghost.style.width = drag.width + "px";
+    ghost.style.height = drag.height + "px";
   }
-  ;(document.fullscreenElement || document.webkitFullscreenElement || document.body).appendChild(ghost)
+  (
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.body
+  ).appendChild(ghost);
   if (wasPlaced) {
-    const rect = ghost.getBoundingClientRect()
-    drag.offsetX = rect.width / 2
-    drag.offsetY = rect.height / 2
+    const rect = ghost.getBoundingClientRect();
+    drag.offsetX = rect.width / 2;
+    drag.offsetY = rect.height / 2;
   }
 
-  drag.ghost = ghost
+  drag.ghost = ghost;
 }
 
 // slot under the pointer (the ghost has pointer-events: none)
 function slotAt(x, y) {
-  const slot = document.elementFromPoint(x, y)?.closest('[data-dd-slot]')
-  return slot && activity.value?.$el.contains(slot) ? slot.dataset.ddSlot : null
+  const slot = document.elementFromPoint(x, y)?.closest("[data-dd-slot]");
+  return slot && activity.value?.$el.contains(slot)
+    ? slot.dataset.ddSlot
+    : null;
 }
 
 /* ---------- reset / save ---------- */
 
 function clear() {
-  Object.keys(placements).forEach((slot) => delete placements[slot])
+  Object.keys(placements).forEach((slot) => delete placements[slot]);
 }
 
 function reset() {
-  clear()
-  selected.value = null
-  changed()
+  clear();
+  selected.value = null;
+  changed();
 }
 
 function getPlacements() {
-  return { ...placements }
+  return { ...placements };
 }
 
 // restore a saved layout (no change event)
 function setPlacements(saved) {
-  clear()
-  selected.value = null
+  clear();
+  selected.value = null;
   Object.entries(saved || {}).forEach(([slot, item]) => {
-    if (!slots.has(slot) || !items.has(item)) return
+    if (!slots.has(slot) || !items.has(item)) return;
     if (!isReusable(item)) {
-      const previous = slotOf(item)
-      if (previous) delete placements[previous]
+      const previous = slotOf(item);
+      if (previous) delete placements[previous];
     }
-    placements[slot] = item
-  })
+    placements[slot] = item;
+  });
 }
 
 /* ---------- for <DropSlot> / <DragItem> ---------- */
 
-provide('dragDrop', {
+provide("dragDrop", {
   placements,
   registerSlot: (name, slot) => slots.set(name, slot),
   unregisterSlot: (name) => {
-    slots.delete(name)
-    delete placements[name]
+    slots.delete(name);
+    delete placements[name];
   },
   registerItem: (name, item) => items.set(name, item),
   unregisterItem: (name) => items.delete(name),
@@ -346,17 +371,18 @@ provide('dragDrop', {
   slotOf,
   slotsHolding,
   isSelected,
-  isDragging: (piece) => dragging.value?.item === piece.item && dragging.value?.from === piece.from,
+  isDragging: (piece) =>
+    dragging.value?.item === piece.item && dragging.value?.from === piece.from,
   isHover: (slot) => hoverSlot.value === slot,
   isRejected: (slot) => rejectedSlot.value === slot,
   pointerDown,
   itemKey,
   slotActivate,
-})
+});
 
-const api = { getPlacements, setPlacements, isCorrect: () => correct.value }
+const api = { getPlacements, setPlacements, isCorrect: () => correct.value };
 
-defineExpose({ ...api, reset, done })
+defineExpose({ ...api, reset, done });
 </script>
 
 <template>
@@ -388,6 +414,7 @@ defineExpose({ ...api, reset, done })
   --dd-reject: #d64545;
   --dd-slot-hover-bg: rgba(57, 211, 255, 0.28);
   --dd-slot-hover-scale: 1.03;
+  --dd-shake: 6px; /* furthest a rejecting slot moves while shaking */
   --dd-item-dragging-opacity: 0.3;
   --dd-selected-ring: 0 0 0 4px rgba(252, 255, 57, 0.596);
   --dd-selected-background: inherit;
@@ -400,8 +427,16 @@ defineExpose({ ...api, reset, done })
 
 /* ---------- slots ---------- */
 
+/* Position/turn a slot with --translate-x, --translate-y and --rotation
+   rather than `transform`, so hover and reject effects can build on it. */
 :where([data-dd-slot]) {
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  --transformation: translate(var(--translate-x, 0), var(--translate-y, 0))
+    rotate(var(--rotation, 0deg));
+  transform: var(--transformation);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 :where([data-dd-slot].dd-hover),
@@ -411,7 +446,7 @@ defineExpose({ ...api, reset, done })
 }
 
 :where([data-dd-slot].dd-hover) {
-  transform: scale(var(--dd-slot-hover-scale));
+  transform: var(--transformation) scale(var(--dd-slot-hover-scale));
 }
 
 :where([data-dd-slot].dd-filled) {
@@ -424,18 +459,33 @@ defineExpose({ ...api, reset, done })
   outline-offset: 3px;
 }
 
-/* strictSlots: brief shake on a slot that just refused a wrong item. */
+/* strictSlots: brief shake on a slot that just refused a wrong item.
+   The shake's translateX comes AFTER the slot's rotate() in the transform
+   list, so it moves along the slot's own (rotated) x axis, whatever the
+   --rotation. */
 :where([data-dd-slot].dd-rejected) {
   border-color: var(--dd-reject);
   animation: dd-reject-shake 0.4s ease;
 }
 
 @keyframes dd-reject-shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(5px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(3px); }
+  0%,
+  100% {
+    transform: var(--transformation);
+  }
+  20% {
+    transform: var(--transformation) translateX(calc(-1 * var(--dd-shake)));
+  }
+  40% {
+    transform: var(--transformation) translateX(calc(var(--dd-shake) - 1px));
+  }
+  60% {
+    transform: var(--transformation)
+      translateX(calc(-1 * (var(--dd-shake) - 2px)));
+  }
+  80% {
+    transform: var(--transformation) translateX(calc(var(--dd-shake) - 3px));
+  }
 }
 
 /* ---------- items ---------- */
@@ -497,12 +547,17 @@ defineExpose({ ...api, reset, done })
    animations like .general-button's pop-in), or it never plays. Animates the
    individual `translate` property so the ghost's scale/rotate transform is kept. */
 .dd-ghost.dd-ghost-hover {
-  animation: dd-ghost-bounce var(--dd-ghost-bounce-time) ease-in-out infinite alternate;
+  animation: dd-ghost-bounce var(--dd-ghost-bounce-time) ease-in-out infinite
+    alternate;
 }
 
 @keyframes dd-ghost-bounce {
-  from { translate: 0 calc(-1 * var(--dd-ghost-bounce-amount)); }
-  to { translate: 0 var(--dd-ghost-bounce-amount); }
+  from {
+    translate: 0 calc(-1 * var(--dd-ghost-bounce-amount));
+  }
+  to {
+    translate: 0 var(--dd-ghost-bounce-amount);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

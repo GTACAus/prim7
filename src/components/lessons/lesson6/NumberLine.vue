@@ -61,8 +61,8 @@ const ANOTHER_CLUE_DELAY_MS = 25 * 1000;
 // making progress. The invisible meter rises during active searching and
 // each NEW find reduces it. Students still get their individual photo clues.
 const STRUGGLE_THRESHOLD_MS = 3 * 60 * 1000; // enough accumulated difficulty
-const SUCCESS_RELIEF_MS = 60 * 1000;         // each new find pushes help back
-const POST_FIND_PAUSE_MS = 45 * 1000;        // no shortcut just after a find
+const SUCCESS_RELIEF_MS = 60 * 1000; // each new find pushes help back
+const POST_FIND_PAUSE_MS = 45 * 1000; // no shortcut just after a find
 const STANDING_MS = 1300; // length of person_standing.gif
 const INVESTIGATE_MS = 1300; // length of person_investigating.gif
 
@@ -154,38 +154,45 @@ const allFound = computed(() => {
    hotspots, so refreshes, clues and recorded-counts mode stay in sync.
 */
 const surveyProgressBySpecies = computed(() =>
-  Object.fromEntries(SPECIES.map((species) => [
-    species.name,
-    DISTANCES.map((distance) => {
-      const spots = spotsOf(species.name, distance);
-      const total = spots.length;
-      const foundCount = spots.filter((spot) => found[spot.id]).length;
-      return {
-        distance,
-        found: foundCount,
-        total,
-        complete: total === 0 || foundCount === total,
-        percent: total === 0 ? 100 : Math.round(100 * foundCount / total),
-      };
-    }),
-  ])),
+  Object.fromEntries(
+    SPECIES.map((species) => [
+      species.name,
+      DISTANCES.map((distance) => {
+        const spots = spotsOf(species.name, distance);
+        const total = spots.length;
+        const foundCount = spots.filter((spot) => found[spot.id]).length;
+        return {
+          distance,
+          found: foundCount,
+          total,
+          complete: total === 0 || foundCount === total,
+          percent: total === 0 ? 100 : Math.round((100 * foundCount) / total),
+        };
+      }),
+    ]),
+  ),
 );
 
 // Quiet cross-species feedback: use the same saved hotspot data as the tally.
 // Do not count unseen zero sites, or introduce a second progress state.
 const foundTotalsBySpecies = computed(() =>
-  Object.fromEntries(SPECIES.map(({ name }) => [
-    name,
-    (surveyProgressBySpecies.value[name] || []).reduce((sum, site) => sum + site.found, 0),
-  ])),
+  Object.fromEntries(
+    SPECIES.map(({ name }) => [
+      name,
+      (surveyProgressBySpecies.value[name] || []).reduce(
+        (sum, site) => sum + site.found,
+        0,
+      ),
+    ]),
+  ),
 );
 
-const surveySites = computed(() =>
-  surveyProgressBySpecies.value[selectedSpecies.value] || [],
+const surveySites = computed(
+  () => surveyProgressBySpecies.value[selectedSpecies.value] || [],
 );
 
-const completedSurveySites = computed(() =>
-  surveySites.value.filter((site) => site.complete).length,
+const completedSurveySites = computed(
+  () => surveySites.value.filter((site) => site.complete).length,
 );
 
 function surveyPointLabel(distance, site) {
@@ -207,14 +214,20 @@ const allSurveyCountsFound = computed(() => HOTSPOTS.every((h) => found[h.id]));
 // zero-animal site. Once a find has earned credit, keep the tally visible
 // even if the student temporarily un-finds it or changes species.
 // Derive this from existing saved data so reset/restore stay consistent.
-const hasCollectedData = computed(() =>
-  Object.values(found).some(Boolean) ||
-  Object.values(creditedFinds).some(Boolean) ||
-  SPECIES.some(({ name }) => (visited[name] || []).some((distance) =>
-    DISTANCES.includes(distance) && spotsOf(name, distance).length === 0,
-  )),
+const hasCollectedData = computed(
+  () =>
+    Object.values(found).some(Boolean) ||
+    Object.values(creditedFinds).some(Boolean) ||
+    SPECIES.some(({ name }) =>
+      (visited[name] || []).some(
+        (distance) =>
+          DISTANCES.includes(distance) && spotsOf(name, distance).length === 0,
+      ),
+    ),
 );
-const showTally = computed(() => Boolean(selectedSpecies.value) && hasCollectedData.value);
+const showTally = computed(
+  () => Boolean(selectedSpecies.value) && hasCollectedData.value,
+);
 // Transient, one-time coaching. A real first click triggers it; saved finds,
 // recorded counts and undoing a click never replay the tour.
 const firstCountCoach = ref(false);
@@ -222,9 +235,13 @@ const firstCountCoach = ref(false);
 // Once the student resumes searching, leave the map usable but quiet.
 const firstDistanceCoach = ref(false);
 const choosingDistance = ref(false);
-const showDistanceCoach = computed(() =>
-  (firstCountCoach.value || choosingDistance.value) && firstDistanceCoach.value &&
-  !surveyCountsRevealed.value && !isGraphMode.value && !allFound.value,
+const showDistanceCoach = computed(
+  () =>
+    (firstCountCoach.value || choosingDistance.value) &&
+    firstDistanceCoach.value &&
+    !surveyCountsRevealed.value &&
+    !isGraphMode.value &&
+    !allFound.value,
 );
 const tallyRegion = ref(null);
 const photoPanel = ref(null);
@@ -248,46 +265,88 @@ function cancelAttentionFlight() {
 // buttons, intercepts a click, moves the layout, or blocks the next task.
 function transferSearchAttention(name, distance) {
   nextTick(() => {
-    if (typeof window === "undefined" ||
-        selectedSpecies.value !== name || panelDistance.value !== distance ||
-        activePoint.value !== distance || hasMadeFind.value || !showSearchCoach.value) return;
+    if (
+      typeof window === "undefined" ||
+      selectedSpecies.value !== name ||
+      panelDistance.value !== distance ||
+      activePoint.value !== distance ||
+      hasMadeFind.value ||
+      !showSearchCoach.value
+    )
+      return;
     const source = animalCoach.value;
-    const target = photoPanel.value?.$el?.querySelector?.(".quadrat-task-arrival");
+    const target = photoPanel.value?.$el?.querySelector?.(
+      ".quadrat-task-arrival",
+    );
     if (!source || !target || !document.body) return;
     const a = source.getBoundingClientRect();
     const b = target.getBoundingClientRect();
-    const visible = (r) => r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight && r.left >= 0 && r.right <= window.innerWidth;
+    const visible = (r) =>
+      r.width > 0 &&
+      r.height > 0 &&
+      r.top >= 0 &&
+      r.bottom <= window.innerHeight &&
+      r.left >= 0 &&
+      r.right <= window.innerWidth;
     if (!visible(b)) {
       // On a small screen the picker and task may not fit together. Bring the
       // target into view instead of flying a highlight off the screen.
       scrollToRegion(photoPanel.value?.$el, "start");
       return;
     }
-    if (!visible(a) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || quietSearchCoach.value) return;
+    if (
+      !visible(a) ||
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
+      quietSearchCoach.value
+    )
+      return;
     cancelAttentionFlight();
     const ring = document.createElement("span");
     ring.setAttribute("aria-hidden", "true");
     Object.assign(ring.style, {
-      position: "fixed", left: "0", top: "0", zIndex: "1000", pointerEvents: "none",
-      boxSizing: "border-box", borderRadius: "12px", border: "2px solid #ffcc25",
-      background: "rgba(255, 240, 168, .55)", boxShadow: "0 0 0 4px rgba(255, 230, 124, .45)",
+      position: "fixed",
+      left: "0",
+      top: "0",
+      zIndex: "1000",
+      pointerEvents: "none",
+      boxSizing: "border-box",
+      borderRadius: "12px",
+      border: "2px solid #ffcc25",
+      background: "rgba(255, 240, 168, .55)",
+      boxShadow: "0 0 0 4px rgba(255, 230, 124, .45)",
     });
     if (typeof ring.animate !== "function") return;
     document.body.appendChild(ring);
     attentionFlight = ring;
     const frame = (x, y, w, h, opacity, offset) => ({
-      transform: `translate(${x}px, ${y}px)`, width: `${w}px`, height: `${h}px`, opacity, offset,
+      transform: `translate(${x}px, ${y}px)`,
+      width: `${w}px`,
+      height: `${h}px`,
+      opacity,
+      offset,
     });
-    attentionAnimation = ring.animate([
-      frame(a.left, a.top, a.width, a.height, .8, 0),
-      frame((a.left + a.width/2 + b.left + b.width/2)/2 - 14,
-            (a.top + a.height/2 + b.top + b.height/2)/2 - 14, 28, 28, .95, .48),
-      frame(b.left - 5, b.top - 4, b.width + 10, b.height + 8, .8, .85),
-      frame(b.left - 5, b.top - 4, b.width + 10, b.height + 8, 0, 1),
-    ], { duration: 650, easing: "ease-in-out", fill: "both" });
+    attentionAnimation = ring.animate(
+      [
+        frame(a.left, a.top, a.width, a.height, 0.8, 0),
+        frame(
+          (a.left + a.width / 2 + b.left + b.width / 2) / 2 - 14,
+          (a.top + a.height / 2 + b.top + b.height / 2) / 2 - 14,
+          28,
+          28,
+          0.95,
+          0.48,
+        ),
+        frame(b.left - 5, b.top - 4, b.width + 10, b.height + 8, 0.8, 0.85),
+        frame(b.left - 5, b.top - 4, b.width + 10, b.height + 8, 0, 1),
+      ],
+      { duration: 650, easing: "ease-in-out", fill: "both" },
+    );
     attentionAnimation.onfinish = () => {
       ring.remove();
-      if (attentionFlight === ring) { attentionFlight = null; attentionAnimation = null; }
+      if (attentionFlight === ring) {
+        attentionFlight = null;
+        attentionAnimation = null;
+      }
     };
   });
 }
@@ -316,54 +375,100 @@ function scheduleChoiceAttention() {
   choiceCueTimer = setTimeout(() => {
     choiceCueTimer = null;
     if (!firstCountCoach.value) return;
-    const source = tallyRegion.value?.querySelector?.(".stack-group.is-first-count-coached .cylinder");
+    const source = tallyRegion.value?.querySelector?.(
+      ".stack-group.is-first-count-coached .cylinder",
+    );
     const target = nextChoiceCard.value;
     const a = source?.getBoundingClientRect?.();
     const b = target?.getBoundingClientRect?.();
-    const visible = (r) => r && r.width > 0 && r.height > 0 && r.top >= 0 &&
-      r.bottom <= window.innerHeight && r.left >= 0 && r.right <= window.innerWidth;
+    const visible = (r) =>
+      r &&
+      r.width > 0 &&
+      r.height > 0 &&
+      r.top >= 0 &&
+      r.bottom <= window.innerHeight &&
+      r.left >= 0 &&
+      r.right <= window.innerWidth;
     const settle = () => {
-      if (choiceCueScrollHandler) window.removeEventListener?.("scroll", choiceCueScrollHandler, true);
+      if (choiceCueScrollHandler)
+        window.removeEventListener?.("scroll", choiceCueScrollHandler, true);
       choiceCueScrollHandler = null;
       if (firstCountCoach.value) choiceAttentionReady.value = true;
     };
     // On short/mobile screens, let the card highlight itself. Never force a
     // second scroll or send a flying marker towards an off-screen target.
-    if (!visible(a) || !visible(b) || !document.body) { settle(); return; }
+    if (!visible(a) || !visible(b) || !document.body) {
+      settle();
+      return;
+    }
     const ring = document.createElement("span");
-    if (typeof ring.animate !== "function") { settle(); return; }
+    if (typeof ring.animate !== "function") {
+      settle();
+      return;
+    }
     ring.setAttribute("aria-hidden", "true");
     Object.assign(ring.style, {
-      position: "fixed", left: "0", top: "0", zIndex: "1000", pointerEvents: "none",
-      boxSizing: "border-box", borderRadius: "14px", border: "3px solid #ffcc25",
-      background: "rgba(255, 240, 168, .12)", boxShadow: "0 0 0 5px rgba(255, 230, 124, .48)",
+      position: "fixed",
+      left: "0",
+      top: "0",
+      zIndex: "1000",
+      pointerEvents: "none",
+      boxSizing: "border-box",
+      borderRadius: "14px",
+      border: "3px solid #ffcc25",
+      background: "rgba(255, 240, 168, .12)",
+      boxShadow: "0 0 0 5px rgba(255, 230, 124, .48)",
     });
     document.body.appendChild(ring);
     attentionFlight = ring;
     const frame = (x, y, w, h, opacity, offset) => ({
-      transform: `translate(${x}px, ${y}px)`, width: `${w}px`, height: `${h}px`, opacity, offset,
+      transform: `translate(${x}px, ${y}px)`,
+      width: `${w}px`,
+      height: `${h}px`,
+      opacity,
+      offset,
     });
-    attentionAnimation = ring.animate([
-      frame(a.left - 6, a.top - 6, a.width + 12, a.height + 12, .9, 0),
-      frame((a.left + a.width/2 + b.left + b.width/2)/2 - 12,
-            (a.top + a.height/2 + b.top + b.height/2)/2 - 12, 24, 24, 1, .48),
-      frame(b.left - 3, b.top - 3, b.width + 6, b.height + 6, .9, .88),
-      frame(b.left - 3, b.top - 3, b.width + 6, b.height + 6, 0, 1),
-    ], { duration: 740, easing: "ease-in-out", fill: "both" });
+    attentionAnimation = ring.animate(
+      [
+        frame(a.left - 6, a.top - 6, a.width + 12, a.height + 12, 0.9, 0),
+        frame(
+          (a.left + a.width / 2 + b.left + b.width / 2) / 2 - 12,
+          (a.top + a.height / 2 + b.top + b.height / 2) / 2 - 12,
+          24,
+          24,
+          1,
+          0.48,
+        ),
+        frame(b.left - 3, b.top - 3, b.width + 6, b.height + 6, 0.9, 0.88),
+        frame(b.left - 3, b.top - 3, b.width + 6, b.height + 6, 0, 1),
+      ],
+      { duration: 740, easing: "ease-in-out", fill: "both" },
+    );
     attentionAnimation.onfinish = () => {
       ring.remove();
-      if (attentionFlight === ring) { attentionFlight = null; attentionAnimation = null; settle(); }
+      if (attentionFlight === ring) {
+        attentionFlight = null;
+        attentionAnimation = null;
+        settle();
+      }
     };
     // If the learner scrolls during the flight, keep the real controls stable
     // and drop the viewport-fixed decoration immediately.
-    choiceCueScrollHandler = () => { cancelAttentionFlight(); settle(); };
-    window.addEventListener?.("scroll", choiceCueScrollHandler, { capture: true, passive: true });
+    choiceCueScrollHandler = () => {
+      cancelAttentionFlight();
+      settle();
+    };
+    window.addEventListener?.("scroll", choiceCueScrollHandler, {
+      capture: true,
+      passive: true,
+    });
   }, 1050);
 }
 
 function scrollToRegion(element, block = "center") {
   if (!element?.scrollIntoView) return;
-  const reduced = typeof window !== "undefined" &&
+  const reduced =
+    typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   element.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block });
 }
@@ -392,7 +497,12 @@ function beginDistanceChoice() {
 function focusPhotoAt(distance) {
   nextTick(() => {
     // A rapid second selection, close or reset invalidates a queued scroll.
-    if (distance === null || panelDistance.value !== distance || activePoint.value !== distance) return;
+    if (
+      distance === null ||
+      panelDistance.value !== distance ||
+      activePoint.value !== distance
+    )
+      return;
     const element = photoPanel.value?.$el;
     element?.focus?.({ preventScroll: true });
     scrollToRegion(element, "start");
@@ -409,11 +519,18 @@ function returnToPhoto() {
 // During the first guided tally look, off-screen time is not searching.
 // If the student scrolls back themselves, both clocks resume automatically.
 function reviewingFirstCounter() {
-  if ((!firstCountCoach.value && !choosingDistance.value) || typeof window === "undefined") return false;
+  if (
+    (!firstCountCoach.value && !choosingDistance.value) ||
+    typeof window === "undefined"
+  )
+    return false;
   const photo = photoPanel.value?.$el?.querySelector?.(".animal-stage-wrap");
   if (!photo) return false;
   const rect = photo.getBoundingClientRect();
-  const visible = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+  const visible = Math.max(
+    0,
+    Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0),
+  );
   return visible < Math.min(120, rect.height * 0.25, window.innerHeight * 0.25);
 }
 // Teach one search at 0 m, then unlock all locations after the first
@@ -425,8 +542,10 @@ function distanceLocked(distance) {
 // A zero is valid survey data, but is not a first animal click. Keep the
 // one-time search coaching available until a real find (or recorded counts).
 // Existing saved fields make the guide resilient to refreshes and undoing a find.
-const hasMadeFind = computed(() =>
-  Object.values(creditedFinds).some(Boolean) || Object.values(found).some(Boolean),
+const hasMadeFind = computed(
+  () =>
+    Object.values(creditedFinds).some(Boolean) ||
+    Object.values(found).some(Boolean),
 );
 
 /* ---------- the line graph ---------- */
@@ -547,8 +666,12 @@ function showDataPoints() {
 
 function selectSpecies(name) {
   tickSearch();
-  const shouldHandoff = !hasMadeFind.value && selectedSpecies.value !== name &&
-    panelReady.value && panelDistance.value !== null && panelDistance.value === activePoint.value;
+  const shouldHandoff =
+    !hasMadeFind.value &&
+    selectedSpecies.value !== name &&
+    panelReady.value &&
+    panelDistance.value !== null &&
+    panelDistance.value === activePoint.value;
   const distance = panelDistance.value;
   cancelAttentionFlight();
   dismissCountCoach(); // save time for the previously selected animal before switching
@@ -566,13 +689,32 @@ function selectSpecies(name) {
 // back to the counters until the snail is complete again.
 function toggleFound(id) {
   // Ignore clicks on an outgoing photo while the person is travelling.
-  if (!panelReady.value || panelDistance.value === null || panelDistance.value !== activePoint.value ||
-      !HOTSPOTS.some((spot) => spot.id === id && spot.species === selectedSpecies.value && spot.distance === panelDistance.value)) return;
+  if (
+    !panelReady.value ||
+    panelDistance.value === null ||
+    panelDistance.value !== activePoint.value ||
+    !HOTSPOTS.some(
+      (spot) =>
+        spot.id === id &&
+        spot.species === selectedSpecies.value &&
+        spot.distance === panelDistance.value,
+    )
+  )
+    return;
   tickSearch();
   // Only the first genuine observation in a real, loaded search starts the tour.
-  const firstFind = !hasMadeFind.value && !found[id] && panelReady.value &&
-    panelDistance.value !== null && panelDistance.value === activePoint.value &&
-    HOTSPOTS.some((spot) => spot.id === id && spot.species === selectedSpecies.value && spot.distance === panelDistance.value);
+  const firstFind =
+    !hasMadeFind.value &&
+    !found[id] &&
+    panelReady.value &&
+    panelDistance.value !== null &&
+    panelDistance.value === activePoint.value &&
+    HOTSPOTS.some(
+      (spot) =>
+        spot.id === id &&
+        spot.species === selectedSpecies.value &&
+        spot.distance === panelDistance.value,
+    );
   cancelAttentionFlight();
   dismissCountCoach();
   // If a student starts changing the data again, treat it as a manual search.
@@ -620,13 +762,18 @@ const panelDistance = ref(null); // the open quadrat
 const loadedPanelDistance = ref(null);
 const panelHeaderFloor = ref(0);
 const pendingPanelDistance = ref(null);
-const travellingTo = computed(() => panelDistance.value !== null ? pendingPanelDistance.value : null);
+const travellingTo = computed(() =>
+  panelDistance.value !== null ? pendingPanelDistance.value : null,
+);
 let photoScrollTarget = null; // new map choice should bring its photo into view
 
 // The first instruction belongs directly on the 0 m control. Do not
 // reintroduce the full-width banner during the first walk/animation.
-const isIntro = computed(() =>
-  !hasCollectedData.value && activePoint.value === null && panelDistance.value === null,
+const isIntro = computed(
+  () =>
+    !hasCollectedData.value &&
+    activePoint.value === null &&
+    panelDistance.value === null,
 );
 const note = computed(() => {
   if (selectedSpecies.value)
@@ -646,7 +793,13 @@ const pageVisible = ref(!document.hidden); // reactive for clue visibility on ta
 watch([panelReady, selectedSpecies, panelDistance, activePoint], () => {
   const name = selectedSpecies.value;
   const distance = panelDistance.value;
-  if (!panelReady.value || !name || distance === null || distance !== activePoint.value) return;
+  if (
+    !panelReady.value ||
+    !name ||
+    distance === null ||
+    distance !== activePoint.value
+  )
+    return;
   if (!visited[name]?.includes(distance))
     visited[name] = [...(visited[name] || []), distance];
 });
@@ -665,9 +818,17 @@ const missingInPanel = computed(() => {
 // Null while browsing another area, when the photograph is loading, when
 // the tab is hidden, or when this search is already finished.
 function activeSearchKey() {
-  if (!pageVisible.value || document.hidden || !panelReady.value || !selectedSpecies.value ||
-      panelDistance.value === null || panelDistance.value !== activePoint.value ||
-      missingInPanel.value.length === 0 || isGraphMode.value) return null;
+  if (
+    !pageVisible.value ||
+    document.hidden ||
+    !panelReady.value ||
+    !selectedSpecies.value ||
+    panelDistance.value === null ||
+    panelDistance.value !== activePoint.value ||
+    missingInPanel.value.length === 0 ||
+    isGraphMode.value
+  )
+    return null;
   return clueKey(selectedSpecies.value, panelDistance.value);
 }
 
@@ -706,7 +867,8 @@ function onPanelReady(distance) {
   // an outgoing photo must never activate the destination's search clock.
   if (distance === null || distance !== panelDistance.value) return;
   loadedPanelDistance.value = distance;
-  if (distance !== activePoint.value || pendingPanelDistance.value !== null) return;
+  if (distance !== activePoint.value || pendingPanelDistance.value !== null)
+    return;
   panelReady.value = true;
   lastTickAt = Date.now();
   if (selectedSpecies.value && !hasMadeFind.value) {
@@ -722,27 +884,37 @@ const cluesUsedInPanel = computed(() => {
 const clueAvailable = computed(() => {
   const key = activeSearchKey();
   if (!key) return false;
-  const delay = cluesUsedInPanel.value > 0
-    ? ANOTHER_CLUE_DELAY_MS
-    : (FIRST_CLUE_DELAY_MS[selectedSpecies.value] || 60 * 1000);
+  const delay =
+    cluesUsedInPanel.value > 0
+      ? ANOTHER_CLUE_DELAY_MS
+      : FIRST_CLUE_DELAY_MS[selectedSpecies.value] || 60 * 1000;
   return (searchIdleMs[key] || 0) >= delay;
 });
 
 // Guide the first search at 0 m, but never prescribe an animal.
 // After the first observation, all five distances are available.
-const showAnimalCoach = computed(() =>
-  panelDistance.value !== null && panelDistance.value === activePoint.value &&
-  !selectedSpecies.value,
+const showAnimalCoach = computed(
+  () =>
+    panelDistance.value !== null &&
+    panelDistance.value === activePoint.value &&
+    !selectedSpecies.value,
 );
-const showSearchCoach = computed(() =>
-  !hasMadeFind.value && !surveyCountsRevealed.value &&
-  Boolean(selectedSpecies.value) && panelReady.value &&
-  panelDistance.value !== null && panelDistance.value === activePoint.value &&
-  missingInPanel.value.length > 0 && !isGraphMode.value,
+const showSearchCoach = computed(
+  () =>
+    !hasMadeFind.value &&
+    !surveyCountsRevealed.value &&
+    Boolean(selectedSpecies.value) &&
+    panelReady.value &&
+    panelDistance.value !== null &&
+    panelDistance.value === activePoint.value &&
+    missingInPanel.value.length > 0 &&
+    !isGraphMode.value,
 );
 // When a real hint is offered or requested, keep the task visible but
 // let the clue button / glowing animal take priority over animated coaching.
-const quietSearchCoach = computed(() => clueAvailable.value || cluesUsedInPanel.value > 0);
+const quietSearchCoach = computed(
+  () => clueAvailable.value || cluesUsedInPanel.value > 0,
+);
 
 function showClue() {
   tickSearch();
@@ -753,8 +925,9 @@ function showClue() {
   if (!key) return;
   const oldIds = previouslyClued[key] || [];
   // Don't repeatedly reveal the same animal until all remaining have had a clue.
-  const next = missingInPanel.value.find((spot) => !oldIds.includes(spot.id))
-    || missingInPanel.value[0];
+  const next =
+    missingInPanel.value.find((spot) => !oldIds.includes(spot.id)) ||
+    missingInPanel.value[0];
   if (!next) return;
   cluesShown[key] = (cluesShown[key] || 0) + 1;
   previouslyClued[key] = [...new Set([...oldIds, next.id])];
@@ -769,11 +942,15 @@ function showClue() {
 // Eligibility is survey-wide: once earned, the shortcut beside the graph
 // remains available even if the student closes the photo or visits a zero/
 // completed site. Suppress it when the selected species is ready to graph.
-const canRevealAllCounts = computed(() =>
-  Boolean(selectedSpecies.value) && !surveyCountsRevealed.value &&
-  !allSurveyCountsFound.value && !allFound.value && !isGraphMode.value &&
-  struggleMs.value >= STRUGGLE_THRESHOLD_MS &&
-  timeSinceLastFindMs.value >= POST_FIND_PAUSE_MS,
+const canRevealAllCounts = computed(
+  () =>
+    Boolean(selectedSpecies.value) &&
+    !surveyCountsRevealed.value &&
+    !allSurveyCountsFound.value &&
+    !allFound.value &&
+    !isGraphMode.value &&
+    struggleMs.value >= STRUGGLE_THRESHOLD_MS &&
+    timeSinceLastFindMs.value >= POST_FIND_PAUSE_MS,
 );
 
 // Keep the existing explicit confirmation, now beside the graph rather
@@ -799,7 +976,8 @@ function revealAllSurveyCounts() {
   clearConnections();
   closePanel();
   nextTick(() => {
-    document.querySelector(".number-line-workspace .graph-build-prompt")
+    document
+      .querySelector(".number-line-workspace .graph-build-prompt")
       ?.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 }
@@ -814,6 +992,7 @@ function openPanel(distance) {
   // A redirected walk back to the displayed photo reuses its loaded state.
   pendingPanelDistance.value = null;
   if (panelDistance.value !== distance) {
+    panelOpening = panelDistance.value === null;
     panelReady.value = false;
     loadedPanelDistance.value = null;
     panelDistance.value = distance;
@@ -826,6 +1005,216 @@ function openPanel(distance) {
     focusPhotoAt(distance);
   }
 }
+
+/* The stage panel grows downward from zero height when it first opens and
+   shrinks back when closed, so the number line below glides instead of
+   snapping. Switching between quadrats is a keyed replacement of one panel by
+   another of the same size, so it is not animated (no height change).
+
+   While a panel is open, the animal buttons sit in the panel's grid row
+   (centred beside it), which holds that row at least as tall as the buttons.
+   During the grow/shrink the buttons go back to spanning all rows
+   (.is-panel-resizing) so the row can follow the panel's height smoothly;
+   the buttons themselves slide (FLIP) whenever they change place. */
+const PANEL_GROW_MS = 380;
+const panelBox = ref(null);
+let panelOpening = false; // set when the panel opens from nothing
+let panelResizeToken = 0;
+let panelResizeAnimation = null;
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+// Apply a layout change, then slide the element from where it was.
+function flipElement(el, mutate) {
+  if (!el) {
+    mutate();
+    return;
+  }
+  const before = el.getBoundingClientRect().top;
+  mutate();
+  const delta = before - el.getBoundingClientRect().top;
+  if (!delta || !el.animate || prefersReducedMotion()) return;
+  el.animate(
+    [{ transform: `translateY(${delta}px)` }, { transform: "none" }],
+    { duration: PANEL_GROW_MS, easing: "ease-in-out" },
+  );
+}
+
+function setPanelResizing(on, slideButtons) {
+  const box = panelBox.value;
+  if (!box) return;
+  // Browser scroll anchoring would shift the page to hold content below the
+  // panel still while it resizes, fighting the scroll into view (and making
+  // the page itself jump). Switch it off for the length of the animation.
+  // Turn it back on only after the final layout change below has been
+  // rendered, or the browser would "compensate" for that change by scrolling.
+  const root = document.documentElement;
+  if (on) root.style.overflowAnchor = "none";
+  else
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (!box.classList.contains("is-panel-resizing"))
+          root.style.overflowAnchor = "";
+      }),
+    );
+  const toggle = () => box.classList.toggle("is-panel-resizing", on);
+  if (slideButtons)
+    flipElement(box.querySelector("#number-line-animal-buttons"), toggle);
+  else toggle();
+}
+
+// Grow an element from (or shrink it to) nothing, including its padding,
+// border and margins, so the content below moves continuously.
+function animateCollapse(el, opening, done, onEnd, emptyGap = 0) {
+  if (!el?.animate || prefersReducedMotion()) {
+    done();
+    onEnd?.();
+    return null;
+  }
+  const cs = getComputedStyle(el);
+  const sides = [
+    "paddingTop",
+    "paddingBottom",
+    "marginTop",
+    "marginBottom",
+    "borderTopWidth",
+    "borderBottomWidth",
+  ];
+  const full = { height: el.offsetHeight + "px" };
+  const empty = { height: "0px" };
+  for (const side of sides) {
+    full[side] = cs[side];
+    empty[side] = "0px";
+  }
+  // Space the closed layout leaves where the element was (see panelRowGap).
+  if (emptyGap > 0) empty.marginBottom = emptyGap + "px";
+  const previous = {
+    overflow: el.style.overflow,
+    boxSizing: el.style.boxSizing,
+  };
+  el.style.overflow = "hidden";
+  el.style.boxSizing = "border-box";
+  const animation = el.animate(opening ? [empty, full] : [full, empty], {
+    duration: PANEL_GROW_MS,
+    easing: "ease-in-out",
+  });
+  let settled = false;
+  const finish = () => {
+    if (settled) return;
+    settled = true;
+    el.style.overflow = previous.overflow;
+    el.style.boxSizing = previous.boxSizing;
+    done();
+    onEnd?.();
+  };
+  animation.onfinish = finish;
+  animation.oncancel = finish;
+  return animation;
+}
+
+/* With no panel, the empty panel row still takes a share of the (spanning)
+   animal buttons' height; with a zero-height panel in it, it doesn't. Measure
+   that difference so the panel's "empty" state reproduces the closed layout
+   exactly and the number line has no jump at either end of the animation. */
+function panelRowGap(el) {
+  const line = mapRegion.value;
+  if (!line) return 0;
+  const { display, height } = el.style;
+  el.style.display = "none";
+  const closedTop = line.getBoundingClientRect().top;
+  el.style.display = display;
+  el.style.height = "0px";
+  const emptyTop = line.getBoundingClientRect().top;
+  el.style.height = height;
+  return Math.max(0, Math.round(closedTop - emptyTop));
+}
+
+/* Bring the panel's section to the top of the screen in step with the
+   resize. The note above it grows/shrinks at the same time, so a native
+   smooth scroll (whose target is fixed when it starts) would overshoot;
+   instead the target is re-measured on every frame. */
+function scrollPanelBoxIntoView(token) {
+  const box = panelBox.value;
+  if (!box || typeof window === "undefined") return;
+  if (prefersReducedMotion() || !window.requestAnimationFrame) {
+    scrollToRegion(box, "start");
+    return;
+  }
+  const margin = parseFloat(getComputedStyle(box).scrollMarginTop) || 0;
+  const target = () => window.scrollY + box.getBoundingClientRect().top - margin;
+  const startY = window.scrollY;
+  const startAt = performance.now();
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const step = (now) => {
+    if (token !== panelResizeToken) return; // a newer resize took over
+    const t = Math.min(1, (now - startAt) / PANEL_GROW_MS);
+    // "instant": the page sets scroll-behavior: smooth, which would turn
+    // each per-frame step into its own (restarted) smooth scroll.
+    window.scrollTo({
+      top: startY + (target() - startY) * ease(t),
+      behavior: "instant",
+    });
+    if (t < 1) window.requestAnimationFrame(step);
+  };
+  window.requestAnimationFrame(step);
+}
+
+function onPanelEnter(el, done) {
+  if (!panelOpening) {
+    done();
+    return;
+  }
+  panelOpening = false;
+  const token = ++panelResizeToken;
+  panelResizeAnimation?.cancel();
+  // The buttons were spanning all rows before this panel appeared: keep them
+  // there (no slide) until the panel has finished growing.
+  setPanelResizing(true, false);
+  const gap = panelRowGap(el);
+  scrollPanelBoxIntoView(token);
+  panelResizeAnimation = animateCollapse(
+    el,
+    true,
+    done,
+    () => {
+      if (token !== panelResizeToken) return;
+      panelResizeAnimation = null;
+      setPanelResizing(false, true);
+    },
+    gap,
+  );
+}
+
+function onPanelLeave(el, done) {
+  // Being replaced by another quadrat: remove at once, no height change.
+  if (panelDistance.value !== null) {
+    done();
+    return;
+  }
+  const token = ++panelResizeToken;
+  panelResizeAnimation?.cancel();
+  setPanelResizing(true, true);
+  const gap = panelRowGap(el);
+  scrollPanelBoxIntoView(token);
+  panelResizeAnimation = animateCollapse(
+    el,
+    false,
+    done,
+    () => {
+      if (token !== panelResizeToken) return;
+      panelResizeAnimation = null;
+      setPanelResizing(false, false); // panel is gone: the layout is identical
+    },
+    gap,
+  );
+}
+
+// The note above the number line appears as the panel closes (and goes as
+// it opens); grow/shrink it too so it does not push the line in one jump.
+const onNoteEnter = (el, done) => animateCollapse(el, true, done);
+const onNoteLeave = (el, done) => animateCollapse(el, false, done);
 
 function showPanel(distance) {
   openPanel(distance);
@@ -850,7 +1239,11 @@ function moveTo(distance) {
   tickSearch();
   // Re-clicking the already-open quadrat must not clear panelReady: the
   // keyed child is reused and will not emit another image-ready event.
-  if (activePoint.value === distance && panelDistance.value === distance && pendingPanelDistance.value === null) {
+  if (
+    activePoint.value === distance &&
+    panelDistance.value === distance &&
+    pendingPanelDistance.value === null
+  ) {
     returnToPhoto();
     return;
   }
@@ -858,11 +1251,14 @@ function moveTo(distance) {
   if (activePoint.value === distance) return;
   cancelAttentionFlight();
   dismissCountCoach();
-  photoScrollTarget = hasCollectedData.value && selectedDistance.value !== null ? distance : null;
+  photoScrollTarget =
+    hasCollectedData.value && selectedDistance.value !== null ? distance : null;
   // A clue can add a line to the heading. Retain that small amount of
   // space until the photo is explicitly closed, so even the heading
   // cannot yank the map upwards when the clue disappears during travel.
-  const heading = photoPanel.value?.$el?.querySelector?.(".survey-panel-heading");
+  const heading = photoPanel.value?.$el?.querySelector?.(
+    ".survey-panel-heading",
+  );
   const headingHeight = heading?.offsetHeight;
   if (Number.isFinite(headingHeight) && headingHeight > 0)
     panelHeaderFloor.value = Math.max(panelHeaderFloor.value, headingHeight);
@@ -1007,15 +1403,18 @@ onMounted(() => {
   lastTickAt = Date.now();
   clock = setInterval(tickSearch, 500);
   pageVisible.value = !document.hidden;
-  document.addEventListener('visibilitychange', onTabVisibilityChange);
+  document.addEventListener("visibilitychange", onTabVisibilityChange);
 });
 
 onBeforeUnmount(() => {
+  panelResizeToken++;
+  panelResizeAnimation?.cancel();
+  document.documentElement.style.overflowAnchor = "";
   stopChoiceAttention();
   tickSearch();
   clearTimeout(personTimer);
   clearInterval(clock);
-  document.removeEventListener('visibilitychange', onTabVisibilityChange);
+  document.removeEventListener("visibilitychange", onTabVisibilityChange);
   cancelAnimationFrame(tweenFrame);
 });
 </script>
@@ -1030,15 +1429,24 @@ onBeforeUnmount(() => {
       <p class="activity-instruction">
         Explore the rock platform and discover where different animals live.
       </p>
+      <Transition :css="false" @enter="onNoteEnter" @leave="onNoteLeave">
       <p
-        v-if="panelDistance === null && activePoint === null && !isIntro && !showDistanceCoach"
+        v-if="
+          panelDistance === null &&
+          activePoint === null &&
+          !isIntro &&
+          !showDistanceCoach
+        "
         class="activity-note"
         role="status"
         aria-live="polite"
-      >{{ note }}</p>
+      >
+        {{ note }}
+      </p>
+      </Transition>
 
       <div class="line-frame">
-        <div class="line-panel-box">
+        <div ref="panelBox" class="line-panel-box">
           <div
             id="number-line-animal-buttons"
             class="species-select-row"
@@ -1046,9 +1454,19 @@ onBeforeUnmount(() => {
             role="radiogroup"
             aria-label="Choose which animal to search for and graph"
           >
-            <div v-if="selectedDistance !== null" class="animal-choice-coach-wrap">
-              <span ref="animalCoach" id="animal-choice-coach" class="animal-choice-coach" :class="{ 'is-reminder': !showAnimalCoach }">
-                Choose any animal to search for<span v-if="showAnimalCoach">!</span><span v-else>.</span>
+            <div
+              v-if="selectedDistance !== null"
+              class="animal-choice-coach-wrap"
+            >
+              <span
+                ref="animalCoach"
+                id="animal-choice-coach"
+                class="animal-choice-coach"
+                :class="{ 'is-reminder': !showAnimalCoach }"
+              >
+                Choose any animal to search for<span v-if="showAnimalCoach"
+                  >!</span
+                ><span v-else>.</span>
               </span>
             </div>
             <div
@@ -1061,52 +1479,76 @@ onBeforeUnmount(() => {
                 class="species-select-button"
                 :class="{ 'is-active': selectedSpecies === snail.name }"
                 :aria-pressed="selectedSpecies === snail.name"
-                :aria-label="foundTotalsBySpecies[snail.name] > 0 ? `${snail.name}, ${foundTotalsBySpecies[snail.name]} ${surveyCountsRevealed ? 'recorded' : 'found'} across all distances` : snail.name"
-                :aria-describedby="selectedDistance !== null ? 'animal-choice-coach' : null"
+                :aria-label="
+                  foundTotalsBySpecies[snail.name] > 0
+                    ? `${snail.name}, ${foundTotalsBySpecies[snail.name]} ${surveyCountsRevealed ? 'recorded' : 'found'} across all distances`
+                    : snail.name
+                "
+                :aria-describedby="
+                  selectedDistance !== null ? 'animal-choice-coach' : null
+                "
                 :disabled="selectedDistance === null"
                 @click="selectSpecies(snail.name)"
               >
                 <img class="noselect" :src="snail.image" alt="" />
               </button>
               <span class="species-select-label">{{ snail.name }}</span>
-              <span v-if="foundTotalsBySpecies[snail.name] > 0" class="species-saved-count" :style="{ '--species-colour': snail.colour }" aria-hidden="true">
-                <span class="species-saved-dot"></span>{{ foundTotalsBySpecies[snail.name] }} {{ surveyCountsRevealed ? "recorded" : "found" }}
+              <span
+                v-if="foundTotalsBySpecies[snail.name] > 0"
+                class="species-saved-count"
+                :style="{ '--species-colour': snail.colour }"
+                aria-hidden="true"
+              >
+                <span class="species-saved-dot"></span
+                >{{ foundTotalsBySpecies[snail.name] }}
+                {{ surveyCountsRevealed ? "recorded" : "found" }}
               </span>
             </div>
           </div>
 
-          <NumberLinePanel
-            v-if="panelDistance !== null"
-            ref="photoPanel"
-            :key="panelDistance"
-            :distance="panelDistance"
-            :reveal-origin="pointLeft(panelDistance)"
-            :travelling-to="travellingTo"
-            :interactive="panelReady && travellingTo === null"
-            :style="{ '--quadrat-heading-min-height': panelHeaderFloor + 'px' }"
-            :species="selectedSpecies"
-            :found="found"
-            :highlighted="highlighted"
-            :clue-available="clueAvailable"
-            :clues-used="cluesUsedInPanel"
-            :search-coach="showSearchCoach"
-            :search-coach-quiet="quietSearchCoach"
-            @find="toggleFound"
-            @clue="showClue"
-            @ready="onPanelReady"
-            @close="closePanel"
-          />
+          <Transition :css="false" @enter="onPanelEnter" @leave="onPanelLeave">
+            <NumberLinePanel
+              v-if="panelDistance !== null"
+              ref="photoPanel"
+              :key="panelDistance"
+              :distance="panelDistance"
+              :reveal-origin="pointLeft(panelDistance)"
+              :travelling-to="travellingTo"
+              :interactive="panelReady && travellingTo === null"
+              :style="{
+                '--quadrat-heading-min-height': panelHeaderFloor + 'px',
+              }"
+              :species="selectedSpecies"
+              :found="found"
+              :highlighted="highlighted"
+              :clue-available="clueAvailable"
+              :clues-used="cluesUsedInPanel"
+              :search-coach="showSearchCoach"
+              :search-coach-quiet="quietSearchCoach"
+              @find="toggleFound"
+              @clue="showClue"
+              @ready="onPanelReady"
+              @close="closePanel"
+            />
+          </Transition>
 
           <div
             ref="mapRegion"
             class="line-stage"
-            :class="{ 'is-choosing-distance': choosingDistance && showDistanceCoach }"
+            :class="{
+              'is-choosing-distance': choosingDistance && showDistanceCoach,
+            }"
             :style="{ backgroundImage: `url('${ROCK_PLATFORM}')` }"
             tabindex="-1"
             role="region"
             aria-label="Rock platform: choose a distance"
           >
-            <div v-if="choosingDistance && showDistanceCoach" id="first-distance-coach" class="distance-choice-prompt" role="status">
+            <div
+              v-if="choosingDistance && showDistanceCoach"
+              id="first-distance-coach"
+              class="distance-choice-prompt"
+              role="status"
+            >
               Pick another distance on the yellow line.
             </div>
             <img
@@ -1120,7 +1562,10 @@ onBeforeUnmount(() => {
               @transitionend="onPersonArrive"
             />
 
-            <div class="line-track number-line" :class="{ 'is-count-review': firstCountCoach }">
+            <div
+              class="line-track number-line"
+              :class="{ 'is-count-review': firstCountCoach }"
+            >
               <button
                 v-for="(distance, i) in DISTANCES"
                 :key="distance"
@@ -1129,7 +1574,10 @@ onBeforeUnmount(() => {
                 :class="{
                   'is-selected': activePoint === distance,
                   'is-start-target': isIntro && distance === 0,
-                  'is-distance-coached': choosingDistance && showDistanceCoach && distance !== selectedDistance,
+                  'is-distance-coached':
+                    choosingDistance &&
+                    showDistanceCoach &&
+                    distance !== selectedDistance,
                   'has-survey-progress': Boolean(surveySites[i]),
                   'is-survey-complete': surveySites[i]?.complete,
                 }"
@@ -1138,15 +1586,41 @@ onBeforeUnmount(() => {
                   '--survey-fill': `${surveySites[i]?.percent ?? 0}%`,
                 }"
                 :disabled="distanceLocked(distance)"
-                :title="distanceLocked(distance) ? 'Find your first animal at 0 m to unlock this location.' : null"
-                :aria-label="distanceLocked(distance) ? `${distance} metres: locked until your first find at 0 metres` : isIntro && distance === 0 ? 'Start here: open 0 metres' : surveyPointLabel(distance, surveySites[i])"
+                :title="
+                  distanceLocked(distance)
+                    ? 'Find your first animal at 0 m to unlock this location.'
+                    : null
+                "
+                :aria-label="
+                  distanceLocked(distance)
+                    ? `${distance} metres: locked until your first find at 0 metres`
+                    : isIntro && distance === 0
+                      ? 'Start here: open 0 metres'
+                      : surveyPointLabel(distance, surveySites[i])
+                "
                 :aria-expanded="activePoint === distance"
-                :aria-describedby="choosingDistance && showDistanceCoach && distance !== selectedDistance ? 'first-distance-coach' : null"
+                :aria-describedby="
+                  choosingDistance &&
+                  showDistanceCoach &&
+                  distance !== selectedDistance
+                    ? 'first-distance-coach'
+                    : null
+                "
                 @click="moveTo(distance)"
               >
-                <span v-if="!distanceLocked(distance) && surveySites[i]?.complete" class="line-point-completion" aria-hidden="true">{{ surveySites[i].total === 0 ? '0' : '✓' }}</span>
+                <span
+                  v-if="!distanceLocked(distance) && surveySites[i]?.complete"
+                  class="line-point-completion"
+                  aria-hidden="true"
+                  >{{ surveySites[i].total === 0 ? "0" : "✓" }}</span
+                >
                 <span class="line-point-label">{{ distance }} m</span>
-                <span v-if="isIntro && distance === 0" class="line-start-coach" aria-hidden="true">Click 0 m to start!</span>
+                <span
+                  v-if="isIntro && distance === 0"
+                  class="line-start-coach"
+                  aria-hidden="true"
+                  >Click 0 m to start!</span
+                >
               </button>
             </div>
           </div>
@@ -1158,23 +1632,49 @@ onBeforeUnmount(() => {
             :class="{ 'has-tally': showTally }"
             :aria-labelledby="showTally ? 'animal-tally-heading' : null"
           >
-            <div v-if="showTally" class="number-line-results-heading" :class="{ 'is-count-review': firstCountCoach }">
+            <div
+              v-if="showTally"
+              class="number-line-results-heading"
+              :class="{ 'is-count-review': firstCountCoach }"
+            >
               <span id="animal-tally-heading" class="challenge-step-label"
                 >Step 2 · Count by distance</span
               >
-              <p class="tally-species-summary">Showing counts for: <strong>{{ selectedSpecies }}</strong><span v-if="!firstCountCoach" class="tally-completion-summary"><span class="tally-summary-separator" aria-hidden="true"> · </span>{{ completedSurveySites }} of {{ DISTANCES.length }} locations complete.</span></p>
+              <p class="tally-species-summary">
+                Showing counts for: <strong>{{ selectedSpecies }}</strong
+                ><span v-if="!firstCountCoach" class="tally-completion-summary"
+                  ><span class="tally-summary-separator" aria-hidden="true">
+                    · </span
+                  >{{ completedSurveySites }} of
+                  {{ DISTANCES.length }} locations complete.</span
+                >
+              </p>
             </div>
 
-            <div v-if="showTally && firstCountCoach" class="first-count-coach-wrap">
+            <div
+              v-if="showTally && firstCountCoach"
+              class="first-count-coach-wrap"
+            >
               <div class="first-count-coach" role="status">
-              <div class="first-count-demo" aria-hidden="true">
-                <img :src="SPECIES.find((animal) => animal.name === selectedSpecies)?.image" alt="" />
-                <span class="first-count-demo-arrow">→</span>
-                <span class="first-count-demo-counter" :style="{ '--colour': colour }"></span>
-              </div>
+                <div class="first-count-demo" aria-hidden="true">
+                  <img
+                    :src="
+                      SPECIES.find((animal) => animal.name === selectedSpecies)
+                        ?.image
+                    "
+                    alt=""
+                  />
+                  <span class="first-count-demo-arrow">→</span>
+                  <span
+                    class="first-count-demo-counter"
+                    :style="{ '--colour': colour }"
+                  ></span>
+                </div>
                 <strong>1 animal = 1 counter</strong>
               </div>
-              <span class="first-count-coach-pointer" aria-hidden="true">↓</span>
+              <span class="first-count-coach-pointer" aria-hidden="true"
+                >↓</span
+              >
             </div>
             <div class="graph-area">
               <div
@@ -1217,8 +1717,10 @@ onBeforeUnmount(() => {
                       class="stack-group"
                       :class="{
                         'is-current-distance': selectedDistance === distance,
-                        'is-first-count-coached': firstCountCoach && selectedDistance === distance,
-                        'is-count-cue-settled': firstCountCoach && choiceAttentionReady,
+                        'is-first-count-coached':
+                          firstCountCoach && selectedDistance === distance,
+                        'is-count-cue-settled':
+                          firstCountCoach && choiceAttentionReady,
                       }"
                     >
                       <div class="bar-stack-column">
@@ -1286,38 +1788,81 @@ onBeforeUnmount(() => {
                 </div>
               </div>
 
-              <div v-if="firstCountCoach" ref="nextChoiceCard" class="first-count-next" :class="{ 'is-choice-attention': choiceAttentionReady }" role="group" aria-labelledby="first-count-next-label">
-                <span id="first-count-next-label" class="first-count-next-label">What next?</span>
+              <div
+                v-if="firstCountCoach"
+                ref="nextChoiceCard"
+                class="first-count-next"
+                :class="{ 'is-choice-attention': choiceAttentionReady }"
+                role="group"
+                aria-labelledby="first-count-next-label"
+              >
+                <span id="first-count-next-label" class="first-count-next-label"
+                  >What next?</span
+                >
                 <div class="first-count-next-actions">
-                  <button type="button" class="first-count-return-button" @click="returnToPhoto">
-                    <span aria-hidden="true">↑</span> Keep searching at {{ panelDistance }} m
+                  <button
+                    type="button"
+                    class="first-count-return-button"
+                    @click="returnToPhoto"
+                  >
+                    <span aria-hidden="true">↑</span> Keep searching at
+                    {{ panelDistance }} m
                   </button>
-                  <button v-if="showDistanceCoach" type="button" class="first-count-distance-button" @click="beginDistanceChoice">
+                  <button
+                    v-if="showDistanceCoach"
+                    type="button"
+                    class="first-count-distance-button"
+                    @click="beginDistanceChoice"
+                  >
                     <span aria-hidden="true">→</span> Try another distance
                   </button>
                 </div>
               </div>
 
-              <div v-if="canRevealAllCounts" class="survey-data-option" role="group" aria-label="Optional recorded survey data">
+              <div
+                v-if="canRevealAllCounts"
+                class="survey-data-option"
+                role="group"
+                aria-label="Optional recorded survey data"
+              >
                 <template v-if="!confirmRecordedCounts">
                   <div class="survey-data-copy">
                     <strong>Ready to make your line graph?</strong>
-                    <small>Keep searching, or use the recorded counts to move on to graphing.</small>
+                    <small
+                      >Keep searching, or use the recorded counts to move on to
+                      graphing.</small
+                    >
                   </div>
-                  <button type="button" class="survey-data-button" @click="confirmRecordedCounts = true">
+                  <button
+                    type="button"
+                    class="survey-data-button"
+                    @click="confirmRecordedCounts = true"
+                  >
                     Show all animal counts
                   </button>
                 </template>
                 <template v-else>
                   <div class="survey-data-copy">
                     <strong>Use the recorded survey counts?</strong>
-                    <small>This fills in the remaining counts for all three molluscs at all five distances. You will still make the line graph yourself.</small>
+                    <small
+                      >This fills in the remaining counts for all three molluscs
+                      at all five distances. You will still make the line graph
+                      yourself.</small
+                    >
                   </div>
                   <div class="survey-data-actions">
-                    <button type="button" class="survey-data-cancel" @click="confirmRecordedCounts = false">
+                    <button
+                      type="button"
+                      class="survey-data-cancel"
+                      @click="confirmRecordedCounts = false"
+                    >
                       Keep searching
                     </button>
-                    <button type="button" class="survey-data-button" @click="revealAllSurveyCounts">
+                    <button
+                      type="button"
+                      class="survey-data-button"
+                      @click="revealAllSurveyCounts"
+                    >
                       Yes, use recorded counts
                     </button>
                   </div>
@@ -1572,7 +2117,10 @@ onBeforeUnmount(() => {
   left: 50%;
   width: max-content;
   color: white;
-  text-shadow: -1px -1px 1px var(--charcoal), 1px 1px 1px var(--charcoal), 0 0 3px var(--charcoal);
+  text-shadow:
+    -1px -1px 1px var(--charcoal),
+    1px 1px 1px var(--charcoal),
+    0 0 3px var(--charcoal);
   font-size: 0.88rem;
   font-weight: 700;
   transform: translateX(-50%);
@@ -1591,6 +2139,7 @@ onBeforeUnmount(() => {
 }
 
 .line-panel-box {
+  scroll-margin-top: 16px;
   display: grid;
   grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
   grid-template-rows: auto auto auto;
@@ -2535,6 +3084,14 @@ onBeforeUnmount(() => {
     grid-row: 1;
     align-self: center;
   }
+  /* While the panel grows/shrinks, keep the buttons spanning every row so the
+     panel's row (and the number line under it) follows the panel smoothly. */
+  .number-line-workspace
+    .line-panel-box.is-panel-resizing
+    #number-line-animal-buttons {
+    grid-row: 1 / 4;
+    align-self: start;
+  }
 }
 /* First-screen coaching: a small clickable extension of the real 0 m
    button, not a duplicate navigation system or a blocking tutorial. */
@@ -2589,16 +3146,28 @@ onBeforeUnmount(() => {
   transform: skewY(-20deg) rotate(45deg);
 }
 @keyframes line-start-pulse {
-  0% { transform: scale(0.8); opacity: 1; }
-  100% { transform: scale(1.6); opacity: 0; }
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
 }
 /* Preserve the original tally and graph layout after the first observation. */
 .number-line-workspace .number-line-inline-results.has-tally {
   animation: tally-first-reveal 0.35s ease-out;
 }
 @keyframes tally-first-reveal {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 @media (max-width: 480px) {
   .line-start-coach {
@@ -2629,7 +3198,7 @@ onBeforeUnmount(() => {
   width: max-content;
   max-width: min(158px, 100%);
   padding: 8px 10px;
-  border: 2px solid var(--charcoal, #30332f);
+  border: 2px solid var(--charcoal, #30332f) !important;
   border-radius: 12px;
   box-shadow: 0 2px 0 var(--charcoal, #30332f);
   background: var(--soft-yellow, #fff0a8);
@@ -2660,26 +3229,44 @@ onBeforeUnmount(() => {
 }
 /* Give all three choices exactly the same visual emphasis. The ring is
    outside the button, never intercepts clicks and does not change layout. */
-#number-line-animal-buttons.is-choice-coached .species-select-button:not(:disabled) {
+#number-line-animal-buttons.is-choice-coached
+  .species-select-button:not(:disabled) {
   outline: 3px solid var(--soft-yellow, #fff0a8);
   outline-offset: 2px;
-  box-shadow: 0 3px 0 var(--charcoal), 0 0 0 5px var(--soft-yellow, #fff0a8);
+  box-shadow:
+    0 3px 0 var(--charcoal),
+    0 0 0 5px var(--soft-yellow, #fff0a8);
   animation: animal-choice-pulse 2.4s ease-in-out infinite;
 }
 @keyframes animal-choice-pulse {
-  0%, 100% { box-shadow: 0 3px 0 var(--charcoal), 0 0 0 4px var(--soft-yellow, #fff0a8); }
-  50% { box-shadow: 0 3px 0 var(--charcoal), 0 0 0 9px var(--soft-yellow, #fff0a8); }
+  0%,
+  100% {
+    box-shadow:
+      0 3px 0 var(--charcoal),
+      0 0 0 4px var(--soft-yellow, #fff0a8);
+  }
+  50% {
+    box-shadow:
+      0 3px 0 var(--charcoal),
+      0 0 0 9px var(--soft-yellow, #fff0a8);
+  }
 }
-#number-line-animal-buttons.is-choice-coached .species-select-button:focus-visible {
+#number-line-animal-buttons.is-choice-coached
+  .species-select-button:focus-visible {
   outline-color: var(--purple);
 }
 @media (prefers-reduced-motion: reduce) {
-  #number-line-animal-buttons.is-choice-coached .species-select-button:not(:disabled) {
+  #number-line-animal-buttons.is-choice-coached
+    .species-select-button:not(:disabled) {
     animation: none;
   }
 }
 /* Trial 5: a compact visual beside the first count, not a banner or a button. */
-.first-count-coach-wrap { position: relative; padding-bottom: 12px; margin-bottom: 4px; }
+.first-count-coach-wrap {
+  position: relative;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+}
 .first-count-coach {
   position: relative;
   display: grid;
@@ -2698,15 +3285,33 @@ onBeforeUnmount(() => {
   line-height: 1.25;
   text-align: left;
 }
-.first-count-demo { display: flex; align-items: center; gap: 8px; }
-.first-count-demo img { display: block; width: 31px; height: 31px; object-fit: contain; }
-.first-count-demo-arrow { font-weight: 700; font-size: 1.1rem; }
+.first-count-demo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.first-count-demo img {
+  display: block;
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+}
+.first-count-demo-arrow {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
 .first-count-demo-counter {
   display: block;
   width: 49px;
   height: 10px;
   box-sizing: border-box;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--colour) 20%, white), var(--colour) 35%, var(--colour) 80%, #30332f);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--colour) 20%, white),
+    var(--colour) 35%,
+    var(--colour) 80%,
+    #30332f
+  );
   border: 2px solid var(--charcoal, #30332f);
   border-radius: 3px;
 }
@@ -2725,8 +3330,15 @@ onBeforeUnmount(() => {
   animation: first-counter-pulse 2.6s ease-in-out infinite;
 }
 @keyframes first-counter-pulse {
-  0%, 100% { box-shadow: inset 0 0 0 2px var(--yellow, #ffcc25); }
-  50% { box-shadow: inset 0 0 0 4px var(--yellow, #ffcc25), 0 0 0 3px var(--soft-yellow, #fff0a8); }
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 2px var(--yellow, #ffcc25);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 4px var(--yellow, #ffcc25),
+      0 0 0 3px var(--soft-yellow, #fff0a8);
+  }
 }
 .number-line-workspace .bar-stack-label span {
   font-size: 1.02rem;
@@ -2753,14 +3365,28 @@ onBeforeUnmount(() => {
   line-height: 1.3;
   cursor: pointer;
 }
-.first-count-return-button:hover { background: #484c44; }
-.first-count-return-button:focus-visible { outline: 3px solid var(--purple, #754bff); outline-offset: 3px; }
+.first-count-return-button:hover {
+  background: #484c44;
+}
+.first-count-return-button:focus-visible {
+  outline: 3px solid var(--purple, #754bff);
+  outline-offset: 3px;
+}
 @media (max-width: 900px) {
-  .number-line-results-heading { display: flex; flex-wrap: wrap; gap: 8px; }
-  .number-line-results-heading p { margin: 0; }
+  .number-line-results-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .number-line-results-heading p {
+    margin: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .number-line-workspace .stack-group.is-first-count-coached { animation: none; box-shadow: inset 0 0 0 3px var(--yellow, #ffcc25); }
+  .number-line-workspace .stack-group.is-first-count-coached {
+    animation: none;
+    box-shadow: inset 0 0 0 3px var(--yellow, #ffcc25);
+  }
 }
 /* The alternate distances have a quiet, non-interactive ring during the
    first tally review. No ongoing prompt or animation once searching resumes. */
@@ -2780,11 +3406,18 @@ onBeforeUnmount(() => {
   gap: 8px 10px;
   margin-top: 14px;
   padding: 10px 0 2px;
-  animation: first-count-actions-arrive .45s ease-out both;
+  animation: first-count-actions-arrive 0.45s ease-out both;
 }
-.first-count-next-label { color: var(--text, #30332f); font-size: .86rem; font-weight: 700; }
+.first-count-next-label {
+  color: var(--text, #30332f);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
 .first-count-next .first-count-return-button,
-.first-count-distance-button { min-height: 40px; text-align: center; }
+.first-count-distance-button {
+  min-height: 40px;
+  text-align: center;
+}
 .first-count-distance-button {
   display: inline-flex;
   align-items: center;
@@ -2798,14 +3431,26 @@ onBeforeUnmount(() => {
   color: var(--text, #30332f);
   box-shadow: 0 2px 0 var(--charcoal, #30332f);
   font: inherit;
-  font-size: .85rem;
+  font-size: 0.85rem;
   font-weight: 700;
   line-height: 1.3;
   cursor: pointer;
 }
-.first-count-distance-button:hover { background: var(--yellow, #ffcc25); }
-.first-count-distance-button:focus-visible { outline: 3px solid var(--purple, #754bff); outline-offset: 3px; }
-@keyframes first-count-actions-arrive { from { opacity: 0; } to { opacity: 1; } }
+.first-count-distance-button:hover {
+  background: var(--yellow, #ffcc25);
+}
+.first-count-distance-button:focus-visible {
+  outline: 3px solid var(--purple, #754bff);
+  outline-offset: 3px;
+}
+@keyframes first-count-actions-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .distance-choice-prompt {
   position: absolute;
   z-index: 3;
@@ -2820,27 +3465,44 @@ onBeforeUnmount(() => {
   border-left: 3px solid var(--yellow, #ffcc25);
   border-radius: 0 7px 7px 0;
   color: var(--text, #30332f);
-  font-size: clamp(.71rem, 1.9vw, .85rem);
+  font-size: clamp(0.71rem, 1.9vw, 0.85rem);
   line-height: 1.25;
   font-weight: 700;
   text-align: center;
   pointer-events: none;
 }
-.line-stage:focus { outline: none; }
-.line-stage:focus-visible { outline: 2px solid var(--purple, #754bff); outline-offset: 4px; }
+.line-stage:focus {
+  outline: none;
+}
+.line-stage:focus-visible {
+  outline: 2px solid var(--purple, #754bff);
+  outline-offset: 4px;
+}
 .line-point.is-distance-coached:not(:disabled) {
   animation: new-distance-pulse 2.4s ease-in-out infinite;
 }
 @keyframes new-distance-pulse {
-  0%, 100% { box-shadow: 0 0 0 3px var(--soft-yellow, #fff0a8); }
-  50% { box-shadow: 0 0 0 7px var(--soft-yellow, #fff0a8); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px var(--soft-yellow, #fff0a8);
+  }
+  50% {
+    box-shadow: 0 0 0 7px var(--soft-yellow, #fff0a8);
+  }
 }
 @media (max-width: 520px) {
-  .first-count-next-label { flex: 1 1 100%; }
-  .first-count-next button { flex: 1 1 145px; }
+  .first-count-next-label {
+    flex: 1 1 100%;
+  }
+  .first-count-next button {
+    flex: 1 1 145px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .line-point.is-distance-coached:not(:disabled), .first-count-next { animation: none; }
+  .line-point.is-distance-coached:not(:disabled),
+  .first-count-next {
+    animation: none;
+  }
 }
 /* Trial 8: leave a quiet task reminder, and show real saved counts
    without bringing back the five little checkpoint dots. */
@@ -2872,12 +3534,16 @@ onBeforeUnmount(() => {
   border: 1px solid var(--charcoal, #30332f);
   border-radius: 50%;
 }
-.tally-species-summary strong { color: var(--text, #30332f); font-weight: 700; }
+.tally-species-summary strong {
+  color: var(--text, #30332f);
+  font-weight: 700;
+}
 
 /* Trial 11: one spotlight around both choices, with enough space to
    breathe. The counter keeps its warm tint but stops pulsing once the
    handoff reaches the decision card. No shadow on adjacent buttons overlaps. */
-.number-line-workspace .stack-group.is-first-count-coached.is-count-cue-settled {
+.number-line-workspace
+  .stack-group.is-first-count-coached.is-count-cue-settled {
   animation: none;
   box-shadow: inset 0 0 0 2px var(--yellow, #ffcc25);
 }
@@ -2896,12 +3562,12 @@ onBeforeUnmount(() => {
   border: 2px solid #e8ce79;
   border-radius: 13px;
   background: #fff9df;
-  box-shadow: 0 2px 0 rgba(48, 51, 47, .08);
-  animation: first-count-actions-arrive .35s ease-out both;
+  box-shadow: 0 2px 0 rgba(48, 51, 47, 0.08);
+  animation: first-count-actions-arrive 0.35s ease-out both;
 }
 .first-count-next-label {
   text-align: center;
-  font-size: .95rem;
+  font-size: 0.95rem;
 }
 .first-count-next-actions {
   display: grid;
@@ -2918,21 +3584,38 @@ onBeforeUnmount(() => {
   animation: none;
   white-space: normal;
 }
-.first-count-next .first-count-distance-button { background: #fffdfa; }
-.first-count-next .first-count-distance-button:hover { background: var(--soft-yellow, #fff0a8); }
+.first-count-next .first-count-distance-button {
+  background: #fffdfa;
+}
+.first-count-next .first-count-distance-button:hover {
+  background: var(--soft-yellow, #fff0a8);
+}
 .first-count-next.is-choice-attention {
   border-color: #e7b81f;
   animation: first-count-card-breathe 2.8s ease-in-out infinite;
 }
 @keyframes first-count-card-breathe {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 204, 37, .28), 0 2px 0 rgba(48, 51, 47, .08); }
-  50% { box-shadow: 0 0 0 7px rgba(255, 204, 37, .38), 0 2px 0 rgba(48, 51, 47, .08); }
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(255, 204, 37, 0.28),
+      0 2px 0 rgba(48, 51, 47, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(255, 204, 37, 0.38),
+      0 2px 0 rgba(48, 51, 47, 0.08);
+  }
 }
-.first-count-next.is-choice-attention:focus-within { animation: none; box-shadow: 0 0 0 3px rgba(255, 204, 37, .38); }
+.first-count-next.is-choice-attention:focus-within {
+  animation: none;
+  box-shadow: 0 0 0 3px rgba(255, 204, 37, 0.38);
+}
 @media (prefers-reduced-motion: reduce) {
-  .first-count-next, .first-count-next.is-choice-attention {
+  .first-count-next,
+  .first-count-next.is-choice-attention {
     animation: none;
-    box-shadow: 0 0 0 3px rgba(255, 204, 37, .40);
+    box-shadow: 0 0 0 3px rgba(255, 204, 37, 0.4);
   }
 }
 </style>
