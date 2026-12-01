@@ -7,8 +7,6 @@ import lesson1CardImg from "@/assets/homepage/lesson1.png";
 import lesson2CardImg from "@/assets/homepage/lesson2.png";
 import lesson3CardImg from "@/assets/homepage/lesson3.png";
 import lesson4CardImg from "@/assets/homepage/lesson4.png";
-import titleImg from "@/assets/homepage/title.png";
-import titleResponsiveImg from "@/assets/homepage/title-responsive.png";
 
 const lessons = [
   {
@@ -325,15 +323,240 @@ onBeforeUnmount(() => {
 <template>
   <main class="page">
     <header class="lesson-heading">
-      <div id="hero" @click="onHeroClick">
-        <div class="image-container">
-          <img :src="titleImg" alt="Science Inquiry Lab" />
-          <div class="hero-lens">
-            <img :src="titleResponsiveImg" alt="Responsive part of the title" />
-            <span class="glow"></span>
-          </div>
-        </div>
-      </div>
+      <h1 id="hero" aria-label="Science Inquiry Lab" @click="onHeroClick">
+        <span class="hero-word">Science</span>
+        <!-- Magnifying glass, drawn in a 1188-unit square. Every line of it
+             (frame, handle and the word INQUIRY) lives in one mask, so the
+             black ink, the rainbow and the glow are each just a fill painted
+             through that mask and always line up exactly. -->
+        <svg
+          class="hero-lens"
+          viewBox="0 0 1188 1188"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <!-- Frame shapes, with the handle along +x before rotating. -->
+            <g id="hero-lens-body">
+              <circle cx="0" cy="0" r="414" />
+              <rect x="0" y="-31" width="560" height="62" />
+              <rect x="530" y="-55" width="480" height="110" rx="45" />
+            </g>
+
+            <mask
+              id="hero-lens-lines"
+              maskUnits="userSpaceOnUse"
+              x="-300"
+              y="-300"
+              width="1788"
+              height="1788"
+            >
+              <g transform="translate(423 421) rotate(45)">
+                <!-- Outline of the whole frame: draw it fat in white, then
+                     fill the inside black so only the outer edge is left. -->
+                <use
+                  href="#hero-lens-body"
+                  fill="white"
+                  stroke="white"
+                  stroke-width="28"
+                  stroke-linejoin="round"
+                />
+                <use href="#hero-lens-body" fill="black" />
+                <!-- Inner rim of the glass, and the grip's own outline. -->
+                <circle r="369" fill="none" stroke="white" stroke-width="14" />
+                <rect
+                  x="530"
+                  y="-55"
+                  width="480"
+                  height="110"
+                  rx="45"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="14"
+                />
+              </g>
+              <text
+                class="hero-lens-word"
+                x="425"
+                y="421"
+                fill="white"
+                textLength="600"
+                lengthAdjust="spacingAndGlyphs"
+              >
+                INQUIRY
+              </text>
+            </mask>
+
+            <!-- Purple on the left to orange on the right. -->
+            <linearGradient
+              id="hero-lens-gradient"
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              y1="0"
+              x2="1188"
+              y2="0"
+            >
+              <stop offset="0" class="stop-purple" />
+              <stop offset="1" class="stop-orange" />
+            </linearGradient>
+
+            <filter
+              id="hero-lens-glow-soft"
+              filterUnits="userSpaceOnUse"
+              x="-300"
+              y="-300"
+              width="1788"
+              height="1788"
+            >
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+            <!-- Wider, brighter bloom that pulses on top of the soft glow. -->
+            <filter
+              id="hero-lens-glow-wide"
+              filterUnits="userSpaceOnUse"
+              x="-300"
+              y="-300"
+              width="1788"
+              height="1788"
+            >
+              <feGaussianBlur stdDeviation="60" />
+              <feComponentTransfer>
+                <feFuncR type="linear" slope="1.6" />
+                <feFuncG type="linear" slope="1.6" />
+                <feFuncB type="linear" slope="1.6" />
+                <feFuncA type="linear" slope="2.5" />
+              </feComponentTransfer>
+            </filter>
+
+            <!-- ---- Glass sheen ---- -->
+            <!-- The glass: just inside the inner rim. -->
+            <clipPath id="hero-lens-glass">
+              <circle cx="423" cy="421" r="362" />
+            </clipPath>
+            <!-- Pale blue tint that deepens towards the rim. -->
+            <radialGradient id="hero-sheen-tint" cx="0.45" cy="0.45" r="0.55">
+              <stop
+                offset="0.4"
+                stop-color="rgb(205 228 255)"
+                stop-opacity="0.22"
+              />
+              <stop
+                offset="1"
+                stop-color="rgb(255 255 255)"
+                stop-opacity="0.38"
+              />
+            </radialGradient>
+            <!-- Soft light behind the glint. -->
+            <radialGradient id="hero-sheen-soft" cx="0.3" cy="0.3" r="0.45">
+              <stop offset="0" stop-color="white" stop-opacity="0.45" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </radialGradient>
+            <!-- The glint itself. -->
+            <radialGradient id="hero-sheen-glint">
+              <stop offset="0.35" stop-color="white" stop-opacity="0.95" />
+              <stop offset="1" stop-color="white" stop-opacity="0" />
+            </radialGradient>
+            <!-- Light on the top-left rim, shade on the bottom-right rim. -->
+            <linearGradient id="hero-sheen-rim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0.15" stop-color="white" stop-opacity="0.7" />
+              <stop offset="0.5" stop-color="white" stop-opacity="0" />
+              <stop
+                offset="0.85"
+                stop-color="rgb(40 70 130)"
+                stop-opacity="0.35"
+              />
+            </linearGradient>
+            <filter id="hero-sheen-rim-blur">
+              <feGaussianBlur stdDeviation="10" />
+            </filter>
+            <!-- The band of light that sweeps across on hover. -->
+            <linearGradient id="hero-sheen-band" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0.43" stop-color="white" stop-opacity="0" />
+              <stop offset="0.47" stop-color="white" stop-opacity="0.9" />
+              <stop offset="0.5" stop-color="white" stop-opacity="0.25" />
+              <stop offset="0.53" stop-color="white" stop-opacity="0.75" />
+              <stop offset="0.57" stop-color="white" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Glow under the lines; fades in on card hover. -->
+          <g class="lens-glow">
+            <rect
+              class="lens-glow-soft"
+              x="-300"
+              y="-300"
+              width="1788"
+              height="1788"
+              fill="url(#hero-lens-gradient)"
+              mask="url(#hero-lens-lines)"
+              filter="url(#hero-lens-glow-soft)"
+            />
+            <rect
+              class="lens-glow-wide"
+              x="-300"
+              y="-300"
+              width="1788"
+              height="1788"
+              fill="url(#hero-lens-gradient)"
+              mask="url(#hero-lens-lines)"
+              filter="url(#hero-lens-glow-wide)"
+            />
+          </g>
+
+          <!-- Glass sheen; under the lines so the frame and word stay crisp. -->
+          <g class="lens-sheen" clip-path="url(#hero-lens-glass)">
+            <circle cx="423" cy="421" r="362" fill="url(#hero-sheen-tint)" />
+            <circle cx="423" cy="421" r="362" fill="url(#hero-sheen-soft)" />
+            <ellipse
+              cx="0"
+              cy="0"
+              rx="160"
+              ry="100"
+              fill="url(#hero-sheen-glint)"
+              transform="translate(256 254) rotate(-45)"
+            />
+            <circle
+              cx="423"
+              cy="421"
+              r="362"
+              fill="none"
+              stroke="url(#hero-sheen-rim)"
+              stroke-width="50"
+              filter="url(#hero-sheen-rim-blur)"
+            />
+            <rect
+              class="lens-sweep"
+              x="-377"
+              y="-379"
+              width="1600"
+              height="1600"
+              fill="url(#hero-sheen-band)"
+            />
+          </g>
+
+          <!-- The lines: black, with the rainbow fading in over them. Same
+               area as the mask, since the frame's outer edge pokes a few
+               units past the top-left of the viewBox. -->
+          <rect
+            class="lens-ink"
+            x="-300"
+            y="-300"
+            width="1788"
+            height="1788"
+            mask="url(#hero-lens-lines)"
+          />
+          <rect
+            class="lens-rainbow"
+            x="-300"
+            y="-300"
+            width="1788"
+            height="1788"
+            fill="url(#hero-lens-gradient)"
+            mask="url(#hero-lens-lines)"
+          />
+        </svg>
+        <span class="hero-word hero-word--after">Lab</span>
+      </h1>
     </header>
 
     <section class="carousel" aria-label="Choose a lesson">
@@ -428,103 +651,122 @@ onBeforeUnmount(() => {
   margin: 0;
   margin-top: 0;
 }
+/* ---------- Hero title: SCIENCE [magnifier] LAB ----------
+   --lens is the magnifier's size; everything else in the title scales
+   from it. In the 1188-unit SVG the glass's centre sits at 421 down
+   (35.4%) and the frame's right edge at 844 across (71%). */
 #hero {
-  --gradient: linear-gradient(to top, var(--purple), var(--orange));
-  --mask: url("@/assets/homepage/title-responsive.png") center / 100% 100%
-    no-repeat;
+  --lens: calc(0.8 * clamp(120px, min(40vw, 30vh), 450px));
 
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  width: 100%;
-  height: 100%;
+  /* An id selector, so the theme's ".lesson-heading h1" rules can't win. */
   margin: 0;
+  margin-top: 100px;
   padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: calc(var(--lens) * 0.19);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: black;
   user-select: none;
+  cursor: default;
 }
 
-.glow {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
+/* SCIENCE and LAB, centred on the glass rather than on the whole SVG. */
+.hero-word {
+  display: flex;
+  align-items: center;
+  height: calc(var(--lens) * 0.709);
+  margin-right: calc(var(--lens) * 0.04);
+}
+/* LAB tucks in beside the frame, over the space the handle leaves below. */
+.hero-word--after {
+  margin-right: 0;
+  margin-left: calc(var(--lens) * (0.04 - 0.29));
+}
 
+.hero-lens {
+  flex: none;
+  width: var(--lens);
+  height: var(--lens);
+  /* Let the glow spill past the SVG's box. */
+  overflow: visible;
+}
+
+/* INQUIRY, in the mask: thin monospace, centred in the glass. */
+.hero-lens-word {
+  font-family: "Consolas", monospace;
+  font-size: 150px;
+  /* DM Mono only comes in regular; don't let the title's bold fake it. */
+  font-weight: 400;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.stop-purple {
+  stop-color: var(--purple);
+}
+.stop-orange {
+  stop-color: var(--orange);
+}
+
+.lens-ink {
+  fill: currentColor;
+}
+
+/* ---- Hover effects (any lesson card hovered) ---- */
+.lens-glow,
+.lens-rainbow,
+.lens-sheen {
+  opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
-
-  animation: glow-pulse 3s ease-in-out infinite;
 }
-
-@keyframes glow-pulse {
-  0%,
-  100% {
-    filter: blur(2px) brightness(1);
-  }
-  50% {
-    filter: blur(8px) brightness(3) saturate(2);
-  }
-}
-
-.glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--gradient);
-  -webkit-mask: var(--mask);
-  mask: var(--mask);
-}
-
-.page:has(.lesson-card:hover) .glow {
-  opacity: 1; /* glow strength */
-}
-
-/* Rainbow overlay masked to the magnifier's shape; fades in on hover. */
-.hero-lens::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* "to top" runs left-to-right once the container is rotated 90deg. */
-  background: var(--gradient);
-  -webkit-mask: var(--mask);
-  mask: var(--mask);
-
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none; /* doesn't interfere with the click counter */
-}
-
-.page:has(.lesson-card:hover) .hero-lens::after {
+.page:has(.lesson-card:hover) .lens-glow,
+.page:has(.lesson-card:hover) .lens-rainbow,
+.page:has(.lesson-card:hover) .lens-sheen {
   opacity: 1;
 }
 
-/* One box, one rotation: both images are laid out inside it in the
-   same 1414x2000 frame the original single logo used. */
-.image-container {
-  position: relative;
-  flex: none;
-  /* Prevent the rotated logo from taking over short/zoomed viewports. */
-  width: clamp(120px, min(40vw, 30vh), 450px);
-  aspect-ratio: 1414 / 2000;
-  transform: rotate(90deg);
+/* The wide bloom pulses over the soft glow. */
+.lens-glow-wide {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
-#hero img {
-  display: block;
-  max-width: none;
-  width: 100%;
-  height: 100%;
+/* The band of light sweeps across the glass, top-left to bottom-right. */
+.lens-sweep {
+  transform: translate(-650px, -650px);
 }
-
-/* Magnifier: a square image placed over the "INQUIRY" part of the text. */
-.hero-lens {
-  position: absolute;
-  left: 21%;
-  top: 2%;
-  width: 80%;
-  aspect-ratio: 1 / 1;
+/* Each 3.5s cycle: a 1.4s sweep (the first 40%), then the band waits off
+   the glass for 2.1s before the next one. To change the wait, change the
+   duration and the 40% together so that 40% of the duration stays 1.4s. */
+.page:has(.lesson-card:hover) .lens-sweep {
+  animation: sheen 3.5s infinite;
+}
+@keyframes sheen {
+  0% {
+    transform: translate(-650px, -650px);
+    /* Easing for the sweep only, not the wait. */
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+  40%,
+  100% {
+    transform: translate(650px, 650px);
+  }
 }
 
 .carousel {
