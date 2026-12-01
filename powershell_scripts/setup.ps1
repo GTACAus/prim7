@@ -44,6 +44,10 @@ Write-Host 'Running npm install...'
 npm install
 if ($LASTEXITCODE -ne 0) { throw 'npm install failed.' }
 
+Write-Host 'Running npm create storybook@latest...'
+npm create storybook@latest
+if ($LASTEXITCODE -ne 0) { throw 'npm create storybook@latest failed.' }
+
 # --- VS Code extensions from .vscode/extensions.json ---
 if (-not (Get-Command code -ErrorAction SilentlyContinue)) {
     Write-Warning "VS Code 'code' command not found. Install VS Code (https://code.visualstudio.com), then re-run to install extensions."
