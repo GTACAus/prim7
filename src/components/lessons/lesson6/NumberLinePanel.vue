@@ -17,6 +17,7 @@ import { PANELS, SPECIES } from "./numberLine.js";
 
 const props = defineProps({
   distance: { type: Number, required: true },
+  revealOrigin: { type: Number, default: 50 },
   travellingTo: { type: Number, default: null },
   interactive: { type: Boolean, default: true },
   species: { type: String, default: null },
@@ -57,13 +58,27 @@ const hasGlowingAnimal = computed(() =>
 
 const background = ref(null);
 const ready = ref(false);
+const revealComplete = ref(false);
 const failed = ref(false);
 let disposed = false;
 let readyFrame = null;
+let revealTimer = null;
 onBeforeUnmount(() => {
   disposed = true;
   if (readyFrame !== null) cancelAnimationFrame(readyFrame);
+  clearTimeout(revealTimer);
 });
+
+// The entire composition (background and every hotspot) reveals together.
+// Keep searching disabled until the short animation completes, so neither
+// clue clock runs while parts of the new photograph are still hidden.
+function finishReveal() {
+  if (disposed || !ready.value || revealComplete.value) return;
+  clearTimeout(revealTimer);
+  revealTimer = null;
+  revealComplete.value = true;
+  emit("ready", props.distance);
+}
 
 function onLoad() {
   const img = background.value;
@@ -74,7 +89,13 @@ function onLoad() {
       if (disposed || img !== background.value || ready.value) return;
       failed.value = false;
       ready.value = true;
-      emit("ready", props.distance);
+      if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+        finishReveal();
+      } else {
+        // Animationend normally finishes at 520 ms. Fallback handles a
+        // backgrounded tab, cancelled CSS animation or older browser.
+        revealTimer = setTimeout(finishReveal, 700);
+      }
     });
   };
   if (typeof img?.decode === "function")
@@ -147,39 +168,42 @@ function overlayStyle(spot) {
         <div
           class="animal-stage"
           :class="{ 'is-ready': ready, 'has-load-error': failed, 'is-travelling': travellingTo !== null }"
-          :aria-busy="travellingTo !== null || (!ready && !failed) ? 'true' : null"
+          :aria-busy="travellingTo !== null || (!revealComplete && !failed) ? 'true' : null"
+          :style="{ '--quadrat-reveal-x': revealOrigin + '%' }"
         >
-          <img
-            ref="background"
-            class="stage-bg"
-            :src="panel.background"
-            alt="Survey site backdrop"
-            @load="onLoad"
-            @error="failed = true"
-          />
+          <div class="quadrat-photo-content" @animationend.self="finishReveal">
+            <img
+              ref="background"
+              class="stage-bg"
+              :src="panel.background"
+              alt="Survey site backdrop"
+              @load="onLoad"
+              @error="failed = true"
+            />
 
-          <button
-            v-for="spot in panel.hotspots"
-            :key="spot.id"
-            type="button"
-            class="animal-hotspot"
-            :class="{
-              found: found[spot.id],
-              highlighted: highlighted.includes(spot.id) && spot.species === species,
-              'is-inactive': !interactive || !species || spot.species !== species,
-            }"
-            :style="hotspotStyle(spot)"
-            :aria-label="spot.species"
-            :disabled="!ready || !interactive || spot.species !== species"
-            @click="ready && interactive && spot.species === species && emit('find', spot.id)"
-          >
-            <img :src="spot.image" :alt="spot.species" />
-            <span
-              class="animal-overlay"
-              aria-hidden="true"
-              :style="overlayStyle(spot)"
-            ></span>
-          </button>
+            <button
+              v-for="spot in panel.hotspots"
+              :key="spot.id"
+              type="button"
+              class="animal-hotspot"
+              :class="{
+                found: found[spot.id],
+                highlighted: highlighted.includes(spot.id) && spot.species === species,
+                'is-inactive': !interactive || !species || spot.species !== species,
+              }"
+              :style="hotspotStyle(spot)"
+              :aria-label="spot.species"
+              :disabled="!revealComplete || !interactive || spot.species !== species"
+              @click="revealComplete && interactive && spot.species === species && emit('find', spot.id)"
+            >
+              <img :src="spot.image" :alt="spot.species" />
+              <span
+                class="animal-overlay"
+                aria-hidden="true"
+                :style="overlayStyle(spot)"
+              ></span>
+            </button>
+          </div>
           <div v-if="travellingTo !== null" class="quadrat-travel-overlay" role="status" aria-live="polite">
             <span>Moving to {{ travellingTo }} m…</span>
           </div>
@@ -615,7 +639,7 @@ function overlayStyle(spot) {
 }
 
 /* Trial 10: preserve the photo's footprint while changing quadrats.
-   The square stage is always in flow; only its contents fade in.
+   The square stage is always in flow; only its contents reveal.
    Keep the largest heading height seen during this open-photo session
    so a disappearing clue does not collapse the map/tally upwards. */
 .survey-panel-heading {
@@ -623,12 +647,21 @@ function overlayStyle(spot) {
   box-sizing: border-box;
 }
 .animal-stage.is-ready .stage-bg { transition: none; }
-.animal-stage.is-ready:not(.is-travelling) {
-  animation: quadrat-photo-arrive .24s ease-out both;
+/* Trial 11: open the close-up from the chosen point on the number line.
+   Only the absolute-positioned photo contents animate. The frame, heading,
+   map and graph stay in normal flow, and the photo/hotspots never misalign. */
+.animal-stage { background: var(--paper, #fffdfa); }
+.quadrat-photo-content {
+  position: absolute;
+  inset: 0;
 }
-@keyframes quadrat-photo-arrive {
-  from { opacity: .45; }
-  to { opacity: 1; }
+.animal-stage.is-ready .quadrat-photo-content {
+  animation: quadrat-open-from-distance .52s ease-in-out both;
+}
+@keyframes quadrat-open-from-distance {
+  0% { clip-path: circle(10% at var(--quadrat-reveal-x, 50%) 100%); opacity: .45; }
+  60% { opacity: 1; }
+  100% { clip-path: circle(150% at var(--quadrat-reveal-x, 50%) 100%); opacity: 1; }
 }
 .animal-hotspot:disabled { opacity: 1; cursor: default; }
 .quadrat-travel-overlay {
@@ -652,6 +685,6 @@ function overlayStyle(spot) {
 }
 @keyframes quadrat-travel-arrive { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .animal-stage.is-ready:not(.is-travelling), .quadrat-travel-overlay { animation: none; }
+  .animal-stage.is-ready .quadrat-photo-content, .quadrat-travel-overlay { animation: none; }
 }
 </style>

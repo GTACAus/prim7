@@ -230,6 +230,10 @@ const tallyRegion = ref(null);
 const photoPanel = ref(null);
 const mapRegion = ref(null);
 const animalCoach = ref(null);
+const nextChoiceCard = ref(null);
+const choiceAttentionReady = ref(false);
+let choiceCueTimer = null;
+let choiceCueScrollHandler = null;
 let attentionFlight = null;
 let attentionAnimation = null;
 
@@ -288,6 +292,75 @@ function transferSearchAttention(name, distance) {
   });
 }
 
+// Let students notice the counter before moving their attention to one
+// grouped set of choices. This is decorative, never a blocker or click target.
+function stopChoiceAttention() {
+  clearTimeout(choiceCueTimer);
+  choiceCueTimer = null;
+  if (choiceCueScrollHandler && typeof window !== "undefined") {
+    window.removeEventListener?.("scroll", choiceCueScrollHandler, true);
+  }
+  choiceCueScrollHandler = null;
+  choiceAttentionReady.value = false;
+  cancelAttentionFlight();
+}
+
+function scheduleChoiceAttention() {
+  stopChoiceAttention();
+  if (!firstCountCoach.value || typeof window === "undefined") return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    choiceAttentionReady.value = true;
+    return;
+  }
+  // The initial scroll and counter entrance get a little time to settle.
+  choiceCueTimer = setTimeout(() => {
+    choiceCueTimer = null;
+    if (!firstCountCoach.value) return;
+    const source = tallyRegion.value?.querySelector?.(".stack-group.is-first-count-coached .cylinder");
+    const target = nextChoiceCard.value;
+    const a = source?.getBoundingClientRect?.();
+    const b = target?.getBoundingClientRect?.();
+    const visible = (r) => r && r.width > 0 && r.height > 0 && r.top >= 0 &&
+      r.bottom <= window.innerHeight && r.left >= 0 && r.right <= window.innerWidth;
+    const settle = () => {
+      if (choiceCueScrollHandler) window.removeEventListener?.("scroll", choiceCueScrollHandler, true);
+      choiceCueScrollHandler = null;
+      if (firstCountCoach.value) choiceAttentionReady.value = true;
+    };
+    // On short/mobile screens, let the card highlight itself. Never force a
+    // second scroll or send a flying marker towards an off-screen target.
+    if (!visible(a) || !visible(b) || !document.body) { settle(); return; }
+    const ring = document.createElement("span");
+    if (typeof ring.animate !== "function") { settle(); return; }
+    ring.setAttribute("aria-hidden", "true");
+    Object.assign(ring.style, {
+      position: "fixed", left: "0", top: "0", zIndex: "1000", pointerEvents: "none",
+      boxSizing: "border-box", borderRadius: "14px", border: "3px solid #ffcc25",
+      background: "rgba(255, 240, 168, .12)", boxShadow: "0 0 0 5px rgba(255, 230, 124, .48)",
+    });
+    document.body.appendChild(ring);
+    attentionFlight = ring;
+    const frame = (x, y, w, h, opacity, offset) => ({
+      transform: `translate(${x}px, ${y}px)`, width: `${w}px`, height: `${h}px`, opacity, offset,
+    });
+    attentionAnimation = ring.animate([
+      frame(a.left - 6, a.top - 6, a.width + 12, a.height + 12, .9, 0),
+      frame((a.left + a.width/2 + b.left + b.width/2)/2 - 12,
+            (a.top + a.height/2 + b.top + b.height/2)/2 - 12, 24, 24, 1, .48),
+      frame(b.left - 3, b.top - 3, b.width + 6, b.height + 6, .9, .88),
+      frame(b.left - 3, b.top - 3, b.width + 6, b.height + 6, 0, 1),
+    ], { duration: 740, easing: "ease-in-out", fill: "both" });
+    attentionAnimation.onfinish = () => {
+      ring.remove();
+      if (attentionFlight === ring) { attentionFlight = null; attentionAnimation = null; settle(); }
+    };
+    // If the learner scrolls during the flight, keep the real controls stable
+    // and drop the viewport-fixed decoration immediately.
+    choiceCueScrollHandler = () => { cancelAttentionFlight(); settle(); };
+    window.addEventListener?.("scroll", choiceCueScrollHandler, { capture: true, passive: true });
+  }, 1050);
+}
+
 function scrollToRegion(element, block = "center") {
   if (!element?.scrollIntoView) return;
   const reduced = typeof window !== "undefined" &&
@@ -296,6 +369,7 @@ function scrollToRegion(element, block = "center") {
 }
 
 function dismissCountCoach() {
+  stopChoiceAttention();
   firstCountCoach.value = false;
   firstDistanceCoach.value = false;
   choosingDistance.value = false;
@@ -304,6 +378,7 @@ function dismissCountCoach() {
 function beginDistanceChoice() {
   if (!firstCountCoach.value || !showDistanceCoach.value) return;
   tickSearch();
+  stopChoiceAttention();
   firstCountCoach.value = false;
   choosingDistance.value = true;
   lastTickAt = Date.now();
@@ -527,7 +602,10 @@ function toggleFound(id) {
     firstDistanceCoach.value = true;
     // Wait for the tally to mount. A fast second click/switch cancels the tour.
     nextTick(() => {
-      if (firstCountCoach.value) scrollToRegion(tallyRegion.value);
+      if (firstCountCoach.value) {
+        scrollToRegion(tallyRegion.value);
+        scheduleChoiceAttention();
+      }
     });
   }
 }
@@ -933,7 +1011,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-  cancelAttentionFlight();
+  stopChoiceAttention();
   tickSearch();
   clearTimeout(personTimer);
   clearInterval(clock);
@@ -1002,6 +1080,7 @@ onBeforeUnmount(() => {
             ref="photoPanel"
             :key="panelDistance"
             :distance="panelDistance"
+            :reveal-origin="pointLeft(panelDistance)"
             :travelling-to="travellingTo"
             :interactive="panelReady && travellingTo === null"
             :style="{ '--quadrat-heading-min-height': panelHeaderFloor + 'px' }"
@@ -1139,6 +1218,7 @@ onBeforeUnmount(() => {
                       :class="{
                         'is-current-distance': selectedDistance === distance,
                         'is-first-count-coached': firstCountCoach && selectedDistance === distance,
+                        'is-count-cue-settled': firstCountCoach && choiceAttentionReady,
                       }"
                     >
                       <div class="bar-stack-column">
@@ -1206,14 +1286,16 @@ onBeforeUnmount(() => {
                 </div>
               </div>
 
-              <div v-if="firstCountCoach" class="first-count-next" role="group" aria-label="What next?">
-                <span class="first-count-next-label">What next?</span>
-                <button type="button" class="first-count-return-button" @click="returnToPhoto">
-                  <span aria-hidden="true">↑</span> Keep searching at {{ panelDistance }} m
-                </button>
-                <button v-if="showDistanceCoach" type="button" class="first-count-distance-button" @click="beginDistanceChoice">
-                  <span aria-hidden="true">→</span> Try another distance
-                </button>
+              <div v-if="firstCountCoach" ref="nextChoiceCard" class="first-count-next" :class="{ 'is-choice-attention': choiceAttentionReady }" role="group" aria-labelledby="first-count-next-label">
+                <span id="first-count-next-label" class="first-count-next-label">What next?</span>
+                <div class="first-count-next-actions">
+                  <button type="button" class="first-count-return-button" @click="returnToPhoto">
+                    <span aria-hidden="true">↑</span> Keep searching at {{ panelDistance }} m
+                  </button>
+                  <button v-if="showDistanceCoach" type="button" class="first-count-distance-button" @click="beginDistanceChoice">
+                    <span aria-hidden="true">→</span> Try another distance
+                  </button>
+                </div>
               </div>
 
               <div v-if="canRevealAllCounts" class="survey-data-option" role="group" aria-label="Optional recorded survey data">
@@ -2792,22 +2874,65 @@ onBeforeUnmount(() => {
 }
 .tally-species-summary strong { color: var(--text, #30332f); font-weight: 700; }
 
-/* Trial 10: the next two actions breathe in sync, not as competing prompts.
-   The slight delay lets the first-counter explanation register first. */
+/* Trial 11: one spotlight around both choices, with enough space to
+   breathe. The counter keeps its warm tint but stops pulsing once the
+   handoff reaches the decision card. No shadow on adjacent buttons overlaps. */
+.number-line-workspace .stack-group.is-first-count-coached.is-count-cue-settled {
+  animation: none;
+  box-shadow: inset 0 0 0 2px var(--yellow, #ffcc25);
+}
+.first-count-next {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  justify-items: stretch;
+  align-items: stretch;
+  gap: 9px;
+  box-sizing: border-box;
+  width: min(100%, 350px);
+  margin: 17px auto 8px;
+  padding: 12px 15px 15px;
+  border: 2px solid #e8ce79;
+  border-radius: 13px;
+  background: #fff9df;
+  box-shadow: 0 2px 0 rgba(48, 51, 47, .08);
+  animation: first-count-actions-arrive .35s ease-out both;
+}
+.first-count-next-label {
+  text-align: center;
+  font-size: .95rem;
+}
+.first-count-next-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  min-width: 0;
+}
 .first-count-next .first-count-return-button,
 .first-count-next .first-count-distance-button {
-  animation: first-count-choice-breathe 2.6s ease-in-out .65s infinite;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+  animation: none;
+  white-space: normal;
 }
-@keyframes first-count-choice-breathe {
-  0%, 100% { box-shadow: 0 2px 0 var(--charcoal, #30332f), 0 0 0 2px rgba(255, 204, 37, .40); }
-  50% { box-shadow: 0 2px 0 var(--charcoal, #30332f), 0 0 0 5px rgba(255, 204, 37, .50); }
+.first-count-next .first-count-distance-button { background: #fffdfa; }
+.first-count-next .first-count-distance-button:hover { background: var(--soft-yellow, #fff0a8); }
+.first-count-next.is-choice-attention {
+  border-color: #e7b81f;
+  animation: first-count-card-breathe 2.8s ease-in-out infinite;
 }
-.first-count-next button:focus-visible { animation: none; }
+@keyframes first-count-card-breathe {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 204, 37, .28), 0 2px 0 rgba(48, 51, 47, .08); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 204, 37, .38), 0 2px 0 rgba(48, 51, 47, .08); }
+}
+.first-count-next.is-choice-attention:focus-within { animation: none; box-shadow: 0 0 0 3px rgba(255, 204, 37, .38); }
 @media (prefers-reduced-motion: reduce) {
-  .first-count-next .first-count-return-button,
-  .first-count-next .first-count-distance-button {
+  .first-count-next, .first-count-next.is-choice-attention {
     animation: none;
-    box-shadow: 0 2px 0 var(--charcoal, #30332f), 0 0 0 3px rgba(255, 204, 37, .45);
+    box-shadow: 0 0 0 3px rgba(255, 204, 37, .40);
   }
 }
 </style>
