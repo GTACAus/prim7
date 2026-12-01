@@ -12,17 +12,20 @@
   The animals stay hidden until the photo has loaded, so their positions
   can't flash up first.
 */
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, onBeforeUnmount, ref } from "vue";
 import { PANELS, SPECIES } from "./numberLine.js";
 
 const props = defineProps({
   distance: { type: Number, required: true },
+  travellingTo: { type: Number, default: null },
+  interactive: { type: Boolean, default: true },
   species: { type: String, default: null },
   found: { type: Object, default: () => ({}) },
   highlighted: { type: Array, default: () => [] },
   clueAvailable: { type: Boolean, default: false },
   cluesUsed: { type: Number, default: 0 },
   searchCoach: { type: Boolean, default: false },
+  searchCoachQuiet: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(["find", "close", "clue", "ready"]);
@@ -55,15 +58,25 @@ const hasGlowingAnimal = computed(() =>
 const background = ref(null);
 const ready = ref(false);
 const failed = ref(false);
+let disposed = false;
+let readyFrame = null;
+onBeforeUnmount(() => {
+  disposed = true;
+  if (readyFrame !== null) cancelAnimationFrame(readyFrame);
+});
 
 function onLoad() {
   const img = background.value;
-  const finish = () => requestAnimationFrame(() => {
-    if (!ready.value) {
+  const finish = () => {
+    if (disposed || img !== background.value || ready.value || readyFrame !== null) return;
+    readyFrame = requestAnimationFrame(() => {
+      readyFrame = null;
+      if (disposed || img !== background.value || ready.value) return;
+      failed.value = false;
       ready.value = true;
-      emit("ready");
-    }
-  });
+      emit("ready", props.distance);
+    });
+  };
   if (typeof img?.decode === "function")
     img.decode().catch(() => {}).then(finish);
   else finish();
@@ -114,11 +127,11 @@ function overlayStyle(spot) {
           <div class="quadrat-task-copy">
             <p v-if="progress.total === 0" class="quadrat-task-text">No {{ species.toLowerCase() }}s here — zero is data!</p>
             <p v-else-if="progress.found === progress.total" class="quadrat-task-text is-complete">✓ All found!</p>
-            <p v-else class="quadrat-task-text">Click each {{ species.toLowerCase() }} you find.</p>
+            <p v-else :key="species" class="quadrat-task-text quadrat-task-arrival" :class="{ 'is-task-coached': searchCoach, 'is-task-quiet': searchCoachQuiet }">Click each {{ species.toLowerCase() }} you find.</p>
             <p v-if="hasGlowingAnimal && progress.found < progress.total" class="survey-clue-note">Look for the glowing animal.</p>
           </div>
           <div v-if="progress.total > 0" class="quadrat-task-tools">
-            <button v-if="clueAvailable" type="button" class="survey-clue-button" @click="emit('clue')">
+            <button v-if="clueAvailable" type="button" class="survey-clue-button" :disabled="!interactive" @click="interactive && emit('clue')">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-1 .8-1 2-1 2H9s0-1.2-1-2Z" />
               </svg>
@@ -130,11 +143,11 @@ function overlayStyle(spot) {
           </div>
         </div>
       </div>
-      <div class="animal-stage-wrap" :class="{ 'is-search-coached': searchCoach }">
+      <div class="animal-stage-wrap" :class="{ 'is-search-coached': searchCoach, 'is-search-quiet': searchCoachQuiet }">
         <div
           class="animal-stage"
-          :class="{ 'is-ready': ready, 'has-load-error': failed }"
-          :aria-busy="ready || failed ? null : 'true'"
+          :class="{ 'is-ready': ready, 'has-load-error': failed, 'is-travelling': travellingTo !== null }"
+          :aria-busy="travellingTo !== null || (!ready && !failed) ? 'true' : null"
         >
           <img
             ref="background"
@@ -153,11 +166,12 @@ function overlayStyle(spot) {
             :class="{
               found: found[spot.id],
               highlighted: highlighted.includes(spot.id) && spot.species === species,
-              'is-inactive': !species || spot.species !== species,
+              'is-inactive': !interactive || !species || spot.species !== species,
             }"
             :style="hotspotStyle(spot)"
             :aria-label="spot.species"
-            @click="spot.species === species && emit('find', spot.id)"
+            :disabled="!ready || !interactive || spot.species !== species"
+            @click="ready && interactive && spot.species === species && emit('find', spot.id)"
           >
             <img :src="spot.image" :alt="spot.species" />
             <span
@@ -166,6 +180,9 @@ function overlayStyle(spot) {
               :style="overlayStyle(spot)"
             ></span>
           </button>
+          <div v-if="travellingTo !== null" class="quadrat-travel-overlay" role="status" aria-live="polite">
+            <span>Moving to {{ travellingTo }} m…</span>
+          </div>
         </div>
       </div>
     </div>
@@ -342,7 +359,7 @@ function overlayStyle(spot) {
 .animal-stage-wrap.is-search-coached {
   border-color: var(--yellow, #ffcc25);
   box-shadow: 0 0 0 4px var(--soft-yellow, #fff0a8);
-  animation: quadrat-coach-pulse 1.4s ease-out 3;
+  animation: quadrat-coach-pulse 2.6s ease-in-out infinite .65s;
 }
 @keyframes quadrat-coach-pulse {
   0%, 100% { box-shadow: 0 0 0 4px var(--soft-yellow, #fff0a8); }
@@ -565,5 +582,76 @@ function overlayStyle(spot) {
 @media (max-width: 480px) {
   .quadrat-task-row { justify-content: flex-start; }
   .quadrat-task-tools { justify-content: flex-start; }
+}
+/* The instruction is text, never a pill button. The non-layout-changing
+   highlight persists during the first search, then quietly settles. */
+.survey-panel-heading .quadrat-task-arrival {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  isolation: isolate;
+}
+.survey-panel-heading .quadrat-task-arrival.is-task-coached::before {
+  content: "";
+  position: absolute;
+  inset: -3px -5px;
+  z-index: -1;
+  border-radius: 5px;
+  background: var(--soft-yellow, #fff0a8);
+  opacity: .5;
+  pointer-events: none;
+  animation: quadrat-task-breathe 2.6s ease-in-out infinite .45s;
+}
+@keyframes quadrat-task-breathe {
+  0%, 100% { opacity: .35; }
+  50% { opacity: .95; }
+}
+/* When a clue is available, do not compete with its actual button or
+   the highlighted animal. Keep a calm border/task tint until the first find. */
+.animal-stage-wrap.is-search-coached.is-search-quiet { animation: none; }
+.survey-panel-heading .quadrat-task-arrival.is-task-quiet::before { animation: none; opacity: .45; }
+@media (prefers-reduced-motion: reduce) {
+  .survey-panel-heading .quadrat-task-arrival.is-task-coached::before { animation: none; opacity: .65; }
+}
+
+/* Trial 10: preserve the photo's footprint while changing quadrats.
+   The square stage is always in flow; only its contents fade in.
+   Keep the largest heading height seen during this open-photo session
+   so a disappearing clue does not collapse the map/tally upwards. */
+.survey-panel-heading {
+  min-height: var(--quadrat-heading-min-height, 0px);
+  box-sizing: border-box;
+}
+.animal-stage.is-ready .stage-bg { transition: none; }
+.animal-stage.is-ready:not(.is-travelling) {
+  animation: quadrat-photo-arrive .24s ease-out both;
+}
+@keyframes quadrat-photo-arrive {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+.animal-hotspot:disabled { opacity: 1; cursor: default; }
+.quadrat-travel-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgba(30, 32, 28, .14);
+  animation: quadrat-travel-arrive .2s ease-out both;
+}
+.quadrat-travel-overlay span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, .96);
+  border: 1px solid var(--charcoal, #30332f);
+  color: var(--text, #30332f);
+  font-size: .85rem;
+  font-weight: 600;
+}
+@keyframes quadrat-travel-arrive { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .animal-stage.is-ready:not(.is-travelling), .quadrat-travel-overlay { animation: none; }
 }
 </style>
