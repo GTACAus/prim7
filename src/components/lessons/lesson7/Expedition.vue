@@ -1086,7 +1086,7 @@ function updateZoom() {
 
   const header = document.querySelector(".page-header");
   if (header)
-    header.style.transform = `translateY(${(-200 * progress).toFixed(2)}%)`;
+    header.style.transform = `translateY(${(-200 * progress + layoutBox(header).top).toFixed(2)}%)`;
 }
 
 function onScroll() {

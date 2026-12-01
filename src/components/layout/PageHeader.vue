@@ -24,9 +24,9 @@ defineProps({
 
       <Button v-else class="home-button" to="/" symbol="🏠">Home</Button>
 
-      <Button class="glossary-button" @click="openGlossary" symbol="📖"
-        >Vocabulary</Button
-      >
+      <Button class="glossary-button" @click="openGlossary" symbol="📖">
+        Vocabulary
+      </Button>
     </header>
   </div>
 </template>

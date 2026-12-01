@@ -329,17 +329,27 @@ defineExpose({ open: show, close });
   border-radius: 24px;
   box-shadow: 0 8px 0 var(--line);
   padding: 28px;
+  padding-top: 0;
   max-height: 88vh;
   overflow-y: auto;
 }
 
 /* Shared headings and dismiss buttons */
 .modal-header {
+  position: sticky;
+  top: -20px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
+
+  margin: -28px -28px;
+  padding: 50px 28px 10px;
+
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+  backdrop-filter: blur(8px);
+
+  z-index: 1;
 }
 
 .modal-header :deep(h2) {
@@ -385,6 +395,7 @@ defineExpose({ open: show, close });
 .teacher-section-list {
   display: grid;
   gap: 14px;
+  margin-top: 40px;
 }
 
 .vocab-card,

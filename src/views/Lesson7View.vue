@@ -1,16 +1,24 @@
 <script setup>
+import { onMounted } from "vue";
 import { asset } from "@/utils/asset.js";
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import Expedition from "@/components/lessons/lesson7/Expedition.vue";
 
 // Terms shown in the vocabulary modal ("Field guide"): { word: description }
 const glossary = {
-  "Scientific diagram":
-    "A simplified representation of an experimental set-up using clear conventions and equipment symbols.",
-  "Scientific drawing":
-    "A clear, accurate line drawing used to record an observation.",
-  "Fair test":
+  "Scientific Diagram":
+    "A simple, clear picture of an object, a living thing or an experiment.",
+  Rust: "The orange-brown, flaky layer that forms on iron and steel when they touch air and water.",
+  "Main Feature": "A feature that you can see or feel.",
+  "Scientific Drawing":
+    "A careful drawing that shows exactly what you see when you study a living thing or object.",
+  Species: "One kind of living thing, like a clownfish.",
+  "Biological Taxonomist":
+    "A scientist who finds, names and describes new living things.",
+  "Fair Test":
     "An investigation where the variable being tested is changed while relevant conditions are kept the same.",
+  "ROV (Remotely Operated Vehicle)":
+    "A robot that scientists control from far away. It takes cameras to places people can't go.",
   Observation:
     "Information collected by carefully noticing and recording features or changes.",
 };
@@ -24,7 +32,7 @@ const criteria = [
   "I can make a scientific drawing to record what I observe.",
 ];
 
-document.title = "Lesson 7 - Drawing Scientifically";
+onMounted(() => (document.title = "Lesson 7 - Drawing Scientifically"));
 </script>
 
 <template>
@@ -37,8 +45,8 @@ document.title = "Lesson 7 - Drawing Scientifically";
         :objective="objective"
         :criteria="criteria"
       >
-        Scientists use drawings to share what they see. In this lesson, you
-        will learn two drawing skills. First, you will draw a diagram of an
+        Scientists use drawings to share what they see. In this lesson, you will
+        learn two drawing skills. First, you will draw a diagram of an
         experiment set-up. Then, you will draw what you observe.
 
         <template #observation>
