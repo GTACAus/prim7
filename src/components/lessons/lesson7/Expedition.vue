@@ -880,6 +880,17 @@ const narrow = ref(media.matches);
 const onMedia = () => (narrow.value = media.matches);
 media.addEventListener("change", onMedia);
 
+/* Bubbles rising from the side-panel diver's mouth: size (px), start delay
+   and rise time (s), and how far each puffs out to the left before rising
+   straight up (lead, px). Different timings so they never rise in step. */
+const DIVER_BUBBLES = [
+  { size: 7, delay: 0, duration: 3.4, lead: 7 },
+  { size: 5, delay: 0.9, duration: 2.8, lead: 4 },
+  { size: 9, delay: 1.7, duration: 3.9, lead: 9 },
+  { size: 4, delay: 2.4, duration: 2.6, lead: 5 },
+  { size: 6, delay: 3.1, duration: 3.2, lead: 6 },
+];
+
 /* Expedition depth: 0 m at the start down to MAX_DEPTH when every mission is done. */
 const MAX_DEPTH = 2000;
 const depthFraction = computed(
@@ -1440,12 +1451,23 @@ onBeforeUnmount(() => {
               {{ s.label }}
             </button>
           </div>
-          <Media
-            class="mission-nav-diver"
-            :framed="false"
-            :src="sidePanelDiverImg"
-            alt="Diver swimming upwards"
-          />
+          <div class="mission-nav-diver">
+            <div class="diver-figure">
+              <img :src="sidePanelDiverImg" alt="Diver swimming upwards" />
+              <span
+                v-for="(bubble, i) in DIVER_BUBBLES"
+                :key="i"
+                class="diver-bubble"
+                aria-hidden="true"
+                :style="{
+                  '--size': bubble.size + 'px',
+                  '--delay': bubble.delay + 's',
+                  '--duration': bubble.duration + 's',
+                  '--lead': bubble.lead + 'px',
+                }"
+              ></span>
+            </div>
+          </div>
           <div class="mission-nav-footer">
             <strong>Expedition depth</strong>
             <div class="depth-meter">
@@ -3312,20 +3334,65 @@ onBeforeUnmount(() => {
     container-type: size; /* for the "too little room" rule below */
   }
 
-  .mission-nav .mission-nav-diver > img {
+  /* the diver and his bubbles: shifted and floated together */
+  .mission-nav .diver-figure {
+    position: relative;
     flex: none;
     width: 100%;
-    height: auto;
     transform: translateY(31%);
+    /* gentle float (keyframes at the bottom of this stylesheet). It uses the
+       translate / rotate properties, which add to the transform above
+       instead of replacing it. Two cycles of different lengths (11s, 7s) only
+       line up every 77s, so the movement doesn't look like it repeats. */
+    animation:
+      diver-float 11s ease-in-out infinite,
+      diver-sway 7s ease-in-out infinite;
+  }
+
+  .mission-nav .diver-figure > img {
+    display: block;
+    width: 100%;
+    height: auto;
     filter: drop-shadow(
-      1px 0 0 color-mix(in srgb, var(--exp-white) 85%, transparent)
+      1px 0 0 color-mix(in srgb, var(--exp-white) 50%, transparent)
     );
   }
 
-  /* too little room for a recognisable diver: hide it rather than show a sliver */
+  /* Bubbles start just above the back of his head (the PNG's own still
+     bubbles are there: ~41% across, ~35% down) and rise, wobble and fade.
+     They're clipped by the box, so near the list they pass out of sight. */
+  .mission-nav .diver-bubble {
+    position: absolute;
+    left: 20%;
+    top: 40%;
+    width: var(--size);
+    height: var(--size);
+    border: 1.5px solid rgba(216, 247, 255, 0.9);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 30%,
+      rgba(255, 255, 255, 0.85) 0 18%,
+      rgba(216, 247, 255, 0.15) 45%,
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    /* easing is set per step in the keyframes */
+    animation: diver-bubble var(--duration) var(--delay) infinite;
+  }
 
+  @media (prefers-reduced-motion: reduce) {
+    .mission-nav .diver-figure {
+      animation: none;
+    }
+    .mission-nav .diver-bubble {
+      display: none;
+    }
+  }
+
+  /* too little room for a recognisable diver: hide it rather than show a sliver */
   @container (max-height: 60px) {
-    .mission-nav .mission-nav-diver > img {
+    .mission-nav .diver-figure {
       visibility: hidden;
     }
   }
@@ -5368,6 +5435,73 @@ onBeforeUnmount(() => {
   }
 
   /* END OF POKEDEX ELEMENTS */
+}
+
+/* The side-panel diver drifting about (see .mission-nav-diver > img).
+   CSS has no working random() yet, so the "randomness" is a set of uneven
+   offsets, mixed with a sway on a different cycle. */
+@keyframes diver-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  14% {
+    translate: 1px -2px;
+  }
+  31% {
+    translate: -1px -1px;
+  }
+  47% {
+    translate: -2px 0px;
+  }
+  63% {
+    translate: 0px 2px;
+  }
+  82% {
+    translate: 2px 1px;
+  }
+}
+
+/* one bubble: puffs out from the diver's mouth to the left and a little up
+   (--lead px left, 10px up), then rises straight up ~60px more, growing a
+   little and fading away. The puff eases out (quick, then slowing); the rise
+   eases in (slow, then speeding up), like a bubble floating free. */
+@keyframes diver-bubble {
+  0% {
+    translate: 0 0;
+    scale: 0.5;
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  25% {
+    translate: calc(var(--lead) * -1) -10px;
+    scale: 0.8;
+    animation-timing-function: ease-in;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    translate: calc(var(--lead) * -1) -70px;
+    scale: 1.1;
+    opacity: 0;
+  }
+}
+
+@keyframes diver-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  35% {
+    rotate: -2deg;
+  }
+  70% {
+    rotate: 1deg;
+  }
 }
 
 @keyframes border-pulse {
