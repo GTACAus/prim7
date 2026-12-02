@@ -91,6 +91,9 @@ const surveyTimerStarted = ref(false); // first distance has been selected
 const surveyCountsRevealed = ref(false); // distinguishes recorded data from student finds
 const cluesShown = reactive({}); // "species|distance" -> clues requested
 const previouslyClued = reactive({}); // "species|distance" -> ids already hinted
+// One extra navigation lesson is enough. Save this alongside survey progress
+// so reopening a saved activity does not replay the completion coaching.
+const completionNavigationLearned = ref(false);
 
 const state = {
   found,
@@ -111,6 +114,7 @@ const state = {
   surveyCountsRevealed,
   cluesShown,
   previouslyClued,
+  completionNavigationLearned,
 };
 
 /* ---------- counts ---------- */
@@ -235,6 +239,10 @@ const firstCountCoach = ref(false);
 // Once the student resumes searching, leave the map usable but quiet.
 const firstDistanceCoach = ref(false);
 const choosingDistance = ref(false);
+// Transient: the final find at the starting site can hand attention back to
+// the same map controls used by the first-counter "Try another distance".
+const completionDistanceCoach = ref(false);
+let completionCoachTimer = null;
 const showDistanceCoach = computed(
   () =>
     (firstCountCoach.value || choosingDistance.value) &&
@@ -475,9 +483,65 @@ function scrollToRegion(element, block = "center") {
 
 function dismissCountCoach() {
   stopChoiceAttention();
+  clearTimeout(completionCoachTimer);
+  completionCoachTimer = null;
+  completionDistanceCoach.value = false;
   firstCountCoach.value = false;
   firstDistanceCoach.value = false;
   choosingDistance.value = false;
+}
+
+// The optional second lesson only applies to a learner who stays at the
+// starting quadrat and has not yet demonstrated how to move elsewhere.
+// Trigger on a real final click, not simply on selecting a completed species
+// or opening a zero-animal / already-completed photograph.
+function maybeCoachCompletedStart() {
+  const distance = panelDistance.value;
+  const name = selectedSpecies.value;
+  if (
+    completionNavigationLearned.value ||
+    distance !== DISTANCES[0] ||
+    activePoint.value !== distance ||
+    !panelReady.value ||
+    !name ||
+    surveyCountsRevealed.value ||
+    allFound.value ||
+    Object.values(visited).some((sites) =>
+      sites.some((site) => site !== DISTANCES[0]),
+    )
+  ) return;
+  const site = surveySites.value.find((entry) => entry.distance === distance);
+  if (!site || site.total === 0 || !site.complete) return;
+  if (!surveySites.value.some((entry) => entry.distance !== distance && !entry.complete)) return;
+
+  completionNavigationLearned.value = true;
+  // Let the green completion feedback register before moving the viewport.
+  // Display the map cue immediately for learners already looking at it.
+  completionDistanceCoach.value = true;
+  firstDistanceCoach.value = true;
+  choosingDistance.value = true;
+  completionCoachTimer = setTimeout(() => {
+    completionCoachTimer = null;
+    if (
+      !completionDistanceCoach.value ||
+      !showDistanceCoach.value ||
+      selectedSpecies.value !== name ||
+      panelDistance.value !== distance ||
+      activePoint.value !== distance ||
+      !panelReady.value ||
+      document.hidden
+    ) return;
+    mapRegion.value?.focus?.({ preventScroll: true });
+    scrollToRegion(mapRegion.value);
+  }, 650);
+}
+
+function isDistanceCoachTarget(distance) {
+  if (!choosingDistance.value || !showDistanceCoach.value || distance === selectedDistance.value) return false;
+  // During the completion lesson, highlight the distances still needing
+  // data for this animal, rather than ones already marked complete.
+  return !completionDistanceCoach.value ||
+    surveySites.value.some((site) => site.distance === distance && !site.complete);
 }
 
 function beginDistanceChoice() {
@@ -749,6 +813,8 @@ function toggleFound(id) {
         scheduleChoiceAttention();
       }
     });
+  } else if (!wasFound) {
+    maybeCoachCompletedStart();
   }
 }
 
@@ -963,6 +1029,7 @@ watch([canRevealAllCounts, panelDistance, selectedSpecies], () => {
 function revealAllSurveyCounts() {
   tickSearch();
   if (!canRevealAllCounts.value) return;
+  completionNavigationLearned.value = true;
   dismissCountCoach();
   firstDistanceCoach.value = false;
   // Reveal counts for all three species at all five distances. Do NOT draw
@@ -1236,6 +1303,7 @@ function closePanel() {
 
 function moveTo(distance) {
   if (distanceLocked(distance)) return;
+  if (distance !== DISTANCES[0]) completionNavigationLearned.value = true;
   tickSearch();
   // Re-clicking the already-open quadrat must not clear panelReady: the
   // keyed child is reused and will not emit another image-ready event.
@@ -1375,6 +1443,7 @@ function reset() {
   clear(creditedFinds);
   surveyTimerStarted.value = false;
   surveyCountsRevealed.value = false;
+  completionNavigationLearned.value = false;
   clear(cluesShown);
   clear(previouslyClued);
   highlighted.value = [];
@@ -1410,7 +1479,7 @@ onBeforeUnmount(() => {
   panelResizeToken++;
   panelResizeAnimation?.cancel();
   document.documentElement.style.overflowAnchor = "";
-  stopChoiceAttention();
+  dismissCountCoach();
   tickSearch();
   clearTimeout(personTimer);
   clearInterval(clock);
@@ -1549,7 +1618,11 @@ onBeforeUnmount(() => {
               class="distance-choice-prompt"
               role="status"
             >
-              Pick another distance on the yellow line.
+              <template v-if="completionDistanceCoach">
+                <span class="completion-coach-success">✓ All found at {{ panelDistance }} m!</span>
+                <span>Choose another distance.</span>
+              </template>
+              <template v-else>Pick another distance on the yellow line.</template>
             </div>
             <img
               class="person-marker noselect"
@@ -1574,10 +1647,7 @@ onBeforeUnmount(() => {
                 :class="{
                   'is-selected': activePoint === distance,
                   'is-start-target': isIntro && distance === 0,
-                  'is-distance-coached':
-                    choosingDistance &&
-                    showDistanceCoach &&
-                    distance !== selectedDistance,
+                  'is-distance-coached': isDistanceCoachTarget(distance),
                   'has-survey-progress': Boolean(surveySites[i]),
                   'is-survey-complete': surveySites[i]?.complete,
                 }"
@@ -1600,9 +1670,7 @@ onBeforeUnmount(() => {
                 "
                 :aria-expanded="activePoint === distance"
                 :aria-describedby="
-                  choosingDistance &&
-                  showDistanceCoach &&
-                  distance !== selectedDistance
+                  isDistanceCoachTarget(distance)
                     ? 'first-distance-coach'
                     : null
                 "
@@ -3470,6 +3538,12 @@ onBeforeUnmount(() => {
   font-weight: 700;
   text-align: center;
   pointer-events: none;
+}
+/* A short acknowledgement in the existing map bubble, not a new control. */
+.completion-coach-success {
+  display: block;
+  margin-bottom: 2px;
+  color: #176447;
 }
 .line-stage:focus {
   outline: none;
