@@ -16,7 +16,10 @@ import WindowHeader from "./WindowHeader.vue";
   The title bar reads "Expedition Log // <bar>". prompt (HTML) is the
   yellow instruction box under the content.
   feedback: { variant: "success" | "try-again", title, text } or null.
-  Only the current stage is shown (.active, set by <Expedition>).
+  Only the current stage is shown (active, set by <Expedition>). It swipes
+  in from the left when it becomes active and out to the right when another
+  stage takes over; <Expedition> stacks all stages in one grid cell so the
+  two overlap while they swap.
 */
 defineProps({
   id: { type: String, required: true },
@@ -31,34 +34,41 @@ defineProps({
 </script>
 
 <template>
-  <div class="mission-stage" :class="{ active }" :data-stage-id="id">
-    <div class="mission-window">
-      <WindowHeader :dots="dots">Expedition Log // {{ bar }}</WindowHeader>
-      <div class="mission-window-body">
-        <div v-if="label || chip" class="stage-progress-row">
-          <p class="mission-label">{{ label }}</p>
-          <span class="stage-progress-chip">{{ chip }}</span>
-        </div>
+  <Transition name="stage-swipe" appear>
+    <div
+      v-show="active"
+      class="mission-stage"
+      :class="{ active }"
+      :data-stage-id="id"
+    >
+      <div class="mission-window">
+        <WindowHeader :dots="dots">Expedition Log // {{ bar }}</WindowHeader>
+        <div class="mission-window-body">
+          <div v-if="label || chip" class="stage-progress-row">
+            <p class="mission-label">{{ label }}</p>
+            <span class="stage-progress-chip">{{ chip }}</span>
+          </div>
 
-        <slot />
+          <slot />
 
-        <div
-          class="variable-feedback stage-feedback"
-          :class="feedback ? 'feedback-' + feedback.variant : null"
-          role="status"
-          aria-live="polite"
-        >
-          <template v-if="feedback">
-            <strong class="ball-pair-feedback-title">{{
-              feedback.title
-            }}</strong>
-            <span class="ball-pair-feedback-text">{{ feedback.text }}</span>
-          </template>
+          <div
+            class="variable-feedback stage-feedback"
+            :class="feedback ? 'feedback-' + feedback.variant : null"
+            role="status"
+            aria-live="polite"
+          >
+            <template v-if="feedback">
+              <strong class="ball-pair-feedback-title">{{
+                feedback.title
+              }}</strong>
+              <span class="ball-pair-feedback-text">{{ feedback.text }}</span>
+            </template>
+          </div>
+          <p v-if="prompt" class="activity-prompt" v-html="prompt"></p>
         </div>
-        <p v-if="prompt" class="activity-prompt" v-html="prompt"></p>
       </div>
     </div>
-  </div>
+  </Transition>
 </template>
 
 <style scoped>
@@ -77,42 +87,6 @@ defineProps({
   color: var(--mission-text);
   box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
   animation: border-pulse 3s ease-in-out infinite;
-
-  .mission-window-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 10px 13px;
-    background: var(--mission-bg-alt);
-    border-bottom: 3px solid var(--mission-border);
-  }
-
-  .mission-window-bar :deep(strong) {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .window-dots {
-    display: flex;
-    gap: 5px;
-  }
-
-  .window-dots :deep(span) {
-    width: 12px;
-    height: 12px;
-    border: 2px solid var(--mission-border);
-    border-radius: 50%;
-    background: var(--green);
-  }
-
-  .window-dots :deep(span:nth-child(2)) {
-    background: var(--yellow);
-  }
-  .window-dots :deep(span:nth-child(3)) {
-    background: var(--orange);
-  }
 }
 
 .mission-window-body {
@@ -121,8 +95,35 @@ defineProps({
 
 .mission-window :deep(h3) {
   margin: 0 0 7px;
+  font-family: "Press Start 2P", sans-serif;
+  font-weight: 700;
   color: var(--mission-text);
   font-size: clamp(1.55rem, 3vw, 2.3rem);
+}
+
+.mission-window :deep(h3)::after {
+  content: "";
+  margin-left: 5px;
+  display: inline-block;
+  width: 2px;
+  height: clamp(1.55rem, 3vw, 2.3rem);
+  background: currentColor;
+  animation: cursor-pulse 1.5s ease-in-out 0s infinite;
+}
+
+@keyframes cursor-pulse {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .variable-feedback {
@@ -140,6 +141,22 @@ defineProps({
   color: var(--charcoal);
 }
 
+/* Only show feedback after CHECK has given it a result */
+.variable-feedback.feedback-success,
+.variable-feedback.feedback-try-again {
+  display: grid;
+}
+
+.feedback-success {
+  background: var(--soft-green);
+  border-left: 9px solid var(--green);
+}
+
+.feedback-try-again {
+  background: var(--soft-orange);
+  border-left: 9px solid var(--orange);
+}
+
 .ball-pair-feedback-title {
   font-weight: 800;
 }
@@ -148,15 +165,71 @@ defineProps({
   color: var(--charcoal);
 }
 
+/* v-show hides inactive stages. Every stage sits in the same grid cell of
+   its mission section (see .expedition-mission in Expedition.vue), so the
+   stage swiping out and the one swiping in overlap instead of stacking. */
 .mission-stage {
-  display: none;
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* swipe in from the left, swipe out to the right */
+.stage-swipe-enter-active,
+.stage-swipe-leave-active {
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.stage-swipe-enter-from {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.stage-swipe-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+/* the leaving stage must not catch clicks meant for the new one */
+.stage-swipe-leave-active {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-swipe-enter-active,
+  .stage-swipe-leave-active {
+    transition: none;
+  }
+}
+
+/* The yellow instruction box: the prompt prop, and the few stages that
+   place their own box in the slot (so :slotted as well). */
+.activity-prompt,
+:slotted(.activity-prompt) {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 2px solid var(--charcoal);
+  border-left: 9px solid var(--yellow);
+  border-radius: 14px;
+  background: var(--soft-yellow);
+  color: var(--charcoal);
+  line-height: 1.5;
+  font-weight: 600;
 }
 
 .stage-progress-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: row;
+  align-items: flex-start;
+  /* justify-content: space-between; */
   gap: 12px;
   margin-bottom: 14px;
+}
+
+@media (max-width: 520px) {
+  .mission-window-body {
+    padding: 16px;
+  }
 }
 </style>

@@ -99,6 +99,7 @@ const tag = computed(() => {
   --background: var(--soft-orange);
   --color: var(--text);
   --box-shadow: none;
+  --border: var(--line);
   --border-radius: 50%;
   --padding: 0;
   --width: 26px;

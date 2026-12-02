@@ -33,6 +33,7 @@ defineProps({
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 14px;
   padding: 10px 13px;
   background: var(--mission-bg-alt);

@@ -2093,8 +2093,8 @@ onBeforeUnmount(() => {
                 <MissionStage
                   id="m4-identify"
                   bar="Mission 3"
-                  label="Mission 03 · Activity 1"
-                  chip="Activity 1 of 4"
+                  label="Mission 03"
+                  chip="Stage 1 of 4"
                   :prompt="promptOf('m4-identify')"
                   :active="isActive('m4-identify')"
                   :feedback="feedback['m4-identify']"
@@ -2154,8 +2154,8 @@ onBeforeUnmount(() => {
                 <MissionStage
                   id="m4-clownfish"
                   bar="Mission 3"
-                  label="Mission 03 · Activity 2"
-                  chip="Activity 2 of 4"
+                  label="Mission 03"
+                  chip="Stage 2 of 4"
                   :prompt="promptOf('m4-clownfish')"
                   :active="isActive('m4-clownfish')"
                   :feedback="feedback['m4-clownfish']"
@@ -2205,8 +2205,8 @@ onBeforeUnmount(() => {
                 <MissionStage
                   id="m4-batfish-labels"
                   bar="Mission 3"
-                  label="Mission 03 · Activity 3"
-                  chip="Activity 3 of 4"
+                  label="Mission 03"
+                  chip="Stage 3 of 4"
                   :prompt="promptOf('m4-batfish-labels')"
                   :active="isActive('m4-batfish-labels')"
                   :feedback="feedback['m4-batfish-labels']"
@@ -2309,8 +2309,8 @@ onBeforeUnmount(() => {
                 <MissionStage
                   id="m4-frogfish-labels"
                   bar="Mission 3"
-                  label="Mission 03 · Activity 4"
-                  chip="Activity 4 of 4"
+                  label="Mission 03"
+                  chip="Stage 4 of 4"
                   :prompt="promptOf('m4-frogfish-labels')"
                   :active="isActive('m4-frogfish-labels')"
                   :feedback="feedback['m4-frogfish-labels']"
@@ -3001,7 +3001,6 @@ onBeforeUnmount(() => {
   .expedition-banner h1 {
     margin: 0;
     color: white;
-    font-family: "Oxanium", sans-serif;
     font-size: clamp(2.3rem, 5vw, 4.8rem);
     line-height: 0.95;
     letter-spacing: -0.04em;
@@ -3158,10 +3157,8 @@ onBeforeUnmount(() => {
   .expedition-banner h1,
   .expedition-banner h2,
   .console-heading,
-  .mission-label,
-  .mission-window h3,
-  .start-card h3 {
-    font-family: "Oxanium", sans-serif;
+  .mission-label {
+    font-family: "Press Start 2P", sans-serif;
     font-weight: 700;
   }
 
@@ -3570,8 +3567,14 @@ onBeforeUnmount(() => {
     color: white;
   }
 
+  /* one grid cell that every MissionStage shares, so a stage swiping out
+     and the next swiping in overlap (see MissionStage.vue); clip sideways
+     so the swipe never adds a horizontal scrollbar */
   .expedition-mission.active {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    overflow-x: clip;
   }
 
   .mission-image-container {
@@ -3746,34 +3749,6 @@ onBeforeUnmount(() => {
   .choice-card.incorrect {
     background: var(--soft-orange);
     border-color: var(--orange);
-  }
-
-  .activity-prompt {
-    margin-top: 18px;
-    padding: 14px 16px;
-    border: 2px solid var(--charcoal);
-    border-left: 9px solid var(--yellow);
-    border-radius: 14px;
-    background: var(--soft-yellow);
-    color: var(--charcoal);
-    line-height: 1.5;
-    font-weight: 600;
-  }
-
-  /* Only show feedback after JS has assigned a result state */
-  .variable-feedback.feedback-success,
-  .variable-feedback.feedback-try-again {
-    display: grid;
-  }
-
-  .feedback-success {
-    background: var(--soft-green);
-    border-left: 9px solid var(--green);
-  }
-
-  .feedback-try-again {
-    background: var(--soft-orange);
-    border-left: 9px solid var(--orange);
   }
 
   /* ---------- Bottom controls ---------- */
@@ -4214,20 +4189,16 @@ onBeforeUnmount(() => {
     cursor: not-allowed;
   }
 
-  .mission-stage.active {
-    display: block;
-    animation: pop-fade-in 0.35s ease;
-  }
-
   .stage-progress-chip {
     display: inline-block;
-    padding: 7px 10px;
+    padding: 4px 10px;
     border: 2px solid var(--charcoal);
     border-radius: 999px;
-    background: var(--soft-blue);
+    background: var(--mint);
     color: var(--charcoal);
     font-size: 0.72rem;
     font-weight: 800;
+    text-transform: uppercase;
   }
 
   .story-grid,
@@ -4626,25 +4597,6 @@ onBeforeUnmount(() => {
     animation: glitch-b 5s steps(1, end) infinite;
   }
 
-  /* @keyframes glitch-a {
-        0% { opacity: 0.9; clip-path: inset(10% 0 72% 0); transform: translateX(-12px); }
-        20% { opacity: 0.9; clip-path: inset(48% 0 38% 0); transform: translateX(14px); }
-        40% { opacity: 0.8; clip-path: inset(70% 0 12% 0); transform: translateX(-8px); }
-        60% { opacity: 0.7; clip-path: inset(0 0 0 0); transform: translateX(-4px); }
-        80% { opacity: 0.9; clip-path: inset(25% 0 60% 0); transform: translateX(10px); }
-        100% { opacity: 0.8; clip-path: inset(85% 0 4% 0); transform: translateX(-16px); }
-      }
-
-      @keyframes glitch-b {
-        0% { opacity: 0; }
-        15% { opacity: 0.9; clip-path: inset(30% 0 52% 0); transform: translateX(12px); }
-        30% { opacity: 0.9; clip-path: inset(62% 0 22% 0); transform: translateX(-14px); }
-        45% { opacity: 0.7; clip-path: inset(0 0 0 0); transform: translateX(4px); }
-        60% { opacity: 0.9; clip-path: inset(5% 0 82% 0); transform: translateX(-10px); }
-        75% { opacity: 0.8; clip-path: inset(40% 0 45% 0); transform: translateX(16px); }
-        100% { opacity: 0.8; clip-path: inset(78% 0 10% 0); transform: translateX(8px); }
-      } */
-
   @media (prefers-reduced-motion: reduce) {
     .glitch-frame::before,
     .glitch-frame::after {
@@ -4911,7 +4863,6 @@ onBeforeUnmount(() => {
     .expedition-banner h1 {
       font-size: 2rem;
     }
-    .mission-window-body,
     .expedition-mission.section {
       padding: 16px;
     }
@@ -5270,7 +5221,7 @@ onBeforeUnmount(() => {
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    justify-content: center;
+    /* justify-content: center; */
     width: 100%;
     min-height: 46px;
     padding: 9px 36px 9px 11px;
@@ -5292,26 +5243,8 @@ onBeforeUnmount(() => {
     width: 27px;
     height: 27px;
     translate: 0 -50%;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    border: 2px solid rgba(48, 51, 47, 0.35);
-    border-radius: 50%;
-    background: white;
+    border: 2px solid var(--charcoal);
     color: var(--charcoal);
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 900;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 1px 0 rgba(48, 51, 47, 0.15);
-  }
-
-  .frogfish-label-entry .delete-answer:hover,
-  .frogfish-label-entry .delete-answer:focus-visible {
-    border-color: var(--orange);
-    background: var(--soft-orange);
-    outline: none;
   }
 
   /* the lure label is given; it looks like a saved label without the X */
