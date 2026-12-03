@@ -1,42 +1,69 @@
 /* ==================================================
-   PRINT
+   SAVE MY WORK (PDF)
 
-   Printable student lesson: hides website controls, shows every
-   section, and starts each major activity on a new page.
+   Formatting for the "Save my work" PDF (useSaveLessonPDF.js).
+   The PDF is made from a copy of the page with class "pdf-export" on
+   <html>, so these rules never change the page on screen.
+
+   Per element, without writing CSS:
+     pdf-exclude        left out of the PDF
+     pdf-only           only in the PDF
+     pdf-page-break     starts on a new page
+     pdf-include        a button that stays in the PDF
+     pdf-keep-spacing   keeps its full margins and gaps (they're halved
+                        everywhere else: PDF_SPACING in useSaveLessonPDF.js)
+
+   In CSS, `break-before: page` does the same as pdf-page-break.
+   Nothing is cut in two by a page edge (useSaveLessonPDF.js moves it).
    ================================================== */
 
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm;
+/* on screen */
+.pdf-only {
+  display: none !important;
+}
+
+.pdf-export {
+  .pdf-only {
+    display: revert !important;
   }
 
-  html,
+  .pdf-exclude {
+    display: none !important;
+  }
+
+  &,
   body {
     width: auto !important;
     height: auto !important;
-
     margin: 0 !important;
     padding: 0 !important;
-
     overflow: visible !important;
-
     background: white !important;
     color: black !important;
-
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
   }
 
   .page {
     width: 100% !important;
     max-width: none !important;
-
     margin: 0 !important;
     padding: 0 !important;
+    background: white !important;
   }
 
-  /* Hide website controls */
+  /* Buttons are left out, except ones that show a student's answer:
+     multiple-choice choices and other toggles (aria-pressed), sorted
+     variable tiles and choice cards. Add pdf-include to keep any other. */
+
+  :is(button, .ui-button, input[type="button"], input[type="submit"], input[type="reset"]):not(
+      .pdf-include,
+      [aria-pressed],
+      .variable-tile,
+      .choice-card
+    ) {
+    display: none !important;
+  }
+
+  /* Website controls */
 
   .glossary-button,
   .worksheet-button,
@@ -51,7 +78,8 @@
   .tab-button-container,
   .option-button-container,
   .completed-note,
-  .return-to-top-button {
+  .return-to-top,
+  .lesson-completion-actions {
     display: none !important;
   }
 
@@ -61,13 +89,13 @@
     margin-top: 20px;
   }
 
-  /* Show all lesson sections */
+  /* Every lesson section, including ones not reached yet */
 
   .locked {
     display: block !important;
   }
 
-  /* Begin each major activity on a new page */
+  /* Each major activity starts on a new page */
 
   #watch,
   #build,
@@ -76,37 +104,19 @@
   #detective,
   #final-brainstorm {
     break-before: page;
-    page-break-before: always;
   }
 
-  /* Allow large sections to continue onto another page */
+  /* Large sections may run onto the next page */
 
   .section {
     display: block !important;
-
-    margin: 0 0 8mm !important;
-    padding: 7mm !important;
-
+    margin: 0 0 4mm !important;
+    padding: 4mm !important;
     background: white !important;
     box-shadow: none !important;
-
-    break-inside: auto !important;
-    page-break-inside: auto !important;
   }
 
-  /* Keep smaller cards together */
-
-  .intro-card,
-  .botanist-mission,
-  .diagram-activity,
-  .stw-column,
-  .final-branch,
-  .media--framed {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  /* Compact the introduction */
+  /* Compact introduction */
 
   .lesson-intro {
     padding-top: 0 !important;
@@ -144,15 +154,18 @@
     padding: 5mm !important;
   }
 
-  /* Hide interactive iframe content */
+  /* Embedded videos and interactives can't go in a PDF */
 
+  iframe,
+  video,
+  audio,
   .video-box,
   .thinglink-box,
   .detective-embed-box {
     display: none !important;
   }
 
-  /* Do not print empty input controls */
+  /* Empty answer boxes */
 
   .stw-input-row,
   .final-input-row,
@@ -160,7 +173,7 @@
     display: none !important;
   }
 
-  /* Keep submitted student answers visible */
+  /* Students' submitted answers */
 
   .brainstorm-answer.visible {
     display: flex !important;
@@ -177,7 +190,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* Remove screen shadows */
+  /* No screen shadows or animations */
 
   .lesson-intro,
   .intro-card,
@@ -189,6 +202,13 @@
   .final-branch,
   .final-brainstorm-box {
     box-shadow: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
   img {

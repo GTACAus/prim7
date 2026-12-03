@@ -194,9 +194,9 @@
     }
   }
 
-  /* ---------- Print ---------- */
+  /* ---------- Save my work (PDF) ---------- */
 
-  @media print {
+  &.pdf-export {
     .data-table-callout,
     .table-key-card {
       box-shadow: none !important;

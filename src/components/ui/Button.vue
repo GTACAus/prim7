@@ -28,6 +28,7 @@ const tag = computed(() => {
     :is="tag"
     :to="to || undefined"
     :type="tag === 'button' ? 'button' : undefined"
+    class="ui-button"
     :class="{ 'delete-answer': isDelete, 'reset-btn': isReset }"
   >
     <p
@@ -99,18 +100,17 @@ const tag = computed(() => {
   --background: var(--soft-orange);
   --color: var(--text);
   --box-shadow: none;
-  --border: var(--line);
+  --border: 2px solid var(--line);
   --border-radius: 50%;
   --padding: 0;
   --width: 26px;
   --height: 26px;
-  --display: inline-grid;
+  --display: grid;
   --font-weight: 700;
 
   --background-hover: var(--orange);
   --color-hover: var(--paper);
 
-  place-items: center;
   flex-shrink: 0;
   line-height: 1;
 }

@@ -12,7 +12,7 @@
   The parent decides when it shows (v-if / v-show).
 */
 import Button from "@/components/ui/Button.vue";
-import { downloadLessonPDF } from "@/composables/usePrintLesson.js";
+import { saveLessonPDF, savingPDF } from "@/composables/useSaveLessonPDF.js";
 
 defineProps({
   lessonNumber: { type: [Number, String], required: true },
@@ -53,8 +53,13 @@ defineProps({
         </template>
       </div>
       <div class="lesson-completion-actions">
-        <Button class="save-work-button" symbol="💾" @click="downloadLessonPDF">
-          Save my work
+        <Button
+          class="save-work-button"
+          symbol="💾"
+          :disabled="savingPDF"
+          @click="saveLessonPDF"
+        >
+          {{ savingPDF ? "Saving…" : "Save my work" }}
         </Button>
         <Button class="home-button lesson-completion-home" to="/" symbol="🏠">
           Home
