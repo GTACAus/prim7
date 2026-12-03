@@ -168,6 +168,20 @@ const phase = computed(() => {
 
 // guided plotting goes x -> y -> intersection for every point
 const guidedStep = ref("x");
+// Section 2 only: demonstrate the first point, then fade support.
+const workedGuide = g.guided && Boolean(g.workedPlotGuide);
+const guidedMisses = ref(0); // transient assistance, not part of saved progress
+const graphTargetGuide = computed(() =>
+  workedGuide && phase.value === "plot" &&
+  (plotIndex.value === 0 || guidedMisses.value >= 2),
+);
+const targetPoint = computed(() =>
+  phase.value === "plot" ? current.value.points[plotIndex.value] : null,
+);
+function guideTick(axis, value) {
+  return graphTargetGuide.value && guidedStep.value === axis &&
+    value === targetPoint.value?.[axis];
+}
 
 function context(extra) {
   const s = current.value;
@@ -203,7 +217,9 @@ const labels = computed(() => {
 // reminder in the first independent graph. The active row stays yellow everywhere.
 const sourceGuide = computed(() =>
   phase.value === "plot" &&
-  (g.guided || plotIndex.value < (g.tableGuidePoints ?? 0)),
+  (workedGuide
+    ? plotIndex.value < 2 || (guidedMisses.value > 0 && guidedStep.value !== "intersection")
+    : g.guided || plotIndex.value < (g.tableGuidePoints ?? 0)),
 );
 function showSource(si, ri) {
   return sourceGuide.value && si === seriesIndex.value && ri === plotIndex.value;
@@ -235,7 +251,7 @@ const plotPrompt = computed(() => {
     text: messages.plotText(c),
     // Only the introductory worked graph repeats the table values.
     // Later graphs ask students to obtain their coordinates from the table.
-    values: g.guided
+    values: g.guided && !workedGuide
       ? [
           { axis: "x", source: "Distance", value: formatNumber(c.pt.x) },
           { axis: "y", source: "Average", value: formatNumber(c.pt.y) },
@@ -385,9 +401,33 @@ function placeFromCrosshair(event) {
   plotPoint();
 }
 
+let flashTimer = null;
+function clearFlash() {
+  clearTimeout(flashTimer);
+  flashTimer = null;
+  flash.value = null;
+}
 function flashTick(axis, value) {
+  clearFlash();
   flash.value = { axis, value };
-  setTimeout(() => (flash.value = null), 550);
+  flashTimer = setTimeout(clearFlash, 550);
+}
+onBeforeUnmount(clearFlash);
+
+function guidedRetry(axis, c) {
+  if (!workedGuide) {
+    sayMessage("try-again", axis === "x" ? messages.xWrong(c) : axis === "y" ? messages.yWrong(c) : messages.intersectionMiss(c));
+    return;
+  }
+  guidedMisses.value += 1;
+  if (axis === "intersection") {
+    say("try-again", "Find the crossing point.", guidedMisses.value >= 2 ? "Click the highlighted crossing." : "Click where the dotted lines cross.");
+  } else {
+    const source = axis === "x" ? "Distance" : "Average";
+    say("try-again", "Try again.", graphTargetGuide.value
+      ? `Choose the highlighted number on the ${axis}-axis.`
+      : `Check the ${source} column in the highlighted row, then choose its value on the ${axis}-axis.`);
+  }
 }
 
 function chooseX(value) {
@@ -395,11 +435,13 @@ function chooseX(value) {
   const c = context();
   if (value !== c.pt.x) {
     flashTick("x", value);
-    sayMessage("try-again", messages.xWrong(c));
+    guidedRetry("x", c);
     return;
   }
+  if (workedGuide) clearFlash();
   activeX.value = value;
   guideX.value = c.pt.px;
+  guidedMisses.value = 0;
   guidedStep.value = "y";
   sayMessage("", messages.xRight(c));
 }
@@ -409,11 +451,13 @@ function chooseY(value) {
   const c = context();
   if (Math.abs(value - c.pt.y) > 0.001) {
     flashTick("y", value);
-    sayMessage("try-again", messages.yWrong(c));
+    guidedRetry("y", c);
     return;
   }
+  if (workedGuide) clearFlash();
   activeY.value = value;
   guideY.value = c.pt.py;
+  guidedMisses.value = 0;
   guidedStep.value = "intersection";
   sayMessage("", messages.yRight(c));
 }
@@ -427,9 +471,15 @@ function placeFromGuides(event) {
   if (!p) return;
   const target = context().pt;
   if (Math.hypot(p.x - target.px, p.y - target.py) > g.tolerance) {
-    sayMessage("try-again", messages.intersectionMiss(context()));
+    guidedRetry("intersection", context());
     return;
   }
+  finishGuidedPoint();
+}
+
+function finishGuidedPoint() {
+  if (phase.value !== "plot" || guidedStep.value !== "intersection") return;
+  const target = context().pt;
   marker.value = { x: target.px, y: target.py };
   setTimeout(() => (marker.value = null), 280);
   plotPoint();
@@ -437,6 +487,7 @@ function placeFromGuides(event) {
 
 function plotPoint() {
   crosshairMisses = 0;
+  guidedMisses.value = 0;
   const c = context();
   const si = seriesIndex.value;
   plotted.value = plotted.value.map((n, i) => (i === si ? n + 1 : n));
@@ -486,7 +537,9 @@ const linePoints = (si) =>
 
 // removing an axis card puts the plotting back to the start
 function resetPlot() {
+  if (workedGuide) clearFlash();
   crosshairMisses = 0;
+  guidedMisses.value = 0;
   plotted.value = series.map(() => 0);
   connected.value = series.map(() => []);
   guidedStep.value = "x";
@@ -612,7 +665,7 @@ defineExpose({ complete, predictionComplete });
           </Button>
           <span v-else class="linegraph-average-done" role="status">✓ Averages calculated</span>
           <button v-if="phase === 'plot' && ti === seriesIndex && (g.guided || g.tableGuidePoints)"
-            type="button" class="linegraph-source-link" @click="scrollToSource('plot-prompt')">
+            type="button" class="linegraph-source-link" @click="scrollToSource(workedGuide ? 'graph-action' : 'plot-prompt')">
             Back to graph ↓
           </button>
         </div>
@@ -652,8 +705,19 @@ defineExpose({ complete, predictionComplete });
             </div>
           </div>
 
+          <!-- Section 2: keep the side panel quiet. The next action lives
+               immediately above the graph, not in a duplicate answer card. -->
+          <div v-if="workedGuide && plotPrompt" class="linegraph-worked-progress">
+            <strong class="linegraph-worked-step">{{ plotPrompt.title }}</strong>
+            <div class="linegraph-worked-bars" aria-hidden="true">
+              <span v-for="(_, i) in current.points" :key="i"
+                :class="{ 'is-done': i < plotIndex, 'is-current': i === plotIndex }"></span>
+            </div>
+            <button type="button" class="linegraph-source-link"
+              @click="scrollToSource('source-row')">↑ View highlighted row</button>
+          </div>
           <!-- Keep one action panel; only add feedback when it is useful. -->
-          <div v-if="!complete && actionPrompt"
+          <div v-else-if="!complete && actionPrompt"
             class="partb-builder-prompt linegraph-action-prompt"
             :id="g.svgId + '-plot-prompt'" tabindex="-1"
             role="status" aria-live="polite" aria-atomic="true">
@@ -724,11 +788,18 @@ defineExpose({ complete, predictionComplete });
             </span>
           </div>
 
+          <div v-if="workedGuide && plotPrompt" :id="g.svgId + '-graph-action'"
+            class="linegraph-local-action" :class="['linegraph-local-' + guidedStep, { 'is-correction': correction }]"
+            tabindex="-1" role="status" aria-live="polite" aria-atomic="true">
+            <span class="linegraph-local-step" aria-hidden="true">{{ guidedStep === 'x' ? '1' : guidedStep === 'y' ? '2' : '3' }}</span>
+            <span>{{ correction ? correction.text.trim() : plotPrompt.text }}</span>
+          </div>
           <div ref="wrap" class="graph-svg-wrap" :style="{ fontSize }">
             <svg
               :id="g.svgId"
               ref="svg"
               class="graph-svg"
+              :class="{ 'linegraph-worked-svg': workedGuide }"
               viewBox="0 0 760 460"
               role="img"
               :aria-label="g.svgAria"
@@ -759,6 +830,7 @@ defineExpose({ complete, predictionComplete });
                       class="partb-y-choice"
                       :class="{
                         active: activeY === tick.value,
+                        'linegraph-guided-target': guideTick('y', tick.value),
                         'try-again':
                           flash?.axis === 'y' && flash.value === tick.value,
                       }"
@@ -776,6 +848,8 @@ defineExpose({ complete, predictionComplete });
                         height="28"
                         rx="6"
                       />
+                      <rect v-if="guideTick('y', tick.value)" class="linegraph-target-ring linegraph-target-y"
+                        x="72" :y="tick.y - 15" width="44" height="30" rx="7" aria-hidden="true" />
                       <text
                         class="tick-label"
                         x="103"
@@ -806,6 +880,7 @@ defineExpose({ complete, predictionComplete });
                     class="partb-x-choice"
                     :class="{
                       active: activeX === point.x,
+                      'linegraph-guided-target': guideTick('x', point.x),
                       complete: phase !== 'waiting' && i < plotted[0],
                       'try-again':
                         flash?.axis === 'x' && flash.value === point.x,
@@ -824,6 +899,8 @@ defineExpose({ complete, predictionComplete });
                       height="44"
                       rx="6"
                     />
+                    <rect v-if="guideTick('x', point.x)" class="linegraph-target-ring linegraph-target-x"
+                      :x="point.px - 27" y="374" width="54" height="34" rx="8" aria-hidden="true" />
                     <text
                       class="tick-label"
                       :x="point.px"
@@ -882,7 +959,7 @@ defineExpose({ complete, predictionComplete });
 
               <line
                 class="partb-guide"
-                :class="{ visible: guideX !== null }"
+                :class="{ visible: guideX !== null, 'linegraph-worked-x-guide': workedGuide && sourceGuide }"
                 :x1="guideX ?? 0"
                 :x2="guideX ?? 0"
                 :y1="plot.top"
@@ -904,6 +981,17 @@ defineExpose({ complete, predictionComplete });
                 :cy="marker?.y ?? 0"
                 r="8"
               />
+
+              <!-- The target is decorative: clicks still use the actual SVG
+                   coordinates and the original tolerance. Keyboard users can
+                   activate the intersection once both axis values are chosen. -->
+              <g v-if="workedGuide && phase === 'plot' && guidedStep === 'intersection' && targetPoint">
+                <circle v-if="graphTargetGuide" class="linegraph-target-ring linegraph-target-crossing"
+                  :cx="targetPoint.px" :cy="targetPoint.py" r="16" aria-hidden="true" />
+                <circle class="linegraph-intersection-hit" :cx="targetPoint.px" :cy="targetPoint.py" r="18"
+                  tabindex="0" role="button" aria-label="Plot where the dotted lines cross"
+                  @click.stop="placeFromGuides" @keydown="onKey($event, finishGuidedPoint)" />
+              </g>
 
               <polyline
                 v-for="(s, si) in series"
@@ -1055,6 +1143,55 @@ defineExpose({ complete, predictionComplete });
   .axis-slot.linegraph-slot-filled:not(.axis-complete), .partb-final-axis-label.visible { animation: none; }
 }
 .linegraph-finished-note { font-weight: 500; }
+
+/* Trial 17: Section 2 local prompts. One gentle target at a time; the
+   table colours and progress remain useful when the direct target is removed. */
+.linegraph-worked-progress { margin: 12px 0 16px; }
+.linegraph-worked-step { display: block; font-size: .88rem; color: var(--text); }
+.linegraph-worked-bars { display: flex; gap: 5px; margin: 8px 0 9px; }
+.linegraph-worked-bars span { flex: 1; height: 6px; border-radius: 5px; background: #e2e5e1; }
+.linegraph-worked-bars span.is-done { background: #26946e; }
+.linegraph-worked-bars span.is-current { background: #e6af26; }
+.linegraph-local-action {
+  display: flex; align-items: center; gap: 10px; min-height: 58px;
+  padding: 9px 12px; margin: 0 0 4px; border-radius: 9px;
+  background: #f4f7f6; border-left: 3px solid #698378;
+  font-weight: 650; font-size: .91rem; line-height: 1.4;
+  color: #30332f;
+}
+.linegraph-local-x { border-left-color: #bd8611; }
+.linegraph-local-y { border-left-color: #7955d1; }
+.linegraph-local-step {
+  flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid;
+  place-items: center; font-weight: 800; background: #e5ece8; color: #30332f;
+}
+.linegraph-local-x .linegraph-local-step { background: #fff0b0; color: #684600; }
+.linegraph-local-y .linegraph-local-step { background: #ece1ff; color: #4a2998; }
+.linegraph-local-action.is-correction { background: #fff0df; border-left-color: #c86b24; }
+.linegraph-local-action:focus-visible { outline: 2px solid #31545f; outline-offset: 3px; }
+.linegraph-target-ring { pointer-events: none; stroke-width: 2.5; animation: linegraph-target-breathe 1.7s ease-in-out infinite; }
+.linegraph-target-x { fill: #fff0b0; stroke: #bd8611; }
+.linegraph-target-y { fill: #ece1ff; stroke: #7955d1; }
+.linegraph-target-crossing { fill: #fff0b0; fill-opacity: .35; stroke: #bd8611; }
+.linegraph-worked-svg .linegraph-guided-target .tick-label { font-weight: 850; font-size: 18px; }
+.linegraph-worked-svg .partb-y-choice.linegraph-guided-target .tick-label { fill: #4a2998; }
+.linegraph-worked-svg .partb-x-choice.linegraph-guided-target .tick-label { fill: #684600; }
+#lineGraphElephantSvg .partb-guide.linegraph-worked-x-guide { stroke: #bd8611; }
+.linegraph-intersection-hit { fill: transparent; cursor: pointer; pointer-events: all; }
+.linegraph-intersection-hit:focus-visible { stroke: #31545f; stroke-width: 3; outline: none; }
+@keyframes linegraph-target-breathe {
+  0%,100% { stroke-opacity: .72; stroke-width: 2.5; }
+  50% { stroke-opacity: 1; stroke-width: 5; }
+}
+@media (max-width: 700px) {
+  .linegraph-local-action { min-height: 72px; font-size: .86rem; }
+  .linegraph-worked-svg .tick-label { font-size: 22px; }
+  .linegraph-worked-svg .linegraph-guided-target .tick-label { font-size: 25px; }
+  .linegraph-worked-svg .axis-label { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linegraph-target-ring { animation: none; stroke-opacity: 1; }
+}
 
 /* Keep the badge on the right without pushing the title off-centre */
 .graph-stage-heading .graph-badge {
