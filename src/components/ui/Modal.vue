@@ -182,10 +182,6 @@ function resetView() {
   close();
 }
 
-function goBack(href) {
-  if (href) window.location.assign(href);
-}
-
 defineExpose({ open: show, close });
 </script>
 
@@ -222,83 +218,85 @@ defineExpose({ open: show, close });
         >
       </div>
 
-      <!-- Teacher menu -->
-      <template v-if="isTeacher">
-        <div class="teacher-section-list">
-          <Button
-            v-for="(section, index) in teacherSections"
-            class="teacher-select-button"
-            :key="section.id"
-            @click="jump(section.id)"
+      <div class="modal-body">
+        <!-- Teacher menu -->
+        <template v-if="isTeacher">
+          <div class="teacher-section-list">
+            <Button
+              v-for="(section, index) in teacherSections"
+              class="teacher-select-button"
+              :key="section.id"
+              @click="jump(section.id)"
+            >
+              {{ index + 1 }}. {{ section.label }}
+            </Button>
+          </div>
+
+          <div class="teacher-actions">
+            <Button class="teacher-secondary-button" @click="showAll">
+              Show all sections
+            </Button>
+
+            <Button class="teacher-secondary-button" @click="resetView">
+              Reset student view
+            </Button>
+          </div>
+
+          <p class="teacher-note">{{ note }}</p>
+        </template>
+
+        <!-- Glossary -->
+        <div v-else-if="modal.type === 'glossary'" class="vocab-list">
+          <div
+            v-for="(description, word) in glossary"
+            :key="word"
+            class="vocab-card"
           >
-            {{ index + 1 }}. {{ section.label }}
-          </Button>
+            <h3>{{ word }}</h3>
+            <p v-html="description"></p>
+          </div>
         </div>
 
-        <div class="teacher-actions">
-          <Button class="teacher-secondary-button" @click="showAll">
-            Show all sections
-          </Button>
-
-          <Button class="teacher-secondary-button" @click="resetView">
-            Reset student view
-          </Button>
-        </div>
-
-        <p class="teacher-note">{{ note }}</p>
-      </template>
-
-      <!-- Glossary -->
-      <div v-else-if="modal.type === 'glossary'" class="vocab-list">
-        <div
-          v-for="(description, word) in glossary"
-          :key="word"
-          class="vocab-card"
-        >
-          <h3>{{ word }}</h3>
-          <p v-html="description"></p>
-        </div>
-      </div>
-
-      <!-- Video -->
-      <Media
-        v-else-if="modal.type === 'video'"
-        class="video-modal-player"
-        :framed="false"
-        :src="modal.options.src"
-        :alt="modalTitle"
-      />
-
-      <!-- PDF -->
-      <template v-else-if="modal.type === 'pdf'">
-        <img
-          v-if="isPDFImage"
-          class="pdf-modal-image"
+        <!-- Video -->
+        <Media
+          v-else-if="modal.type === 'video'"
+          class="video-modal-player"
+          :framed="false"
           :src="modal.options.src"
           :alt="modalTitle"
         />
 
-        <iframe
-          v-else
-          class="pdf-modal-frame"
-          title="Document preview"
-          :src="`${modal.options.src}#page=1&toolbar=0&navpanes=0&scrollbar=0&view=Fit`"
-        ></iframe>
+        <!-- PDF -->
+        <template v-else-if="modal.type === 'pdf'">
+          <img
+            v-if="isPDFImage"
+            class="pdf-modal-image"
+            :src="modal.options.src"
+            :alt="modalTitle"
+          />
 
-        <div class="pdf-modal-actions">
-          <a class="general-button" :href="modal.options.src" download>
-            Download PDF
-          </a>
-        </div>
-      </template>
+          <iframe
+            v-else
+            class="pdf-modal-frame"
+            title="Document preview"
+            :src="`${modal.options.src}#page=1&toolbar=0&navpanes=0&scrollbar=0&view=Fit`"
+          ></iframe>
 
-      <!-- Image -->
-      <img
-        v-else-if="modal.type === 'image'"
-        class="image-zoom-modal-image"
-        :src="modal.options.src"
-        :alt="modal.options.alt || modalTitle"
-      />
+          <div class="pdf-modal-actions">
+            <a class="general-button" :href="modal.options.src" download>
+              Download PDF
+            </a>
+          </div>
+        </template>
+
+        <!-- Image -->
+        <img
+          v-else-if="modal.type === 'image'"
+          class="image-zoom-modal-image"
+          :src="modal.options.src"
+          :alt="modal.options.alt || modalTitle"
+        />
+      </div>
     </div>
   </div>
 </template>
@@ -308,48 +306,41 @@ defineExpose({ open: show, close });
 .modal {
   position: fixed;
   inset: 0;
+  z-index: 2000;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+  display: grid;
+  place-items: center;
   padding: 24px;
   background: rgba(39, 42, 36, 0.4);
-
-  z-index: 2000;
-  overflow-y: auto;
 }
 
+/* Header stays put; only the body scrolls, so nothing slides under it */
 .modal-content {
+  display: flex;
+  flex-direction: column;
   width: min(720px, 100%);
-  margin: 50px auto;
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
 
   background: var(--card);
   border: 3px solid var(--line);
   border-radius: 24px;
   box-shadow: 0 8px 0 var(--line);
-  padding: 28px;
-  padding-top: 0;
-  max-height: 88vh;
-  overflow-y: auto;
 }
 
-/* Shared headings and dismiss buttons */
 .modal-header {
-  position: sticky;
-  top: -20px;
-
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 16px;
+}
 
-  margin: -28px -28px;
-  padding: 50px 28px 10px;
-
-  background: color-mix(in srgb, var(--card) 85%, transparent);
-  backdrop-filter: blur(8px);
-
-  z-index: 1;
+.modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 28px 28px;
 }
 
 .modal-header :deep(h2) {
@@ -391,11 +382,9 @@ defineExpose({ open: show, close });
 }
 
 /* Glossary cards and teacher navigation share the same card treatment */
-.vocab-list,
-.teacher-section-list {
+.vocab-list {
   display: grid;
   gap: 14px;
-  margin-top: 40px;
 }
 
 .vocab-card,
@@ -433,6 +422,7 @@ defineExpose({ open: show, close });
 }
 
 .teacher-section-list {
+  display: grid;
   gap: 10px;
 }
 .teacher-select-button {
@@ -545,10 +535,17 @@ defineExpose({ open: show, close });
   .teacher-actions {
     grid-template-columns: 1fr;
   }
-  .video-modal-content,
-  .pdf-modal-content {
-    margin: 20px auto;
-    padding: 18px;
+  .modal {
+    padding: 12px;
+  }
+  .modal-content {
+    max-height: calc(100dvh - 24px);
+  }
+  .modal-header {
+    padding: 18px 18px 12px;
+  }
+  .modal-body {
+    padding: 4px 18px 18px;
   }
   .pdf-modal-frame {
     width: 100%;
