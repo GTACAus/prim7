@@ -32,8 +32,7 @@ export const DEFAULT_MESSAGES = {
   plotTitle: (c) =>
     (c.multi ? c.series.shortLabel + " · " : "") +
     `Point ${c.i + 1} of ${c.n}: plot (${c.pt.x}, ${formatNumber(c.pt.y)}).`,
-  plotText: () =>
-    "Move the dotted lines until they cross at the highlighted row's x-value and average, then click the graph.",
+  plotText: () => "Plot the highlighted row from the table.",
   hint: (c) => {
     const x = c.pt.x;
     const y = formatNumber(c.pt.y);
@@ -128,7 +127,7 @@ const NEIGHBOUR_TEXT =
   " Use the testable question and the table heading to work out which variable and unit go on that axis.";
 
 const SNAIL_UNIT_INTRO =
-  "Choose the correct <strong>variable</strong> and <strong>unit</strong> cards and drag them onto the spaces on the graph. These survey counts are reported as <strong>number per m²</strong>.";
+  "Use the table headings to place the <strong>variables</strong> and <strong>units</strong> on the axes. Counts are per m².";
 
 const LINE_COMPLETE = {
   title: "Line graph complete.",
@@ -163,7 +162,7 @@ export const ELEPHANT = {
     {
       heading: "Table 1 · Number of elephant snails",
       description:
-        "Elephant snails were counted in 1 m2 quadrats up to 20 m from the low tide mark along three separate lines on the rock platform. Calculate the average at each distance before you build the graph.",
+        "Elephant snails were counted in 1 m² quadrats along three lines from the low tide mark (0–20 m).",
       aria: "Elephant snail counts at five distances from the low tide mark",
       xHeader: "Distance from low tide mark (m)",
       groupHeader: "Number of elephant snails",
@@ -205,15 +204,14 @@ export const ELEPHANT = {
   axisRight:
     " Keep going until both axes have a variable and the correct unit choice.",
   axisDone:
-    " The independent variable is on the x-axis and the dependent variable is on the y-axis. Now plot the averages.",
+    " The independent variable is on the x-axis; the dependent variable is on the y-axis.",
   messages: {
     plotTitle: (c) =>
       `Point ${c.i + 1} of ${c.n}: ${c.pt.x} m and ${formatNumber(c.pt.y)} snails per m²`,
     plotText: (c) => {
-      if (c.stage === "x") return `First choose ${c.pt.x} on the x-axis.`;
-      if (c.stage === "y")
-        return `Now choose ${formatNumber(c.pt.y)} on the y-axis.`;
-      return "Now click where the two dotted lines intersect.";
+      if (c.stage === "x") return "Find the distance in the table, then choose it on the x-axis.";
+      if (c.stage === "y") return "Find the average in the table, then choose it on the y-axis.";
+      return "Click where the dotted lines cross.";
     },
     xWrong: (c) => [
       "Check the highlighted table row.",
@@ -241,6 +239,8 @@ export const CONNIWINKS = {
   key: "conniwinks",
   svgId: "lineGraphConniwinksSvg",
   guided: false,
+  // Two table-reading reminders, then the student works from the row alone.
+  tableGuidePoints: 2,
   plot: CONNIWINKS_PLOT,
   axisEnd: { x: 700, y: 40 },
   xLabelX: 410,
@@ -251,7 +251,7 @@ export const CONNIWINKS = {
     {
       heading: "Table 2 · Number of striped conniwinks",
       description:
-        "Striped conniwinks were counted in quadrats up to 5 m from the low tide mark along three separate lines on the rock platform. Calculate the average at each distance before you build the graph.",
+        "Striped conniwinks were counted in quadrats along three lines from the low tide mark (0–20 m).",
       aria: "Striped conniwinks counts at five distances from the low tide mark",
       xHeader: "Distance from low tide mark (m)",
       groupHeader: "Number of striped conniwinks",
@@ -270,7 +270,7 @@ export const CONNIWINKS = {
     },
   ],
   averageMessage: singleAverages("construct"),
-  axisIntro: SNAIL_UNIT_INTRO,
+  axisIntro: "Drag the <strong>variables</strong> and <strong>units</strong> onto the axes.",
   cards: [
     { name: "distance", text: "Distance from low tide mark" },
     { name: "conniwinks", text: "Number of striped conniwinks" },
@@ -297,8 +297,15 @@ export const CONNIWINKS = {
   axisRight:
     " Keep going until both axes have a variable and the correct unit choice.",
   axisDone:
-    " The independent variable is on the x-axis and the dependent variable is on the y-axis. Now plot the averages.",
+    " The independent variable is on the x-axis; the dependent variable is on the y-axis.",
   messages: {
+    // First independent graph: explain the relationship, not the answer.
+    plotText: (c) =>
+      c.i === 0
+        ? "Use the highlighted row: distance on x, average on y. Click where the dotted lines cross."
+        : c.i === 1
+          ? "Use the x and y values in the highlighted row."
+          : "Plot the next highlighted row.",
     hint: crosshairHint("", "", "x-position", "y-value"),
     aria: (c) => `${c.pt.x} metres, ${formatNumber(c.pt.y)} striped conniwinks`,
     labels: crosshairLabels(
@@ -329,7 +336,7 @@ export const YEAST = {
     {
       heading: "Table 3 · Circumference of the balloon",
       description:
-        "Five glass containers were set up with the same amount of yeast and sugar in the same volume of water. The same size balloon was attached to each container. The containers were kept at different temperatures.  The circumference of each balloon was measured after 1 hour. The fair test was repeated three times. Calculate the average balloon circumference at each temperature before you build the graph.",
+        "Five containers held equal amounts of yeast, sugar and water, with identical-sized balloons. Balloon circumference was measured after 1 hour at different temperatures. The fair test was repeated three times.",
       aria: "Balloon circumference at five temperatures across three trials",
       xHeader: "Temperature (°C)",
       groupHeader: "Circumference of the balloon (cm)",
@@ -350,7 +357,7 @@ export const YEAST = {
   cardClass: "spaced-block",
   averageMessage: singleAverages("build"),
   axisIntro:
-    "Choose the correct <strong>variable</strong> and <strong>unit</strong> cards and drag them onto the spaces on the graph. Use the table headings and testable question to decide where they belong.",
+    "Drag the <strong>variables</strong> and <strong>units</strong> onto the axes.",
   cards: [
     { name: "temperature", text: "Temperature" },
     { name: "circumference", text: "Balloon circumference" },
@@ -377,8 +384,6 @@ export const YEAST = {
   axisDone:
     " Temperature is on the x-axis and balloon circumference is on the y-axis. Now plot the points.",
   messages: {
-    plotText: () =>
-      "Move the dotted lines until they cross at the highlighted row's x and y-values, then click the graph.",
     hint: crosshairHint(" °C", " cm", "x-position", "y-value"),
     aria: (c) =>
       `${c.pt.x} degrees Celsius, ${formatNumber(c.pt.y)} centimetres average balloon circumference`,
@@ -411,7 +416,7 @@ export const PLANTS = {
       stepLabel: "Condition 1 · 100 mL water",
       heading: "Table 4 · Plant height with 100 mL water",
       description:
-        "Plants 1–3 received <strong>100 mL of water twice per week</strong>. Calculate the average plant height at each time point.",
+        "Plants 1–3 received <strong>100 mL of water twice per week</strong>.",
       aria: "Plant height under the 100 millilitre watering condition",
       xHeader: "Time (days)",
       groupHeader: "Plant height (cm)",
@@ -444,7 +449,7 @@ export const PLANTS = {
       stepLabel: "Condition 2 · 300 mL water",
       heading: "Table 5 · Plant height with 300 mL water",
       description:
-        "Plants 4–6 received <strong>300 mL of water twice per week</strong>. Calculate the average plant height at each time point.",
+        "Plants 4–6 received <strong>300 mL of water twice per week</strong>.",
       aria: "Plant height under the 300 millilitre watering condition",
       xHeader: "Time (days)",
       groupHeader: "Plant height (cm)",
@@ -481,7 +486,7 @@ export const PLANTS = {
           ` Now calculate the ${table.other} condition so both lines can use the same graph.`,
         ],
   axisIntro:
-    "Choose the correct <strong>variable</strong> and <strong>unit</strong> cards and drag them onto the spaces on the graph. In this special case, think carefully about why <strong>time</strong> goes on the x-axis.",
+    "Drag the <strong>variables</strong> and <strong>units</strong> onto the axes. Think about why <strong>time</strong> goes on the x-axis; the two watering amounts will be separate lines.",
   cards: [
     { name: "time", text: "Time" },
     { name: "height", text: "Plant height" },
@@ -518,10 +523,9 @@ export const PLANTS = {
     " Time is on the x-axis and plant height is on the y-axis. The two water amounts will be shown as separate lines.",
   messages: {
     plotText: (c) =>
-      (c.series.key === "water100" && c.i === 0
-        ? "Now plot the points in Table 4. "
-        : "") +
-      `Move the dotted lines to ${c.pt.x} days and ${formatNumber(c.pt.y)} cm, then click the graph.`,
+      c.i === 0
+        ? `Plot the highlighted row in Table ${c.series.key === "water100" ? 4 : 5}.`
+        : "Plot the next highlighted row.",
     hint: crosshairHint(" days", " cm", "time", "plant height"),
     aria: (c) =>
       `${c.series.label}, day ${c.pt.x}, ${formatNumber(c.pt.y)} centimetres average plant height`,
@@ -543,7 +547,7 @@ export const PLANTS = {
     ],
     seriesDone: () => [
       "100 mL line complete.",
-      " Keep that line on the graph. Now use Table 5 to plot the 300 mL condition on the same axes.",
+      " Keep the 100 mL line. Now plot the 300 mL data from Table 5.",
     ],
     connectPrompt: (c) => [
       `Connect the ${c.series.shortLabel} points.`,
