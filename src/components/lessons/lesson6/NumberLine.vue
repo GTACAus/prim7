@@ -707,14 +707,14 @@ watch(connected, () => (connectHint.value = ""));
 
 const buildInstruction = computed(() => {
   if (!isGraphMode.value)
-    return surveyCountsRevealed.value
-      ? "All recorded survey counts are ready. Choose an animal on the left, then show its five data points to build the line graph."
-      : `You found every ${selectedSpecies.value}. Now show those five counts as data points.`;
+    return "Your five counts are ready. Turn them into data points.";
   if (graphComplete.value)
-    return "Great — the counters and the line show the same data. Hide the counters to see the line more clearly.";
+    return isCountersHidden.value
+      ? "The line shows how the counts change with distance."
+      : "Hide the counters to see the line more clearly.";
   return (
     connectHint.value ||
-    `Click the highlighted points from left to right to connect the line. Start with ${nextDistance.value} m.`
+    `Click the points from left to right. Next: ${nextDistance.value} m.`
   );
 });
 
@@ -820,7 +820,10 @@ function toggleFound(id) {
 
 /* ---------- the number line and the quadrat panel ---------- */
 
-const selectedDistance = ref(null); // enables the snail buttons
+const selectedDistance = ref(null); // last chosen survey location
+// Restored surveys already have data: students should not have to reopen a
+// photo just to switch species and view their recorded counts.
+const canChooseSpecies = computed(() => selectedDistance.value !== null || hasCollectedData.value);
 const activePoint = ref(null); // the point shown as selected
 const panelDistance = ref(null); // the open quadrat
 // Keep the currently displayed quadrat mounted while walking to a new one.
@@ -1504,7 +1507,9 @@ onBeforeUnmount(() => {
           panelDistance === null &&
           activePoint === null &&
           !isIntro &&
-          !showDistanceCoach
+          !showDistanceCoach &&
+          !allFound &&
+          !isGraphMode
         "
         class="activity-note"
         role="status"
@@ -1524,7 +1529,7 @@ onBeforeUnmount(() => {
             aria-label="Choose which animal to search for and graph"
           >
             <div
-              v-if="selectedDistance !== null"
+              v-if="canChooseSpecies"
               class="animal-choice-coach-wrap"
             >
               <span
@@ -1533,9 +1538,11 @@ onBeforeUnmount(() => {
                 class="animal-choice-coach"
                 :class="{ 'is-reminder': !showAnimalCoach }"
               >
-                Choose any animal to search for<span v-if="showAnimalCoach"
+                <template v-if="allSurveyCountsFound">Choose an animal to graph.</template>
+                <template v-else-if="allFound">Choose an animal to investigate.</template>
+                <template v-else>Choose any animal to search for<span v-if="showAnimalCoach"
                   >!</span
-                ><span v-else>.</span>
+                ><span v-else>.</span></template>
               </span>
             </div>
             <div
@@ -1554,9 +1561,9 @@ onBeforeUnmount(() => {
                     : snail.name
                 "
                 :aria-describedby="
-                  selectedDistance !== null ? 'animal-choice-coach' : null
+                  canChooseSpecies ? 'animal-choice-coach' : null
                 "
-                :disabled="selectedDistance === null"
+                :disabled="!canChooseSpecies"
                 @click="selectSpecies(snail.name)"
               >
                 <img class="noselect" :src="snail.image" alt="" />
@@ -1784,7 +1791,7 @@ onBeforeUnmount(() => {
                       :key="selectedSpecies + distance"
                       class="stack-group"
                       :class="{
-                        'is-current-distance': selectedDistance === distance,
+                        'is-current-distance': !allFound && !isGraphMode && selectedDistance === distance,
                         'is-first-count-coached':
                           firstCountCoach && selectedDistance === distance,
                         'is-count-cue-settled':
