@@ -81,6 +81,8 @@ defineExpose({ pressed });
 }
 
 .stop-and-check {
+  container-type: inline-size;
+
   margin: 30px 0 24px;
 }
 
@@ -92,5 +94,12 @@ defineExpose({ pressed });
   justify-self: center;
   width: clamp(150px, 20vw, 250px);
   max-width: 100%;
+}
+
+@container (max-width: 500px) {
+  .stop-and-check-box {
+    grid-template-columns: auto;
+    grid-template-rows: auto auto;
+  }
 }
 </style>

@@ -875,14 +875,16 @@ const choices = [
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
+  #labelsCompleteAfterContainer {
+    flex-direction: column;
+  }
   #yeastActivity {
     grid-template-columns: 1fr;
     grid-template-rows: none;
   }
   #yeastLabelBank,
   .yeast-table-card,
-  #yeastLabelFeedback,
-  #labelsCompleteAfterContainer {
+  #yeastLabelFeedback {
     grid-column: 1;
     grid-row: auto;
   }
