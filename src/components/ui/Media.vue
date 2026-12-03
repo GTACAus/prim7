@@ -32,7 +32,9 @@ const props = defineProps({
 
 const slots = useSlots();
 const isVideo = computed(() => /\.(mp4|webm|ogg|mov)([?#]|$)/i.test(props.src));
-const hasCaption = computed(() => !!(props.caption || props.credit || slots.caption));
+const hasCaption = computed(
+  () => !!(props.caption || props.credit || slots.caption),
+);
 </script>
 
 <template>
@@ -50,7 +52,7 @@ const hasCaption = computed(() => !!(props.caption || props.credit || slots.capt
     >
       Your browser does not support video playback.
     </video>
-    <img v-else :src="src" :alt="alt" loading="lazy" />
+    <img v-else :src="src" :alt="alt" />
 
     <figcaption v-if="hasCaption">
       <slot name="caption">{{ caption }}</slot>
