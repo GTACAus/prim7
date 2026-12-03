@@ -152,6 +152,7 @@ export const ELEPHANT = {
   key: "lineGraph",
   svgId: "lineGraphElephantSvg",
   guided: true,
+  workedPlotGuide: true, // first point demonstrates the interaction; later points fade the cues
   plot: ELEPHANT_PLOT,
   axisEnd: { x: 720, y: 30 },
   xLabelX: 420,
@@ -209,8 +210,8 @@ export const ELEPHANT = {
     plotTitle: (c) =>
       `Point ${c.i + 1} of ${c.n}: ${c.pt.x} m and ${formatNumber(c.pt.y)} snails per m²`,
     plotText: (c) => {
-      if (c.stage === "x") return "Find the distance in the table, then choose it on the x-axis.";
-      if (c.stage === "y") return "Find the average in the table, then choose it on the y-axis.";
+      if (c.stage === "x") return "Read the distance in the highlighted row. Choose it on the x-axis.";
+      if (c.stage === "y") return "Read the average in the highlighted row. Choose it on the y-axis.";
       return "Click where the dotted lines cross.";
     },
     xWrong: (c) => [
