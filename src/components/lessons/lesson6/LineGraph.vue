@@ -284,6 +284,7 @@ function rowClass(si, row) {
       phase.value === "plot" &&
       si === seriesIndex.value &&
       row === plotIndex.value,
+    "linegraph-source-row": showSource(si, row),
   };
 }
 
@@ -330,13 +331,33 @@ function hideGuides() {
 }
 
 const svg = ref(null);
+const wrapWidth = ref(0);
+// Use a shallower plotting canvas on desktop/laptop, not an SVG scaleY:
+// text, points and strokes retain their natural proportions. The original
+// coordinate system is still used for hit testing and all graph calculations.
+const compactPlot = computed(() => axesDone.value && wrapWidth.value >= 640);
+const plotYScale = computed(() => compactPlot.value ? 0.68 : 1);
+const displayY = (y) => compactPlot.value
+  ? 24 + (y - plot.top) * plotYScale.value
+  : y;
+const logicalY = (y) => compactPlot.value
+  ? plot.top + (y - 24) / plotYScale.value
+  : y;
+const displayBottom = computed(() => displayY(plot.bottom));
+const displayMiddle = computed(() => (displayY(plot.top) + displayBottom.value) / 2);
+const canvasHeight = computed(() => compactPlot.value ? displayBottom.value + 73 : 460);
+const tickHitHeight = computed(() => Math.min(28,
+  (plot.bottom - plot.top) * plotYScale.value / plot.maxY - 2));
+const yRingHeight = computed(() => Math.min(30, tickHitHeight.value + 1));
+
 function svgPoint(event) {
   const matrix = svg.value?.getScreenCTM();
   if (!matrix) return null;
   const point = svg.value.createSVGPoint();
   point.x = event.clientX;
   point.y = event.clientY;
-  return point.matrixTransform(matrix.inverse());
+  const local = point.matrixTransform(matrix.inverse());
+  return { x: local.x, y: logicalY(local.y) };
 }
 
 // a little slack so points on the axes themselves (x = 0, y = 0) can be clicked
@@ -532,7 +553,7 @@ function join(si, index) {
 
 const linePoints = (si) =>
   connected.value[si]
-    .map((i) => series[si].points[i].px + "," + series[si].points[i].py)
+    .map((i) => series[si].points[i].px + "," + displayY(series[si].points[i].py))
     .join(" ");
 
 // removing an axis card puts the plotting back to the start
@@ -570,10 +591,14 @@ let observer = null;
 
 watch(wrap, (el) => {
   observer?.disconnect();
-  if (!el || typeof ResizeObserver !== "function") return;
-  observer = new ResizeObserver(() => {
+  if (!el) { wrapWidth.value = 0; return; }
+  const measure = () => {
+    wrapWidth.value = el.clientWidth;
     fontSize.value = Math.max(9, Math.min(14, el.clientWidth * 0.021)) + "px";
-  });
+  };
+  measure();
+  if (typeof ResizeObserver !== "function") return;
+  observer = new ResizeObserver(measure);
   observer.observe(el);
 });
 onBeforeUnmount(() => observer?.disconnect());
@@ -642,14 +667,12 @@ defineExpose({ complete, predictionComplete });
               >
                 <td v-for="(value, ci) in row" :key="ci"
                   :class="ci === 0 ? sourceCellClass(ti, ri, 'x') : null">
-                  <span v-if="ci === 0 && showSource(ti, ri)" class="linegraph-source-letter" aria-hidden="true">x</span>
                   {{ value }}
                 </td>
                 <td
                   class="partb-average-cell"
                   :class="[{ calculated: calculated[ti] }, sourceCellClass(ti, ri, 'y')]"
                 >
-                  <span v-if="showSource(ti, ri)" class="linegraph-source-letter" aria-hidden="true">y</span>
                   <span>{{
                     calculated[ti] ? formatNumber(series[ti].points[ri].y) : "—"
                   }}</span>
@@ -665,7 +688,7 @@ defineExpose({ complete, predictionComplete });
           </Button>
           <span v-else class="linegraph-average-done" role="status">✓ Averages calculated</span>
           <button v-if="phase === 'plot' && ti === seriesIndex && (g.guided || g.tableGuidePoints)"
-            type="button" class="linegraph-source-link" @click="scrollToSource(workedGuide ? 'graph-action' : 'plot-prompt')">
+            type="button" class="linegraph-source-link" @click="scrollToSource('graph-action')">
             Back to graph ↓
           </button>
         </div>
@@ -678,11 +701,14 @@ defineExpose({ complete, predictionComplete });
         ref="axes"
         :name="g.key + '-axes'"
         class="partb-construction-grid"
+        :class="{ 'linegraph-expanded-grid': axesDone }"
         strict
         @incorrect="onAxisIncorrect"
         @change="onAxisChange"
       >
-        <div class="graph-control-card partb-control-panel">
+        <!-- Keep the drag bank mounted for saved axis state, but remove its
+             layout column once both axes are labelled. -->
+        <div v-show="!axesDone" class="graph-control-card partb-control-panel">
           <span class="challenge-step-label">{{ labels[0] }}</span>
 
           <div v-show="!axesDone">
@@ -705,47 +731,8 @@ defineExpose({ complete, predictionComplete });
             </div>
           </div>
 
-          <!-- Section 2: keep the side panel quiet. The next action lives
-               immediately above the graph, not in a duplicate answer card. -->
-          <div v-if="workedGuide && plotPrompt" class="linegraph-worked-progress">
-            <strong class="linegraph-worked-step">{{ plotPrompt.title }}</strong>
-            <div class="linegraph-worked-bars" aria-hidden="true">
-              <span v-for="(_, i) in current.points" :key="i"
-                :class="{ 'is-done': i < plotIndex, 'is-current': i === plotIndex }"></span>
-            </div>
-            <button type="button" class="linegraph-source-link"
-              @click="scrollToSource('source-row')">↑ View highlighted row</button>
-          </div>
-          <!-- Keep one action panel; only add feedback when it is useful. -->
-          <div v-else-if="!complete && actionPrompt"
-            class="partb-builder-prompt linegraph-action-prompt"
-            :id="g.svgId + '-plot-prompt'" tabindex="-1"
-            role="status" aria-live="polite" aria-atomic="true">
-            <p v-if="transitionNote" class="linegraph-transition-note">
-              {{ transitionNote.text.trim() }}
-            </p>
-            <strong :class="{ 'linegraph-point-step': plotPrompt }">{{ actionPrompt.title }}</strong>
-            <div v-if="plotPrompt?.values.length" class="linegraph-coordinate-pair" aria-label="Values to plot">
-              <div v-for="coordinate in plotPrompt.values" :key="coordinate.axis"
-                class="linegraph-coordinate-value"
-                :class="['linegraph-coordinate-' + coordinate.axis, { 'is-current-axis': plotPrompt.activeAxis === coordinate.axis }]">
-                <span>{{ coordinate.source }} · {{ coordinate.axis }}-axis</span>
-                <strong>{{ coordinate.value }}</strong>
-              </div>
-            </div>
-            <span :class="{ 'linegraph-current-action': plotPrompt }">{{ actionPrompt.text }}</span>
-            <button v-if="plotPrompt && (g.guided || g.tableGuidePoints)" type="button"
-              class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View highlighted row</button>
-            <div v-if="correction" class="linegraph-correction" role="alert">
-              <strong>{{ correction.title }}</strong>{{ correction.text }}
-            </div>
-          </div>
-          <div v-else-if="!complete && correction"
-            class="linegraph-correction linegraph-axis-correction" role="alert">
+          <div v-if="correction" class="linegraph-correction linegraph-axis-correction" role="alert">
             <strong>{{ correction.title }}</strong>{{ correction.text }}
-          </div>
-          <div v-else-if="complete" class="challenge-complete linegraph-finished-note" role="status">
-            {{ labels[1] || g.completeMessage.text.trim() }}
           </div>
           <p v-if="!complete && !axesDone" class="linegraph-axis-status" role="status" aria-live="polite">
             {{ axisStatus }}
@@ -756,7 +743,17 @@ defineExpose({ complete, predictionComplete });
           </div>
         </div>
 
-        <div class="graph-stage-card partb-graph-card">
+        <div class="graph-stage-card partb-graph-card" :class="{ 'linegraph-expanded-card': axesDone }">
+          <div v-if="axesDone" class="linegraph-task-meta">
+              <span class="challenge-step-label">{{ labels[0] }}</span>
+              <div v-if="plotPrompt" class="linegraph-worked-progress">
+                <strong class="linegraph-worked-step">{{ plotPrompt.title }}</strong>
+                <div class="linegraph-worked-bars" aria-hidden="true">
+                  <span v-for="(_, i) in current.points" :key="i"
+                    :class="{ 'is-done': i < plotIndex, 'is-current': i === plotIndex }"></span>
+                </div>
+              </div>
+            </div>
           <div class="graph-stage-heading">
             <div>
               <h3>{{ g.graphTitle }}</h3>
@@ -788,11 +785,37 @@ defineExpose({ complete, predictionComplete });
             </span>
           </div>
 
-          <div v-if="workedGuide && plotPrompt" :id="g.svgId + '-graph-action'"
-            class="linegraph-local-action" :class="['linegraph-local-' + guidedStep, { 'is-correction': correction }]"
-            tabindex="-1" role="status" aria-live="polite" aria-atomic="true">
-            <span class="linegraph-local-step" aria-hidden="true">{{ guidedStep === 'x' ? '1' : guidedStep === 'y' ? '2' : '3' }}</span>
-            <span>{{ correction ? correction.text.trim() : plotPrompt.text }}</span>
+          <!-- After axis labelling, the graph is the workspace. Progress,
+               instructions and table navigation travel with it. -->
+          <div v-if="axesDone" class="linegraph-graph-task">
+            <p v-if="transitionNote" class="linegraph-transition-note">{{ transitionNote.text.trim() }}</p>
+            <div v-if="actionPrompt" class="linegraph-instruction-row">
+            <div :id="g.svgId + '-graph-action'"
+              class="linegraph-local-action"
+              :class="[workedGuide && plotPrompt ? 'linegraph-local-' + guidedStep : '', { 'is-correction': correction }]"
+              tabindex="-1" role="status" aria-live="polite" aria-atomic="true">
+              <div class="linegraph-action-copy">
+                <template v-if="correction">
+                  <strong>{{ correction.title }}</strong>
+                  <span>{{ correction.text.trim() }}</span>
+                </template>
+                <template v-else>
+                  <strong v-if="connectPrompt">{{ connectPrompt.title }}</strong>
+                  <span>{{ actionPrompt.text }}</span>
+                </template>
+                <div v-if="plotPrompt?.values.length" class="linegraph-coordinate-pair" aria-label="Values to plot">
+                  <div v-for="coordinate in plotPrompt.values" :key="coordinate.axis"
+                    class="linegraph-coordinate-value"
+                    :class="['linegraph-coordinate-' + coordinate.axis, { 'is-current-axis': plotPrompt.activeAxis === coordinate.axis }]">
+                    <span>{{ coordinate.source }} · {{ coordinate.axis }}-axis</span>
+                    <strong>{{ coordinate.value }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button v-if="plotPrompt && (g.guided || g.tableGuidePoints)" type="button"
+              class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View highlighted row</button>
+            </div>
           </div>
           <div ref="wrap" class="graph-svg-wrap" :style="{ fontSize }">
             <svg
@@ -800,14 +823,14 @@ defineExpose({ complete, predictionComplete });
               ref="svg"
               class="graph-svg"
               :class="{ 'linegraph-worked-svg': workedGuide }"
-              viewBox="0 0 760 460"
+              :viewBox="`0 0 760 ${canvasHeight}`"
               role="img"
               :aria-label="g.svgAria"
               @click="onSvgClick"
               @pointermove="onPointerMove"
               @pointerleave="onPointerLeave"
             >
-              <rect x="0" y="0" width="760" height="460" rx="18" fill="white" />
+              <rect x="0" y="0" width="760" :height="canvasHeight" rx="18" fill="white" />
 
               <g aria-hidden="true">
                 <line
@@ -816,8 +839,8 @@ defineExpose({ complete, predictionComplete });
                   class="graph-grid-line"
                   :x1="plot.left"
                   :x2="plot.right"
-                  :y1="tick.y"
-                  :y2="tick.y"
+                  :y1="displayY(tick.y)"
+                  :y2="displayY(tick.y)"
                 />
               </g>
 
@@ -843,17 +866,17 @@ defineExpose({ complete, predictionComplete });
                       <rect
                         class="partb-y-hit"
                         x="68"
-                        :y="tick.y - 14"
+                        :y="displayY(tick.y) - tickHitHeight / 2"
                         width="48"
-                        height="28"
+                        :height="tickHitHeight"
                         rx="6"
                       />
                       <rect v-if="guideTick('y', tick.value)" class="linegraph-target-ring linegraph-target-y"
-                        x="72" :y="tick.y - 15" width="44" height="30" rx="7" aria-hidden="true" />
+                        x="72" :y="displayY(tick.y) - yRingHeight / 2" width="44" :height="yRingHeight" rx="7" aria-hidden="true" />
                       <text
                         class="tick-label"
                         x="103"
-                        :y="tick.y + 4"
+                        :y="displayY(tick.y) + 4"
                         text-anchor="end"
                       >
                         {{ tick.value }}
@@ -863,7 +886,7 @@ defineExpose({ complete, predictionComplete });
                       v-else
                       class="tick-label"
                       x="103"
-                      :y="tick.y + 4"
+                      :y="displayY(tick.y) + 4"
                       text-anchor="end"
                     >
                       {{ tick.value }}
@@ -893,18 +916,18 @@ defineExpose({ complete, predictionComplete });
                   >
                     <rect
                       class="partb-x-hit"
-                      :x="point.px - 40"
-                      y="371"
-                      width="80"
-                      height="44"
+                      :x="point.px - 32"
+                      :y="displayBottom + 9"
+                      width="64"
+                      height="29"
                       rx="6"
                     />
                     <rect v-if="guideTick('x', point.x)" class="linegraph-target-ring linegraph-target-x"
-                      :x="point.px - 27" y="374" width="54" height="34" rx="8" aria-hidden="true" />
+                      :x="point.px - 27" :y="displayBottom + 10" width="54" height="27" rx="8" aria-hidden="true" />
                     <text
                       class="tick-label"
                       :x="point.px"
-                      y="394"
+                      :y="displayBottom + 28"
                       text-anchor="middle"
                     >
                       {{ point.x }}
@@ -914,7 +937,7 @@ defineExpose({ complete, predictionComplete });
                     v-else
                     class="tick-label"
                     :x="point.px"
-                    y="394"
+                    :y="displayBottom + 28"
                     text-anchor="middle"
                   >
                     {{ point.x }}
@@ -925,23 +948,23 @@ defineExpose({ complete, predictionComplete });
               <line
                 class="graph-axis"
                 :x1="plot.left"
-                :y1="plot.bottom"
+                :y1="displayBottom"
                 :x2="g.axisEnd.x"
-                :y2="plot.bottom"
+                :y2="displayBottom"
               />
               <line
                 class="graph-axis"
                 :x1="plot.left"
-                :y1="plot.bottom"
+                :y1="displayBottom"
                 :x2="plot.left"
-                :y2="g.axisEnd.y"
+                :y2="displayY(g.axisEnd.y)"
               />
 
               <text
                 class="axis-label partb-final-axis-label"
                 :class="{ visible: axisReady('x') }"
                 :x="g.xLabelX"
-                y="420"
+                :y="axesDone ? displayBottom + 55 : 420"
                 text-anchor="middle"
               >
                 {{ g.xLabel }}
@@ -950,9 +973,9 @@ defineExpose({ complete, predictionComplete });
                 class="axis-label partb-final-axis-label"
                 :class="{ visible: axisReady('y') }"
                 x="34"
-                y="205"
+                :y="displayMiddle"
                 text-anchor="middle"
-                transform="rotate(-90 34 205)"
+                :transform="`rotate(-90 34 ${displayMiddle})`"
               >
                 {{ g.yLabel }}
               </text>
@@ -962,23 +985,23 @@ defineExpose({ complete, predictionComplete });
                 :class="{ visible: guideX !== null, 'linegraph-worked-x-guide': workedGuide && sourceGuide }"
                 :x1="guideX ?? 0"
                 :x2="guideX ?? 0"
-                :y1="plot.top"
-                :y2="plot.bottom"
+                :y1="displayY(plot.top)"
+                :y2="displayBottom"
               />
               <line
                 class="partb-guide"
                 :class="{ visible: guideY !== null }"
                 :x1="plot.left"
                 :x2="plot.right"
-                :y1="guideY ?? 0"
-                :y2="guideY ?? 0"
+                :y1="displayY(guideY ?? plot.bottom)"
+                :y2="displayY(guideY ?? plot.bottom)"
               />
               <circle
                 v-if="g.guided"
                 class="partb-intersection-point"
                 :class="{ visible: marker }"
                 :cx="marker?.x ?? 0"
-                :cy="marker?.y ?? 0"
+                :cy="displayY(marker?.y ?? plot.bottom)"
                 r="8"
               />
 
@@ -987,8 +1010,8 @@ defineExpose({ complete, predictionComplete });
                    activate the intersection once both axis values are chosen. -->
               <g v-if="workedGuide && phase === 'plot' && guidedStep === 'intersection' && targetPoint">
                 <circle v-if="graphTargetGuide" class="linegraph-target-ring linegraph-target-crossing"
-                  :cx="targetPoint.px" :cy="targetPoint.py" r="16" aria-hidden="true" />
-                <circle class="linegraph-intersection-hit" :cx="targetPoint.px" :cy="targetPoint.py" r="18"
+                  :cx="targetPoint.px" :cy="displayY(targetPoint.py)" r="16" aria-hidden="true" />
+                <circle class="linegraph-intersection-hit" :cx="targetPoint.px" :cy="displayY(targetPoint.py)" r="18"
                   tabindex="0" role="button" aria-label="Plot where the dotted lines cross"
                   @click.stop="placeFromGuides" @keydown="onKey($event, finishGuidedPoint)" />
               </g>
@@ -1015,7 +1038,7 @@ defineExpose({ complete, predictionComplete });
                       },
                     ]"
                     :cx="point.px"
-                    :cy="point.py"
+                    :cy="displayY(point.py)"
                     r="8"
                     :tabindex="
                       phase === 'connect' && si === seriesIndex ? 0 : null
@@ -1080,6 +1103,14 @@ defineExpose({ complete, predictionComplete });
               Unit
             </DropSlot>
           </div>
+          <div v-if="axesDone" class="linegraph-graph-footer">
+            <div v-if="complete" class="challenge-complete linegraph-finished-note" role="status">
+              {{ labels[1] || g.completeMessage.text.trim() }}
+            </div>
+            <div class="reset-button-container">
+              <Button is-reset @click="emit('reset')" />
+            </div>
+          </div>
         </div>
       </DragDrop>
     </div>
@@ -1122,10 +1153,10 @@ defineExpose({ complete, predictionComplete });
 .linegraph-coordinate-value { min-width: 0; border: 1px solid rgba(48,51,47,.22); background: rgba(255,255,255,.7); border-radius: 8px; text-align: center; padding: 7px 5px; }
 .linegraph-coordinate-value span { display: block; font-size: .76rem; color: var(--muted); }
 .linegraph-coordinate-value strong { display: block; color: var(--charcoal); font-size: 1.3rem; line-height: 1.25; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
-/* Amber always means the x-value from Distance; violet means the y-value
-   from Average. The little x/y labels keep the link readable without colour. */
-.linegraph-coordinate-x, .linegraph-source-x { --source-fill: #fff0b0; --source-edge: #bd8611; --source-ink: #684600; }
-.linegraph-coordinate-y, .linegraph-source-y { --source-fill: #ece1ff; --source-edge: #7955d1; --source-ink: #4a2998; }
+/* Distance and Average stay colour-linked to the graph cues. The text
+   prompt names the source column; no extra letters beside the numbers. */
+.linegraph-coordinate-x, .linegraph-source-x { --source-fill: #ffe8a0; --source-active-fill: #ffdf7b; --source-edge: #bd8611; --source-ink: #684600; }
+.linegraph-coordinate-y, .linegraph-source-y { --source-fill: #e6d9ff; --source-active-fill: #dac8fa; --source-edge: #7955d1; --source-ink: #4a2998; }
 .linegraph-coordinate-value.linegraph-coordinate-x,
 .linegraph-coordinate-value.linegraph-coordinate-y { background: var(--source-fill); border-color: var(--source-edge); }
 .linegraph-coordinate-value.is-current-axis { box-shadow: inset 0 0 0 2px var(--source-edge); animation: linegraph-source-cue 1.25s ease-out; }
@@ -1135,7 +1166,7 @@ defineExpose({ complete, predictionComplete });
 .linegraph-source-link:focus-visible { outline: 2px solid #31545f; outline-offset: 3px; border-radius: 3px; }
 .linegraph-average-actions .linegraph-source-link { margin: 0 auto; }
 @keyframes linegraph-source-cue {
-  0%, 100% { box-shadow: inset 0 0 0 2px var(--source-edge); }
+  0%, 100% { box-shadow: inset 0 0 0 3px var(--source-edge); }
   45% { box-shadow: inset 0 0 0 4px var(--source-edge); }
 }
 .linegraph-action-prompt .linegraph-current-action { display: block; font-weight: 700; color: var(--charcoal); line-height: 1.45; }
@@ -1144,29 +1175,63 @@ defineExpose({ complete, predictionComplete });
 }
 .linegraph-finished-note { font-weight: 500; }
 
-/* Trial 17: Section 2 local prompts. One gentle target at a time; the
-   table colours and progress remain useful when the direct target is removed. */
-.linegraph-worked-progress { margin: 12px 0 16px; }
-.linegraph-worked-step { display: block; font-size: .88rem; color: var(--text); }
-.linegraph-worked-bars { display: flex; gap: 5px; margin: 8px 0 9px; }
+/* Trial 19: compact, aligned plotting workspace. The drag bank and slots
+   remain mounted; only the post-labelling canvas gets a shallower geometry. */
+.partb-construction-grid.linegraph-expanded-grid { grid-template-columns: minmax(0, 1fr); }
+.linegraph-expanded-card { min-width: 0; padding: 14px 20px 12px; }
+.linegraph-expanded-card .graph-svg-wrap,
+.linegraph-expanded-card .graph-stage-heading,
+.linegraph-expanded-card .partd-legend,
+.linegraph-task-meta,
+.linegraph-graph-task, .linegraph-graph-footer { max-width: 960px; margin-inline: auto; }
+.linegraph-task-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-block: 0 9px; padding-bottom: 8px; border-bottom: 1px solid rgba(48,51,47,.13); }
+.linegraph-task-meta .challenge-step-label { margin: 0; }
+.linegraph-expanded-card .graph-stage-heading { margin-block: 0 8px; }
+.linegraph-expanded-card .graph-stage-heading h3 { font-size: clamp(.95rem, 1.6vw, 1.12rem); line-height: 1.35; }
+.linegraph-expanded-card .graph-stage-heading .graph-badge { position: static; align-self: center; }
+.linegraph-expanded-card .partd-legend { justify-content: center; margin-block: 0 6px; }
+.linegraph-instruction-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 2px; }
+.linegraph-instruction-row .linegraph-local-action { flex: 1; min-width: 0; }
+.linegraph-instruction-row .linegraph-source-link { align-self: center; flex: 0 0 auto; margin: 0; padding: 7px 2px; white-space: nowrap; }
+/* An active tick is a compact selection, not a block behind the axis title. */
+.linegraph-expanded-card .partb-x-choice.active .partb-x-hit { stroke: #bd8611; stroke-width: 1.5; }
+.linegraph-expanded-card .partb-y-choice.active .partb-y-hit { stroke: #7955d1; stroke-width: 1.5; }
+.linegraph-expanded-card .partb-x-choice:focus,
+.linegraph-expanded-card .partb-y-choice:focus { outline: none; }
+.linegraph-expanded-card .partb-x-choice:focus-visible .partb-x-hit,
+.linegraph-expanded-card .partb-y-choice:focus-visible .partb-y-hit { stroke: #31545f; stroke-width: 2.5; }
+.linegraph-worked-progress { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; }
+.linegraph-worked-step { display: block; font-size: .88rem; color: var(--text); white-space: nowrap; }
+.linegraph-worked-bars { display: flex; gap: 4px; width: clamp(62px, 10vw, 112px); margin: 0; }
+.linegraph-action-copy { flex: 1; min-width: 0; }
+.linegraph-action-copy > strong { display: block; margin-bottom: 2px; }
+.linegraph-graph-footer .reset-button-container { margin: 0; padding: 0; display: flex; justify-content: center; }
+.linegraph-graph-footer .linegraph-finished-note { margin-top: 0; }
+@media (max-width: 600px) {
+  .linegraph-expanded-card { padding: 12px 10px 12px; }
+  .linegraph-task-meta { gap: 6px 8px; justify-content: space-between; }
+  .linegraph-task-meta .challenge-step-label { font-size: .73rem; }
+  .linegraph-worked-progress { gap: 6px; }
+  .linegraph-worked-step { font-size: .8rem; }
+  .linegraph-worked-bars { width: 56px; }
+  .linegraph-instruction-row { flex-direction: column; gap: 2px; }
+  .linegraph-instruction-row .linegraph-source-link { align-self: flex-end; font-size: .8rem; }
+  .linegraph-expanded-card .graph-stage-heading { flex-wrap: wrap; }
+}
+/* One gentle target at a time; table colours remain useful as the direct
+   target is withdrawn. */
 .linegraph-worked-bars span { flex: 1; height: 6px; border-radius: 5px; background: #e2e5e1; }
 .linegraph-worked-bars span.is-done { background: #26946e; }
 .linegraph-worked-bars span.is-current { background: #e6af26; }
 .linegraph-local-action {
-  display: flex; align-items: center; gap: 10px; min-height: 58px;
-  padding: 9px 12px; margin: 0 0 4px; border-radius: 9px;
+  display: flex; align-items: center; gap: 8px; min-height: 42px;
+  padding: 8px 11px; margin: 0; border-radius: 7px;
   background: #f4f7f6; border-left: 3px solid #698378;
   font-weight: 650; font-size: .91rem; line-height: 1.4;
   color: #30332f;
 }
 .linegraph-local-x { border-left-color: #bd8611; }
 .linegraph-local-y { border-left-color: #7955d1; }
-.linegraph-local-step {
-  flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid;
-  place-items: center; font-weight: 800; background: #e5ece8; color: #30332f;
-}
-.linegraph-local-x .linegraph-local-step { background: #fff0b0; color: #684600; }
-.linegraph-local-y .linegraph-local-step { background: #ece1ff; color: #4a2998; }
 .linegraph-local-action.is-correction { background: #fff0df; border-left-color: #c86b24; }
 .linegraph-local-action:focus-visible { outline: 2px solid #31545f; outline-offset: 3px; }
 .linegraph-target-ring { pointer-events: none; stroke-width: 2.5; animation: linegraph-target-breathe 1.7s ease-in-out infinite; }
@@ -1184,7 +1249,7 @@ defineExpose({ complete, predictionComplete });
   50% { stroke-opacity: 1; stroke-width: 5; }
 }
 @media (max-width: 700px) {
-  .linegraph-local-action { min-height: 72px; font-size: .86rem; }
+  .linegraph-local-action { min-height: 42px; font-size: .86rem; }
   .linegraph-worked-svg .tick-label { font-size: 22px; }
   .linegraph-worked-svg .linegraph-guided-target .tick-label { font-size: 25px; }
   .linegraph-worked-svg .axis-label { font-size: 18px; }
@@ -1230,29 +1295,22 @@ defineExpose({ complete, predictionComplete });
   background: var(--soft-yellow);
   animation: none;
 }
-/* The row remains highlighted all the way to the average. Only the two
-   actual coordinate sources receive the extra coloured treatment. */
-.linegraph-data-table tr.partc-current-row > td.linegraph-source-x,
-.linegraph-data-table tr.partc-current-row > td.partb-average-cell.linegraph-source-y {
+/* The whole current row stays yellow. During the table scaffold, soften
+   the trial cells so the two coordinate sources stand out without extra tags. */
+.linegraph-data-table tr.partc-current-row.linegraph-source-row > td {
+  background: #fff6d7;
+}
+.linegraph-data-table tr.partc-current-row.linegraph-source-row > td.linegraph-source-x,
+.linegraph-data-table tr.partc-current-row.linegraph-source-row > td.partb-average-cell.linegraph-source-y {
   background: var(--source-fill);
-  box-shadow: inset 0 0 0 1px var(--source-edge);
-  color: var(--source-ink);
-}
-.linegraph-data-table tr.partc-current-row > td.linegraph-source-active:is(.linegraph-source-x, .linegraph-source-y) {
   box-shadow: inset 0 0 0 2px var(--source-edge);
-  animation: linegraph-source-cue 1.25s ease-out;
-}
-.linegraph-source-letter {
-  display: inline-block;
-  margin-inline-end: 3px;
-  padding: 1px 4px;
-  border-radius: 4px;
   color: var(--source-ink);
-  background: rgba(255,255,255,.68);
-  font-size: .72em;
-  font-weight: 700;
-  line-height: 1.3;
-  vertical-align: middle;
+  font-weight: 800;
+}
+.linegraph-data-table tr.partc-current-row.linegraph-source-row > td.linegraph-source-active:is(.linegraph-source-x, .linegraph-source-y) {
+  background: var(--source-active-fill);
+  box-shadow: inset 0 0 0 3px var(--source-edge);
+  animation: linegraph-source-cue 1.25s ease-out;
 }
 
 .plant-tables-grid {
