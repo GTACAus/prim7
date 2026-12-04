@@ -341,13 +341,7 @@ defineExpose({ reset, setContext, isComplete });
                     class="submitted-answer visible"
                   >
                     {{ entries[name].saved }}
-                    <button
-                      type="button"
-                      class="delete-answer"
-                      @click="clearEntry(name)"
-                    >
-                      ×
-                    </button>
+                    <Button is-delete @click="clearEntry(name)" />
                   </div>
                   <input
                     v-else
@@ -861,5 +855,4 @@ defineExpose({ reset, setContext, isComplete });
     font-size: 0.68rem;
   }
 }
-
 </style>

@@ -103,6 +103,7 @@ import Button from "@/components/ui/Button.vue";
 import ContentBox from "@/components/ui/ContentBox.vue";
 import Grid from "@/components/layout/Grid.vue";
 import l2StwImg from "@/assets/lesson2/l2-stw.png";
+import LessonEndCard from "@/components/content/LessonEndCard.vue";
 
 // Learning objective and success criteria shown in the lesson intro
 const objective =
@@ -165,6 +166,10 @@ const sections = [
     title: "Build Your Fair Test Plan",
   },
 ];
+
+const fairTestBuilder = ref(null);
+const isComplete = computed(() => fairTestBuilder.value?.isComplete ?? false);
+const checked = computed(() => fairTestBuilder.value?.checked ?? false);
 </script>
 
 <template>
@@ -475,7 +480,15 @@ const sections = [
             </li>
           </ol>
         </div>
-        <FairTestBuilder />
+        <FairTestBuilder ref="fairTestBuilder" />
+        <LessonEndCard
+          v-if="isComplete && checked"
+          :lesson-number="2"
+          :practiced="[
+            'Identifying the variables in a fair test',
+            'Planning a fair test experiment',
+          ]"
+        />
       </Section>
     </template>
   </Page>

@@ -532,4 +532,9 @@ defineExpose({ reset, isComplete, text });
     grid-template-columns: 1fr;
   }
 }
+
+/* Save my work (PDF): only the chosen starter is shown, across the full width */
+.pdf-export .question-structure-card.selected {
+  grid-column: 1 / -1;
+}
 </style>

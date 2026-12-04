@@ -264,4 +264,14 @@ function close() {
     grid-template-columns: 1fr;
   }
 }
+
+/* Save my work (PDF): each card shows its hover text */
+.pdf-export .yeast-overlay {
+  opacity: 1;
+  transition: none;
+}
+
+.pdf-export .yeast-number {
+  display: none;
+}
 </style>

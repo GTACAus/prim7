@@ -114,7 +114,7 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   <ContentBox
     ref="element"
     tag="section"
-    class="section"
+    class="section pdf-page-break"
     :id="sectionId"
     :class="{ locked, completed }"
   >

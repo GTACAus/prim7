@@ -22,6 +22,9 @@ const props = defineProps({
 </template>
 
 <style scoped>
+.pdf-export .box {
+  margin-top: 22px;
+}
 :where(.box) {
   position: relative;
   margin: 10px 0 18px;

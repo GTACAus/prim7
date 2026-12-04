@@ -1,0 +1,253 @@
+/* ==================================================
+   SAVE MY WORK (PDF)
+
+   Formatting for the "Save my work" PDF (useSaveLessonPDF.js).
+   The PDF is made from a copy of the page with class "pdf-export" on
+   <html>, so these rules never change the page on screen.
+
+   Per element, without writing CSS:
+     pdf-exclude        left out of the PDF
+     pdf-only           only in the PDF
+     pdf-page-break     starts on a new page
+     pdf-include        a button that stays in the PDF
+     pdf-keep-spacing   keeps its full margins and gaps (they're halved
+                        everywhere else: PDF_SPACING in useSaveLessonPDF.js)
+
+   In CSS, `break-before: page` does the same as pdf-page-break.
+   Nothing is cut in two by a page edge (useSaveLessonPDF.js moves it).
+   ================================================== */
+
+/* on screen */
+.pdf-only {
+  display: none !important;
+}
+
+.pdf-export {
+  .pdf-only {
+    display: revert !important;
+  }
+
+  .pdf-exclude {
+    display: none !important;
+  }
+
+  &,
+  body {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  .page {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Buttons are left out, except ones that show a student's answer: the
+     choice they selected (aria-pressed="true" or class "selected"), labels
+     they placed (dd-placed), sorted
+     variable tiles and choice cards. Unselected choices are left out.
+     Add pdf-include to keep any other button. */
+
+  :is(button, .ui-button, input[type="button"], input[type="submit"], input[type="reset"]):not(
+      .pdf-include,
+      [aria-pressed="true"],
+      .selected,
+      .dd-placed,
+      .variable-tile,
+      .choice-card
+    ) {
+    display: none !important;
+  }
+
+  /* Checkboxes (swapped for these spans in useSaveLessonPDF.js), drawn like
+     the site's own: green with a black tick when checked */
+
+  .pdf-checkbox {
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    vertical-align: middle;
+
+    background: var(--paper);
+    border: 2px solid var(--charcoal);
+    border-radius: 4px;
+
+    color: var(--charcoal);
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  .pdf-checkbox[data-checked] {
+    background: var(--soft-green);
+  }
+
+  /* Website controls */
+
+  .glossary-button,
+  .worksheet-button,
+  .save-work-button,
+  .home-button,
+  .next-button,
+  .reset-btn,
+  .delete-answer,
+  .teacher-modal,
+  .modal,
+  .teacher-actions,
+  .tab-button-container,
+  .option-button-container,
+  .completed-note,
+  .return-to-top,
+  .lesson-completion-actions {
+    display: none !important;
+  }
+
+  .reset-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  /* Every lesson section, including ones not reached yet */
+
+  .locked {
+    display: block !important;
+  }
+
+  /* Each major activity starts on a new page */
+
+  #watch,
+  #build,
+  #brainstorm,
+  #diagram,
+  #detective,
+  #final-brainstorm {
+    break-before: page;
+  }
+
+  /* Large sections may run onto the next page */
+
+  .section {
+    display: block !important;
+    margin: 0 0 4mm !important;
+    padding: 4mm !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  /* Compact introduction */
+
+  .lesson-intro {
+    padding-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .lesson-heading {
+    margin-bottom: 5mm !important;
+  }
+
+  .lesson-heading h1 {
+    font-size: 24pt !important;
+  }
+
+  .lesson-summary {
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .botanist-mission {
+    margin-bottom: 5mm !important;
+    padding: 5mm !important;
+  }
+
+  .mission-icon {
+    width: 28mm !important;
+    height: 24mm !important;
+  }
+
+  .grid--gap-lg {
+    gap: 5mm !important;
+  }
+
+  .intro-card {
+    padding: 5mm !important;
+  }
+
+  /* Embedded videos and interactives can't go in a PDF */
+
+  iframe,
+  video,
+  audio,
+  .video-box,
+  .thinglink-box,
+  .detective-embed-box {
+    display: none !important;
+  }
+
+  /* Empty answer boxes */
+
+  .stw-input-row,
+  .final-input-row,
+  .postit-answer input {
+    display: none !important;
+  }
+
+  /* Students' submitted answers */
+
+  .brainstorm-answer.visible {
+    display: flex !important;
+  }
+
+  .stw-list,
+  .final-answer-list {
+    display: block !important;
+  }
+
+  .stw-list li,
+  .final-answer-list li,
+  .brainstorm-answer {
+    overflow-wrap: anywhere;
+  }
+
+  /* No screen shadows or animations */
+
+  .lesson-intro,
+  .intro-card,
+  .botanist-mission,
+  .diagram-box,
+  .think-box,
+  .media--framed,
+  .postit-brainstorm,
+  .final-branch,
+  .final-brainstorm-box {
+    box-shadow: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  img {
+    max-width: 100% !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

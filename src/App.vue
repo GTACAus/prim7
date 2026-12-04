@@ -1,11 +1,14 @@
 <script setup>
 import PageHeader from "./components/layout/PageHeader.vue";
 import LoadSpinner from "./components/ui/LoadSpinner.vue";
+import DevPDFPreviewButton from "./components/layout/DevPDFPreviewButton.vue";
 import {
   applyPage,
   pageLoading,
   shownRoute,
 } from "./composables/usePageLoading.js";
+
+const isDev = import.meta.env.DEV;
 </script>
 
 <template>
@@ -23,6 +26,10 @@ import {
       :save="shownRoute.meta.save"
     />
   </Transition>
+  <!-- dev server only: check the "Save my work" PDF without saving it -->
+  <DevPDFPreviewButton
+    v-if="isDev && shownRoute && shownRoute.meta.header !== false"
+  />
   <RouterView v-slot="{ Component, route }">
     <Transition name="page" mode="out-in" @before-enter="applyPage(route)">
       <!-- the new page's data-page / theme are switched as it starts to enter,

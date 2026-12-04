@@ -120,7 +120,7 @@ defineExpose({ reset, solved });
 
     <div
       v-if="checked"
-      class="variable-feedback ball-bounce-variables-feedback"
+      class="variable-feedback ball-bounce-variables-feedback pdf-exclude"
       :class="correct ? 'feedback-success' : 'feedback-try-again'"
       role="status"
       aria-live="polite"

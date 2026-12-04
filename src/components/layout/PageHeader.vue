@@ -1,7 +1,7 @@
 <script setup>
 import Button from "@/components/ui/Button.vue";
 import { openGlossary } from "@/composables/useModal.js";
-import { downloadLessonPDF } from "@/composables/usePrintLesson.js";
+import { saveLessonPDF, savingPDF } from "@/composables/useSaveLessonPDF.js";
 
 defineProps({
   // show "Save my work" instead of "Home" (pretask)
@@ -16,10 +16,11 @@ defineProps({
         v-if="save"
         class="save-work-button"
         style="margin-top: 0"
-        @click="downloadLessonPDF"
+        :disabled="savingPDF"
+        @click="saveLessonPDF"
         symbol="💾"
       >
-        Save my work
+        {{ savingPDF ? "Saving…" : "Save my work" }}
       </Button>
 
       <Button v-else class="home-button" to="/" symbol="🏠">Home</Button>
@@ -77,6 +78,7 @@ defineProps({
   align-items: center;
 
   z-index: inherit;
+  pointer-events: auto;
 
   background: var(--purple) !important;
   color: var(--paper) !important;

@@ -121,9 +121,9 @@
     }
   }
 
-  /* ---------- Print ---------- */
+  /* ---------- Save my work (PDF) ---------- */
 
-  @media print {
+  &.pdf-export {
     .data-table-card {
       padding: 5mm !important;
       background: white !important;

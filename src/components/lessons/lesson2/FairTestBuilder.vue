@@ -295,7 +295,7 @@ function reset() {
   checked.value = false;
 }
 
-defineExpose({ reset, isComplete });
+defineExpose({ reset, isComplete, checked });
 </script>
 
 <template>
@@ -319,7 +319,10 @@ defineExpose({ reset, isComplete });
         </button>
       </nav>
 
-      <section class="bk3-top-controls" aria-label="Experiment choices">
+      <section
+        class="bk3-top-controls pdf-exclude"
+        aria-label="Experiment choices"
+      >
         <!-- 1. CHANGE -->
         <template v-if="state.stage === 'change'">
           <p class="control-instruction">What will you change?</p>
@@ -500,16 +503,8 @@ defineExpose({ reset, isComplete });
           </article>
         </div>
 
-        <LessonEndCard
-          v-if="isComplete"
-          :lesson-number="2"
-          :practiced="[
-            'Identifying the variables in a fair test',
-            'Planning a fair test experiment',
-          ]"
-        />
         <ContentBox
-          v-else-if="checked"
+          v-if="!isComplete && checked"
           class="blueprint-message blueprint-warning"
         >
           <ul>
@@ -518,10 +513,10 @@ defineExpose({ reset, isComplete });
         </ContentBox>
 
         <div class="bk3-actions">
-          <Button :is-reset="true" @click="reset" />
-          <Button class="primary" @click="check"
-            >Check my fair test plan</Button
-          >
+          <Button is-reset @click="reset" />
+          <Button v-if="!isComplete" class="primary" @click="check">
+            Check my fair test plan
+          </Button>
         </div>
       </section>
     </div>
@@ -960,6 +955,15 @@ h2 {
   --background: var(--purple);
   --color: #fff;
   margin-left: auto;
+}
+
+/* ---------- Save my work (PDF): blueprint cards in one row ---------- */
+.pdf-export .blueprint-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pdf-export .bk3-page {
+  width: 95%;
 }
 
 /* ---------- smaller screens ---------- */

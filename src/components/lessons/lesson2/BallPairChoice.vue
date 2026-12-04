@@ -66,7 +66,7 @@ const classes = {
           v-for="pair in pairs"
           :key="pair.value"
           :value="pair.value"
-          class="ball-pair-card"
+          class="ball-pair-card pdf-include"
           v-slot="{ selected, correct }"
         >
           <span class="ball-pair-images">

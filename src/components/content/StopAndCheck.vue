@@ -25,7 +25,7 @@ defineExpose({ pressed });
     >
       <div class="stop-and-check-content">
         <slot name="content" />
-        <p>Click the button below to check your answer.</p>
+        <p class="pdf-exclude">Click the button below to check your answer.</p>
       </div>
       <img :src="stopIcon" alt="Stop and think icon" />
       <FloatingTitleBox
@@ -81,6 +81,8 @@ defineExpose({ pressed });
 }
 
 .stop-and-check {
+  container-type: inline-size;
+
   margin: 30px 0 24px;
 }
 
@@ -92,5 +94,37 @@ defineExpose({ pressed });
   justify-self: center;
   width: clamp(150px, 20vw, 250px);
   max-width: 100%;
+}
+
+@container (max-width: 500px) {
+  .stop-and-check-box {
+    grid-template-columns: auto;
+    grid-template-rows: auto auto;
+  }
+}
+
+/* ---------- Save my work (PDF): a compact box ---------- */
+.pdf-export .stop-and-check {
+  margin: 16px 0 8px;
+}
+
+.pdf-export .stop-and-check-box {
+  grid-template-columns: minmax(0, 1fr) 90px;
+  padding: 18px 14px 10px;
+  line-height: 1.3;
+}
+
+.pdf-export .stop-and-check-content :deep(p) {
+  margin: 0 0 4px;
+}
+
+.pdf-export .stop-and-check img {
+  width: 90px;
+}
+
+.pdf-export .stop-and-check-answer {
+  margin-top: 10px;
+  padding: 12px 12px 8px;
+  line-height: 1.3;
 }
 </style>

@@ -1,6 +1,6 @@
 // Global styles first, so they come before every component style (like the old <link>s did).
 import "./styles/base.css";
-import "./styles/print.css";
+import "./styles/pdf.css";
 import { createApp } from "vue";
 import { createPinia } from "pinia";
 import { createRouter, createWebHistory } from "vue-router";

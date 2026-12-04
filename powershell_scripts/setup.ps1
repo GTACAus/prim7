@@ -48,6 +48,10 @@ Write-Host 'Running npm create storybook@latest...'
 npm create storybook@latest
 if ($LASTEXITCODE -ne 0) { throw 'npm create storybook@latest failed.' }
 
+Write-Host 'Running npm install jsPDF html2canvas-pro...'
+npm create jsPDF html2canvas-pro
+if ($LASTEXITCODE -ne 0) { throw 'npm install jsPDF html2canvas-pro failed.' }
+
 # --- VS Code extensions from .vscode/extensions.json ---
 if (-not (Get-Command code -ErrorAction SilentlyContinue)) {
     Write-Warning "VS Code 'code' command not found. Install VS Code (https://code.visualstudio.com), then re-run to install extensions."

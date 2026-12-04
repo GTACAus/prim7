@@ -142,13 +142,14 @@ defineExpose({ reset });
               :key="i"
               class="pile-card animate-in"
             >
-              {{ shortText(text) }}
+              <span class="pdf-exclude">{{ shortText(text) }}</span>
+              <span class="pdf-only">{{ text }}</span>
             </div>
           </div>
           <p class="left-count">{{ piles.left.length }}</p>
         </div>
 
-        <div class="center-section">
+        <div class="center-section pdf-exclude">
           <div class="card-area">
             <div
               v-if="!done"
@@ -198,7 +199,8 @@ defineExpose({ reset });
               :key="i"
               class="pile-card animate-in"
             >
-              {{ shortText(text) }}
+              <span class="pdf-exclude">{{ shortText(text) }}</span>
+              <span class="pdf-only">{{ text }}</span>
             </div>
           </div>
           <p class="right-count">{{ piles.right.length }}</p>
@@ -289,10 +291,6 @@ defineExpose({ reset });
 }
 
 @media (max-width: 800px) {
-  .btn-row {
-    /* flex-direction: column; */
-  }
-
   .left-count,
   .right-count {
     display: none;
@@ -452,6 +450,51 @@ defineExpose({ reset });
   color: var(--charcoal);
   border: 2px solid var(--line);
   flex-shrink: 0;
+}
+
+/* ---------- Save my work (PDF) ----------
+   just the two piles, side by side, with each card's full text */
+.pdf-export .flashcard-box,
+.pdf-export .flashcard-content {
+  height: auto;
+  min-height: 0;
+  flex: none;
+}
+
+.pdf-export .flashcard-content {
+  padding: 8px;
+  align-items: flex-start;
+}
+
+/* each pile (and so the box) is only as tall as its cards */
+.pdf-export .layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  height: auto;
+}
+
+.pdf-export .pile-section {
+  flex: 1;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.pdf-export .pile-container {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  min-height: 3rem;
+  overflow: visible;
+}
+
+.pdf-export .left-count,
+.pdf-export .right-count {
+  display: none;
 }
 
 @media (max-width: 800px) {

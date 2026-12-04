@@ -531,10 +531,8 @@ function overlayStyle(spot) {
   }
 }
 
-@media print {
-  .stage-panel {
-    display: none;
-  }
+.pdf-export .stage-panel {
+  display: none;
 }
 
 @media (max-width: 900px) {

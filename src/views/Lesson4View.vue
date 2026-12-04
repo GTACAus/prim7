@@ -196,10 +196,8 @@ const predictionActivity = ref(null);
     </template>
 
     <template #sections>
-      <ContentBox class="step-sections">
-        <h2 class="step-heading-title">
-          Practice planning a fair test
-        </h2>
+      <ContentBox class="step-sections pdf-page-break">
+        <h2 class="step-heading-title">Practice planning a fair test</h2>
         <!-- ==================================================
              1. SETUP AND VARIABLES
              ================================================== -->
@@ -217,10 +215,7 @@ const predictionActivity = ref(null);
               ball stops.
             </p>
             <div class="ball-bounce-setup-image">
-              <img
-                :src="ballBounceImg"
-                alt="Ball bounce experiment setup"
-              />
+              <img :src="ballBounceImg" alt="Ball bounce experiment setup" />
             </div>
           </div>
           <BallBounceVariables
@@ -247,7 +242,9 @@ const predictionActivity = ref(null);
             <div class="step-heading">
               <span>3</span>
               <div>
-                <h3>Write a testable question for this ball bounce experiment</h3>
+                <h3>
+                  Write a testable question for this ball bounce experiment
+                </h3>
               </div>
             </div>
             <p class="step-instruction">
@@ -273,9 +270,7 @@ const predictionActivity = ref(null);
               measure-label="What is being measured?"
             >
               <template #before>
-                <div
-                  class="step-heading step-divider prediction-heading"
-                >
+                <div class="step-heading step-divider prediction-heading">
                   <span>4</span>
                   <div>
                     <h3>Make a reasoned prediction</h3>
@@ -295,8 +290,8 @@ const predictionActivity = ref(null);
                   <h3>Why do we repeat a fair test 3 times?</h3>
                   <p>
                     In a fair test, we repeat each test
-                    <strong>3 times</strong> for the soft surface and for the hard
-                    surface.
+                    <strong>3 times</strong> for the soft surface and for the
+                    hard surface.
                   </p>
                   <p>We do this to:</p>
                   <ul>
@@ -321,9 +316,7 @@ const predictionActivity = ref(null);
               </div>
               <StopAndCheck name="why-repeat-check">
                 <template #content>
-                  <p>
-                    Look at the diagram above.
-                  </p>
+                  <p>Look at the diagram above.</p>
                   <p>
                     <strong
                       >Why is it important to repeat a test 3 times?</strong
@@ -377,8 +370,6 @@ const predictionActivity = ref(null);
 
     margin-bottom: 38px;
     padding: 28px;
-
-    background: var(--paper);
 
     animation: pop-fade-in 0.5s ease;
   }
@@ -580,6 +571,40 @@ const predictionActivity = ref(null);
 
     .step-instruction {
       margin-left: 0;
+    }
+  }
+
+  /* Save my work (PDF): the whole introduction fits on the first page */
+  &.pdf-export .lesson-intro {
+    .objective-list > li {
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    /* the number circle, centred in its row */
+    .objective-list > li::before {
+      top: calc(50% - 15px);
+    }
+
+    .learning-objective-text {
+      padding: 8px 12px;
+    }
+
+    .observation-card {
+      font-size: 14px;
+
+      h2 {
+        font-size: 20px;
+      }
+
+      p,
+      .formula-step {
+        font-size: 14px;
+      }
+    }
+
+    .formula-step {
+      padding: 8px 10px;
     }
   }
 }

@@ -246,7 +246,10 @@ defineExpose({ reset, isComplete });
       <slot name="autofillTestableQuestion" />
     </FloatingTitleBox>
 
-    <div class="variable-selection-toolbar" aria-label="Choose a variable type">
+    <div
+      class="variable-selection-toolbar pdf-exclude"
+      aria-label="Choose a variable type"
+    >
       <button
         v-for="m in MODES"
         :key="m.id"
@@ -287,7 +290,7 @@ defineExpose({ reset, isComplete });
     </div>
 
     <div
-      class="variable-feedback"
+      class="variable-feedback pdf-exclude"
       :class="feedback.variant"
       role="status"
       aria-live="polite"
