@@ -2738,6 +2738,18 @@ onBeforeUnmount(() => {
   gap: 10px;
   align-items: center;
 }
+
+/* tablets: slightly smaller buttons so the banner needs less height */
+@media (max-width: 1100px), (max-height: 820px) {
+  .banner-actions {
+    gap: 6px;
+  }
+  .banner-actions .expedition-button {
+    min-width: 96px;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+  }
+}
 </style>
 
 <style>
@@ -3057,6 +3069,9 @@ onBeforeUnmount(() => {
     grid-template-columns: 120px 1fr auto;
     align-items: center;
     gap: 18px;
+    /* never squashed below its content: with overflow hidden a flex item
+       may otherwise shrink to fit short screens (iPad) and clip the buttons */
+    flex-shrink: 0;
     min-height: fit-content;
     padding: 18px 24px;
     margin-bottom: 12px;
