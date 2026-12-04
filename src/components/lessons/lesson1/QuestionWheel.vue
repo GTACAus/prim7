@@ -250,12 +250,12 @@ defineExpose({ reset });
         Create two or more testable questions for the cars rolling down ramps
         experiment
       </h3>
-      <p>Spin the wheel to start the question.</p>
+      <p class="pdf-exclude">Spin the wheel to start the question.</p>
     </div>
 
     <div class="question-wheel-layout">
       <!-- Wheel side -->
-      <div class="wheel-panel">
+      <div class="wheel-panel pdf-exclude">
         <div class="question-wheel-wrapper">
           <div
             class="question-wheel"
@@ -320,11 +320,13 @@ defineExpose({ reset });
                 {{ card.structure.before }}
                 <span class="submitted-variable">{{
                   partText(card.parts.changed)
-                }}</span>{{ card.structure.between.startsWith(",") ? "" : " "
+                }}</span
+                >{{ card.structure.between.startsWith(",") ? "" : " "
                 }}{{ card.structure.between }}
                 <span class="submitted-variable">{{
                   partText(card.parts.measured)
-                }}</span>?
+                }}</span
+                >?
               </span>
             </div>
 
@@ -385,6 +387,7 @@ defineExpose({ reset });
               :class="{
                 visible: card.message.visible,
                 success: card.message.success,
+                'pdf-exclude': card.saved,
               }"
               aria-live="polite"
             >
@@ -807,6 +810,22 @@ defineExpose({ reset });
   .question-template-sentence > :deep(span:not(.sentence-starter)) {
     align-self: center;
   }
+}
+
+/* Save my work (PDF): the wheel panel is left out, so the questions take
+   the full width */
+.pdf-export .question-wheel-layout {
+  grid-template-columns: 1fr;
+}
+
+.pdf-export .selected-question-template {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.pdf-export .wheel-question-card.saved {
+  max-height: fit-content;
 }
 
 /* One card is created after every spin */

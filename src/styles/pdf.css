@@ -50,13 +50,15 @@
     background: white !important;
   }
 
-  /* Buttons are left out, except ones that show a student's answer:
-     multiple-choice choices and other toggles (aria-pressed), sorted
-     variable tiles and choice cards. Add pdf-include to keep any other. */
+  /* Buttons are left out, except ones that show a student's answer: the
+     choice they selected (aria-pressed="true" or class "selected"), sorted
+     variable tiles and choice cards. Unselected choices are left out.
+     Add pdf-include to keep any other button. */
 
   :is(button, .ui-button, input[type="button"], input[type="submit"], input[type="reset"]):not(
       .pdf-include,
-      [aria-pressed],
+      [aria-pressed="true"],
+      .selected,
       .variable-tile,
       .choice-card
     ) {
