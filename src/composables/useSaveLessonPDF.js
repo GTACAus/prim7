@@ -11,7 +11,9 @@
 
     pdf-exclude        left out of the PDF
     pdf-only           only in the PDF (hidden on screen)
-    pdf-page-break     starts on a new page
+    pdf-page-break     starts on a new page (the first one inside a block
+                       that has just started a page is ignored, so a
+                       heading stays with its first section)
     pdf-include        a button that stays in the PDF (buttons are left out)
     pdf-keep-spacing   keeps its full spacing (margins and gaps are halved,
                        see PDF_SPACING)
@@ -171,6 +173,26 @@ function tightenSpacing(root) {
 // inline elements that are boxes (they can be moved down like blocks)
 const REPLACED = "img, svg, canvas, video, iframe, input, textarea, select";
 
+// How far visible, absolutely positioned parts of `element` (its children and
+// grandchildren, e.g. a floating title tab) stick out above its top edge, in
+// px. Anything further up than MAX_OVERHANG is something parked off-screen,
+// not a tab, and is ignored.
+const MAX_OVERHANG = 60;
+
+function overhang(element, view) {
+  const top = element.getBoundingClientRect().top;
+  let most = 0;
+  for (const part of element.querySelectorAll(":scope > *, :scope > * > *")) {
+    const style = view.getComputedStyle(part);
+    if (style.position !== "absolute" || style.visibility === "hidden") continue;
+    const rect = part.getBoundingClientRect();
+    if (rect.height === 0 || rect.width === 0) continue;
+    const above = top - rect.top;
+    if (above > 0 && above <= MAX_OVERHANG) most = Math.max(most, above);
+  }
+  return most;
+}
+
 function isForcedBreak(element, style) {
   return (
     element.classList.contains("pdf-page-break") ||
@@ -201,6 +223,12 @@ function paginate(root) {
   }
 
   const H = PAGE_HEIGHT_PX;
+  const NEAR_TOP = 0.15; // of a page
+
+  // The block that most recently started a page with a forced break. The
+  // first forced break inside it is ignored, so a heading stays on the page
+  // with its first section instead of being left there alone.
+  let pageOpener = null;
 
   function place(element) {
     if (element.ownerSVGElement) return; // shapes inside an <svg>
@@ -220,16 +248,27 @@ function paginate(root) {
     const rect = element.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) return;
 
-    let top = topOf(element, root);
-    if (isForcedBreak(element, style) && top > 1 && top % H > 1) {
-      pushDown(element, H - (top % H), root);
-      top = topOf(element, root);
+    // measured from whatever pokes out above it (e.g. a floating title tab),
+    // so that moves to the next page with it instead of being cut off
+    const above = overhang(element, view);
+    let top = topOf(element, root) - above;
+    if (isForcedBreak(element, style)) {
+      const first = pageOpener && pageOpener.contains(element);
+      if (!first && top > 1 && top % H > 1) {
+        pushDown(element, H - (top % H), root);
+        top = topOf(element, root) - above;
+      }
+      pageOpener = element;
     }
 
-    const bottom = top + rect.height;
+    const bottom = top + above + rect.height;
     const crosses = Math.floor(top / H) !== Math.floor((bottom - 1) / H);
 
-    if (crosses && rect.height <= H) {
+    // Move it whole to the next page if it fits there - unless it already
+    // starts near the top of this page: then moving it would leave this page
+    // almost empty, so it's split between its parts instead.
+    const nearTop = top % H < H * NEAR_TOP;
+    if (crosses && bottom - top <= H && !nearTop) {
       pushDown(element, H - (top % H), root);
       return;
     }
@@ -240,6 +279,88 @@ function paginate(root) {
   }
 
   Array.from(root.children).forEach(place);
+}
+
+/*
+  html2canvas draws checkboxes its own way (grey, blue tick, any size), not
+  with the site's style. Each one is swapped for a <span class="pdf-checkbox">
+  that pdf.css draws like the site's: a green box with a black tick when
+  checked. Its other attributes are kept, so the layout rules still apply.
+*/
+function drawCheckboxes(root) {
+  root.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+    const box = root.ownerDocument.createElement("span");
+    for (const { name, value } of input.attributes) {
+      if (!["type", "value", "checked", "name", "id"].includes(name)) {
+        box.setAttribute(name, value);
+      }
+    }
+    box.classList.add("pdf-checkbox");
+    if (input.checked) {
+      box.setAttribute("data-checked", "");
+      // real text, not ::before (see refreshPseudoElements)
+      box.textContent = "✓";
+    }
+    box.setAttribute("aria-hidden", "true");
+    input.replaceWith(box);
+  });
+}
+
+/*
+  html2canvas turns every ::before / ::after into a real element before
+  onclone runs, with the styles the live page gives it copied inline. The live
+  page doesn't have .pdf-export, so PDF-only rules for pseudo-elements would
+  never apply. This copies their styles again, now that the copy has the
+  class.
+*/
+const PSEUDO = {
+  before: "___html2canvas___pseudoelement_before",
+  after: "___html2canvas___pseudoelement_after",
+};
+
+function refreshPseudoElements(doc) {
+  const view = doc.defaultView;
+  const found = [];
+  for (const element of doc.querySelectorAll("html2canvaspseudoelement")) {
+    const parent = element.parentElement;
+    if (!parent) continue;
+    const kind =
+      element === parent.firstElementChild &&
+      parent.classList.contains(PSEUDO.before)
+        ? "before"
+        : "after";
+    found.push({ element, parent, kind });
+  }
+  if (!found.length) return;
+
+  // html2canvas hides the real pseudo-elements by these classes: lift them
+  // all at once to read the styles, then put them back
+  const parents = new Set(found.map(({ parent }) => parent));
+  const removed = [];
+  for (const parent of parents) {
+    for (const cls of Object.values(PSEUDO)) {
+      if (parent.classList.contains(cls)) {
+        parent.classList.remove(cls);
+        removed.push([parent, cls]);
+      }
+    }
+  }
+  const styles = found.map(({ parent, kind }) => {
+    const style = view.getComputedStyle(parent, `::${kind}`);
+    const copy = {};
+    for (let i = 0; i < style.length; i += 1) {
+      const name = style[i];
+      if (name !== "content") copy[name] = style.getPropertyValue(name);
+    }
+    return copy;
+  });
+  removed.forEach(([parent, cls]) => parent.classList.add(cls));
+
+  found.forEach(({ element }, i) => {
+    for (const [name, value] of Object.entries(styles[i])) {
+      element.style.setProperty(name, value);
+    }
+  });
 }
 
 // Runs on html2canvas's copy of the page before each drawing.
@@ -256,7 +377,10 @@ async function prepareCopy(doc, layout) {
   root.style.maxWidth = "none";
   root.style.margin = "0";
 
+  refreshPseudoElements(doc);
+
   await imagesLoaded(doc);
+  drawCheckboxes(root);
   tightenSpacing(root);
   paginate(root);
   layout.height = Math.ceil(root.getBoundingClientRect().height);

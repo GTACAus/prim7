@@ -67,6 +67,33 @@
     display: none !important;
   }
 
+  /* Checkboxes (swapped for these spans in useSaveLessonPDF.js), drawn like
+     the site's own: green with a black tick when checked */
+
+  .pdf-checkbox {
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    vertical-align: middle;
+
+    background: var(--paper);
+    border: 2px solid var(--charcoal);
+    border-radius: 4px;
+
+    color: var(--charcoal);
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  .pdf-checkbox[data-checked] {
+    background: var(--soft-green);
+  }
+
   /* Website controls */
 
   .glossary-button,
