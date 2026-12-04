@@ -201,6 +201,10 @@
     .table-key-card {
       box-shadow: none !important;
     }
+
+    .table-key-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   /* ==================================================

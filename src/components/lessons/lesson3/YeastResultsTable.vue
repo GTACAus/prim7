@@ -225,7 +225,7 @@ const choices = [
         </div>
       </div>
 
-      <p class="yeast-results-instruction">
+      <p class="yeast-results-instruction pdf-exclude">
         Watch each video of the fair test. Enter the measured balloon
         circumference into the correct column of your <strong>table</strong>.
       </p>
@@ -334,7 +334,7 @@ const choices = [
     >
       <div
         id="yeastLabelBank"
-        class="label-bank table-label-bank"
+        class="label-bank table-label-bank pdf-exclude"
         data-dd-tray
         aria-label="Labels to place in the yeast experiment table"
       >
@@ -454,7 +454,7 @@ const choices = [
         <div
           v-if="feedback"
           id="yeastLabelFeedback"
-          class="activity-feedback table-activity-feedback"
+          class="activity-feedback table-activity-feedback pdf-exclude"
           :class="feedback.variant"
         >
           <strong>{{ feedback.title }}</strong>

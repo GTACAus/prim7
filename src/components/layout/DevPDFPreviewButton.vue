@@ -4,17 +4,17 @@
   check the PDF layout without saving a file each time.
 */
 import { previewLessonPDF, savingPDF } from "@/composables/useSaveLessonPDF.js";
+import Button from "../ui/Button.vue";
 </script>
 
 <template>
-  <button
-    type="button"
+  <Button
     class="dev-pdf-preview pdf-exclude"
     :disabled="savingPDF"
     @click="previewLessonPDF"
   >
     {{ savingPDF ? "Making PDF…" : "Preview PDF (dev)" }}
-  </button>
+  </Button>
 </template>
 
 <style scoped>
@@ -27,11 +27,14 @@ import { previewLessonPDF, savingPDF } from "@/composables/useSaveLessonPDF.js";
   padding: 6px 12px;
   border: 2px dashed #c00;
   border-radius: 8px;
-  background: #fff;
-  color: #c00;
-  font: 600 0.8rem system-ui, sans-serif;
-  cursor: pointer;
+  background: var(--soft-orange);
+  --color: black;
+  font:
+    600 0.8rem "Consolas",
+    monospace;
   opacity: 0.85;
+
+  --color-hover: white;
 }
 
 .dev-pdf-preview:hover {

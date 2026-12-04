@@ -51,7 +51,8 @@
   }
 
   /* Buttons are left out, except ones that show a student's answer: the
-     choice they selected (aria-pressed="true" or class "selected"), sorted
+     choice they selected (aria-pressed="true" or class "selected"), labels
+     they placed (dd-placed), sorted
      variable tiles and choice cards. Unselected choices are left out.
      Add pdf-include to keep any other button. */
 
@@ -59,6 +60,7 @@
       .pdf-include,
       [aria-pressed="true"],
       .selected,
+      .dd-placed,
       .variable-tile,
       .choice-card
     ) {
