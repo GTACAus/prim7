@@ -877,8 +877,28 @@ const missionAvailable = computed(
 const NARROW = "(max-width: 1100px)";
 const media = window.matchMedia(NARROW);
 const narrow = ref(media.matches);
-const onMedia = () => (narrow.value = media.matches);
+const onMedia = () => {
+  narrow.value = media.matches;
+  if (narrow.value) return;
+  checklistOpen.value = false;
+  missionsOpen.value = false;
+};
 media.addEventListener("change", onMedia);
+
+// on narrow screens the checklist is a drawer that slides in from the right
+const checklistOpen = ref(false);
+// ... and the full mission log is a drawer that slides in from the left
+const missionsOpen = ref(false);
+// only one drawer at a time
+watch(checklistOpen, (open) => open && (missionsOpen.value = false));
+watch(missionsOpen, (open) => open && (checklistOpen.value = false));
+
+// picking a mission or stage from the drawer closes it
+function onMissionNavClick(event) {
+  if (!narrow.value) return;
+  const button = event.target.closest(".mission-button, .substage-button");
+  if (button && !button.disabled) missionsOpen.value = false;
+}
 
 /* Bubbles rising from the side-panel diver's mouth: size (px), start delay
    and rise time (s), and how far each puffs out to the left before rising
@@ -1023,6 +1043,45 @@ function onFullscreenChange() {
   html.style.scrollBehavior = previous;
 }
 
+/* ---------- touch gestures ----------
+   iPad Safari leaves full screen when you swipe down, and pinching zooms the
+   whole page (it ignores user-scalable=no). Block both while this lesson is
+   open. A downward swipe still scrolls anything that can scroll up; it is
+   only blocked when it would otherwise pull the page (and full screen) down. */
+
+let touchY = 0;
+
+function canScrollUp(target) {
+  for (let el = target; el && el !== document.body; el = el.parentElement) {
+    if (el.scrollTop <= 0) continue;
+    const { overflowY } = getComputedStyle(el);
+    if (overflowY === "auto" || overflowY === "scroll") return true;
+  }
+  return false;
+}
+
+function onTouchStart(event) {
+  if (event.touches.length > 1) event.preventDefault();
+  touchY = event.touches[0]?.clientY ?? 0;
+}
+
+function onTouchMove(event) {
+  // pinch zoom
+  if (event.touches.length > 1 || (event.scale ?? 1) !== 1) {
+    event.preventDefault();
+    return;
+  }
+  // swipe down to leave full screen
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) return;
+  const y = event.touches[0].clientY;
+  const down = y > touchY;
+  touchY = y;
+  if (down && event.cancelable && !canScrollUp(event.target))
+    event.preventDefault();
+}
+
+const preventGesture = (event) => event.preventDefault();
+
 /* ---------- scroll zoom ----------
    As the console scrolls up from the bottom of the window to the top, it
    stretches from its natural size to (nearly) fill the window, and the page
@@ -1152,6 +1211,8 @@ const absolute = (src) => new URL(src, window.location.href).href;
 
 function onKeydown(event) {
   if (event.key !== "Escape") return;
+  checklistOpen.value = false;
+  missionsOpen.value = false;
   frogfishOpen.value = false;
   cameraDownOpen.value = false;
   if (introMission.value !== null) closeMissionIntro();
@@ -1162,6 +1223,10 @@ onMounted(async () => {
   document.addEventListener("click", onDocumentClick, true);
   document.addEventListener("fullscreenchange", onFullscreenChange);
   document.addEventListener("keydown", onKeydown);
+  document.addEventListener("touchstart", onTouchStart, { passive: false });
+  document.addEventListener("touchmove", onTouchMove, { passive: false });
+  document.addEventListener("gesturestart", preventGesture);
+  document.addEventListener("gesturechange", preventGesture);
 
   // put saved labels back once the drop slots exist
   await nextTick();
@@ -1184,6 +1249,10 @@ onBeforeUnmount(() => {
   document.removeEventListener("click", onDocumentClick, true);
   document.removeEventListener("fullscreenchange", onFullscreenChange);
   document.removeEventListener("keydown", onKeydown);
+  document.removeEventListener("touchstart", onTouchStart);
+  document.removeEventListener("touchmove", onTouchMove);
+  document.removeEventListener("gesturestart", preventGesture);
+  document.removeEventListener("gesturechange", preventGesture);
   window.removeEventListener("scroll", onScroll);
   window.removeEventListener("resize", measure);
   media.removeEventListener("change", onMedia);
@@ -1383,9 +1452,56 @@ onBeforeUnmount(() => {
         <!-- ==================================================
              LEFT: mission navigation / game progress
              ================================================== -->
-        <aside class="console-panel mission-nav" aria-label="Mission log">
+        <!-- narrow screens: just the current mission; the full log below
+             becomes a drawer that slides in from the left -->
+        <section
+          v-if="narrow"
+          class="console-panel mission-current"
+          aria-label="Current mission"
+        >
+          <button
+            type="button"
+            class="drawer-toggle"
+            aria-controls="mission-drawer"
+            :aria-expanded="missionsOpen"
+            @click="missionsOpen = !missionsOpen"
+          >
+            Mission log <span aria-hidden="true">&#9654;</span>
+          </button>
+          <button
+            type="button"
+            class="mission-button"
+            :class="{
+              active: state.started,
+              complete: state.completedMissions[state.currentMissionIndex],
+            }"
+            :data-number="mission.nav.number"
+            :disabled="!missionAvailable"
+            @click="setMission(state.currentMissionIndex)"
+          >
+            <strong>{{ mission.nav.title }}</strong>
+            <span>{{ mission.nav.subtitle }}</span>
+          </button>
+        </section>
+
+        <aside
+          id="mission-drawer"
+          class="console-panel mission-nav"
+          :class="{ open: missionsOpen }"
+          :inert="narrow && !missionsOpen ? true : undefined"
+          aria-label="Mission log"
+          @click="onMissionNavClick"
+        >
           <h2 class="console-heading">
             <span class="light" aria-hidden="true"></span>Mission log
+            <button
+              type="button"
+              class="drawer-close"
+              aria-label="Close mission log"
+              @click="missionsOpen = false"
+            >
+              <span aria-hidden="true">&#9664;</span>
+            </button>
           </h2>
           <nav class="mission-list">
             <template v-for="(m, i) in missionConfig" :key="m.id">
@@ -1404,9 +1520,7 @@ onBeforeUnmount(() => {
                 <span>{{ m.nav.subtitle }}</span>
               </button>
               <div
-                v-if="
-                  state.started && !narrow && i === state.currentMissionIndex
-                "
+                v-if="state.started && i === state.currentMissionIndex"
                 class="substage-nav"
                 aria-label="Current mission stages"
               >
@@ -1428,29 +1542,6 @@ onBeforeUnmount(() => {
               </div>
             </template>
           </nav>
-          <div
-            v-if="state.started && narrow"
-            class="substage-nav"
-            aria-label="Current mission stages"
-          >
-            <p class="substage-nav-title">Current mission</p>
-            <button
-              v-for="(s, si) in mission.stages"
-              :key="s.id"
-              type="button"
-              class="substage-button"
-              :class="{
-                active: si === state.currentStageIndex,
-                complete: state.completedStages[s.id],
-              }"
-              :disabled="
-                si > state.unlockedStageIndices[state.currentMissionIndex]
-              "
-              @click="setStage(si)"
-            >
-              {{ s.label }}
-            </button>
-          </div>
           <div class="mission-nav-diver">
             <div class="diver-figure">
               <img :src="sidePanelDiverImg" alt="Diver swimming upwards" />
@@ -2521,56 +2612,82 @@ onBeforeUnmount(() => {
           :class="{ unlocked: scienceUnlocked }"
           aria-label="Checklist and mission controls"
         >
-          <h2 class="console-heading">Checklist</h2>
-          <div class="science-body">
-            <div class="science-lock">
-              <div class="lock-icon" aria-hidden="true">
-                <svg viewBox="0 0 64 80" width="64" height="80">
-                  <defs>
-                    <mask id="keyhole-mask">
-                      <rect width="64" height="80" fill="white" />
-                      <circle cx="32" cy="49" r="4" fill="black" />
-                      <path d="M30 51L28 60H36L34 51Z" fill="black" />
-                    </mask>
-                  </defs>
-
-                  <!-- Shackle -->
-                  <path
-                    d="M16 34V22a16 16 0 0 1 32 0v12"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="5"
-                    stroke-linecap="round"
-                  />
-
-                  <!-- Body with transparent keyhole -->
-                  <rect
-                    x="8"
-                    y="32"
-                    width="48"
-                    height="40"
-                    rx="7"
-                    fill="currentColor"
-                    mask="url(#keyhole-mask)"
-                  />
-                </svg>
-              </div>
-              <strong>Checklist locked</strong>
-              <p>Unlocks after you label the scientific diagram.</p>
-            </div>
-            <div class="checkpoint-list">
-              <label
-                v-for="rule in SCIENCE_CHECK_RULES"
-                :key="rule"
-                class="checkpoint"
+          <div
+            id="science-drawer"
+            class="science-drawer"
+            :class="{ open: checklistOpen }"
+            :inert="narrow && !checklistOpen ? true : undefined"
+          >
+            <h2 class="console-heading">
+              Checklist
+              <button
+                type="button"
+                class="drawer-close"
+                aria-label="Close checklist"
+                @click="checklistOpen = false"
               >
-                <input v-model="checklistTicks[rule]" type="checkbox" />
-                {{ rule }}
-              </label>
+                <span aria-hidden="true">&#9654;</span>
+              </button>
+            </h2>
+            <div class="science-body">
+              <div class="science-lock">
+                <div class="lock-icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 80" width="64" height="80">
+                    <defs>
+                      <mask id="keyhole-mask">
+                        <rect width="64" height="80" fill="white" />
+                        <circle cx="32" cy="49" r="4" fill="black" />
+                        <path d="M30 51L28 60H36L34 51Z" fill="black" />
+                      </mask>
+                    </defs>
+
+                    <!-- Shackle -->
+                    <path
+                      d="M16 34V22a16 16 0 0 1 32 0v12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                    />
+
+                    <!-- Body with transparent keyhole -->
+                    <rect
+                      x="8"
+                      y="32"
+                      width="48"
+                      height="40"
+                      rx="7"
+                      fill="currentColor"
+                      mask="url(#keyhole-mask)"
+                    />
+                  </svg>
+                </div>
+                <strong>Checklist locked</strong>
+                <p>Unlocks after you label the scientific diagram.</p>
+              </div>
+              <div class="checkpoint-list">
+                <label
+                  v-for="rule in SCIENCE_CHECK_RULES"
+                  :key="rule"
+                  class="checkpoint"
+                >
+                  <input v-model="checklistTicks[rule]" type="checkbox" />
+                  {{ rule }}
+                </label>
+              </div>
             </div>
           </div>
 
           <footer class="stage-controls" aria-label="Mission controls">
+            <button
+              type="button"
+              class="drawer-toggle checklist-toggle"
+              aria-controls="science-drawer"
+              :aria-expanded="checklistOpen"
+              @click="checklistOpen = !checklistOpen"
+            >
+              <span aria-hidden="true">&#9664;</span> Checklist
+            </button>
             <div class="control-status" aria-live="polite">
               <strong>{{ controls.status[0] }}</strong
               >{{ controls.status[1] }}
@@ -3204,9 +3321,15 @@ onBeforeUnmount(() => {
     height: 100vh;
   }
 
+  .expedition-zoom-stage {
+    /* no double-tap zoom */
+    touch-action: manipulation;
+  }
+
   .expedition-zoom-stage:fullscreen {
     width: 100%;
     margin: 0;
+    overscroll-behavior: none;
   }
 
   .expedition-zoom-stage.no-zoom {
@@ -3990,6 +4113,19 @@ onBeforeUnmount(() => {
   .science-panel {
     display: flex;
     flex-direction: column;
+  }
+
+  /* heading + checklist; a slide-in drawer on narrow screens (see Responsive) */
+  .science-drawer {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .drawer-toggle,
+  .drawer-close {
+    display: none;
   }
 
   .science-body {
@@ -4817,108 +4953,181 @@ onBeforeUnmount(() => {
 
   @media (max-width: 1100px) {
     .game-shell {
-      grid-template-columns: 250px minmax(0, 1fr);
-    }
-    .science-panel {
-      display: grid;
-      grid-row: 2;
-      grid-column: 1 / -1;
-      grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
-      grid-template-rows: auto 1fr;
-    }
-    .science-panel .console-heading {
-      grid-column: 1 / -1;
-    }
-    .science-panel .stage-controls {
-      grid-column: 2;
-      grid-row: 2;
-      margin-top: 0;
-      border-top: 0;
-      border-left: 3px solid var(--exp-cyan);
-    }
-    .checkpoint-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-column: 1;
-    }
-    .mission-list {
-      height: auto;
-    }
-    .mission-button {
-      height: auto;
-    }
-    .science-lock {
-      min-height: 160px;
-    }
-  }
-
-  @media (max-width: 800px) {
-    .game-shell {
-      grid-template-rows: 2fr 1fr;
+      /* bottom row is as tall as the controls need, so they never scroll;
+         the mission log stretches to match and scrolls its own list */
+      grid-template-rows: minmax(0, 1fr) auto;
       grid-template-columns: 1fr 1fr;
     }
     .stage-panel {
       grid-column: 1 / -1;
     }
-    .mission-nav {
-      height: 100%;
+    /* bottom left: the current mission and its stages */
+    .mission-current {
       grid-column: 1;
       grid-row: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: start;
+      gap: 8px 10px;
+      padding: 14px;
+      background: #03101f;
+    }
+    .mission-current .drawer-toggle {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+    .mission-current .mission-button {
+      grid-column: 1 / -1;
+    }
+    .mission-current .substage-nav {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 4px;
+      margin: 0;
+      padding: 6px;
+    }
+    .mission-current .substage-button {
+      width: auto;
+      margin: 0;
+    }
+
+    /* the full mission log: a drawer from the left */
+    .mission-nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 20;
+      width: min(320px, 85%);
+      transform: translateX(calc(-100% - 24px));
+      visibility: hidden;
+      transition:
+        transform 0.3s ease,
+        visibility 0s linear 0.3s;
+    }
+    .mission-nav.open {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.3s ease;
     }
     .mission-list {
       grid-template-columns: 1fr;
     }
-    .mission-nav-footer {
-      display: none;
+    .game-shell {
+      position: relative;
     }
+
+    /* The checklist panel splits up: the controls take the bottom-right
+       cell and the checklist becomes a drawer that slides in from the right
+       when the "Checklist" button is pressed. */
     .science-panel {
-      grid-column: 2;
-      grid-row: 2;
-      grid-template-columns: 1fr;
+      display: contents;
     }
     .science-panel .stage-controls {
+      grid-column: 2;
+      grid-row: 2;
+      /* status | Checklist button, then the buttons side by side */
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: start;
+      align-items: start;
+      margin-top: 0;
+      border: 3px solid var(--exp-cyan);
+      border-radius: 22px;
+      box-shadow: var(--exp-shadow);
+    }
+    .stage-controls .control-status {
+      grid-row: 1;
       grid-column: 1;
-      grid-row: auto;
-      border-left: 0;
-      border-top: 3px solid var(--exp-cyan);
+    }
+    .stage-controls .control-buttons {
+      grid-column: 1 / -1;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+    .stage-controls .control-buttons .control-button {
+      min-width: 0;
+      padding-inline: 10px;
+    }
+    .checklist-toggle {
+      grid-row: 1;
+      grid-column: 2;
+      justify-self: end;
+    }
+    .drawer-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border: 2px solid var(--exp-cyan);
+      border-radius: 999px;
+      background: var(--exp-navy-dark);
+      color: white;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .drawer-toggle:hover,
+    .drawer-close:hover {
+      background: color-mix(in srgb, var(--exp-cyan) 25%, transparent);
+    }
+    .science-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      width: min(360px, 85%);
+      /* solid, so the stage doesn't show through */
+      background:
+        linear-gradient(var(--exp-navy-dark), var(--exp-navy-dark)), #03101f;
+      border: 3px solid var(--exp-cyan);
+      border-radius: 22px;
+      box-shadow: var(--exp-shadow);
+      overflow: hidden;
+      transform: translateX(calc(100% + 24px));
+      visibility: hidden;
+      transition:
+        transform 0.3s ease,
+        visibility 0s linear 0.3s;
+    }
+    .science-drawer.open {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.3s ease;
+    }
+    .science-drawer .science-body {
+      flex: 1 1 auto;
+    }
+    .drawer-close {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      margin-left: auto;
+      padding: 0;
+      border: 2px solid var(--exp-cyan);
+      border-radius: 50%;
+      background: transparent;
+      color: white;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .science-drawer,
+      .science-drawer.open,
+      .mission-nav,
+      .mission-nav.open {
+        transition: none;
+      }
     }
     .rov-layout,
     .draw-stage-grid {
       grid-template-columns: 1fr;
     }
-    /*
-
-        .mission-nav-footer {
-          display: none;
-        }
-
-        .stage-screen,
-        .start-screen,
-        .expedition-mission.section {
-          min-height: auto;
-        }
-
-        .content-grid,
-        .choice-grid,
-        .specimen-layout {
-          grid-template-columns: 1fr;
-        }
-
-        .stage-controls {
-          grid-template-columns: repeat(3, 1fr);
-        }
-
-        .control-status {
-          grid-column: 1 / -1;
-        }
-
-        .stage-controls .expedition-button {
-          width: 100%;
-          padding-inline: 10px;
-        }
-
-        .checkpoint-list {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }*/
   }
 
   @media (max-width: 520px) {
