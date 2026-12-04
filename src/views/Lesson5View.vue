@@ -69,7 +69,6 @@ const glossary = {
 
 // Sections of the page. Order defines the unlock chain.
 const sections = [
-  // { id: "bar-data-preamble", title: "Using bar graphs to view fair test data" },
   {
     id: "bar-practice",
     title: "Part A: Help save Leadbeater's possum",
@@ -149,7 +148,12 @@ const partD = ref(null);
           <Button
             class="project-resource-button bar-data-resource-button"
             symbol="📄"
-            @click="openPDF(asset('downloads/lesson5/visualising-data.pdf'), 'Visualising Data')"
+            @click="
+              openPDF(
+                asset('downloads/lesson5/visualising-data.pdf'),
+                'Visualising Data',
+              )
+            "
           >
             Visualising Data
           </Button>
@@ -178,58 +182,6 @@ const partD = ref(null);
 
     <template #sections>
       <!-- ==================================================
-           VISUALISING FAIR TEST DATA
-           ================================================== -->
-      <Section name="bar-data-preamble">
-        <ContentBox>
-          <p>
-            Look at the template for a bar graph below. This shows you what a
-            <strong>bar graph</strong> looks like. It is useful for comparing
-            groups or categories.
-          </p>
-          <p>
-            Now look at the two examples of bar graphs below. Each shows the
-            results of a fair test.
-          </p>
-        </ContentBox>
-
-        <div class="graph-checklist-container">
-          <div
-            class="bar-example-checklist"
-            aria-label="What to look for in the example bar graphs"
-          >
-            <h5>Check that each bar graph has the following parts:</h5>
-            <label
-              v-for="item in graphChecklist"
-              :key="item.title"
-              class="check-item"
-            >
-              <input type="checkbox" :aria-label="'Check for ' + item.title" />
-              <span>
-                <strong>{{ item.title }}</strong>
-                <small>{{ item.text }}</small>
-              </span>
-            </label>
-          </div>
-          <div class="bar-example-image-card">
-            <Media
-              :src="IMG + 'blank_bar_graph.png'"
-              alt="Blank bar graph template showing the parts of a bar graph"
-            />
-          </div>
-        </div>
-
-        <div class="bar-example-image-card">
-          <Media
-            v-for="n in 2"
-            :key="n"
-            :src="`${IMG}bar_graph_example_${n}.png`"
-            alt="Example of a completed bar graph"
-          />
-        </div>
-      </Section>
-
-      <!-- ==================================================
            PART A - PROJECT POSSUM AND THE SITE 1 SURVEY
            ================================================== -->
       <Section
@@ -252,7 +204,8 @@ const partD = ref(null);
                   <p>
                     Leadbeater's possums live in forests in Victoria, Australia.
                     They are <strong>critically endangered</strong>. We want to
-                    learn more about where they live and what they need to survive.
+                    learn more about where they live and what they need to
+                    survive.
                   </p>
                   <div class="project-flyer-row">
                     <p>Learn more about these possums:</p>
@@ -260,7 +213,9 @@ const partD = ref(null);
                       class="project-resource-button project-possum-flyer-button"
                       @click="
                         openPDF(
-                          asset('downloads/lesson5/leadbeaters-possum-flyer.pdf'),
+                          asset(
+                            'downloads/lesson5/leadbeaters-possum-flyer.pdf',
+                          ),
                           'Meet the Leadbeater\'s Possum',
                         )
                       "
@@ -272,12 +227,13 @@ const partD = ref(null);
                     <p>
                       <strong>Your mission:</strong> You work for Parks Victoria
                       as a ranger in the Toolangi State Forest. You plan a fair
-                      test comparing two forest areas — <strong>Site 1 and Site 2</strong>.
-                      Count five different animal species living at each site.
+                      test comparing two forest areas —
+                      <strong>Site 1 and Site 2</strong>. Count five different
+                      animal species living at each site.
                     </p>
                     <p>
-                      <strong>Interesting fact:</strong> The year before, a family
-                      of Leadbeater's possums was seen at each site.
+                      <strong>Interesting fact:</strong> The year before, a
+                      family of Leadbeater's possums was seen at each site.
                     </p>
                   </div>
                 </div>
@@ -495,7 +451,12 @@ const partD = ref(null);
         <Button
           class="project-resource-button partb-header-guide-button"
           symbol="📄"
-          @click="openPDF(asset('downloads/lesson5/visualising-data.pdf'), 'How to make a bar graph')"
+          @click="
+            openPDF(
+              asset('downloads/lesson5/visualising-data.pdf'),
+              'How to make a bar graph',
+            )
+          "
         >
           How to make a bar graph
         </Button>
