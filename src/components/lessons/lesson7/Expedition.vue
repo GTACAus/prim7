@@ -874,7 +874,7 @@ const missionAvailable = computed(
 );
 
 // on narrow screens the stage list sits under the whole mission list
-const NARROW = "(max-width: 1100px)";
+const NARROW = "(max-width: 1000px)";
 const media = window.matchMedia(NARROW);
 const narrow = ref(media.matches);
 const onMedia = () => {
@@ -2744,7 +2744,7 @@ onBeforeUnmount(() => {
 }
 
 /* tablets: slightly smaller buttons so the banner needs less height */
-@media (max-width: 1100px), (max-height: 820px) {
+@media (max-width: 1000px), (max-height: 820px) {
   .banner-actions {
     gap: 6px;
   }
@@ -3476,25 +3476,29 @@ onBeforeUnmount(() => {
     container-type: size; /* for the "too little room" rule below */
   }
 
-  /* the diver and his bubbles: shifted and floated together */
+  /* the diver and his bubbles, floated together. It shrink-wraps the image,
+     so the bubbles (placed in % of it) scale along with him. */
   .mission-nav .diver-figure {
     position: relative;
     flex: none;
-    width: 80cqw;
 
-    /* gentle float (keyframes at the bottom of this stylesheet). It uses the
-       translate / rotate properties, which add to the transform above
-       instead of replacing it. Two cycles of different lengths (11s, 7s) only
+    /* gentle float (keyframes at the bottom of this stylesheet), using the
+       translate / rotate properties. Two cycles of different lengths (11s, 7s) only
        line up every 77s, so the movement doesn't look like it repeats. */
     animation:
       diver-float 11s ease-in-out infinite,
       diver-sway 7s ease-in-out infinite;
   }
 
+  /* The diver's size follows the box's height: cqh is 1% of the box's
+     height (the box is a size container, see above). 90cqh leaves a little
+     water around him; min() with 137cqw (the PNG is 491 x 673, so its height
+     is 1.37 x its width) stops him growing wider than the panel. width: auto
+     keeps his proportions. */
   .mission-nav .diver-figure > img {
     display: block;
-    width: 100%;
-    height: auto;
+    width: auto;
+    height: min(90cqh, 110cqw);
     filter: drop-shadow(
       1px 0 0 color-mix(in srgb, var(--exp-white) 50%, transparent)
     );
@@ -4981,7 +4985,7 @@ onBeforeUnmount(() => {
 
   /* ---------- Responsive ---------- */
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1000px) {
     .game-shell {
       /* bottom row is as tall as the controls need, so they never scroll;
          the mission log stretches to match and scrolls its own list */
@@ -5161,11 +5165,6 @@ onBeforeUnmount(() => {
   }
 
   @media (max-width: 520px) {
-    /* .mission-list,
-        .checkpoint-list {
-          grid-template-columns: 1fr;
-        } */
-
     .expedition-banner h1 {
       font-size: 2rem;
     }
@@ -5730,7 +5729,7 @@ onBeforeUnmount(() => {
     --bubble-y: 0px;
   }
   to {
-    --bubble-y: -70px;
+    --bubble-y: -90px;
   }
 }
 
