@@ -292,6 +292,59 @@ const fishPreview = computed(() =>
 /* ---------- drag-and-drop stages ---------- */
 
 const diagramLabels = ref(null);
+const labelBoard = ref(null);
+let labelBoardObserver = null;
+watch(labelBoard, () => watchLabelBoard());
+
+/* Leader lines on the diagram-labelling board: each runs from its slot to
+   the right-hand edge of the matching diagram part, measured from the DOM so
+   the lines stay connected however the board is sized. */
+function watchLabelBoard() {
+  const board = labelBoard.value;
+  if (!(board instanceof Element) || typeof ResizeObserver === "undefined")
+    return;
+  labelBoardObserver?.disconnect();
+  labelBoardObserver = new ResizeObserver(layoutLabelLines);
+  labelBoardObserver.observe(board);
+}
+
+function layoutLabelLines() {
+  const board = labelBoard.value;
+  if (!(board instanceof Element)) return;
+  const box = board.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const pieces = board.querySelectorAll(".diagram-label-diagram .im-diagram-piece");
+  const lastOf = (piece, selector) => {
+    const all = piece?.querySelectorAll(selector);
+    return all?.length ? all[all.length - 1] : null;
+  };
+  // pieces are drawn in order: jars, liquid, steel wool, lids
+  const targets = {
+    jar: lastOf(pieces[0], "path"),
+    "steel-wool": lastOf(pieces[2], "path"),
+    "jar-lid": lastOf(pieces[3], "rect"),
+  };
+  const slots = {
+    jar: "label-jar",
+    "steel-wool": "label-steel-wool",
+    "jar-lid": "label-jar-lid",
+  };
+  const pctX = (px) => ((px - box.left) / box.width) * 100;
+  const pctY = (px) => ((px - box.top) / box.height) * 100;
+  for (const [key, target] of Object.entries(targets)) {
+    const line = board.querySelector(`[data-dl-line="${key}"]`);
+    const slot = board.querySelector(`[data-dd-slot="${slots[key]}"]`);
+    if (!line || !slot || !target) continue;
+    const t = target.getBoundingClientRect();
+    const sl = slot.getBoundingClientRect();
+    const slotY = sl.top + sl.height / 2;
+    const y = Math.min(Math.max(slotY, t.top + 4), t.bottom - 4);
+    line.setAttribute("x1", pctX(sl.left + sl.width / 2));
+    line.setAttribute("y1", pctY(slotY));
+    line.setAttribute("x2", pctX(t.right));
+    line.setAttribute("y2", pctY(y));
+  }
+}
 const batfishLabels = ref(null);
 const dragDrops = {
   "m2-drag-and-drop": { ref: diagramLabels, slots: 3 },
@@ -1235,6 +1288,9 @@ onMounted(async () => {
   // put saved labels back once the drop slots exist
   await nextTick();
   diagramLabels.value?.setPlacements(state.selections.diagramLabels);
+  watchLabelBoard();
+  window.addEventListener("resize", layoutLabelLines);
+  layoutLabelLines();
   batfishLabels.value?.setPlacements(state.selections.batfishLabels);
 
   // after a reload the shallow-water footage just plays (no bubbles)
@@ -1250,6 +1306,8 @@ onMounted(async () => {
 });
 
 onBeforeUnmount(() => {
+  labelBoardObserver?.disconnect();
+  window.removeEventListener("resize", layoutLabelLines);
   document.removeEventListener("click", onDocumentClick, true);
   document.removeEventListener("fullscreenchange", onFullscreenChange);
   document.removeEventListener("keydown", onKeydown);
@@ -1949,7 +2007,7 @@ onBeforeUnmount(() => {
                     class="dd-activity diagram-label-dd"
                     @change="onPlacements('m2-drag-and-drop', $event)"
                   >
-                    <div class="diagram-label-board">
+                    <div :ref="(el) => (labelBoard = el)" class="diagram-label-board">
                       <!-- the diagram built in the previous stage -->
                       <RustDiagram
                         class="diagram-label-diagram"
@@ -1967,21 +2025,21 @@ onBeforeUnmount(() => {
                           data-dl-line="jar-lid"
                           x1="90"
                           y1="35"
-                          x2="74"
+                          x2="70"
                           y2="35"
                         ></line>
                         <line
                           data-dl-line="jar"
                           x1="90"
                           y1="50"
-                          x2="74"
+                          x2="70"
                           y2="50"
                         ></line>
                         <line
                           data-dl-line="steel-wool"
                           x1="90"
                           y1="65"
-                          x2="70"
+                          x2="65"
                           y2="58"
                         ></line>
                       </svg>
@@ -2005,15 +2063,15 @@ onBeforeUnmount(() => {
                       />
                     </div>
                     <div
-                      class="dd-tray diagram-label-tray"
+                      class="dd-tray label-tray diagram-label-tray"
                       data-dd-tray
                       aria-label="Diagram labels"
                     >
-                      <DragItem class="m4-label-token" name="jar">Jar</DragItem>
-                      <DragItem class="m4-label-token" name="jar-lid"
+                      <DragItem class="label-token" name="jar">Jar</DragItem>
+                      <DragItem class="label-token" name="jar-lid"
                         >Jar Lid</DragItem
                       >
-                      <DragItem class="m4-label-token" name="steel-wool"
+                      <DragItem class="label-token" name="steel-wool"
                         >Steel Wool</DragItem
                       >
                     </div>
@@ -2402,21 +2460,21 @@ onBeforeUnmount(() => {
                       </div>
                     </div>
                     <div
-                      class="dd-tray m4-label-tray"
+                      class="dd-tray label-tray"
                       data-dd-tray
                       aria-label="Batfish labels"
                     >
-                      <DragItem class="m4-label-token" name="eye">Eye</DragItem>
-                      <DragItem class="m4-label-token" name="mouth"
+                      <DragItem class="label-token" name="eye">Eye</DragItem>
+                      <DragItem class="label-token" name="mouth"
                         >Mouth (red lips)</DragItem
                       >
-                      <DragItem class="m4-label-token" name="snout"
+                      <DragItem class="label-token" name="snout"
                         >Snout</DragItem
                       >
-                      <DragItem class="m4-label-token" name="dorsal-fin"
+                      <DragItem class="label-token" name="dorsal-fin"
                         >Dorsal fin</DragItem
                       >
-                      <DragItem class="m4-label-token" name="pectoral-fin"
+                      <DragItem class="label-token" name="pectoral-fin"
                         >Pectoral fin</DragItem
                       >
                     </div>
@@ -2986,7 +3044,7 @@ onBeforeUnmount(() => {
     margin: 0;
     pointer-events: none;
     cursor: grabbing;
-    transform: scale(1.12) rotate(-4deg);
+    transform: scale(1.12);
     box-shadow: 0 10px 18px rgba(0, 0, 0, 0.3);
   }
 
@@ -5245,21 +5303,21 @@ onBeforeUnmount(() => {
     align-items: center;
   }
 
-  .m4-batfish-dd .m4-label-tray {
+  .m4-batfish-dd .label-tray {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
     gap: 10px;
     min-height: 0;
     margin-top: 0;
-    padding: 12px;
+    padding: 30px 12px 12px;
   }
 
   @media (max-width: 800px) {
     .m4-batfish-dd {
       grid-template-columns: 1fr;
     }
-    .m4-batfish-dd .m4-label-tray {
+    .m4-batfish-dd .label-tray {
       flex-direction: row;
       flex-wrap: wrap;
     }
@@ -5343,14 +5401,18 @@ onBeforeUnmount(() => {
     overflow: hidden;
     background: white;
     box-shadow: 0 4px 0 var(--mission-shadow);
+    container-type: inline-size;
   }
 
   .diagram-label-diagram {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     z-index: 0;
     display: block;
-    width: 100%;
+    /* leave room on the right for the slots and leader lines: the
+       diagram shrinks slightly with the board so the lines stay long enough */
+    width: calc(100% - clamp(110px, 26cqw, 220px));
     height: 100%;
     color: var(--charcoal);
   }
@@ -5387,10 +5449,14 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: center;
     padding: 4px !important;
-    border: 2px solid var(--charcoal) !important;
-    border-radius: 14px !important;
-    background: rgba(255, 255, 255, 0.95) !important;
-    box-shadow: none !important;
+    border: 3px solid var(--mission-border) !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 3px 0 rgba(48, 51, 47, 0.12) !important;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease !important;
   }
 
   .diagram-label-board [data-dd-slot]:hover,
@@ -5398,54 +5464,113 @@ onBeforeUnmount(() => {
   .diagram-label-board [data-dd-slot].dd-hover {
     border-color: var(--blue) !important;
     background: rgba(216, 247, 255, 0.98) !important;
+    box-shadow: 0 0 0 4px rgba(57, 211, 255, 0.35) !important;
     outline: none;
   }
 
   .diagram-label-board [data-dd-slot].dd-filled {
-    border-color: var(--green) !important;
-    background: rgba(215, 245, 233, 0.98) !important;
+    border-color: var(--mission-border) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 3px 0 rgba(48, 51, 47, 0.18) !important;
   }
 
   .diagram-label-tray {
     margin-top: 16px;
   }
 
-  .m4-batfish-target [data-dd-slot] .m4-label-token,
-  .diagram-label-board [data-dd-slot] .m4-label-token {
+  /* Shared label tray + draggable label tokens (Mission 2 + Mission 4) */
+  .label-tray {
+    position: relative;
+    align-items: center;
+    gap: 12px 14px;
+    min-height: 84px;
+    margin-top: 16px;
+    padding: 30px 16px 16px;
+    border: 3px solid var(--mission-border);
+    border-radius: 18px;
+    background: #12304a;
+    box-shadow: 0 4px 0 var(--mission-shadow);
+  }
+
+  .label-tray::before {
+    content: "LABELS";
+    position: absolute;
+    top: 9px;
+    left: 14px;
+    font-family: "Press Start 2P", "Courier New", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: white;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+  }
+
+  .label-token {
+    --background-colour: var(--mint);
+
+    min-width: 110px;
+    width: max-content;
+    height: fit-content;
+    padding: 9px 22px;
+    white-space: nowrap;
+    border: none !important;
+    border-radius: 99px !important;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.35) 0%,
+        rgba(255, 255, 255, 0) 45%,
+        rgba(0, 0, 0, 0.15) 100%
+      ),
+      color-mix(in srgb, var(--background-colour) 70%, transparent) !important;
+    color: white;
+    box-shadow:
+      0 4px 0 color-mix(in srgb, var(--background-colour) 55%, black 45%),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -4px 6px rgba(0, 0, 0, 0.18) !important;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.1;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    cursor: grab;
+  }
+
+  .label-token:hover:not(.dd-placed) {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 255, 255, 0) 45%,
+        rgba(0, 0, 0, 0.12) 100%
+      ),
+      var(--background-colour) !important;
+    animation: glow-pulse 1.8s ease-in-out infinite;
+  }
+
+  .label-token.dd-selected {
+    outline: 3px solid white;
+    outline-offset: 2px;
+  }
+
+  /* once dropped, the token fills its slot */
+  .diagram-label-board [data-dd-slot] .label-token,
+  .m4-batfish-target [data-dd-slot] .label-token {
     width: 100%;
     min-width: 0;
     height: 100%;
-
     box-sizing: border-box;
-
-    padding: 3px 6px;
-    border: 0;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.97);
-
+    padding: 3px 8px;
     display: grid;
     place-items: center;
-
-    line-height: 1.05;
     font-size: 0.8rem;
+    line-height: 1.05;
     white-space: nowrap;
-  }
-
-  .m4-label-tray {
-    margin-top: 14px;
-  }
-
-  .m4-label-token {
-    min-width: 120px;
-    width: max-content;
-    padding: 8px 14px;
-    white-space: nowrap;
-    border: 2px solid var(--mission-border);
-    border-radius: 999px;
+    background: none !important;
+    box-shadow: none !important;
+    text-shadow: none;
     color: var(--charcoal);
-    font-weight: 800;
-    text-align: center;
-    line-height: 1.1;
+    animation: none !important;
   }
 
   .frogfish-labelling-grid {
