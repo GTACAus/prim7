@@ -901,14 +901,18 @@ function onMissionNavClick(event) {
 }
 
 /* Bubbles rising from the side-panel diver's mouth: size (px), start delay
-   and rise time (s), and how far each puffs out to the left before rising
-   straight up (lead, px). Different timings so they never rise in step. */
+   and rise time (s), and how far each curves out to the left before it
+   turns straight up (lead, px). Different timings so they never rise in step. */
 const DIVER_BUBBLES = [
-  { size: 7, delay: 0, duration: 3.4, lead: 7 },
-  { size: 5, delay: 0.9, duration: 2.8, lead: 4 },
-  { size: 9, delay: 1.7, duration: 3.9, lead: 9 },
-  { size: 4, delay: 2.4, duration: 2.6, lead: 5 },
-  { size: 6, delay: 3.1, duration: 3.2, lead: 6 },
+  { size: 7, delay: 0, duration: 3.4, lead: 20 },
+  { size: 5, delay: 0.9, duration: 2.8, lead: 14 },
+  { size: 9, delay: 1.7, duration: 3.9, lead: 26 },
+  { size: 4, delay: 2.4, duration: 2.6, lead: 16 },
+  { size: 7, delay: 3.1, duration: 3.2, lead: 22 },
+  { size: 4, delay: 3.8, duration: 3.0, lead: 12 },
+  { size: 2, delay: 4.5, duration: 2.5, lead: 18 },
+  { size: 9, delay: 5.2, duration: 2.9, lead: 15 },
+  { size: 6, delay: 5.9, duration: 3.1, lead: 20 },
 ];
 
 /* Expedition depth: 0 m at the start down to MAX_DEPTH when every mission is done. */
@@ -3476,8 +3480,8 @@ onBeforeUnmount(() => {
   .mission-nav .diver-figure {
     position: relative;
     flex: none;
-    width: 100%;
-    transform: translateY(31%);
+    width: 80cqw;
+
     /* gentle float (keyframes at the bottom of this stylesheet). It uses the
        translate / rotate properties, which add to the transform above
        instead of replacing it. Two cycles of different lengths (11s, 7s) only
@@ -3501,8 +3505,8 @@ onBeforeUnmount(() => {
      They're clipped by the box, so near the list they pass out of sight. */
   .mission-nav .diver-bubble {
     position: absolute;
-    left: 20%;
-    top: 40%;
+    left: 3%;
+    top: 18%;
     width: var(--size);
     height: var(--size);
     border: 1.5px solid rgba(216, 247, 255, 0.9);
@@ -3515,8 +3519,19 @@ onBeforeUnmount(() => {
     );
     opacity: 0;
     pointer-events: none;
-    /* easing is set per step in the keyframes */
-    animation: diver-bubble var(--duration) var(--delay) infinite;
+    /* The path is a smooth curve made of two movements with different easing
+       (keyframes and @property at the bottom of this stylesheet):
+       sideways - fast then settling: it shoots left out of his mouth, then
+                  hardly moves sideways any more;
+       upwards  - slow then speeding up, as buoyancy takes over.
+       Together: mostly left at first, bending smoothly into straight up. */
+    translate: var(--bubble-x) var(--bubble-y);
+    animation:
+      diver-bubble-x var(--duration) cubic-bezier(0.15, 0.75, 0.35, 1)
+        var(--delay) infinite,
+      diver-bubble-y var(--duration) cubic-bezier(0.55, 0.1, 0.85, 0.75)
+        var(--delay) infinite,
+      diver-bubble-fade var(--duration) linear var(--delay) infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -5686,30 +5701,52 @@ onBeforeUnmount(() => {
   }
 }
 
-/* one bubble: puffs out from the diver's mouth to the left and a little up
-   (--lead px left, 10px up), then rises straight up ~60px more, growing a
-   little and fading away. The puff eases out (quick, then slowing); the rise
-   eases in (slow, then speeding up), like a bubble floating free. */
-@keyframes diver-bubble {
+/* One bubble's path (see .diver-bubble). x and y are registered so the
+   browser can animate them separately, each with its own easing; the bubble's
+   translate is built from the two. */
+@property --bubble-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --bubble-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes diver-bubble-x {
+  from {
+    --bubble-x: 0px;
+  }
+  to {
+    --bubble-x: calc(var(--lead) * -1);
+  }
+}
+
+@keyframes diver-bubble-y {
+  from {
+    --bubble-y: 0px;
+  }
+  to {
+    --bubble-y: -70px;
+  }
+}
+
+/* appears small at his mouth, grows a little as it rises, fades away */
+@keyframes diver-bubble-fade {
   0% {
-    translate: 0 0;
     scale: 0.5;
     opacity: 0;
-    animation-timing-function: ease-out;
   }
   10% {
     opacity: 0.95;
-  }
-  25% {
-    translate: calc(var(--lead) * -1) -10px;
-    scale: 0.8;
-    animation-timing-function: ease-in;
   }
   75% {
     opacity: 0.7;
   }
   100% {
-    translate: calc(var(--lead) * -1) -70px;
     scale: 1.1;
     opacity: 0;
   }
