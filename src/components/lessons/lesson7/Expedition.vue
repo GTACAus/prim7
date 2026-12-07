@@ -4100,6 +4100,7 @@ onBeforeUnmount(() => {
 
   .stage-controls {
     display: grid;
+
     gap: 12px;
     margin-top: auto;
     padding: 14px;
@@ -4117,6 +4118,8 @@ onBeforeUnmount(() => {
   }
 
   .control-status {
+    grid-row: 2;
+    grid-column: 1 / -1;
     min-width: 0;
     color: var(--exp-muted);
     font-size: 0.85rem;
@@ -5207,8 +5210,8 @@ onBeforeUnmount(() => {
       box-shadow: var(--exp-shadow);
     }
     .stage-controls .control-status {
-      grid-row: 1;
-      grid-column: 1;
+      grid-row: 2;
+      grid-column: 1 / -1;
     }
     .stage-controls .control-buttons {
       grid-column: 1 / -1;
