@@ -32,8 +32,6 @@ export default defineConfig({
         },
         compilerOptions: {
           whitespace: "preserve",
-          // the 3D submarine in the Lesson 7 banner (loaded from a CDN)
-          isCustomElement: (tag) => tag === "model-viewer",
         },
       },
     }),

@@ -55,6 +55,7 @@ import {
   staticSrc,
 } from "./expedition.js";
 import sidePanelDiverImg from "@/assets/lesson7/side-panel-diver.png";
+import bannerSubmarineImg from "@/assets/lesson7/expedition-banner-submarine.png";
 
 const props = defineProps({
   glossary: { type: Object, default: null },
@@ -1229,46 +1230,6 @@ function onScroll() {
   requestAnimationFrame(updateZoom);
 }
 
-/* ---------- the submarine model in the banner ---------- */
-
-const MODEL_VIEWER =
-  "https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js";
-const submarine = ref(null);
-const submarineBox = ref(null);
-let glowFrame = null;
-
-function loadModelViewer() {
-  if (
-    customElements.get("model-viewer") ||
-    document.querySelector(`script[src="${MODEL_VIEWER}"]`)
-  )
-    return;
-  const script = document.createElement("script");
-  script.type = "module";
-  script.src = MODEL_VIEWER;
-  document.head.appendChild(script);
-}
-
-// the glow follows the submarine round its 9-second loop
-function updateGlow() {
-  const time = submarine.value?.currentTime || 0;
-  const angle = (time / 9) * Math.PI * 2;
-  submarineBox.value?.style.setProperty(
-    "--glow-x",
-    50 + Math.sin(angle) * 130 + "%",
-  );
-  submarineBox.value?.style.setProperty(
-    "--glow-y",
-    50 + Math.cos(angle) * 65 + "%",
-  );
-  glowFrame = requestAnimationFrame(updateGlow);
-}
-
-function onSubmarineLoad() {
-  cancelAnimationFrame(glowFrame);
-  updateGlow();
-}
-
 /* ---------- lifecycle ---------- */
 
 const absolute = (src) => new URL(src, window.location.href).href;
@@ -1283,7 +1244,6 @@ function onKeydown(event) {
 }
 
 onMounted(async () => {
-  loadModelViewer();
   document.addEventListener("click", onDocumentClick, true);
   document.addEventListener("fullscreenchange", onFullscreenChange);
   document.addEventListener("keydown", onKeydown);
@@ -1327,7 +1287,6 @@ onBeforeUnmount(() => {
   media.removeEventListener("change", onMedia);
   clearTimeout(teacherTimer);
   clearWaterTimers();
-  cancelAnimationFrame(glowFrame);
   const header = document.querySelector(".page-header");
   if (header) header.style.transform = "";
 });
@@ -1470,25 +1429,15 @@ onBeforeUnmount(() => {
 
     <div id="expedition-main" ref="main">
       <header class="expedition-banner" aria-label="Expedition Log header">
-        <div ref="submarineBox" class="submarine-container">
-          <div class="submarine-glow"></div>
-          <model-viewer
-            ref="submarine"
-            :src="IMG + 'models/cartoon_submarine_animated.glb'"
-            alt="Animated cartoon submarine"
-            autoplay
-            disable-zoom
-            shadow-intensity="3"
-            exposure="0.5"
-            camera-target="auto"
-            camera-orbit="135deg 75deg auto"
-            field-of-view="40deg"
-            @load="onSubmarineLoad"
-          ></model-viewer>
-        </div>
-        <div class="banner-copy">
-          <h1>Expedition Log</h1>
-          <h2>Deep Sea Explorers</h2>
+        <div class="banner-lead">
+          <div class="banner-submarine">
+            <img :src="bannerSubmarineImg" alt="" aria-hidden="true" />
+            <span class="periscope-glow" aria-hidden="true"></span>
+          </div>
+          <div class="banner-copy">
+            <h1>Expedition Log</h1>
+            <h2>Deep Sea Explorers</h2>
+          </div>
         </div>
         <div class="banner-actions">
           <button
@@ -3155,7 +3104,7 @@ onBeforeUnmount(() => {
     position: relative;
     overflow: hidden;
     display: grid;
-    grid-template-columns: 120px 1fr auto;
+    grid-template-columns: 1fr auto;
     align-items: center;
     gap: 18px;
     /* never squashed below its content: with overflow hidden a flex item
@@ -3191,50 +3140,52 @@ onBeforeUnmount(() => {
     );
   }
 
-  .submarine-container {
-    position: relative;
+  /* the submarine sits just left of the title, the pair centred together */
+  .banner-lead {
     display: flex;
     justify-content: center;
     align-items: center;
-
-    width: 100%;
-    height: 100%;
-
-    border-radius: 16px;
+    gap: 100px;
+    min-width: 0;
   }
 
-  .submarine-container model-viewer {
+  .banner-submarine {
     position: relative;
-    align-self: flex-start;
-    z-index: 2;
-
-    width: 100%;
-    height: 100%;
-    background: transparent;
+    display: block;
+    flex: 0 0 auto;
+    width: 120px;
+    height: auto;
   }
 
-  .submarine-glow {
+  /* light shining from the periscope lens: move it with --glow-x / --glow-y
+     (percentages of the submarine image) and resize it with --glow-size */
+  .periscope-glow {
+    --glow-x: 61%;
+    --glow-y: 14%;
+    --glow-size: 40px;
+
     position: absolute;
-    z-index: 1;
-    pointer-events: none;
-
-    width: 150px;
-    height: 150px;
-
-    left: var(--glow-x, 50%);
-    top: var(--glow-y, 50%);
-
+    left: var(--glow-x);
+    top: var(--glow-y);
+    width: var(--glow-size);
+    height: var(--glow-size);
     transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
 
     background: radial-gradient(
       circle,
-      rgba(255, 255, 255, 0.65) 0%,
-      rgba(255, 255, 255, 0.35) 25%,
-      rgba(255, 255, 255, 0.12) 50%,
-      transparent 75%
+      rgba(255, 252, 220, 0.95) 0%,
+      rgba(255, 242, 183, 0.6) 25%,
+      rgba(255, 225, 134, 0.2) 50%,
+      transparent 70%
     );
+    filter: blur(2px);
+    animation: periscope-glow 2.4s ease-in-out infinite;
+  }
 
-    filter: blur(15px);
+  .banner-submarine img {
+    width: 100%;
   }
 
   .banner-copy {
@@ -3244,7 +3195,7 @@ onBeforeUnmount(() => {
   .expedition-banner h1 {
     margin: 0;
     color: white;
-    font-size: clamp(2.3rem, 5vw, 4.8rem);
+    font-size: clamp(1.5rem, 5vw, 4.8rem);
     line-height: 0.95;
     letter-spacing: -0.04em;
     text-transform: uppercase;
@@ -3254,7 +3205,7 @@ onBeforeUnmount(() => {
   .expedition-banner h2 {
     margin: 8px 0 0;
     color: var(--exp-cyan);
-    font-size: clamp(1rem, 2vw, 1.55rem);
+    font-size: clamp(0.5rem, 2vw, 1.55rem);
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
@@ -5889,6 +5840,25 @@ onBeforeUnmount(() => {
   }
 
   /* END OF POKEDEX ELEMENTS */
+}
+
+/* Glow from the periscope of the submarine in the banner */
+@keyframes periscope-glow {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .periscope-glow {
+    animation: none;
+  }
 }
 
 /* The side-panel diver drifting about (see .mission-nav-diver > img).
