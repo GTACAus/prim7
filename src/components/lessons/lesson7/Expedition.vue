@@ -1075,6 +1075,14 @@ provide("lessonPage", {
 let teacherClicks = 0;
 let teacherTimer = null;
 function onDocumentClick(event) {
+  // a tap anywhere outside an open drawer (and its button) closes it
+  if (
+    (missionsOpen.value || checklistOpen.value) &&
+    !event.target.closest?.(".mission-nav, .science-drawer, .drawer-toggle")
+  ) {
+    missionsOpen.value = false;
+    checklistOpen.value = false;
+  }
   if (!event.composedPath().some((node) => node?.id === "teacherTrigger"))
     return;
   teacherClicks++;
@@ -1470,6 +1478,15 @@ onBeforeUnmount(() => {
         <!-- ==================================================
              LEFT: mission navigation / game progress
              ================================================== -->
+        <!-- dims the console while a drawer is open; tap it to close -->
+        <div
+          v-if="narrow"
+          class="drawer-backdrop"
+          :class="{ open: missionsOpen || checklistOpen }"
+          aria-hidden="true"
+          @click="missionsOpen = checklistOpen = false"
+        ></div>
+
         <!-- narrow screens: just the current mission; the full log below
              becomes a drawer that slides in from the left -->
         <section
@@ -5099,6 +5116,21 @@ onBeforeUnmount(() => {
     .stage-panel {
       grid-column: 1 / -1;
     }
+    .drawer-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      border-radius: 22px;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
     /* bottom left: the current mission and its stages */
     .mission-current {
       grid-column: 1;
@@ -5138,13 +5170,13 @@ onBeforeUnmount(() => {
       bottom: 0;
       z-index: 20;
       transform: translateX(calc(-100% - 24px));
+      width: min(320px, 85%);
       visibility: hidden;
       transition:
         transform 0.3s ease,
         visibility 0s linear 0.3s;
     }
     .mission-nav.open {
-      width: min(320px, 85%);
       transform: none;
       visibility: visible;
       transition: transform 0.3s ease;
@@ -5258,7 +5290,8 @@ onBeforeUnmount(() => {
       .science-drawer,
       .science-drawer.open,
       .mission-nav,
-      .mission-nav.open {
+      .mission-nav.open,
+      .drawer-backdrop {
         transition: none;
       }
     }
