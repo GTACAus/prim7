@@ -313,7 +313,9 @@ function layoutLabelLines() {
   if (!(board instanceof Element)) return;
   const box = board.getBoundingClientRect();
   if (!box.width || !box.height) return;
-  const pieces = board.querySelectorAll(".diagram-label-diagram .im-diagram-piece");
+  const pieces = board.querySelectorAll(
+    ".diagram-label-diagram .im-diagram-piece",
+  );
   const lastOf = (piece, selector) => {
     const all = piece?.querySelectorAll(selector);
     return all?.length ? all[all.length - 1] : null;
@@ -968,10 +970,15 @@ const DIVER_BUBBLES = [
   { size: 6, delay: 5.9, duration: 3.1, lead: 20 },
 ];
 
-/* Expedition depth: 0 m at the start down to MAX_DEPTH when every mission is done. */
+/* Expedition depth: 0 m at the start down to MAX_DEPTH when every stage of
+   every mission is done, so the diver goes a little deeper with each stage.
+   completedStages is { stageId: true/false }, so count the stages it marks done. */
 const MAX_DEPTH = 2000;
+const ALL_STAGE_IDS = missionConfig.flatMap((m) => m.stages.map((s) => s.id));
 const depthFraction = computed(
-  () => state.completedMissions.filter(Boolean).length / missionConfig.length,
+  () =>
+    ALL_STAGE_IDS.filter((id) => state.completedStages[id]).length /
+    ALL_STAGE_IDS.length,
 );
 const depthMetres = computed(() =>
   Math.round(depthFraction.value * MAX_DEPTH).toLocaleString("en-AU"),
@@ -1604,38 +1611,55 @@ onBeforeUnmount(() => {
               </div>
             </template>
           </nav>
-          <div class="mission-nav-diver">
-            <div class="diver-figure">
-              <img :src="sidePanelDiverImg" alt="Diver swimming upwards" />
-              <span
-                v-for="(bubble, i) in DIVER_BUBBLES"
-                :key="i"
-                class="diver-bubble"
-                aria-hidden="true"
-                :style="{
-                  '--size': bubble.size + 'px',
-                  '--delay': bubble.delay + 's',
-                  '--duration': bubble.duration + 's',
-                  '--lead': bubble.lead + 'px',
-                }"
-              ></span>
-            </div>
-          </div>
-          <div class="mission-nav-footer">
-            <strong>Expedition depth</strong>
-            <div class="depth-meter">
-              <div class="depth-track" aria-hidden="true">
-                <div
-                  class="depth-fill"
-                  :style="{ width: depthFraction * 100 + '%' }"
-                ></div>
+          <div class="mission-nav-bottom">
+            <div class="mission-nav-diver">
+              <div class="diver-figure">
+                <img :src="sidePanelDiverImg" alt="Diver swimming upwards" />
+                <span
+                  v-for="(bubble, i) in DIVER_BUBBLES"
+                  :key="i"
+                  class="diver-bubble"
+                  aria-hidden="true"
+                  :style="{
+                    '--size': bubble.size + 'px',
+                    '--delay': bubble.delay + 's',
+                    '--duration': bubble.duration + 's',
+                    '--lead': bubble.lead + 'px',
+                  }"
+                ></span>
               </div>
             </div>
-            <div class="depth-scale" aria-hidden="true">
-              <span class="depth-value">{{ depthMetres }} m</span
-              ><span class="depth-value"
-                >{{ MAX_DEPTH.toLocaleString("en-AU") }} m</span
-              >
+            <div class="mission-nav-aside">
+              <strong>Expedition depth</strong>
+              <div class="depth-meter">
+                <div
+                  class="depth-marker"
+                  :style="{
+                    '--position': depthFraction * 100 + '%',
+                  }"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                  >
+                    <polygon points="5,2 21,12 5,22" fill="currentColor" />
+                  </svg>
+                  <span class="depth-value">{{ depthMetres }} m</span>
+                </div>
+                <div class="depth-track" aria-hidden="true">
+                  <div
+                    class="depth-fill"
+                    :style="{ height: depthFraction * 100 + '%' }"
+                  ></div>
+                </div>
+              </div>
+              <div class="depth-scale" aria-hidden="true">
+                <span class="depth-value">
+                  {{ MAX_DEPTH.toLocaleString("en-AU") }} m
+                </span>
+              </div>
             </div>
           </div>
         </aside>
@@ -2007,7 +2031,10 @@ onBeforeUnmount(() => {
                     class="dd-activity diagram-label-dd"
                     @change="onPlacements('m2-drag-and-drop', $event)"
                   >
-                    <div :ref="(el) => (labelBoard = el)" class="diagram-label-board">
+                    <div
+                      :ref="(el) => (labelBoard = el)"
+                      class="diagram-label-board"
+                    >
                       <!-- the diagram built in the previous stage -->
                       <RustDiagram
                         class="diagram-label-diagram"
@@ -3517,6 +3544,17 @@ onBeforeUnmount(() => {
     border-bottom: 2px solid rgba(117, 221, 232, 0.35);
   }
 
+  /* takes all the panel height left under the mission list (and gives it
+     back when the list grows); its one grid row, and so the diver and the
+     depth meter, stretch to fill it */
+  .mission-nav .mission-nav-bottom {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: 4fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+
   /* The diver box fills exactly the gap between the mission list and the
      depth footer. The image keeps its own size (full width, natural height)
      and is pinned to the box's bottom edge, which sits on the footer and never
@@ -3527,7 +3565,8 @@ onBeforeUnmount(() => {
   .mission-nav .mission-nav-diver {
     display: flex;
     flex: 1 1 0;
-    align-items: flex-end;
+    align-items: center;
+    transform: scaleX(-1);
     justify-content: center;
     min-height: 0;
     overflow: hidden;
@@ -3694,8 +3733,14 @@ onBeforeUnmount(() => {
     line-height: 1.25;
   }
 
-  .mission-nav-footer {
-    margin-top: auto;
+  /* "Expedition depth" across the top; below it the vertical bar, with the
+     scale (current depth at the top, 2,000 m at the bottom) to its right */
+  .mission-nav-aside {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 8px;
+    margin-left: auto;
     padding: 10px 14px;
     color: var(--exp-muted);
     font-size: 0.78rem;
@@ -3703,17 +3748,28 @@ onBeforeUnmount(() => {
     border-top: 2px solid rgba(117, 221, 232, 0.18);
   }
 
+  .mission-nav-aside > strong {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+  }
+
   /* just the bar now (the metre labels are in .depth-scale below), so one
      full-width column: an "auto" column would shrink the bar to 0px */
   .depth-meter {
-    display: grid;
-    grid-template-columns: 1fr;
-    align-items: center;
-    margin-top: 10px;
+    position: relative;
+
+    grid-row: 2;
+    grid-column: 1;
+    display: flex;
+    justify-content: center;
+    min-height: 0;
   }
 
+  /* vertical: as tall as the space below the heading */
   .depth-track {
-    height: 8px;
+    width: 10px;
+    height: 100%;
     overflow: hidden;
     border: 1px solid var(--exp-white);
     border-radius: 999px;
@@ -3722,7 +3778,7 @@ onBeforeUnmount(() => {
 
   .depth-value {
     background: var(--mission-nav-bg);
-    padding: 5px;
+    padding: 3px;
     border: 1px solid var(--exp-white);
     color: white;
     font-weight: 800;
@@ -3730,23 +3786,58 @@ onBeforeUnmount(() => {
   }
 
   .depth-scale {
+    grid-row: 2;
+    grid-column: 2;
     display: flex;
-    justify-content: space-between;
-    margin-top: 4px;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
     font-size: 0.68rem;
   }
 
+  .depth-marker {
+    position: absolute;
+    display: flex;
+    width: max-content;
+    flex-direction: row;
+    align-items: center;
+    color: white;
+    top: calc(var(--position) - 10px);
+    left: 12px;
+  }
+
+  /* a real size, not scale(): a transform only changes how big it looks,
+     it still takes up 24px and pushes the value past the panel's edge */
+  .depth-marker svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    transform: scaleX(-1);
+  }
+
+  /* The marker is absolutely placed inside .depth-meter, which is only as
+     wide as the bar, so by default it would squeeze the value onto two
+     lines. max-content sizes it to its content instead. */
+  /* one line, and small enough that even "2,000 m" fits inside the panel
+     (same size as the scale's pill) */
+  .depth-marker .depth-value {
+    padding: 3px 5px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  /* fills downwards from the surface as the expedition goes deeper */
   .depth-fill {
-    width: 0%;
-    height: 100%;
+    width: 100%;
+    height: 0%;
     border-radius: inherit;
     background: linear-gradient(
-      90deg,
+      180deg,
       var(--blue),
       var(--purple),
       var(--orange)
     );
-    transition: width 0.35s ease;
+    transition: height 0.35s ease;
   }
 
   /* ---------- Main stage ---------- */
