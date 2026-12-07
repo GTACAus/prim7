@@ -1616,7 +1616,11 @@ onBeforeUnmount(() => {
         <!-- ==================================================
              CENTRE: one reusable stage; missions swap inside it
              ================================================== -->
-        <section class="console-panel stage-panel" aria-label="Mission stage">
+        <section
+          class="console-panel stage-panel"
+          :inert="narrow && (missionsOpen || checklistOpen) ? true : undefined"
+          aria-label="Mission stage"
+        >
           <div ref="stageScreen" class="stage-screen">
             <section v-if="!state.started" class="start-screen">
               <div class="start-card pop-in">
@@ -3548,7 +3552,7 @@ onBeforeUnmount(() => {
     width: auto;
     height: min(90cqh, 110cqw);
     filter: drop-shadow(
-      1px 0 0 color-mix(in srgb, var(--exp-white) 50%, transparent)
+      -1px -1px 0 color-mix(in srgb, var(--exp-white) 50%, transparent)
     );
   }
 
@@ -5133,7 +5137,6 @@ onBeforeUnmount(() => {
       left: 0;
       bottom: 0;
       z-index: 20;
-      width: min(320px, 85%);
       transform: translateX(calc(-100% - 24px));
       visibility: hidden;
       transition:
@@ -5141,6 +5144,7 @@ onBeforeUnmount(() => {
         visibility 0s linear 0.3s;
     }
     .mission-nav.open {
+      width: min(320px, 85%);
       transform: none;
       visibility: visible;
       transition: transform 0.3s ease;
