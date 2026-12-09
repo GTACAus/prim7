@@ -27,9 +27,10 @@ const props = defineProps({
   cluesUsed: { type: Number, default: 0 },
   searchCoach: { type: Boolean, default: false },
   searchCoachQuiet: { type: Boolean, default: false },
+  zeroRecorded: { type: Boolean, default: false },
 });
 
-const emit = defineEmits(["find", "close", "clue", "ready"]);
+const emit = defineEmits(["find", "close", "clue", "ready", "zero"]);
 
 const panel = computed(() => PANELS[props.distance]);
 const colourOf = (name) => SPECIES.find((s) => s.name === name)?.colour;
@@ -136,7 +137,7 @@ function overlayStyle(spot) {
     <div class="panel-body">
       <div class="survey-panel-heading">
         <div class="quadrat-toolbar">
-          <h3 class="quadrat-location">{{ distance }} m quadrat</h3>
+          <h3 class="quadrat-location">Distance from low tide: {{ distance }} m</h3>
           <button
             class="panel-close"
             type="button"
@@ -146,10 +147,13 @@ function overlayStyle(spot) {
         </div>
         <div v-if="species" class="quadrat-task-row">
           <div class="quadrat-task-copy">
-            <p v-if="progress.total === 0" class="quadrat-task-text">No {{ species.toLowerCase() }}s here — zero is data!</p>
+            <p v-if="progress.total === 0" class="quadrat-task-text">{{ zeroRecorded ? '✓ Recorded 0 in this quadrat.' : `Look carefully for ${species.toLowerCase()}s in the 1 m² quadrat.` }}</p>
             <p v-else-if="progress.found === progress.total" class="quadrat-task-text is-complete">✓ All found!</p>
-            <p v-else :key="species" class="quadrat-task-text quadrat-task-arrival" :class="{ 'is-task-coached': searchCoach, 'is-task-quiet': searchCoachQuiet }">Click each {{ species.toLowerCase() }} you find.</p>
+            <p v-else :key="species" class="quadrat-task-text quadrat-task-arrival" :class="{ 'is-task-coached': searchCoach, 'is-task-quiet': searchCoachQuiet }">Click each {{ species.toLowerCase() }} within the 1 m² quadrat.</p>
             <p v-if="hasGlowingAnimal && progress.found < progress.total" class="survey-clue-note">Look for the glowing animal.</p>
+          </div>
+          <div v-if="progress.total === 0 && !zeroRecorded && interactive && revealComplete" class="quadrat-task-tools">
+            <button type="button" class="survey-clue-button zero-record-button" @click="emit('zero', distance)">None found? Record 0</button>
           </div>
           <div v-if="progress.total > 0" class="quadrat-task-tools">
             <button v-if="clueAvailable" type="button" class="survey-clue-button" :disabled="!interactive" @click="interactive && emit('clue')">
@@ -164,6 +168,8 @@ function overlayStyle(spot) {
           </div>
         </div>
       </div>
+      <div class="quadrat-measured-photo">
+        <div class="quadrat-dimension-top" aria-hidden="true"><span>1 m</span></div>
       <div class="animal-stage-wrap" :class="{ 'is-search-coached': searchCoach, 'is-search-quiet': searchCoachQuiet }">
         <div
           class="animal-stage"
@@ -208,6 +214,8 @@ function overlayStyle(spot) {
             <span>Moving to {{ travellingTo }} m…</span>
           </div>
         </div>
+      </div>
+      <span class="quadrat-dimension-side" aria-hidden="true">1 m</span>
       </div>
     </div>
   </div>
@@ -685,4 +693,16 @@ function overlayStyle(spot) {
 @media (prefers-reduced-motion: reduce) {
   .animal-stage.is-ready .quadrat-photo-content, .quadrat-travel-overlay { animation: none; }
 }
+
+.quadrat-measured-photo { position:relative; width:96%; margin:0 auto; padding-right:18px; box-sizing:border-box; }
+.quadrat-measured-photo .animal-stage-wrap { width:100%; margin-top:0; }
+.quadrat-dimension-top { width:100%; margin:5px auto 4px; display:flex; align-items:center; gap:6px; color:var(--charcoal); font-size:.78rem; font-weight:700; }
+.quadrat-dimension-top::before,.quadrat-dimension-top::after { content:""; height:6px; border-top:1px solid currentColor; flex:1; }
+.quadrat-dimension-top::before { border-left:1px solid currentColor; }.quadrat-dimension-top::after { border-right:1px solid currentColor; }
+.animal-stage-wrap { position:relative; }
+.quadrat-dimension-side { position:absolute; right:0; top:22px; bottom:0; display:flex; align-items:center; justify-content:center; gap:5px; writing-mode:vertical-rl; font-size:.78rem; font-weight:700; color:var(--charcoal); pointer-events:none; white-space:nowrap; }
+.quadrat-dimension-side::before,.quadrat-dimension-side::after { content:""; flex:1; width:5px; border-right:1px solid currentColor; }
+.quadrat-dimension-side::before {border-top:1px solid currentColor;} .quadrat-dimension-side::after {border-bottom:1px solid currentColor;}
+@media(max-width:900px){.quadrat-measured-photo{width:100%;}}
+.zero-record-button { border-color:#2c6b56; background:#d4f2e7; }
 </style>

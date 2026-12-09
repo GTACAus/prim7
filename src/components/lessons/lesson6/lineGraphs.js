@@ -49,7 +49,7 @@ export const DEFAULT_MESSAGES = {
   ],
   connectBegin: (c) => [
     `All ${c.word} data points are plotted.`,
-    " Click any point to start the line, then connect neighbouring points until all the points are joined.",
+    " Start with the leftmost point, then connect neighbouring points until all the points are joined.",
   ],
   connectBad: () => [
     "Connect neighbouring points.",
@@ -161,9 +161,9 @@ export const ELEPHANT = {
   xPos: linear(ELEPHANT_PLOT),
   tables: [
     {
-      heading: "Table 1 · Number of elephant snails",
+      heading: "Table 1 · Number of elephant snails from low tide to high tide",
       description:
-        "Elephant snails were counted in 1 m² quadrats along three lines from the low tide mark (0–20 m).",
+        "Three students counted elephant snails in 1 m² quadrats at the same five distances (0–20 m) from low tide towards high tide. The results are shown in Table 1. Click Calculate averages to find the average of their counts.",
       aria: "Elephant snail counts at five distances from the low tide mark",
       xHeader: "Distance from low tide mark (m)",
       groupHeader: "Number of elephant snails",
@@ -182,7 +182,7 @@ export const ELEPHANT = {
     },
   ],
   averageMessage: singleAverages("construct"),
-  axisIntro: SNAIL_UNIT_INTRO,
+  axisIntro: "Drag and drop to label the axes.",
   cards: [
     { name: "distance", text: "Distance from low tide mark" },
     { name: "snails", text: "Number of elephant snails" },
@@ -195,7 +195,7 @@ export const ELEPHANT = {
   xLabel: "Distance from low tide mark (m)",
   yLabel: "Number of elephant snails per m²",
   graphTitle:
-    "Average number of elephant snails by distance from the low tide mark",
+    "Number of elephant snails from low tide to high tide",
   svgAria:
     "Interactive line graph of average elephant snail count by distance from the low tide mark",
   startFeedback: LABEL_FIRST,
@@ -210,8 +210,8 @@ export const ELEPHANT = {
     plotTitle: (c) =>
       `Point ${c.i + 1} of ${c.n}: ${c.pt.x} m and ${formatNumber(c.pt.y)} snails per m²`,
     plotText: (c) => {
-      if (c.stage === "x") return "Read the distance in the highlighted row. Choose it on the x-axis.";
-      if (c.stage === "y") return "Read the average in the highlighted row. Choose it on the y-axis.";
+      if (c.stage === "x") return c.i === 0 ? `Select ${c.pt.x} m on the x-axis.` : "Select the distance on the x-axis.";
+      if (c.stage === "y") return `Select the average number of elephant snails at ${c.pt.x} m on the y-axis.`;
       return "Click where the dotted lines cross.";
     },
     xWrong: (c) => [
@@ -228,6 +228,8 @@ export const ELEPHANT = {
   prediction: {
     text: "As the distance from the low tide mark increases, the number of elephant snails decreases.",
     answer: "supported",
+    correctTitle: "Supported.",
+    correctText: " The average decreases from 10 elephant snails per m² at 0 m to 0 at 20 m. The line shows a decreasing trend as distance increases.",
     incorrectTitle: "Look at the trend again.",
     incorrectText:
       " As distance from the low tide mark increases, what happens to the average number of elephant snails? Does it match the prediction?",
@@ -250,9 +252,9 @@ export const CONNIWINKS = {
   xPos: linear(CONNIWINKS_PLOT),
   tables: [
     {
-      heading: "Table 2 · Number of striped conniwinks",
+      heading: "Table 2 · Number of striped conniwinks from low tide to high tide",
       description:
-        "Striped conniwinks were counted in quadrats along three lines from the low tide mark (0–20 m).",
+        "Three students counted striped conniwinks in 1 m² quadrats at the same five distances (0–20 m). Follow the same procedure to draw a line graph from their results.",
       aria: "Striped conniwinks counts at five distances from the low tide mark",
       xHeader: "Distance from low tide mark (m)",
       groupHeader: "Number of striped conniwinks",
@@ -271,7 +273,7 @@ export const CONNIWINKS = {
     },
   ],
   averageMessage: singleAverages("construct"),
-  axisIntro: "Drag the <strong>variables</strong> and <strong>units</strong> onto the axes.",
+  axisIntro: "Drag and drop to label the axes.",
   cards: [
     { name: "distance", text: "Distance from low tide mark" },
     { name: "conniwinks", text: "Number of striped conniwinks" },
@@ -289,7 +291,7 @@ export const CONNIWINKS = {
   xLabel: "Distance from low tide mark (m)",
   yLabel: "Number of striped conniwinks per m²",
   graphTitle:
-    "Average number of striped conniwinks by distance from the low tide mark",
+    "Number of striped conniwinks from low tide to high tide",
   svgAria:
     "Interactive line graph of average striped conniwinks count by distance from the low tide mark",
   startFeedback: LABEL_FIRST,
@@ -317,6 +319,8 @@ export const CONNIWINKS = {
   prediction: {
     text: "As the distance from the low tide mark increases, the number of striped conniwinks decreases.",
     answer: "not-supported",
+    correctTitle: "Not supported.",
+    correctText: " The average rises from 2 per m² at 0 m to 16 at 15 m, then falls to 6 at 20 m. It does not follow a decreasing trend.",
     incorrectTitle: "Look at the whole trend again.",
     incorrectText:
       " The averages rise from 2 at 0 m to 16 at 15 m, then fall to 6 at 20 m. Does that show a consistent decrease as distance increases?",
@@ -396,6 +400,8 @@ export const YEAST = {
   prediction: {
     text: "As the temperature increases, the growth of yeast increases. Living things like warmth, so warmth helps yeast to grow.",
     answer: "partly-supported",
+    correctTitle: "Partly supported.",
+    correctText: " The average balloon circumference increases from 6 cm at 10 °C to 24 cm at 30 °C, then decreases to 8 cm at 50 °C. The prediction only fits part of the temperature range.",
     incorrectTitle: "Look at the whole trend again.",
     incorrectText:
       " Balloon circumference increases from 6 cm at 10 °C to 24 cm at 30 °C, then decreases to 18 cm at 40 °C and 8 cm at 50 °C. Is the prediction true across the whole temperature range?",

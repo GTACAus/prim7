@@ -200,7 +200,7 @@ function context(extra) {
 const labels = computed(() => {
   if (phase.value === "waiting")
     return [
-      "Step 2 · Label the graph axes and units",
+      "Draw the line graph to show the results in the table",
       g.initialHint ??
         "Label the axes of the graph before plotting the points.",
       g.initialBadge,
@@ -270,7 +270,7 @@ const connectPrompt = computed(() => {
     ? { title: custom[0], text: custom[1] }
     : {
         title: "Connect the plotted points.",
-        text: "Click any point to start. Then click neighbouring points until all five are connected.",
+        text: "Start with the leftmost point. Then connect neighbouring points from left to right.",
       };
 });
 
@@ -634,11 +634,9 @@ defineExpose({ complete, predictionComplete });
         class="partb-data-card linegraph-data-card"
         :class="[g.cardClass, { 'plant-condition-card': multi }]"
       >
-        <span class="challenge-step-label">{{
-          table.stepLabel ?? "Step 1 · Calculate the averages"
-        }}</span>
-        <h3>{{ table.heading }}</h3>
+        <span v-if="table.stepLabel" class="challenge-step-label">{{ table.stepLabel }}</span>
         <p v-html="table.description"></p>
+        <h3 class="linegraph-table-title">{{ table.heading }}</h3>
 
         <div class="partb-table-wrap">
           <table
@@ -754,37 +752,6 @@ defineExpose({ complete, predictionComplete });
                 </div>
               </div>
             </div>
-          <div class="graph-stage-heading">
-            <div>
-              <h3>{{ g.graphTitle }}</h3>
-            </div>
-            <span v-if="labels[2]" class="graph-badge">{{ labels[2] }}</span>
-          </div>
-
-          <div
-            v-if="multi"
-            class="partd-legend"
-            aria-label="Watering condition key"
-          >
-            <span
-              v-for="s in series"
-              :key="s.key"
-              class="partd-legend-item"
-              :class="{
-                'is-active':
-                  (phase === 'plot' || phase === 'connect') &&
-                  s.key === current.key,
-              }"
-            >
-              <span
-                class="partd-swatch"
-                :class="s.swatch"
-                aria-hidden="true"
-              ></span>
-              {{ s.label }}
-            </span>
-          </div>
-
           <!-- After axis labelling, the graph is the workspace. Progress,
                instructions and table navigation travel with it. -->
           <div v-if="axesDone" class="linegraph-graph-task">
@@ -817,6 +784,37 @@ defineExpose({ complete, predictionComplete });
               class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View highlighted row</button>
             </div>
           </div>
+          <div class="graph-stage-heading">
+            <div>
+              <h3>{{ g.graphTitle }}</h3>
+            </div>
+            <span v-if="labels[2]" class="graph-badge">{{ labels[2] }}</span>
+          </div>
+
+          <div
+            v-if="multi"
+            class="partd-legend"
+            aria-label="Watering condition key"
+          >
+            <span
+              v-for="s in series"
+              :key="s.key"
+              class="partd-legend-item"
+              :class="{
+                'is-active':
+                  (phase === 'plot' || phase === 'connect') &&
+                  s.key === current.key,
+              }"
+            >
+              <span
+                class="partd-swatch"
+                :class="s.swatch"
+                aria-hidden="true"
+              ></span>
+              {{ s.label }}
+            </span>
+          </div>
+
           <div ref="wrap" class="graph-svg-wrap" :style="{ fontSize }">
             <svg
               :id="g.svgId"
@@ -1054,6 +1052,7 @@ defineExpose({ complete, predictionComplete });
                         ? '. Click to connect this point.'
                         : '')
                     "
+                    :style="{ pointerEvents: phase === 'connect' && si === seriesIndex ? 'auto' : 'none' }"
                     @click.stop="join(si, i)"
                     @keydown="onKey($event, () => join(si, i))"
                   />
@@ -1070,7 +1069,7 @@ defineExpose({ complete, predictionComplete });
               style="left: 34.21%; top: 89.13%; width: 26.97%; height: 9.13%"
               aria-label="Drop the x-axis variable here"
             >
-              Variable
+              x-axis label
             </DropSlot>
             <DropSlot
               name="x-unit"
@@ -1090,7 +1089,7 @@ defineExpose({ complete, predictionComplete });
               style="left: 4.47%; top: 56.09%; width: 25%; height: 9.57%"
               aria-label="Drop the y-axis variable here"
             >
-              Variable
+              y-axis label
             </DropSlot>
             <DropSlot
               name="y-unit"
@@ -1124,6 +1123,8 @@ defineExpose({ complete, predictionComplete });
       :answer="g.prediction.answer"
       :incorrect-title="g.prediction.incorrectTitle"
       :incorrect-text="g.prediction.incorrectText"
+      :correct-title="g.prediction.correctTitle ?? ''"
+      :correct-text="g.prediction.correctText ?? ''"
     />
   </Activity>
 </template>
@@ -1380,4 +1381,7 @@ defineExpose({ complete, predictionComplete });
   .linegraph-coordinate-value.is-current-axis,
   .linegraph-data-table tr.partc-current-row > td.linegraph-source-active:is(.linegraph-source-x, .linegraph-source-y) { animation: none; }
 }
+
+.linegraph-data-card .linegraph-table-title { text-align:center; margin:12px 0 8px; }
+.linegraph-expanded-card .graph-stage-heading { margin-top:8px; }
 </style>
