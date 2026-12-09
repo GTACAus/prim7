@@ -214,8 +214,9 @@ defineExpose({ open: show, close });
           class="close-button"
           :aria-label="`Close ${modal.type}`"
           @click="close"
-          >x</Button
         >
+          &times;
+        </Button>
       </div>
 
       <div class="modal-body">
@@ -356,7 +357,6 @@ defineExpose({ open: show, close });
 
   align-items: center;
   justify-content: center;
-
   --width: var(--radius);
   --height: var(--radius);
 

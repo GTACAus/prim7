@@ -26,6 +26,7 @@ import { computed, reactive, ref, useTemplateRef, watch } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import InputResponse from "@/components/activities/InputResponse.vue";
 import ResponseBox from "@/components/activities/ResponseBox.vue";
+import Button from "@/components/ui/Button.vue";
 import { CONDITIONS, TESTS, average } from "./reactionTime.js";
 
 const props = defineProps({
@@ -536,13 +537,12 @@ defineExpose({ reset, complete });
     <section v-if="!type" class="gb-home">
       <h3>Which graph do you want to build?</h3>
       <div class="gb-choices">
-        <button
-          type="button"
+        <Button
           class="gb-choice"
           style="border-color: #ffc928"
           @click="choose('line')"
         >
-          Line Graph
+          <span>Line Graph</span>
           <svg viewBox="0 0 170 130" aria-hidden="true">
             <path
               d="M18 8V118H166M12 15H24M12 30H24M12 45H24M12 60H24M12 75H24M12 90H24M12 105H24M32 112v12M48 112v12M64 112v12M80 112v12M96 112v12M112 112v12M128 112v12M144 112v12M160 112v12"
@@ -563,14 +563,13 @@ defineExpose({ reset, complete });
               <circle cx="164" cy="37" r="3" />
             </g>
           </svg>
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
           class="gb-choice"
           style="border-color: #ff6b7d"
           @click="choose('bar')"
         >
-          Bar Graph
+          <span>Bar Graph</span>
           <svg viewBox="0 0 170 130" aria-hidden="true">
             <rect x="33" y="82" width="22" height="36" fill="#3bb54a" />
             <rect x="59" y="33" width="22" height="85" fill="#c1272d" />
@@ -583,12 +582,12 @@ defineExpose({ reset, complete });
               fill="none"
             />
           </svg>
-        </button>
+        </Button>
       </div>
     </section>
 
     <!-- 2 and 3. build it -->
-    <section v-else class="gb-builder">
+    <section v-else class="gb-builder pop-in">
       <div class="gb-row gb-between">
         <button type="button" class="gb-btn pdf-exclude" @click="choose('')">
           &larr; Choose graph type
@@ -953,12 +952,12 @@ defineExpose({ reset, complete });
   border: 3px solid;
   border-radius: 50%;
 
-  font-size: 19px !important;
-  transition: transform 0.15s;
+  --background-hover: var(--soft-green);
+  --translate-amount-hover: -5px;
 }
 
-.gb-choice:hover {
-  transform: translateY(-5px);
+.gb-choice span {
+  font-size: 19px;
 }
 
 .gb-choice svg {

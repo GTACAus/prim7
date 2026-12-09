@@ -64,23 +64,6 @@
     }
   }
 
-  /* Lesson 2 section heading colours — add gradually */
-
-  #discover-variables .section-title {
-    background: var(--green);
-    color: var(--charcoal);
-  }
-
-  #variable-types .section-title {
-    background: var(--purple);
-    color: white;
-  }
-
-  #sort-variables-one .section-title {
-    background: var(--blue);
-    color: var(--charcoal);
-  }
-
   /* Example 1 / Example 2 questions: plain text with a bold "Example N:" */
   #sort-variables-one .variable-question,
   #sort-variables-two .variable-question {
@@ -91,27 +74,6 @@
   #sort-variables-two .variable-question strong {
     font-weight: 700;
   }
-
-  #choose-ball-pair .section-title {
-    background: var(--orange);
-    color: white;
-  }
-
-  #design-question .section-title {
-    background: var(--yellow);
-    color: var(--charcoal);
-  }
-
-  #sort-variables-three .section-title {
-    background: var(--green);
-    color: var(--charcoal);
-  }
-
-  #build-experiment .section-title {
-    background: var(--purple);
-    color: white;
-  }
-
   .ol-step-count {
     list-style: none;
     counter-reset: step;

@@ -756,7 +756,7 @@ const posterCheck = ref(null);
     width: 22px;
     height: 22px;
 
-    background: var(--mint);
+    background: var(--soft-green);
     border: 2px solid var(--line);
     border-radius: 6px;
 
