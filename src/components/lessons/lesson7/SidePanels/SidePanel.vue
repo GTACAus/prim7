@@ -1,15 +1,3 @@
-<script>
-import { ref } from "vue";
-
-/* The id of the SidePanel drawer that is open, or null. Shared by every
-   SidePanel, so opening one drawer closes the other; the parent can import
-   it to know whether any drawer is open:
-
-     import { openSidePanel } from "./SidePanels/SidePanel.vue";
-*/
-export const openSidePanel = ref(null);
-</script>
-
 <script setup>
 /*
   A console side panel (the mission log on the left, the checklist on the
@@ -24,6 +12,7 @@ export const openSidePanel = ref(null);
       :narrow="narrow"
       drawer-class="mission-nav"
       close-on=".mission-button, .substage-button"
+      @toggle="missionPanelOpen = $event"
     >
       <template #heading>Mission log</template>
       ...panel content...
@@ -44,18 +33,24 @@ export const openSidePanel = ref(null);
   closeOn:     selector; clicking a matching (enabled) element inside the
                drawer closes it, e.g. picking a mission
 
-  The open / close button: the footer slot gets a Toggle component to place
-  wherever it should go. It only renders on narrow screens, with an arrow
-  pointing the way the drawer slides in.
+  @toggle(open): emitted whenever the drawer opens or closes, however it
+               happened. MissionPanel and SciencePanel have a SidePanel as
+               their only root, so a @toggle on them falls through to here.
+
+  The drawer keeps its own open state. The button that opens it: the footer
+  slot gets a Toggle component to place wherever it should go. It only
+  renders on narrow screens, with an arrow pointing the way the drawer
+  slides in.
 
   The drawer closes on its own close button, Escape, a tap on the backdrop,
-  a tap anywhere else outside it, and when the screen is no longer narrow.
+  a tap anywhere else outside it (including the other drawer's button, so
+  only one is open at a time), and when the screen is no longer narrow.
 
   The root is display: contents on narrow screens, so the drawer, backdrop
   and footer all sit straight in the parent grid. The parent should be
   position: relative: the drawer and backdrop cover it.
 */
-import { computed, defineComponent, h, onBeforeUnmount, watch } from "vue";
+import { defineComponent, h, onBeforeUnmount, ref, watch } from "vue";
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -71,14 +66,13 @@ const props = defineProps({
   closeOn: { type: String, default: "" },
 });
 
-const open = computed({
-  get: () => openSidePanel.value === props.id,
-  set(value) {
-    if (value) openSidePanel.value = props.id;
-    else if (openSidePanel.value === props.id) openSidePanel.value = null;
-  },
-});
+const emit = defineEmits(["toggle"]);
 
+const open = ref(false);
+// tell the parent about every change, whichever way it was opened or closed
+watch(open, (value) => emit("toggle", value));
+
+const toggle = () => (open.value = !open.value);
 const close = () => (open.value = false);
 
 // the drawer only exists on narrow screens
@@ -106,7 +100,7 @@ const Toggle = defineComponent({
           class: "drawer-toggle",
           "aria-controls": props.id,
           "aria-expanded": open.value,
-          onClick: () => (open.value = !open.value),
+          onClick: toggle,
         },
         // the arrow on the side the drawer comes from
         props.side === "left" ? [text, arrow] : [arrow, text],
@@ -148,10 +142,7 @@ watch(
   { immediate: true },
 );
 
-onBeforeUnmount(() => {
-  listen(false);
-  close();
-});
+onBeforeUnmount(() => listen(false));
 </script>
 
 <template>

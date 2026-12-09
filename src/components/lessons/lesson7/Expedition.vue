@@ -30,7 +30,6 @@ import {
 import Modal from "@/components/ui/Modal.vue";
 import MissionPanel from "./SidePanels/MissionPanel.vue";
 import SciencePanel from "./SidePanels/SciencePanel.vue";
-import { openSidePanel } from "./SidePanels/SidePanel.vue";
 import DragDrop from "@/components/activities/DragDrop.vue";
 import DragItem from "@/components/activities/DragItem.vue";
 import DropSlot from "@/components/activities/DropSlot.vue";
@@ -926,13 +925,18 @@ function setStage(index) {
   state.currentStageIndex = index;
 }
 
-// on narrow screens the stage list sits under the whole mission list
+// on narrow screens the mission log and the checklist become drawers
+// (see SidePanels/SidePanel.vue)
 const NARROW = "(max-width: 1000px)";
 const media = window.matchMedia(NARROW);
 const narrow = ref(media.matches);
 const onMedia = () => (narrow.value = media.matches);
 media.addEventListener("change", onMedia);
 
+// whether each drawer is open (from the panels' @toggle), so the stage
+// behind an open drawer can be made inert
+const missionPanelOpen = ref(false);
+const sciencePanelOpen = ref(false);
 
 // bring the mission into view whenever the stage changes
 const missionEls = ref([]);
@@ -1408,6 +1412,7 @@ onBeforeUnmount(() => {
           :narrow="narrow"
           @select-mission="setMission"
           @select-stage="setStage"
+          @toggle="missionPanelOpen = $event"
         />
 
         <!-- ==================================================
@@ -1415,7 +1420,9 @@ onBeforeUnmount(() => {
              ================================================== -->
         <section
           class="console-panel stage-panel"
-          :inert="narrow && openSidePanel ? true : undefined"
+          :inert="
+            narrow && (missionPanelOpen || sciencePanelOpen) ? true : undefined
+          "
           aria-label="Mission stage"
         >
           <div ref="stageScreen" class="stage-screen">
@@ -2453,6 +2460,7 @@ onBeforeUnmount(() => {
           @check="check"
           @reset="reset"
           @next="next"
+          @toggle="sciencePanelOpen = $event"
         />
       </div>
     </div>

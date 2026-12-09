@@ -9,6 +9,7 @@
       @check="check"
       @reset="reset"
       @next="next"
+      @toggle="sciencePanelOpen = $event"
     />
 
   state:    the expedition's saved state (read only here)
@@ -17,6 +18,8 @@
             SidePanel's "Checklist" button
   controls: { check, reset, next, status } from Expedition: each button's
             label / disabled / hidden, and the [bold, rest] status line
+  @toggle(open): SidePanel's event (falls through), when the drawer opens
+            or closes
 
   The checklist unlocks once the scientific diagram is labelled (mission 2).
   Its ticks are just for the student and clear on each new mission.

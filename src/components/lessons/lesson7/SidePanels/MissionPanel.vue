@@ -8,6 +8,7 @@
       :narrow="narrow"
       @select-mission="setMission"
       @select-stage="setStage"
+      @toggle="missionPanelOpen = $event"
     />
 
   state:  the expedition's saved state (read only here; changes go through
@@ -15,6 +16,8 @@
   narrow: below the breakpoint the full log is a drawer from the left (see
           SidePanel) and a small panel with just the current mission and
           SidePanel's "Mission log" button takes its place in the console grid
+  @toggle(open): SidePanel's event (falls through), when the drawer opens
+          or closes
 */
 import { computed } from "vue";
 import SidePanel from "./SidePanel.vue";
