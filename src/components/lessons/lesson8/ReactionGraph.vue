@@ -12,24 +12,25 @@
      - line graph: for each condition in turn, plot each test's result (a
        dotted crosshair follows the pointer; click to place the point, or use
        the arrow keys and Enter), then join neighbouring points.
-  3. Type a graph title and the axis labels.
+  3. Type a graph title and the axis labels. These are <ResponseBox>es in an
+     <InputResponse> (the graph card), so <StudentEntry> runs the language
+     filter and the labels save and count towards completion on their own.
 
   Complete once the graph is built (every bar right / every line joined) and
   the title, x-axis variable, y-axis variable and y-axis unit are filled in.
-  Everything is saved through <Activity :state>. If the results change (the
+  The graph is saved through <Activity :state>; the labels through the
+  "graph-labels" <InputResponse>. If the results change (the
   test was done again) the bars and lines start again.
 */
-import { computed, reactive, ref, watch } from "vue";
+import { computed, reactive, ref, useTemplateRef, watch } from "vue";
 import Activity from "@/components/activities/Activity.vue";
-import { useClassroomLanguageFilter } from "@/composables/useClassroomLanguageFilter.js";
+import InputResponse from "@/components/activities/InputResponse.vue";
+import ResponseBox from "@/components/activities/ResponseBox.vue";
 import { CONDITIONS, TESTS, average } from "./reactionTime.js";
 
 const props = defineProps({
   results: { type: Object, required: true },
 });
-
-const { ready: filterReady, containsProfanity, showBlockedLanguageFeedback } =
-  useClassroomLanguageFilter();
 
 /* ---------- data ---------- */
 
@@ -47,9 +48,7 @@ const hasData = computed(() =>
   rows.value.every((r) => r.values.length === TESTS),
 );
 const averages = computed(() => rows.value.map((r) => average(r.values) ?? 0));
-const dataKey = computed(() =>
-  JSON.stringify(rows.value.map((r) => r.values)),
-);
+const dataKey = computed(() => JSON.stringify(rows.value.map((r) => r.values)));
 
 /* ---------- saved ---------- */
 
@@ -61,7 +60,6 @@ const lineMode = ref("plot"); // plot | join | end
 const lineN = ref(0); // points plotted in the current row
 const links = ref([]); // joined gaps (i joins point i to i + 1) in the current row
 const lineLast = ref(null); // the point the line is being joined from
-const labels = reactive({ title: "", xv: "", xu: "", yv: "", yu: "" });
 const builtFor = ref(""); // the results the graph was built from
 const state = {
   type,
@@ -72,7 +70,6 @@ const state = {
   lineN,
   links,
   lineLast,
-  labels,
   builtFor,
 };
 
@@ -118,9 +115,7 @@ function makeScale(all) {
 
 const scale = computed(() =>
   makeScale(
-    type.value === "bar"
-      ? averages.value
-      : rows.value.flatMap((r) => r.values),
+    type.value === "bar" ? averages.value : rows.value.flatMap((r) => r.values),
   ),
 );
 
@@ -220,24 +215,30 @@ const barsRight = computed(() =>
 
 // what each row shows: its points and which gaps are joined
 const lineRows = computed(() =>
-  rows.value.map((r, k) => {
-    if (k > lineSet.value) return null;
-    const done = k < lineSet.value || lineMode.value === "end";
-    const count = done || lineMode.value !== "plot" ? COLUMNS.length : lineN.value;
-    const joined = (i) =>
-      done || (lineMode.value === "join" && links.value.includes(i));
-    const points = r.values.slice(0, count).map((v, i) => ({
-      i,
-      x: X(i),
-      y: Y(v),
-      selected: k === lineSet.value && lineMode.value === "join" && lineLast.value === i,
-    }));
-    const segments = points
-      .slice(0, -1)
-      .filter((p) => joined(p.i))
-      .map((p) => ({ i: p.i, from: p, to: points[p.i + 1] }));
-    return { k, colour: r.colour, fill: r.fill, points, segments };
-  }).filter(Boolean),
+  rows.value
+    .map((r, k) => {
+      if (k > lineSet.value) return null;
+      const done = k < lineSet.value || lineMode.value === "end";
+      const count =
+        done || lineMode.value !== "plot" ? COLUMNS.length : lineN.value;
+      const joined = (i) =>
+        done || (lineMode.value === "join" && links.value.includes(i));
+      const points = r.values.slice(0, count).map((v, i) => ({
+        i,
+        x: X(i),
+        y: Y(v),
+        selected:
+          k === lineSet.value &&
+          lineMode.value === "join" &&
+          lineLast.value === i,
+      }));
+      const segments = points
+        .slice(0, -1)
+        .filter((p) => joined(p.i))
+        .map((p) => ({ i: p.i, from: p, to: points[p.i + 1] }));
+      return { k, colour: r.colour, fill: r.fill, points, segments };
+    })
+    .filter(Boolean),
 );
 
 const cross = computed(() => {
@@ -367,9 +368,11 @@ function onChartKey(event) {
     return;
   }
   const big = event.shiftKey ? scale.value.minor : scale.value.step;
-  if (k === "ArrowUp") cursor.v = Math.min(scale.value.max, tidy(cursor.v + big));
+  if (k === "ArrowUp")
+    cursor.v = Math.min(scale.value.max, tidy(cursor.v + big));
   else if (k === "ArrowDown") cursor.v = Math.max(0, tidy(cursor.v - big));
-  else if (k === "ArrowRight") cursor.i = Math.min(COLUMNS.length - 1, cursor.i + 1);
+  else if (k === "ArrowRight")
+    cursor.i = Math.min(COLUMNS.length - 1, cursor.i + 1);
   else if (k === "ArrowLeft") cursor.i = Math.max(0, cursor.i - 1);
   else if (k === "Enter") {
     event.preventDefault();
@@ -388,13 +391,8 @@ const chartCursor = computed(() => {
 
 /* ---------- labels ---------- */
 
-function checkLabel(key, event) {
-  const value = labels[key].trim();
-  if (value && filterReady.value && containsProfanity(value)) {
-    labels[key] = "";
-    showBlockedLanguageFeedback(event.target);
-  }
-}
+// the graph card is an <InputResponse>: one <ResponseBox> per label
+const labelBoxes = useTemplateRef("labelBoxes");
 
 const missingLabels = computed(() =>
   [
@@ -403,7 +401,7 @@ const missingLabels = computed(() =>
     ["yv", "the y-axis variable"],
     ["yu", "the y-axis unit"],
   ]
-    .filter(([key]) => !labels[key].trim())
+    .filter(([key]) => !labelBoxes.value?.getAnswer(key))
     .map(([, text]) => text),
 );
 
@@ -426,7 +424,10 @@ const message = computed(() => {
           bad: true,
           text: `${wrong.length} bar${wrong.length > 1 ? "s need" : " needs"} fixing: ${wrong.join("; ")}.`,
         };
-      return { bad: false, text: "All bars match your results. " + labelNudge() };
+      return {
+        bad: false,
+        text: "All bars match your results. " + labelNudge(),
+      };
     }
     return {
       bad: false,
@@ -448,7 +449,8 @@ const legend = computed(() =>
   rows.value.map((r, i) => ({
     name: r.name,
     swatch: type.value === "bar" ? r.fill : r.colour,
-    faded: type.value === "line" && lineMode.value !== "end" && i !== lineSet.value,
+    faded:
+      type.value === "line" && lineMode.value !== "end" && i !== lineSet.value,
   })),
 );
 
@@ -459,7 +461,8 @@ const graphBuilt = computed(() =>
 );
 
 const complete = computed(
-  () => hasData.value && graphBuilt.value && missingLabels.value.length === 0,
+  () =>
+    hasData.value && graphBuilt.value && (labelBoxes.value?.complete ?? false),
 );
 
 /* ---------- navigation and reset ---------- */
@@ -490,7 +493,7 @@ function choose(value) {
 function resetGraph() {
   if (type.value === "bar") resetBar();
   else resetLine();
-  Object.assign(labels, { title: "", xv: "", xu: "", yv: "", yu: "" });
+  labelBoxes.value?.reset();
   note.value = "";
   bad.value = false;
 }
@@ -498,7 +501,7 @@ function resetGraph() {
 function reset() {
   resetBar();
   resetLine();
-  Object.assign(labels, { title: "", xv: "", xu: "", yv: "", yu: "" });
+  labelBoxes.value?.reset();
   type.value = "";
   note.value = "";
   builtFor.value = dataKey.value;
@@ -661,13 +664,19 @@ defineExpose({ reset, complete });
           </div>
 
           <!-- the graph -->
-          <div class="gb-card gb-graph">
-            <input
-              v-model="labels.title"
-              class="gb-field gb-title"
+          <InputResponse
+            ref="labelBoxes"
+            name="graph-labels"
+            class="gb-card gb-graph"
+          >
+            <ResponseBox
+              group-key="title"
+              :min="1"
+              class="gb-title"
+              :multiple-inputs="false"
+              input-class="gb-field"
               placeholder="Insert graph title"
               aria-label="Graph title"
-              @change="checkLabel('title', $event)"
             />
             <div class="gb-legend">
               <span
@@ -689,19 +698,23 @@ defineExpose({ reset, complete });
             <div class="gb-plot">
               <div class="gb-ylab">
                 <div>
-                  <input
-                    v-model="labels.yv"
-                    class="gb-field gb-var"
+                  <ResponseBox
+                    group-key="yv"
+                    :min="1"
+                    class="gb-var"
+                    :multiple-inputs="false"
+                    input-class="gb-field"
                     placeholder="y-axis variable"
                     aria-label="y-axis variable"
-                    @change="checkLabel('yv', $event)"
                   />
-                  <input
-                    v-model="labels.yu"
-                    class="gb-field gb-unit"
+                  <ResponseBox
+                    group-key="yu"
+                    :min="1"
+                    class="gb-unit"
+                    :multiple-inputs="false"
+                    input-class="gb-field"
                     placeholder="Unit"
                     aria-label="y-axis unit"
-                    @change="checkLabel('yu', $event)"
                   />
                 </div>
               </div>
@@ -775,7 +788,9 @@ defineExpose({ reset, complete });
                         :height="bar.height"
                         rx="3"
                         :fill="rows[bar.k].fill"
-                        :stroke="bar.k === active ? 'var(--charcoal)' : '#8a8a8a'"
+                        :stroke="
+                          bar.k === active ? 'var(--charcoal)' : '#8a8a8a'
+                        "
                         :stroke-width="bar.k === active ? 2.5 : 1.2"
                       />
                     </template>
@@ -860,22 +875,25 @@ defineExpose({ reset, complete });
             </div>
 
             <div class="gb-xlab">
-              <input
-                v-model="labels.xv"
-                class="gb-field gb-var"
+              <ResponseBox
+                group-key="xv"
+                :min="1"
+                class="gb-var"
+                :multiple-inputs="false"
+                input-class="gb-field"
                 placeholder="x-axis variable"
                 aria-label="x-axis variable"
-                @change="checkLabel('xv', $event)"
               />
-              <input
-                v-model="labels.xu"
-                class="gb-field gb-unit"
+              <ResponseBox
+                group-key="xu"
+                class="gb-unit"
+                :multiple-inputs="false"
+                input-class="gb-field"
                 placeholder="Unit"
                 aria-label="x-axis unit"
-                @change="checkLabel('xu', $event)"
               />
             </div>
-          </div>
+          </InputResponse>
         </div>
 
         <div class="gb-reset pdf-exclude">
@@ -1090,7 +1108,10 @@ defineExpose({ reset, complete });
   background: white;
 }
 
-.gb-field {
+/* the label boxes are <StudentEntry> inputs inside <ResponseBox>es, so :deep() */
+.gb-graph :deep(.gb-field) {
+  width: 100%;
+  max-width: none;
   min-width: 0;
   padding: 5px 8px;
 
@@ -1102,20 +1123,51 @@ defineExpose({ reset, complete });
   text-align: center;
 }
 
-.gb-field:not(:placeholder-shown) {
+.gb-graph :deep(.gb-field:not(:placeholder-shown)) {
   background: transparent;
   border-color: transparent;
   border-style: solid;
 }
 
-.gb-field:not(:placeholder-shown):hover,
-.gb-field:focus {
+.gb-graph :deep(.gb-field:not(:placeholder-shown):hover),
+.gb-graph :deep(.gb-field:focus) {
   border-color: var(--gb-field);
 }
 
 .gb-title {
   width: 100%;
+}
+
+.gb-title :deep(.gb-field),
+.gb-title :deep(.student-entry-single) {
   font-size: 18px !important;
+}
+
+/* a saved label reads as plain text on the graph, with its × to change it */
+.gb-graph :deep(.student-entry-single) {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  padding: 3px 8px;
+
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+
+  font-size: inherit;
+  text-align: center;
+}
+
+.gb-graph :deep(.student-entry-single:hover),
+.gb-graph :deep(.student-entry-single:focus-within) {
+  border-color: var(--gb-field);
+}
+
+.gb-graph :deep(.student-entry-single .delete-answer) {
+  flex: none;
+  transform: scale(0.8);
 }
 
 .gb-legend {
@@ -1169,7 +1221,12 @@ defineExpose({ reset, complete });
   height: 330px;
 }
 
-.gb-ylab div {
+/* the y-axis labels are turned on their side; keep their × upright */
+.gb-ylab :deep(.student-entry-single .delete-answer) {
+  transform: rotate(90deg) scale(0.8);
+}
+
+.gb-ylab > div {
   position: absolute;
   left: 50%;
   top: 50%;
