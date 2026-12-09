@@ -13,6 +13,7 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import bodyImg from "@/assets/lesson8/nerve-body.png";
 import { NERVE_PATH as PATH } from "./nervePath.js";
+import Button from "@/components/ui/Button.vue";
 
 const W = 600; // the body image's own size
 const H = 732;
@@ -191,25 +192,19 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="nerve-panel">
-      <div class="nerve-modes pdf-exclude" role="group" aria-label="Animation speed">
-        <button
-          type="button"
-          :aria-pressed="mode === 'slow'"
-          @click="setMode('slow')"
-        >
+      <div
+        class="nerve-modes pdf-exclude"
+        role="group"
+        aria-label="Animation speed"
+      >
+        <Button :aria-pressed="mode === 'slow'" @click="setMode('slow')">
           Slow<small>Teaching speed, 3 seconds</small>
-        </button>
-        <button
-          type="button"
-          :aria-pressed="mode === 'fast'"
-          @click="setMode('fast')"
-        >
+        </Button>
+        <Button :aria-pressed="mode === 'fast'" @click="setMode('fast')">
           Real speed<small>218 milliseconds</small>
-        </button>
+        </Button>
       </div>
-      <button type="button" class="nerve-play pdf-exclude" @click="play">
-        Play again
-      </button>
+      <Button class="nerve-play pdf-exclude" @click="play"> Play again </Button>
 
       <div class="nerve-clock" aria-live="polite">
         <div class="nerve-clock-label">Time for the signal</div>
@@ -241,9 +236,10 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .nerve-impulse {
-  --nerve-accent: #0a6fc2;
-  --nerve-chip: #e1ebf5;
-  --nerve-line: #cfdae6;
+  --nerve-accent: var(--blue);
+  --nerve-chip: var(--paper);
+  --nerve-line: var(--line);
+  --text-color: var(--muted);
 
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
@@ -252,7 +248,7 @@ onBeforeUnmount(() => {
   margin-bottom: 18px;
   padding: 24px;
 
-  background: #eef3f8;
+  background: white;
   border: 2px solid var(--line);
   border-radius: 20px;
   box-shadow: var(--shadow-small);
@@ -268,7 +264,7 @@ onBeforeUnmount(() => {
 .nerve-lede {
   max-width: 46ch;
   margin: 0 0 20px;
-  color: #4d6073;
+  color: var(--text-color);
 }
 
 .nerve-fig {
@@ -329,7 +325,6 @@ onBeforeUnmount(() => {
 .nerve-modes button[aria-pressed="true"] {
   background: var(--nerve-accent);
   border-color: var(--nerve-accent);
-  color: white;
 }
 
 .nerve-modes button[aria-pressed="true"] small {
@@ -347,9 +342,9 @@ onBeforeUnmount(() => {
   min-height: 48px;
   padding: 14px 20px;
 
-  background: #13202e;
-  color: #eef3f8;
-  border: 0;
+  background: var(--charcoal);
+  color: white;
+  --background-active: var(--purple);
   border-radius: 10px;
 
   font: inherit;

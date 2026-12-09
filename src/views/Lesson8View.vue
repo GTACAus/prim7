@@ -210,8 +210,12 @@ const conclusionParts = [
 ];
 
 /* ---------- Poster ---------- */
-// TODO: add the poster / report template to public/worksheets/ with this name.
-const posterTemplate = asset("worksheets/l8-poster-template.pdf");
+const posterTemplate = asset(
+  "downloads/lesson8/scientific-poster-template.pdf",
+);
+const reportTemplate = asset(
+  "downloads/lesson8/scientific-report-template.pdf",
+);
 
 const posterChecklist = [
   { id: "question", label: "Testable question - across the top" },
@@ -582,6 +586,15 @@ const posterCheck = ref(null);
           >
             Open the poster template
           </Button>
+          <Button
+            class="l8-template-button"
+            :href="reportTemplate"
+            target="_blank"
+            rel="noopener"
+            symbol="📄"
+          >
+            Open the report template
+          </Button>
         </ContentBox>
 
         <h3 class="l8-step-heading">
@@ -827,7 +840,7 @@ const posterCheck = ref(null);
   }
 
   /* boxed like the text box it replaces, delete button at the end */
-  .l8-variable-identify .ir-answer {
+  .ir-answer {
     display: flex;
     flex: 1;
     align-items: center;
@@ -842,11 +855,11 @@ const posterCheck = ref(null);
     line-height: 1.4;
   }
 
-  .l8-variable-identify .ir-answer span {
+  .ir-answer span {
     overflow-wrap: anywhere;
   }
 
-  .l8-variable-identify .ir-answer .delete-answer {
+  .ir-answer .delete-answer {
     flex: none;
   }
 
