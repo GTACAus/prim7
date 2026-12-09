@@ -339,34 +339,6 @@
       height: 120px;
     }
   }
-
-  /* Section intro bubble colours */
-  #watch .section-title {
-    background: var(--yellow);
-  }
-
-  #build .section-title {
-    background: var(--mint);
-  }
-
-  #brainstorm .section-title {
-    background: var(--orange);
-    color: white;
-  }
-
-  #diagram .section-title {
-    background: var(--lavender);
-  }
-
-  #detective .section-title {
-    background: var(--blue);
-  }
-
-  #final-brainstorm .section-title {
-    background: var(--purple);
-    color: white;
-  }
-
   .video-box,
   .plant-canvas,
   .writing-box {

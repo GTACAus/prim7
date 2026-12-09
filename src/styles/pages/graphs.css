@@ -197,10 +197,6 @@
      PART B - GUIDED BAR GRAPH CONSTRUCTION
      Kept inline while this section is being prototyped.
      ================================================== */
-  #bar-construction .section-title {
-    background: var(--mint);
-  }
-
   .partb-data-card {
     padding: 20px;
     background: linear-gradient(to bottom, var(--paper), var(--soft-blue) 190%);
@@ -660,10 +656,6 @@
      PART C - INDEPENDENT BAR GRAPH PRACTICE
      Follow-up Project Possum survey.
      ================================================== */
-  #bar-follow-up .section-title {
-    background: var(--lavender);
-  }
-
   .partc-story-card,
   .partc-data-card,
   .partc-graph-card,
@@ -720,10 +712,6 @@
      PART D - COMPARE SITE 1 AND SITE 2
      Students build both data sets on one paired bar graph.
      ================================================== */
-  #bar-compare .section-title {
-    background: var(--lavender);
-  }
-
   .partd-intro-card,
   .partd-data-card,
   .partd-builder-card,
@@ -928,10 +916,6 @@
      PROJECT POSSUM - SITE 1 STORY FLOW
      Part A framing only. The spotlight interaction itself is unchanged.
      ================================================== */
-  #bar-practice .section-title {
-    background: var(--mint);
-  }
-
   .project-species-layout {
     display: grid;
     margin-bottom: 10px;
@@ -1067,33 +1051,12 @@
     .partb-builder-prompt {
     font-size: 1.02rem;
   }
-
-  /* Match the Lesson 4 activity-section title treatment used by Project Possum. */
-  #line-graph-elephant .section-title {
-    background: var(--mint);
-  }
-
-  /* Section C and the yeast practice use the same Lesson 4 line-graph
-     components as the elephant-snail activity. Their free-plot graphs use
-     a moving crosshair before the student places each point. */
-  #line-graph-conniwinks .section-title {
-    background: var(--lavender);
-  }
-
-  #line-graph-yeast .section-title {
-    background: var(--soft-yellow);
-  }
-
   /* ==================================================
      LINE GRAPH - SECTION E: STEVIA WATER COMPARISON
      Reuses the existing Lesson 4 line-graph cards, tables,
      axis drag/drop, crosshair, legend and prediction styles.
      Only the two-table layout and two-series colours are new.
      ================================================== */
-
-  #line-graph-plants .section-title {
-    background: var(--soft-blue);
-  }
 
   #line-graph-plants .partd-legend-item.is-active {
     color: var(--text);

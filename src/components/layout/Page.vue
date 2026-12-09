@@ -347,6 +347,18 @@ defineExpose({
   margin: 0 auto;
   padding: 38px 0 60px;
 }
+.page :deep(.section:nth-child(2n) .section-title) {
+  background: var(--green);
+}
+.page :deep(.section:nth-child(3n) .section-title) {
+  background: var(--blue);
+}
+.page :deep(.section:nth-child(4n) .section-title) {
+  background: var(--orange);
+}
+.page :deep(.section:nth-child(5n) .section-title) {
+  background: var(--lavender);
+}
 .return-to-top {
   display: grid;
   place-items: center;

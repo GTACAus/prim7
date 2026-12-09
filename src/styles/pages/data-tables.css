@@ -419,15 +419,6 @@
     border-color: var(--orange);
   }
 
-  /* Section Headings */
-  #data-table-template .section-title {
-    background-color: var(--blue);
-  }
-
-  #yeast-labels .section-title {
-    background-color: var(--mint);
-  }
-
   /* ==================================================
      LESSON 3 - ACTIVITY FEEDBACK CARDS
      ================================================== */
@@ -500,12 +491,5 @@
     font-size: 1.1rem;
     font-weight: 700;
     text-align: center;
-  }
-
-  /* ==================================================
-     YEAST IMAGE-INVESTIGATION
-     ================================================== */
-  #yeast-image-investigation .section-title {
-    background: var(--blue);
   }
 }

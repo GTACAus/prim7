@@ -39,7 +39,7 @@ const tag = computed(() => {
       {{ symbol }}
     </p>
     <slot v-if="!isDelete && !isReset">{{ content }}</slot>
-    <p v-if="isDelete">x</p>
+    <p v-if="isDelete">&times;</p>
     <p v-if="!isDelete && isReset">Reset</p>
   </component>
 </template>
@@ -51,13 +51,19 @@ const tag = computed(() => {
   --color: white;
   --border: var(--border-medium);
   --border-radius: var(--radius-small);
-  --box-shadow: var(--shadow-small);
+  --box-shadow-size: 3px;
+  --box-shadow: 0 var(--box-shadow-size) 0 var(--line);
   --font-weight: 700;
 
   --background-hover: var(--purple);
   --color-hover: var(--color);
   --translate-amount-hover: -2px;
-  --box-shadow-hover: var(--shadow-medium);
+
+  /* Automatically adjust the box-shadow based on how much the button translates */
+  --box-shadow-hover: 0
+    calc(var(--box-shadow-size) + abs(var(--translate-amount-hover))) 0
+    var(--line);
+
   --border-color-hover: var(--border);
 
   --background-active: var(--mint);
@@ -113,6 +119,7 @@ const tag = computed(() => {
 
   flex-shrink: 0;
   line-height: 1;
+  place-items: center;
 }
 
 .watch-video-button {

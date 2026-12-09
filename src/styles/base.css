@@ -101,6 +101,10 @@ body {
   background-attachment: fixed;
 }
 
+textarea {
+  resize: none;
+}
+
 .noselect {
   -webkit-touch-callout: none; /* iOS Safari */
   -webkit-user-select: none; /* Safari */

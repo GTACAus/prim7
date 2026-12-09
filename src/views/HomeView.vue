@@ -85,7 +85,7 @@ const home = useHomeStore();
 
 // Lessons up to availableLesson are unlocked.
 // Click the title 5 times to unlock everything (and show the grid).
-const availableLesson = 7;
+const availableLesson = 8;
 
 function isLessonComplete(lessonNumber) {
   return home.completeLessons.includes(`lesson${lessonNumber}`);

@@ -13,6 +13,7 @@ import PredictionTable from "@/components/activities/PredictionTable.vue";
 import VariableSort from "@/components/activities/VariableSort.vue";
 import FairTestBuilder from "@/components/lessons/lesson2/FairTestBuilder.vue";
 
+import VariableSummary from "@/components/content/VariableSummary.vue";
 // Options passed to the activity components
 const sortVariablesOneActivityOptions = {
   answers: {
@@ -282,32 +283,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
             <strong>variables</strong> the same.
           </p>
         </ContentBox>
-        <Grid :cols="3" gap="lg" class="variable-type-grid">
-          <ContentBox class="variable-type-card independent">
-            <template #eyebrow>Change</template>
-            <h3>Independent variable</h3>
-            <p>
-              Does this <strong>cause</strong> an effect on another
-              <strong>variable</strong>?
-            </p>
-          </ContentBox>
-          <ContentBox class="variable-type-card dependent">
-            <template #eyebrow>Measure</template>
-            <h3>Dependent variable</h3>
-            <p>
-              To observe the <strong>effect</strong> caused by the thing you
-              change.
-            </p>
-          </ContentBox>
-          <ContentBox class="variable-type-card controlled">
-            <template #eyebrow>Keep the same</template>
-            <h3>Controlled variables</h3>
-            <p>
-              Be sure that the <strong>effect</strong> you measure can only be
-              <strong>caused</strong> by the thing you change.
-            </p>
-          </ContentBox>
-        </Grid>
+        <VariableSummary />
         <div class="fair-test-rule">
           We write a testable question to show what is changed and what is
           measured in a <strong>fair test</strong>.

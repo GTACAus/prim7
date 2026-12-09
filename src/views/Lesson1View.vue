@@ -1087,22 +1087,5 @@ const sections = [
     background: var(--soft-orange);
     color: var(--text);
   }
-
-  /* Section intro bubble colours */
-  #observe-experiment .section-title {
-    background: var(--green);
-  }
-
-  #testable-questions .section-title {
-    background: var(--orange);
-  }
-
-  #testable-question-intro .section-title {
-    background: var(--blue);
-  }
-
-  #testing-predictions .section-title {
-    background: var(--lavender);
-  }
 }
 </style>

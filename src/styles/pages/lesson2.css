@@ -32,41 +32,6 @@
     margin-top: 18px;
   }
 
-  .variable-type-card {
-    padding: 22px;
-    border: 3px solid var(--line);
-    border-radius: 22px;
-    box-shadow: var(--shadow-small);
-    background: var(--paper);
-  }
-
-  .variable-type-card h3 {
-    margin: 0 0 8px;
-    color: var(--text);
-    font-size: 1.2rem;
-  }
-
-  .variable-type-card p {
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-
-  .variable-type-card.independent {
-    border-top: 10px solid var(--yellow);
-    background: white;
-  }
-
-  .variable-type-card.dependent {
-    border-top: 10px solid var(--purple);
-    background: white;
-  }
-
-  .variable-type-card.controlled {
-    border-top: 10px solid var(--green);
-    background: white;
-  }
-
   .fair-test-rule {
     margin: 22px 0 0;
     padding: 16px 18px;
@@ -99,23 +64,6 @@
     }
   }
 
-  /* Lesson 2 section heading colours — add gradually */
-
-  #discover-variables .section-title {
-    background: var(--green);
-    color: var(--charcoal);
-  }
-
-  #variable-types .section-title {
-    background: var(--purple);
-    color: white;
-  }
-
-  #sort-variables-one .section-title {
-    background: var(--blue);
-    color: var(--charcoal);
-  }
-
   /* Example 1 / Example 2 questions: plain text with a bold "Example N:" */
   #sort-variables-one .variable-question,
   #sort-variables-two .variable-question {
@@ -126,27 +74,6 @@
   #sort-variables-two .variable-question strong {
     font-weight: 700;
   }
-
-  #choose-ball-pair .section-title {
-    background: var(--orange);
-    color: white;
-  }
-
-  #design-question .section-title {
-    background: var(--yellow);
-    color: var(--charcoal);
-  }
-
-  #sort-variables-three .section-title {
-    background: var(--green);
-    color: var(--charcoal);
-  }
-
-  #build-experiment .section-title {
-    background: var(--purple);
-    color: white;
-  }
-
   .ol-step-count {
     list-style: none;
     counter-reset: step;
