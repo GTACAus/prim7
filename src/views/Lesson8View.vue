@@ -821,11 +821,33 @@ const posterCheck = ref(null);
   }
 
   /* the saved answer and its delete button sit on one line too */
+  .l8-variable-identify [data-tr-list] {
+    flex: 1 1 12em;
+    min-width: 0;
+  }
+
+  /* boxed like the text box it replaces, delete button at the end */
   .l8-variable-identify .ir-answer {
     display: flex;
+    flex: 1;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
+    min-height: 48px;
+    padding: 8px 8px 8px 12px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
     text-align: left;
+    line-height: 1.4;
+  }
+
+  .l8-variable-identify .ir-answer span {
+    overflow-wrap: anywhere;
+  }
+
+  .l8-variable-identify .ir-answer .delete-answer {
+    flex: none;
   }
 
   /* ---------- Conclusion colour coding ---------- */
