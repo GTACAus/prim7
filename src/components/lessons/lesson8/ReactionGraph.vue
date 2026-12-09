@@ -618,14 +618,7 @@ defineExpose({ reset, complete });
               <label :for="`gb-slider-${k}`">
                 <span>{{ r.name }}</span>
                 <output>
-                  {{ barVals[k]
-                  }}{{
-                    barState(k) === "right"
-                      ? " ✓"
-                      : barState(k) === "wrong"
-                        ? " ✗"
-                        : ""
-                  }}
+                  {{ barVals[k] }}{{ barState(k) === "right" ? " ✓" : "" }}
                 </output>
               </label>
               <div class="gb-adjust">

@@ -148,7 +148,10 @@ function press() {
       message.value = `Practice time: ${ms} ms (not recorded)`;
     } else {
       const c = current.value;
-      results.value = { ...results.value, [c.key]: [...results.value[c.key], ms] };
+      results.value = {
+        ...results.value,
+        [c.key]: [...results.value[c.key], ms],
+      };
       message.value = `Your time: ${ms} ms`;
       // that was the condition's last test: give its average next
       if (results.value[c.key].length === TESTS && !complete.value)
@@ -346,8 +349,22 @@ defineExpose({ reset, complete, results });
                   />
                 </template>
                 <!-- housing -->
-                <rect x="42" y="8" width="153" height="423" rx="42" fill="#0B1015" />
-                <rect x="42" y="3" width="153" height="420" rx="42" fill="url(#rtt-body)" />
+                <rect
+                  x="42"
+                  y="8"
+                  width="153"
+                  height="423"
+                  rx="42"
+                  fill="#0B1015"
+                />
+                <rect
+                  x="42"
+                  y="3"
+                  width="153"
+                  height="420"
+                  rx="42"
+                  fill="url(#rtt-body)"
+                />
                 <rect
                   x="46"
                   y="7"
@@ -368,10 +385,30 @@ defineExpose({ reset, complete, results });
                   ]"
                   :key="lamp.cls"
                 >
-                  <circle cx="118.5" :cy="lamp.y" r="56" fill="url(#rtt-bezel)" />
-                  <circle cx="118.5" :cy="lamp.y" r="49" fill="url(#rtt-well)" />
-                  <circle :class="['rtt-lens', lamp.cls]" cx="118.5" :cy="lamp.y" r="42" />
-                  <circle cx="118.5" :cy="lamp.y" r="42" fill="url(#rtt-dome)" />
+                  <circle
+                    cx="118.5"
+                    :cy="lamp.y"
+                    r="56"
+                    fill="url(#rtt-bezel)"
+                  />
+                  <circle
+                    cx="118.5"
+                    :cy="lamp.y"
+                    r="49"
+                    fill="url(#rtt-well)"
+                  />
+                  <circle
+                    :class="['rtt-lens', lamp.cls]"
+                    cx="118.5"
+                    :cy="lamp.y"
+                    r="42"
+                  />
+                  <circle
+                    cx="118.5"
+                    :cy="lamp.y"
+                    r="42"
+                    fill="url(#rtt-dome)"
+                  />
                   <ellipse
                     cx="105"
                     :cy="lamp.y - 21"
@@ -414,8 +451,7 @@ defineExpose({ reset, complete, results });
         <li>You can press the space bar or Enter instead of clicking.</li>
         <li>You get one practice click first. It is not recorded.</li>
         <li>
-          Each condition has three tests, and its average is calculated for
-          you.
+          Each condition has three tests, and its average is calculated for you.
         </li>
       </ul>
     </section>
@@ -588,7 +624,7 @@ defineExpose({ reset, complete, results });
   margin: 3px 3px 17px;
 
   background: var(--purple);
-  border: 3px dashed white;
+  border: 3px solid white;
   outline: 3px solid var(--purple);
   color: white;
 }

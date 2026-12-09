@@ -535,15 +535,15 @@ const posterCheck = ref(null);
 
         <ul class="l8-colour-key">
           <li class="is-pink">
-            <strong>Pink</strong> = is my reasoned prediction supported, not
+            <strong>Pink</strong> = Is my reasoned prediction supported, not
             supported or partially supported?
           </li>
           <li class="is-blue">
-            <strong>Blue</strong> = use the data in the graph to explain the
+            <strong>Blue</strong> = Use the data in the graph to explain the
             results
           </li>
           <li class="is-orange">
-            <strong>Orange</strong> = explain why you think you got this result
+            <strong>Orange</strong> = Explain why you think you got this result
           </li>
         </ul>
 
@@ -889,6 +889,7 @@ const posterCheck = ref(null);
     padding: 8px 12px;
     background: var(--l8-colour);
     border-radius: 10px;
+    border: 2px solid var(--line);
   }
 
   .l8-colour-key {
