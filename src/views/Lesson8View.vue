@@ -37,20 +37,29 @@ const criteria = [
 
 // Terms shown in the vocabulary modal: { word: description }
 const glossary = {
-  Neuroscientist: "A scientist who studies the brain and the nervous system.",
-  "Nervous system":
-    "Your body's message network. It is made up of the brain, the spinal cord and the nerves.",
-  "Nerve signal": "A tiny electrical message that travels along a nerve.",
-  "Reaction time":
+  Neuroscientist: "A scientist that studies how the brain works.",
+  "Nervous System":
+    "Is your body's message network that helps you sense the world, think and move. It has three main parts: the brain, the spinal cord and nerves.",
+  "Reaction Time":
     "How long it takes you to start moving after you notice something.",
-  Millisecond:
-    "A very small amount of time. There are 1,000 milliseconds (ms) in one second.",
-  Average:
-    "A single number that represents a set of results. Add the results together, then divide by how many there are.",
-  "Fair test":
-    "An experiment where one <strong>variable</strong> is changed, one is measured, and all others are kept the same.",
-  Conclusion:
-    "What you found out. It says whether the results supported your prediction, uses the data to explain, and gives a reason.",
+  "Independent Variable":
+    "The one variable changed during a fair test experiment.",
+  "Dependent Variable":
+    "The result that is observed or measured during a fair test experiment.",
+  "Controlled Variable":
+    "The variables kept the same so the experiment is fair.",
+  "Testable Question":
+    "A question that can be answered by doing an experiment where you change something and measure the effect it has on something else.",
+  "Reasoned Prediction":
+    "A prediction that is based on scientific knowledge and evidence, explaining why a particular outcome is expected.",
+  "Line Graph":
+    "A graph that uses points and lines to show how a measured value changes across ordered or continuous values.",
+  "Bar Graph":
+    "A graph that uses separate bars to compare amounts across different categories.",
+  Observation:
+    "Something you notice happening by using your senses, such as seeing, hearing, or feeling. In science, observations help you ask questions and understand what is happening.",
+  "Fair Test":
+    "An experiment where one variable is changed, one is measured, and all others are kept the same.",
 };
 
 // Sections of the page. Order defines the unlock chain.
