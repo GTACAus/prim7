@@ -32,41 +32,6 @@
     margin-top: 18px;
   }
 
-  .variable-type-card {
-    padding: 22px;
-    border: 3px solid var(--line);
-    border-radius: 22px;
-    box-shadow: var(--shadow-small);
-    background: var(--paper);
-  }
-
-  .variable-type-card h3 {
-    margin: 0 0 8px;
-    color: var(--text);
-    font-size: 1.2rem;
-  }
-
-  .variable-type-card p {
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.55;
-  }
-
-  .variable-type-card.independent {
-    border-top: 10px solid var(--yellow);
-    background: white;
-  }
-
-  .variable-type-card.dependent {
-    border-top: 10px solid var(--purple);
-    background: white;
-  }
-
-  .variable-type-card.controlled {
-    border-top: 10px solid var(--green);
-    background: white;
-  }
-
   .fair-test-rule {
     margin: 22px 0 0;
     padding: 16px 18px;

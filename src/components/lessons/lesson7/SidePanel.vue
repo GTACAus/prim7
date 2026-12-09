@@ -121,9 +121,7 @@ onBeforeUnmount(() => listen(false));
           :aria-label="`Close ${label.toLowerCase()}`"
           @click="close"
         >
-          <span aria-hidden="true">{{
-            side === "left" ? "◀" : "▶"
-          }}</span>
+          <span aria-hidden="true">{{ side === "left" ? "◀" : "▶" }}</span>
         </button>
       </h2>
       <slot />

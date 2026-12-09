@@ -4185,7 +4185,6 @@ onBeforeUnmount(() => {
     color: var(--charcoal);
     font-family: "Share Tech Mono", "Courier New", monospace;
     font-size: 1.05rem;
-    resize: vertical;
     animation: terminal-pulse 1.1s ease-in-out infinite alternate;
   }
 
