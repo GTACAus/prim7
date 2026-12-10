@@ -13,13 +13,16 @@ const dirname =
     : path.dirname(fileURLToPath(import.meta.url));
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
-// Where the site is served from. "/" locally; on GitHub Pages the deploy
-// workflow sets BASE_PATH to the repo path, e.g. "/prim7/". Files in public/ are
+// Where the site is served from. Builds default to "/prim7/" (the site lives in
+// a prim7/ subfolder on the server); the dev server uses "/". Set BASE_PATH to
+// override, e.g. BASE_PATH=/ for a site at the domain root. Files in public/ are
 // referenced with asset() (src/utils/asset.js), which adds this base path.
-const base = process.env.BASE_PATH || "/";
+const DEPLOY_BASE = "/prim7/";
 
-export default defineConfig({
-  base,
+export default defineConfig(({ command, isPreview }) => ({
+  base:
+    process.env.BASE_PATH ||
+    (command === "build" || isPreview ? DEPLOY_BASE : "/"),
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
@@ -66,4 +69,4 @@ export default defineConfig({
       },
     ],
   },
-});
+}));
