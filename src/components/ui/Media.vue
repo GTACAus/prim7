@@ -29,6 +29,7 @@ const props = defineProps({
   framed: { type: Boolean, default: true },
   controls: { type: Boolean, default: true },
   autoplay: { type: Boolean, default: false },
+  loop: { type: Boolean, default: false },
 });
 
 const slots = useSlots();
@@ -51,6 +52,7 @@ const hasCaption = computed(
       :controls="controls"
       preload="metadata"
       :autoplay="autoplay"
+      :loop="loop"
     >
       Your browser does not support video playback.
     </video>

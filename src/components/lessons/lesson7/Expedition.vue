@@ -2080,6 +2080,7 @@ onBeforeUnmount(() => {
                       alt="Underwater camera footage showing a fish to identify"
                       :controls="false"
                       autoplay
+                      loop
                       style="width: 100%; display: block"
                     />
                     <div v-if="fishPreview" class="m4-fish-preview pop-in">
