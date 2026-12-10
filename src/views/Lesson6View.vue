@@ -23,6 +23,8 @@ import steviaPlantsImg from "@/assets/lesson6/stevia-plants.png";
 import tideAnimationGif from "@/assets/lesson6/tide-animation-slow.gif";
 import highTideImg from "@/assets/lesson6/high-tide.jpg";
 import lowTideImg from "@/assets/lesson6/low-tide.jpg";
+import quadratCarryImg from "@/assets/lesson6/quadrat-carry.png";
+import quadratPlaceImg from "@/assets/lesson6/quadrat-place.png";
 import yeastExperimentImg from "@/assets/lesson6/yeast-experiment.png";
 
 // Terms shown in the vocabulary modal: { word: description }
@@ -62,7 +64,7 @@ const graphSteps = [
 // Sections of the page. Order defines the unlock chain.
 const sections = [
   { id: "marine-snail-context", title: "Victorian Marine Snails" },
-  { id: "number-line-activity", title: "Let’s collect some data" },
+  { id: "number-line-activity", title: "From counts to a line graph" },
   { id: "line-graph-elephant", title: "Marine Biology Fair Test 1" },
   { id: "line-graph-conniwinks", title: "Marine Biology Fair Test 2" },
   { id: "line-graph-yeast", title: "Investigating the Effect of Temperature" },
@@ -78,7 +80,7 @@ const questions = {
     prediction:
       "As the distance from the low tide mark increases, the number of elephant snails decreases.",
     reason:
-      "Elephant snails are large marine snails and risk drying out, so they prefer being close to the water.",
+      "Elephant snails can dry out, so they may be more common near the water.",
   },
   conniwinks: {
     aria: "Striped conniwinks investigation question and prediction",
@@ -87,21 +89,21 @@ const questions = {
     prediction:
       "As the distance from the low tide mark increases, the number of striped conniwinks decreases.",
     reason:
-      "Striped conniwinks are marine snails and risk drying out, so they prefer being close to the water.",
+      "Striped conniwinks can dry out, so they may be more common near the water.",
   },
   yeast: {
     aria: "Yeast investigation question and prediction",
     question: "How does temperature affect yeast growth?",
     prediction:
       "As the temperature increases, the growth of yeast increases.",
-    reason: "Living things like warmth, so warmth helps yeast to grow.",
+    reason: "Warmth can help yeast grow.",
   },
   plants: {
     aria: "Stevia plant investigation question and prediction",
     question: "What is the effect of the amount of water on Stevia plant height?",
     prediction:
       "Increasing the amount of water increases the height of the plant.",
-    reason: "This is because the plant needs water to expand and grow.",
+    reason: "Plants need water to grow.",
   },
 };
 
@@ -180,35 +182,49 @@ const plants = ref(null);
            MARINE-SNAIL CONTEXT
            ================================================== -->
       <Section name="marine-snail-context">
-        <ContentBox>
-          <p>
-            <strong>You are a marine biologist.</strong> Your task is to explore how the number of each type of snail changes from low tide to high tide.
-          </p>
-        </ContentBox>
+        <p class="lesson6-prose">
+          <strong>You are a marine biologist.</strong> Your task is to explore how the number of each type of snail changes from low tide to high tide.
+        </p>
         <div class="lesson6-tides">
           <figure><img :src="lowTideImg" alt="Rock platform exposed at low tide" /><figcaption><strong>Low tide</strong> · The water level is low and more of the rock platform is exposed.</figcaption></figure>
           <figure><img :src="highTideImg" alt="Water covering more of the rock platform at high tide" /><figcaption><strong>High tide</strong> · The water level is high and more of the rock platform is covered.</figcaption></figure>
         </div>
         <details class="lesson6-tide-details"><summary>Watch the tide change</summary>
-          <Media class="spaced-block" :src="tideAnimationGif" alt="Animation of the water covering and uncovering the rock platform" />
+          <Media class="lesson6-illustration" :src="tideAnimationGif" alt="Animation of the water covering and uncovering the rock platform" />
         </details>
-        <div class="lesson6-survey-method">
-          <div class="lesson6-quadrat-diagram" aria-label="One metre by one metre square quadrat, area one square metre"><div class="lesson6-square"><span class="lesson6-dim-top">1 m</span><span class="lesson6-dim-side">1 m</span><strong>1 m²</strong></div></div>
-          <div><strong>Count in a 1 m² quadrat</strong><p>Move from low tide towards high tide. Every 5 m, count the snails within a 1 m × 1 m square, called a quadrat.</p></div>
+        <div class="lesson6-concept lesson6-survey-method">
+          <div class="lesson6-quadrat-sequence" role="img" aria-label="The marine biologist carries the quadrat, places it on the rock platform, and counts snails inside its one metre by one metre square.">
+            <div class="lesson6-quadrat-pose lesson6-quadrat-carry">
+              <img :src="quadratCarryImg" alt="" />
+            </div>
+            <svg class="lesson6-quadrat-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div class="lesson6-quadrat-pose lesson6-quadrat-place">
+              <img :src="quadratPlaceImg" alt="" />
+            </div>
+            <svg class="lesson6-quadrat-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div class="lesson6-quadrat-diagram">
+              <div class="lesson6-square"><span class="lesson6-dim-top">1 m</span><span class="lesson6-dim-side">1 m</span><strong>1 m²</strong></div>
+            </div>
+          </div>
+          <div class="lesson6-concept-copy">
+            <h3>Count in a 1 m² quadrat</h3>
+            <p>Move from low tide towards high tide. Every 5 m, count the snails within a 1 m × 1 m square, called a quadrat.</p>
+          </div>
         </div>
       </Section>
 
       <!-- ==================================================
            EXPLORE THE ROCK PLATFORM (number line)
            ================================================== -->
-      <Section name="number-line-activity" class="lesson6-survey-section" :show-complete-note="false">
+      <Section name="number-line-activity" :show-complete-note="false">
         <NumberLine />
       </Section>
 
       <!-- ==================================================
            LINE GRAPH: TURN A DATA TABLE INTO A GRAPH
            ================================================== -->
-      <Section ref="elephantSection" name="line-graph-elephant">
+      <Section ref="elephantSection" name="line-graph-elephant" class="lesson6-fair-test">
+        <p class="lesson6-prose">Three students planned an investigation of elephant snails on the rock platform. They developed a testable question and made a reasoned prediction.</p>
         <Grid
           :cols="2"
           gap="sm"
@@ -230,13 +246,16 @@ const plants = ref(null);
           </div>
         </Grid>
 
+        <p class="lesson6-prose">Each student counted elephant snails in 1 m² quadrats every 5 m, from the low tide mark towards high tide. They recorded their results in Table 1.</p>
+
         <LineGraph :graph="ELEPHANT" @reset="elephantSection?.reset()" />
       </Section>
 
       <!-- ==================================================
            YOUR TURN - STRIPED CONNIWINKS
            ================================================== -->
-      <Section ref="conniwinksSection" name="line-graph-conniwinks">
+      <Section ref="conniwinksSection" name="line-graph-conniwinks" class="lesson6-fair-test">
+        <p class="lesson6-prose">Three students planned a similar investigation of striped conniwinks. They developed a testable question and made a reasoned prediction.</p>
         <Grid
           :cols="2"
           gap="sm"
@@ -258,14 +277,16 @@ const plants = ref(null);
           </div>
         </Grid>
 
-        <p class="lesson6-procedure">Follow the same procedure to draw a line graph for striped conniwinks.</p>
+        <p class="lesson6-prose">Each student counted striped conniwinks in 1 m² quadrats at the same five distances. They recorded their results in Table 2. Follow the same procedure to draw your line graph.</p>
+
         <LineGraph :graph="CONNIWINKS" @reset="conniwinksSection?.reset()" />
       </Section>
 
       <!-- ==================================================
            PRACTISE - YEAST
            ================================================== -->
-      <Section ref="yeastSection" name="line-graph-yeast">
+      <Section ref="yeastSection" name="line-graph-yeast" class="lesson6-fair-test">
+        <p class="lesson6-prose">The students planned an investigation of yeast at different temperatures. They developed a testable question and made a reasoned prediction.</p>
         <Grid :cols="2" gap="sm" class="project-question-grid" :aria-label="questions.yeast.aria">
           <div class="project-question-card">
             <h4>Testable question</h4>
@@ -282,20 +303,22 @@ const plants = ref(null);
           </div>
         </Grid>
 
+        <p class="lesson6-prose">The students tested yeast at five temperatures. They used equal amounts of yeast, sugar and water, and balloons of the same size. After one hour, they measured the circumference of each balloon (the distance around it). They repeated the test three times and recorded their results in Table 3.</p>
+
         <Media
-          class="spaced-block"
+          class="lesson6-illustration"
           :src="yeastExperimentImg"
           alt="Diagram of the yeast, sugar, water and balloon fair-test experiment"
         />
 
-        <ContentBox>
+        <aside class="lesson6-concept">
+          <h3>What does balloon size tell us?</h3>
           <p>
-            Yeast in water feed on sugar and produce
-            <strong>carbon dioxide gas</strong> as they grow and divide. The gas
-            can be captured in a balloon. The size of the balloon indicates how
-            much gas is produced, and therefore how active the yeast are.
+            Yeast use sugar and release <strong>carbon dioxide gas</strong>.
+            The balloon collects this gas. Its size gives us a clue to how active
+            the yeast are. It does not measure yeast growth directly.
           </p>
-        </ContentBox>
+        </aside>
 
         <LineGraph :graph="YEAST" @reset="yeastSection?.reset()" />
       </Section>
@@ -306,16 +329,10 @@ const plants = ref(null);
       <Section
         ref="plantsSection"
         name="line-graph-plants"
+        class="lesson6-fair-test"
         :class="{ 'plant-graph-complete': plants?.complete }"
       >
-        <ContentBox>
-          <p>
-            In many fair tests, the dependent variable is measured as
-            it changes over time. Time is shown on the
-            <strong>x-axis</strong> of <strong>graphs</strong> for such
-            fair tests, even though time is not the independent variable.
-          </p>
-        </ContentBox>
+        <p class="lesson6-prose">The students planned an investigation of how the amount of water affects Stevia plant height. They developed a testable question and made a reasoned prediction.</p>
 
         <Grid :cols="2" gap="sm" class="project-question-grid" :aria-label="questions.plants.aria">
           <div class="project-question-card">
@@ -333,21 +350,25 @@ const plants = ref(null);
           </div>
         </Grid>
 
+        <p class="lesson6-prose">The students grew six Stevia plants in two groups. One group received 100 mL of water twice per week and the other received 300 mL twice per week. They measured plant height over 60 days and recorded their results in Tables 4 and 5.</p>
+
         <Media
-          class="spaced-block"
+          class="lesson6-illustration"
           :src="steviaPlantsImg"
           alt="Six Stevia plants split between 100 mL and 300 mL watering conditions"
         />
 
-        <ContentBox>
+        <aside class="lesson6-concept">
+          <h3>Why is time on the x-axis?</h3>
           <p>
-            The amount of water is the independent variable, but plant height is
-            being measured many times over <strong>60 days</strong>. To compare
-            both watering conditions throughout the fair test, put
-            <strong>time on the x-axis</strong> and show the two conditions as
-            <strong>two lines on the same graph</strong>.
+            In this fair test, the amount of water is the <strong>independent variable</strong> — what the students changed.
+            Plant height is the <strong>dependent variable</strong> — what they measured.
           </p>
-        </ContentBox>
+          <p>
+            Because plant height was measured over time, put <strong>time on the x-axis</strong>, even though it is not the independent variable.
+            Draw <strong>two lines on the same graph</strong>, one for each watering condition.
+          </p>
+        </aside>
 
         <LineGraph
           ref="plants"
@@ -417,11 +438,6 @@ const plants = ref(null);
     width: 28%;
     text-align: center;
     vertical-align: middle;
-  }
-
-  /* Keep the investigation cards visually separate from the data card below. */
-  #line-graph-elephant .project-question-grid {
-    margin-bottom: 20px;
   }
 
   :is(
@@ -507,11 +523,6 @@ const plants = ref(null);
     stroke-width: 4;
   }
 
-  :is(#line-graph-conniwinks, #line-graph-yeast, #line-graph-plants)
-    .project-question-grid {
-    margin-bottom: 20px;
-  }
-
   :is(#lineGraphConniwinksSvg, #lineGraphYeastSvg, #lineGraphPlantsSvg) {
     cursor: crosshair;
     touch-action: none;
@@ -524,30 +535,237 @@ const plants = ref(null);
   #lineGraphPlantsSvg .plant-line-300 {
     stroke: var(--green);
   }
+
+  /* The survey is one integrated workspace, already inside a Section. Remove its
+     redundant outer frame, without altering the rock/quadrat/graph layout. Keep
+     data and graph cards as distinct work surfaces, but not full-section shadows.
+     These page-scoped rules stay local to Lesson 6. */
+  #number-line-activity .number-line-workspace {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 20px;
+    margin: 0;
+    border-width: 2px;
+  }
+  #number-line-activity .number-line-workspace > .activity-instruction {
+    margin: -20px -20px 16px;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .lesson6-fair-test .linegraph-data-card,
+  .lesson6-fair-test .partb-control-panel,
+  .lesson6-fair-test .partb-graph-card {
+    box-shadow: none;
+    border-width: 2px;
+    border-radius: 14px;
+  }
+  .lesson6-fair-test .partb-construction-stage { margin-top: 16px; }
+  .lesson6-fair-test .partb-construction-grid { gap: 16px; }
+  .lesson6-fair-test .linegraph-data-card > p,
+  .lesson6-fair-test .linegraph-axis-instruction { font-size: 1rem; line-height: 1.55; }
+  .lesson6-fair-test .linegraph-data-card > p { margin: 0 0 12px; }
+  .lesson6-fair-test .linegraph-table-title,
+  .lesson6-fair-test .graph-stage-heading h3 { color: var(--text); }
+  .lesson6-fair-test .linegraph-data-card .linegraph-table-title {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    line-height: 1.35;
+  }
+  .lesson6-fair-test .prediction-check {
+    box-shadow: none;
+    border-width: 2px;
+    border-top-width: 7px;
+    border-radius: 14px;
+  }
+
+  /* Question and prediction cards are intentionally retained: their different
+     accent colours identify different parts of the scientific inquiry process. */
+  .lesson6-fair-test .project-question-grid { margin: 0 0 16px; }
+  .lesson6-fair-test .project-question-card { color: var(--muted); }
+  .lesson6-fair-test .project-question-card h4 {
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .lesson6-fair-test .project-question-card p { font-size: 1rem; line-height: 1.55; }
+  .lesson6-fair-test .project-question-card p strong { color: var(--text); }
+
+  /* Keep all five column headings legible. At very small widths the existing
+     table wrapper scrolls instead of clipping a heading or squeezing digits. */
+  @media (max-width: 520px) {
+    .lesson6-fair-test .linegraph-data-table {
+      min-width: 280px;
+    }
+    .lesson6-fair-test .linegraph-data-table :is(th, td) {
+      padding: 8px 2px;
+      font-size: .8rem;
+      line-height: 1.3;
+    }
+  }
 }
 </style>
 
 <style scoped>
-
-.lesson6-variables-resource { display: inline-flex; align-items: center; justify-content: center; gap: 7px; max-width: 100%; margin: 0; padding: 9px 13px; font-size: .88rem; }
-.lesson6-overview { margin: 24px 0 20px; text-align: left; line-height: 1.6; color: var(--text); }
+/* Lesson 6 visual hierarchy. Main section and intro cards are the shared PRIM7
+   ContentBoxes. Narrative is not another card. Concept callouts, illustrations,
+   and workspaces are lighter inset surfaces. Keep the existing interactive
+   graph geometry, cue colours, and controls. */
+.lesson6-variables-resource {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+  margin: 0;
+  --padding: 10px 16px;
+  font-size: .95rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.lesson6-overview,
+.lesson6-prose,
+.lesson6-concept,
+.lesson6-tides figcaption {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: left;
+}
+.lesson6-overview {
+  margin: 24px 0 20px;
+}
 .lesson6-overview p { margin: 0 0 10px; }
 .lesson6-overview ol { margin: 0; padding-left: 1.6em; list-style: decimal; }
 .lesson6-overview li + li { margin-top: 5px; }
-.lesson6-tides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 16px 0; }
-.lesson6-tides figure { margin: 0; border: 1px solid var(--charcoal); border-radius: 12px; overflow: hidden; background: white; }
-.lesson6-tides img { display: block; width: 100%; height: auto; }
-.lesson6-tides figcaption { padding: 10px 12px; line-height: 1.45; }
-.lesson6-tide-details { margin: 8px 0 16px; } .lesson6-tide-details summary { cursor:pointer; font-weight:700; }
-.lesson6-survey-method { display:flex; align-items:center; gap:20px; border:1px solid var(--charcoal); border-radius:12px; padding:14px; background:#f5f9f5; }
-.lesson6-survey-method p { margin:5px 0 0; }
-.lesson6-quadrat-diagram { flex:0 0 auto; padding:24px 26px 5px 4px; }
-.lesson6-square { position:relative; width:88px; aspect-ratio:1; border:3px solid #607d6e; background:repeating-linear-gradient(45deg,#edf3e9,#edf3e9 9px,#e5eee1 9px,#e5eee1 18px); display:grid; place-items:center; }
-.lesson6-dim-top,.lesson6-dim-side { position:absolute; font-size:.82rem; font-weight:700; }
-.lesson6-dim-top { bottom:100%; left:0; width:100%; text-align:center; margin-bottom:4px; border-bottom:1px solid #607d6e; }
-.lesson6-dim-side { left:100%; top:50%; margin-left:5px; transform:translateY(-50%); white-space:nowrap; }
-.lesson6-procedure { margin: 14px 0; }
-.lesson6-survey-section :deep(.section-title) { display: none; }
-@media(max-width:600px){ .lesson6-tides{grid-template-columns:1fr;} .lesson6-survey-method{gap:12px;} }
+.lesson6-prose { margin: 0 0 16px; }
+.lesson6-prose strong,
+.lesson6-concept strong,
+.lesson6-tides figcaption strong { color: var(--text); }
 
+/* Images get a quiet frame rather than a second full section shadow. */
+.lesson6-tides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 16px;
+}
+.lesson6-tides figure {
+  margin: 0;
+  border: var(--border-medium);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.lesson6-tides img { display: block; width: 100%; height: auto; }
+.lesson6-tides figcaption { padding: 12px 14px; }
+.lesson6-tide-details { margin: 0 0 16px; }
+.lesson6-tide-details summary {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+  width: fit-content;
+}
+.lesson6-tide-details summary:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.lesson6-fair-test .lesson6-illustration,
+.lesson6-tide-details .lesson6-illustration {
+  margin: 0 0 16px;
+  border: var(--border-medium);
+  border-radius: 14px;
+  box-shadow: none;
+}
+.lesson6-fair-test .lesson6-illustration {
+  width: min(880px, 100%);
+  margin-inline: auto;
+}
+.lesson6-tide-details .lesson6-illustration { margin: 12px 0 0; }
+
+/* The same pale blue treatment marks a scientific idea needed for the next task. */
+.lesson6-concept {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: color-mix(in srgb, var(--soft-blue) 48%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--line) 40%, var(--surface));
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-small);
+}
+.lesson6-concept h3 {
+  margin: 0 0 5px;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.lesson6-concept p { margin: 0; }
+.lesson6-concept p + p { margin-top: 8px; }
+.lesson6-survey-method { display: flex; align-items: center; gap: 20px; margin-bottom: 0; }
+.lesson6-concept-copy { min-width: 0; }
+/* Reuse still poses from the survey's scientist artwork, so the square
+   in the explanation is recognisable as the physical sampling frame. */
+.lesson6-quadrat-sequence {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) 18px minmax(0, 1fr) 18px minmax(0, 1.14fr);
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 344px;
+  width: min(344px, 100%);
+  min-width: 0;
+}
+.lesson6-quadrat-pose {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 132px;
+  min-width: 0;
+}
+.lesson6-quadrat-pose img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+.lesson6-quadrat-place img { max-height: 94px; }
+.lesson6-quadrat-arrow { display: block; width: 18px; height: 18px; color: #607d6e; }
+.lesson6-quadrat-diagram { display: flex; justify-content: center; min-width: 0; padding: 22px 24px 5px 0; }
+.lesson6-square {
+  position: relative;
+  width: min(76px, 100%);
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 3px solid #607d6e;
+  background: repeating-linear-gradient(45deg,#edf3e9,#edf3e9 9px,#e5eee1 9px,#e5eee1 18px);
+  display: grid;
+  place-items: center;
+}
+.lesson6-dim-top,.lesson6-dim-side { position: absolute; font-size: .82rem; font-weight: 700; }
+.lesson6-dim-top { bottom: 100%; left: 0; width: 100%; text-align: center; margin-bottom: 4px; border-bottom: 1px solid #607d6e; }
+.lesson6-dim-side { left: 100%; top: 50%; margin-left: 5px; transform: translateY(-50%); white-space: nowrap; }
+
+/* Keep the existing reset spacing, graph scales, responsive chart labels, and
+   action feedback; they are purposeful and have already been tuned. */
+@media (max-width: 650px) {
+  .lesson6-tides { grid-template-columns: 1fr; gap: 12px; }
+  .lesson6-survey-method { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .lesson6-quadrat-sequence { flex: none; align-self: center; }
+  .lesson6-concept { padding: 12px; }
+  .lesson6-overview { margin-top: 16px; }
+}
+@media (max-width: 380px) {
+  .lesson6-quadrat-sequence { grid-template-columns: minmax(0,.8fr) 13px minmax(0,1fr) 13px minmax(0,1.14fr); gap: 3px; }
+  .lesson6-quadrat-pose { height: 112px; }
+  .lesson6-quadrat-place img { max-height: 78px; }
+  .lesson6-quadrat-arrow { width: 13px; }
+  .lesson6-quadrat-diagram { padding-right: 22px; }
+  .lesson6-dim-top,.lesson6-dim-side { font-size: .72rem; }
+  .lesson6-square strong { font-size: .83rem; }
+}
 </style>

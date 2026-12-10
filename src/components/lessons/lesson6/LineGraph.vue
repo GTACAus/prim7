@@ -197,21 +197,6 @@ function context(extra) {
   };
 }
 
-const labels = computed(() => {
-  if (phase.value === "waiting")
-    return [
-      "Draw the line graph to show the results in the table",
-      g.initialHint ??
-        "Label the axes of the graph before plotting the points.",
-      g.initialBadge,
-    ];
-  const [step, hint, badge] =
-    messages.labels?.(
-      phase.value,
-      Math.min(seriesIndex.value, series.length - 1),
-    ) ?? [];
-  return [step, hint, badge ?? g.initialBadge];
-});
 
 // Table-to-coordinate scaffold: fully worked graph, then a short table-only
 // reminder in the first independent graph. The active row stays yellow everywhere.
@@ -247,7 +232,7 @@ const plotPrompt = computed(() => {
   if (phase.value !== "plot") return null;
   const c = context();
   return {
-    title: `Point ${c.i + 1} of ${c.n}`,
+    title: `${multi ? c.series.shortLabel + " · " : ""}Point ${c.i + 1} of ${c.n}`,
     text: messages.plotText(c),
     // Only the introductory worked graph repeats the table values.
     // Later graphs ask students to obtain their coordinates from the table.
@@ -266,12 +251,15 @@ const connectPrompt = computed(() => {
   const custom = messages.connectPrompt?.(
     context({ i: current.value.points.length - 1 }),
   );
-  return custom
-    ? { title: custom[0], text: custom[1] }
-    : {
-        title: "Connect the plotted points.",
-        text: "Start with the leftmost point. Then connect neighbouring points from left to right.",
-      };
+  const joinedCount = connected.value[seriesIndex.value].length;
+  return {
+    title: custom?.[0] ?? "Connect the data points.",
+    text: joinedCount === 0
+      ? (custom?.[1] ?? "Start with the leftmost point. Connect each point to the next.")
+      : joinedCount === 1
+        ? "Click a point next to the one you selected."
+        : "Click the next unconnected point beside an end of your line.",
+  };
 });
 
 function rowClass(si, row) {
@@ -398,10 +386,10 @@ let crosshairMisses = 0;
 
 function tableRetryHint(dx, dy) {
   if (dx <= 26 && dy > 26)
-    return " Your x-position is close. Check the Average column for y.";
+    return " Your x-value is close. Check the average for the y-axis.";
   if (dy <= 26 && dx > 26)
-    return " Your y-position is close. Check the first column for x.";
-  return " Use the first column for x and the Average column for y.";
+    return " Your y-value is close. Check the first column for the x-axis.";
+  return " Use the first column for the x-axis and the average for the y-axis.";
 }
 
 function placeFromCrosshair(event) {
@@ -444,10 +432,11 @@ function guidedRetry(axis, c) {
   if (axis === "intersection") {
     say("try-again", "Find the crossing point.", guidedMisses.value >= 2 ? "Click the highlighted crossing." : "Click where the dotted lines cross.");
   } else {
-    const source = axis === "x" ? "Distance" : "Average";
     say("try-again", "Try again.", graphTargetGuide.value
       ? `Choose the highlighted number on the ${axis}-axis.`
-      : `Check the ${source} column in the highlighted row, then choose its value on the ${axis}-axis.`);
+      : axis === "x"
+        ? "Find the distance in the highlighted row. Select it on the x-axis."
+        : `Find the average count at ${c.pt.x} m in the table. Select it on the y-axis.`);
   }
 }
 
@@ -634,8 +623,8 @@ defineExpose({ complete, predictionComplete });
         class="partb-data-card linegraph-data-card"
         :class="[g.cardClass, { 'plant-condition-card': multi }]"
       >
-        <span v-if="table.stepLabel" class="challenge-step-label">{{ table.stepLabel }}</span>
-        <p v-html="table.description"></p>
+        <p v-if="table.description" v-html="table.description"></p>
+        <p v-if="!calculated[ti] && table.calculateInstruction" class="linegraph-calculate-instruction">{{ table.calculateInstruction }}</p>
         <h3 class="linegraph-table-title">{{ table.heading }}</h3>
 
         <div class="partb-table-wrap">
@@ -707,10 +696,8 @@ defineExpose({ complete, predictionComplete });
         <!-- Keep the drag bank mounted for saved axis state, but remove its
              layout column once both axes are labelled. -->
         <div v-show="!axesDone" class="graph-control-card partb-control-panel">
-          <span class="challenge-step-label">{{ labels[0] }}</span>
-
           <div v-show="!axesDone">
-            <p v-html="g.axisIntro"></p>
+            <p class="linegraph-axis-instruction" v-html="g.axisIntro"></p>
             <div
               class="partb-label-bank"
               data-dd-tray
@@ -742,9 +729,8 @@ defineExpose({ complete, predictionComplete });
         </div>
 
         <div class="graph-stage-card partb-graph-card" :class="{ 'linegraph-expanded-card': axesDone }">
-          <div v-if="axesDone" class="linegraph-task-meta">
-              <span class="challenge-step-label">{{ labels[0] }}</span>
-              <div v-if="plotPrompt" class="linegraph-worked-progress">
+          <div v-if="axesDone && plotPrompt" class="linegraph-task-meta">
+              <div class="linegraph-worked-progress">
                 <strong class="linegraph-worked-step">{{ plotPrompt.title }}</strong>
                 <div class="linegraph-worked-bars" aria-hidden="true">
                   <span v-for="(_, i) in current.points" :key="i"
@@ -788,7 +774,6 @@ defineExpose({ complete, predictionComplete });
             <div>
               <h3>{{ g.graphTitle }}</h3>
             </div>
-            <span v-if="labels[2]" class="graph-badge">{{ labels[2] }}</span>
           </div>
 
           <div
@@ -1104,7 +1089,7 @@ defineExpose({ complete, predictionComplete });
           </div>
           <div v-if="axesDone" class="linegraph-graph-footer">
             <div v-if="complete" class="challenge-complete linegraph-finished-note" role="status">
-              {{ labels[1] || g.completeMessage.text.trim() }}
+              {{ messages.completeHint || g.completeMessage.text.trim() }}
             </div>
             <div class="reset-button-container">
               <Button is-reset @click="emit('reset')" />
@@ -1185,8 +1170,9 @@ defineExpose({ complete, predictionComplete });
 .linegraph-expanded-card .partd-legend,
 .linegraph-task-meta,
 .linegraph-graph-task, .linegraph-graph-footer { max-width: 960px; margin-inline: auto; }
-.linegraph-task-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-block: 0 9px; padding-bottom: 8px; border-bottom: 1px solid rgba(48,51,47,.13); }
-.linegraph-task-meta .challenge-step-label { margin: 0; }
+.linegraph-task-meta { display: flex; align-items: center; justify-content: flex-end; gap: 6px 12px; margin-block: 0 7px; }
+.linegraph-axis-instruction { margin: 0 0 12px; line-height: 1.45; font-weight: 650; }
+.linegraph-calculate-instruction { margin: 0 0 12px; }
 .linegraph-expanded-card .graph-stage-heading { margin-block: 0 8px; }
 .linegraph-expanded-card .graph-stage-heading h3 { font-size: clamp(.95rem, 1.6vw, 1.12rem); line-height: 1.35; }
 .linegraph-expanded-card .graph-stage-heading .graph-badge { position: static; align-self: center; }
@@ -1207,11 +1193,11 @@ defineExpose({ complete, predictionComplete });
 .linegraph-action-copy { flex: 1; min-width: 0; }
 .linegraph-action-copy > strong { display: block; margin-bottom: 2px; }
 .linegraph-graph-footer .reset-button-container { margin: 0; padding: 0; display: flex; justify-content: center; }
-.linegraph-graph-footer .linegraph-finished-note { margin-top: 0; }
+.linegraph-graph-footer .linegraph-finished-note { margin: 0; }
+.linegraph-graph-footer { display: flex; flex-direction: column; gap: 16px; }
 @media (max-width: 600px) {
   .linegraph-expanded-card { padding: 12px 10px 12px; }
-  .linegraph-task-meta { gap: 6px 8px; justify-content: space-between; }
-  .linegraph-task-meta .challenge-step-label { font-size: .73rem; }
+  .linegraph-task-meta { gap: 6px 8px; justify-content: flex-end; }
   .linegraph-worked-progress { gap: 6px; }
   .linegraph-worked-step { font-size: .8rem; }
   .linegraph-worked-bars { width: 56px; }

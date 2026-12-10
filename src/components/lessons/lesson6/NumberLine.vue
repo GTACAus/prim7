@@ -35,6 +35,7 @@ import Activity from "../../activities/Activity.vue";
 import Button from "../../ui/Button.vue";
 import ContentBox from "../../ui/ContentBox.vue";
 import NumberLinePanel from "./NumberLinePanel.vue";
+import RecordedDataOption from "./RecordedDataOption.vue";
 import {
   DISTANCES,
   HOTSPOTS,
@@ -48,6 +49,9 @@ const UNIT_HEIGHT = 10; // px per counter
 const CYLINDER_DIAMETER = 80;
 // "Hide counters" stretches the chart this much so the line reads more clearly
 const STRETCH_FACTOR = 4;
+// A 23-counter stack should not turn into a 920px-tall line graph.
+// Preserve a linear scale while bounding the final plotting area.
+const MAX_LINE_PLOT_HEIGHT = 235;
 // First clue per active species/photo after time WITHOUT a successful find.
 // Clues are optional; no countdown is shown to students.
 const FIRST_CLUE_DELAY_MS = {
@@ -475,6 +479,27 @@ function scrollToRegion(element, block = "center") {
   element.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block });
 }
 
+// Keep the real sampling positions in view when the completed counts become
+// a graph. Anchor on the rock platform, not on the chart below it.
+function scrollToSurveyOverview() {
+  const map = mapRegion.value;
+  if (!allFound.value || !map || panelDistance.value !== null) return;
+  const rect = map.getBoundingClientRect();
+  // The PRIM7 header floats above the page. Reserve space only if one of its
+  // actual controls overlaps the platform horizontally (especially phones).
+  let topInset = 16;
+  for (const control of document.querySelectorAll('.page-header a, .page-header button')) {
+    const bounds = control.getBoundingClientRect();
+    if (bounds.width > 0 && bounds.height > 0 && bounds.right > rect.left && bounds.left < rect.right) {
+      topInset = Math.max(topInset, bounds.bottom + 8);
+    }
+  }
+  window.scrollTo({
+    top: Math.max(0, window.scrollY + rect.top - topInset),
+    behavior: prefersReducedMotion() ? "instant" : "smooth",
+  });
+}
+
 function dismissCountCoach() {
   stopChoiceAttention();
   clearTimeout(completionCoachTimer);
@@ -498,7 +523,7 @@ function coachAfterQuadrat(distance) {
       if (!allFound.value || selectedSpecies.value !== name || isGraphMode.value) return;
       scrollAfterPanelClose = panelDistance.value !== null;
       closePanel();
-      if (!scrollAfterPanelClose) nextTick(() => scrollToRegion(tallyRegion.value));
+      if (!scrollAfterPanelClose) nextTick(scrollToSurveyOverview);
     }, 650);
     return;
   }
@@ -508,11 +533,7 @@ function coachAfterQuadrat(distance) {
   firstDistanceCoach.value = true;
   choosingDistance.value = true;
   completionDistanceCoach.value = true;
-  completionCoachTimer = setTimeout(() => {
-    completionCoachTimer = null;
-    if (firstCountCoach.value && selectedDistance.value === distance && !document.hidden)
-      scrollToRegion(mapRegion.value, "start");
-  }, 650);
+  // Keep the completed quadrat in view. The existing 5 m cue remains active.
 }
 
 function isDistanceCoachTarget(distance) {
@@ -594,10 +615,16 @@ function clearConnections() {
 
 const unitHeight = computed(() =>
   isGraphMode.value && isCountersHidden.value
-    ? UNIT_HEIGHT * STRETCH_FACTOR
+    ? Math.max(UNIT_HEIGHT, Math.min(UNIT_HEIGHT * STRETCH_FACTOR, MAX_LINE_PLOT_HEIGHT / maxUnits.value))
     : UNIT_HEIGHT,
 );
 const rowHeight = computed(() => maxUnits.value * unitHeight.value);
+// Label the same numerical intervals with or without counters. The smaller
+// ticks still represent one animal; neither the data nor plot height changes.
+const surveyTickInterval = computed(() =>
+  selectedSpecies.value === "Elephant Snail" ? 1 :
+  selectedSpecies.value === "Smooth Limpet" ? 2 : 5,
+);
 
 /*
   The column heights glide (a 0.7s CSS ease) when "Hide counters" stretches
@@ -958,9 +985,9 @@ function showClue() {
 // successful finds keeps struggleMs low even during a long, happy search.
 // Require 45 seconds since the last new find so the prompt cannot interrupt
 // the moment of success. This does not affect the local clue timers.
-// Eligibility is survey-wide: once earned, the shortcut beside the graph
-// remains available even if the student closes the photo or visits a zero/
-// completed site. Suppress it when the selected species is ready to graph.
+// Eligibility is survey-wide. The shortcut follows the non-empty photo,
+// or remains beside the graph when no photo is open. Empty quadrats keep
+// their explicit zero-recording action instead.
 const canRevealAllCounts = computed(
   () =>
     Boolean(selectedSpecies.value) &&
@@ -971,10 +998,10 @@ const canRevealAllCounts = computed(
     timeSinceLastFindMs.value >= POST_FIND_PAUSE_MS,
 );
 
-// Keep the existing explicit confirmation, now beside the graph rather
-// than in the photo. Changing location/species dismisses a pending choice.
+// Keep the explicit confirmation in the parent so the two placements
+// share the same decision. Changing location/species dismisses it.
 const confirmRecordedCounts = ref(false);
-watch([canRevealAllCounts, panelDistance, selectedSpecies], () => {
+watch([canRevealAllCounts, panelDistance, selectedSpecies, travellingTo], () => {
   confirmRecordedCounts.value = false;
 });
 
@@ -993,7 +1020,11 @@ function revealAllSurveyCounts() {
   isCountersHidden.value = false;
   clearConnections();
   closePanel();
-  nextTick(() => { if (panelDistance.value === null) scrollToRegion(allFound.value ? tallyRegion.value : mapRegion.value); });
+  nextTick(() => {
+    if (panelDistance.value !== null) return;
+    if (allFound.value) scrollToSurveyOverview();
+    else scrollToRegion(mapRegion.value);
+  });
 }
 
 const pointLeft = (distance) =>
@@ -1211,7 +1242,9 @@ function onPanelLeave(el, done) {
   panelResizeAnimation?.cancel();
   setPanelResizing(true, true);
   const gap = panelRowGap(el);
-  scrollPanelBoxIntoView(token);
+  // On survey completion the destination is the map after the photo closes,
+  // not the top of the closing photo followed by a second scroll.
+  if (!scrollAfterPanelClose) scrollPanelBoxIntoView(token);
   panelResizeAnimation = animateCollapse(
     el,
     false,
@@ -1222,7 +1255,7 @@ function onPanelLeave(el, done) {
       setPanelResizing(false, false); // panel is gone: the layout is identical
       if (scrollAfterPanelClose) {
         scrollAfterPanelClose = false;
-        nextTick(() => scrollToRegion(tallyRegion.value, "start"));
+        nextTick(scrollToSurveyOverview);
       }
     },
     gap,
@@ -1465,12 +1498,11 @@ onBeforeUnmount(() => {
       class="number-line-workspace"
       aria-label="Interactive 0 to 20 metre number line"
     >
-      <span v-if="!allFound" class="challenge-step-label">Step 1 · Collect the data</span>
       <p v-if="!allFound" class="activity-instruction">
         Explore the rock platform. Choose one snail and count it in a 1 m² quadrat every 5 m, from low tide towards high tide.
       </p>
       <div class="line-frame">
-        <div ref="panelBox" class="line-panel-box">
+        <div ref="panelBox" class="line-panel-box" :class="{ 'is-survey-overview': allFound && panelDistance === null }">
           <div
             id="number-line-animal-buttons"
             class="species-select-row"
@@ -1544,7 +1576,16 @@ onBeforeUnmount(() => {
               @clue="showClue"
               @ready="onPanelReady"
               @close="closePanel"
-            />
+            >
+              <template #recorded-data>
+                <RecordedDataOption
+                  v-if="canRevealAllCounts && panelReady && travellingTo === null"
+                  v-model:confirm="confirmRecordedCounts"
+                  in-photo
+                  @accept="revealAllSurveyCounts"
+                />
+              </template>
+            </NumberLinePanel>
           </Transition>
 
           <div
@@ -1641,15 +1682,12 @@ onBeforeUnmount(() => {
           </div>
 
           <div
-            v-if="showTally || canRevealAllCounts"
+            v-if="showTally || (canRevealAllCounts && panelDistance === null)"
             ref="tallyRegion"
             class="number-line-inline-results"
             :class="{ 'has-tally': showTally }"
             :aria-label="showTally ? 'Counts and line graph' : null"
           >
-            <div v-if="showTally && !allFound" class="number-line-results-heading">
-              <span id="animal-tally-heading" class="challenge-step-label">Step 2 · Count by distance</span>
-            </div>
             <div
               v-if="showTally"
               class="first-count-coach-wrap"
@@ -1691,16 +1729,17 @@ onBeforeUnmount(() => {
                   selectedSpecies ? { '--row-height': rowHeight + 'px' } : null
                 "
               >
-                <div class="y-axis">
+                <div class="y-axis" :class="{ 'is-unit-labelled': surveyTickInterval === 1 }">
                   <template v-if="selectedSpecies">
                     <div
                       v-for="value in maxUnits + 1"
-                      v-show="(value - 1) % (isCountersHidden ? 1 : (maxUnits > 15 ? 5 : 2)) === 0"
                       :key="value"
                       class="y-axis-tick"
+                      :class="{ 'is-minor': (value - 1) % surveyTickInterval !== 0 }"
+                      :aria-hidden="(value - 1) % surveyTickInterval !== 0 ? 'true' : null"
                       :style="{ bottom: (value - 1) * unitHeight + 'px' }"
                     >
-                      {{ value - 1 }}
+                      {{ (value - 1) % surveyTickInterval === 0 ? value - 1 : '' }}
                     </div>
                   </template>
                 </div>
@@ -1793,53 +1832,11 @@ onBeforeUnmount(() => {
 
               <p v-if="showTally" class="survey-axis-title survey-x-title">Distance from low tide mark (m)</p>
               <p v-if="surveyCountsRevealed && !allFound" class="survey-zero-reminder" role="status">Visit the remaining quadrat and record what you see.</p>
-              <div
-                v-if="canRevealAllCounts"
-                class="survey-data-option"
-                role="group"
-                aria-label="Optional recorded survey data"
-              >
-                <template v-if="!confirmRecordedCounts">
-                  <div class="survey-data-copy">
-                    <strong>Ready to make your line graph?</strong>
-                    <small
-                      >Keep searching, or use the recorded counts to move on to
-                      graphing.</small
-                    >
-                  </div>
-                  <button
-                    type="button"
-                    class="survey-data-button"
-                    @click="confirmRecordedCounts = true"
-                  >
-                    Use recorded counts
-                  </button>
-                </template>
-                <template v-else>
-                  <div class="survey-data-copy">
-                    <strong>Use the recorded survey counts?</strong>
-                    <small
-                      >This fills in the counts for your chosen snail. You still need to visit any empty quadrat and make the line graph yourself.</small
-                    >
-                  </div>
-                  <div class="survey-data-actions">
-                    <button
-                      type="button"
-                      class="survey-data-cancel"
-                      @click="confirmRecordedCounts = false"
-                    >
-                      Keep searching
-                    </button>
-                    <button
-                      type="button"
-                      class="survey-data-button"
-                      @click="revealAllSurveyCounts"
-                    >
-                      Yes, use recorded counts
-                    </button>
-                  </div>
-                </template>
-              </div>
+              <RecordedDataOption
+                v-if="canRevealAllCounts && panelDistance === null"
+                v-model:confirm="confirmRecordedCounts"
+                @accept="revealAllSurveyCounts"
+              />
 
               <div v-if="allFound" class="graph-build-prompt">
                 <p v-if="buildInstruction" class="graph-build-instruction" role="status">{{ buildInstruction }}</p>
@@ -2915,80 +2912,6 @@ onBeforeUnmount(() => {
   margin-top: 12px;
 }
 
-/* Optional recorded counts beside the graph, not inside the photograph. */
-.survey-data-option {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px 12px;
-  width: min(680px, 100%);
-  box-sizing: border-box;
-  margin: 20px auto 4px;
-  padding: 10px 12px;
-  border: 2px solid var(--charcoal);
-  border-radius: 12px;
-  background: var(--soft-green);
-  color: var(--text);
-}
-.survey-data-copy {
-  display: flex;
-  flex: 1 1 220px;
-  flex-direction: column;
-  gap: 2px;
-}
-.survey-data-copy strong {
-  font-size: 0.9rem;
-  line-height: 1.3;
-}
-.survey-data-copy small {
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.35;
-}
-.survey-data-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.survey-data-cancel {
-  padding: 8px 11px;
-  border: 2px solid var(--charcoal);
-  border-radius: 10px;
-  background: white;
-  color: var(--text);
-  box-shadow: 0 2px 0 var(--charcoal);
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.survey-data-cancel:hover,
-.survey-data-cancel:focus-visible {
-  background: var(--soft-yellow);
-  outline: 2px solid var(--purple);
-  outline-offset: 1px;
-}
-.survey-data-button {
-  flex: 0 1 auto;
-  padding: 8px 11px;
-  border: 2px solid var(--charcoal);
-  border-radius: 10px;
-  background: var(--green);
-  color: white;
-  box-shadow: 0 2px 0 var(--charcoal);
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.survey-data-button:hover,
-.survey-data-button:focus-visible {
-  background: var(--purple);
-  outline: 2px solid var(--purple);
-  outline-offset: 2px;
-}
-
 /* Only offered once a student has checked every quadrat and spent long
    enough searching without finding every animal of the selected type. */
 .number-line-workspace .find-all-prompt {
@@ -3611,5 +3534,54 @@ onBeforeUnmount(() => {
   .number-line-workspace .bar-stack-chart.is-graph-mode .y-axis { width:25px; }
   .number-line-workspace .y-axis-tick { font-size:.68rem; right:8px; }
   .number-line-workspace .y-axis-tick::after { right:-8px; width:6px; }
+}
+/* Finished survey: one compact, aligned platform-to-graph workspace.
+   These rules never affect searching or the 5m guidance. */
+.number-line-workspace .is-survey-overview .number-line-inline-results {
+  padding-top: 6px;
+  padding-bottom: 4px;
+  margin-top: 0;
+}
+.number-line-workspace .is-survey-overview .first-count-coach-wrap {
+  margin: 0 0 5px;
+  padding: 0;
+}
+.number-line-workspace .is-survey-overview .first-count-coach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin: 0 auto;
+  padding: 4px 9px;
+  text-align: center;
+}
+.number-line-workspace .is-survey-overview .first-count-demo img {
+  width: 25px;
+  height: 25px;
+}
+.number-line-workspace .is-survey-overview .graph-area { gap: 5px; }
+.number-line-workspace .is-survey-overview .survey-x-title { margin-top: 3px; }
+.number-line-workspace .is-survey-overview .graph-build-prompt { margin-top: 2px; }
+.number-line-workspace .is-survey-overview .stack-unit { max-width: 85%; }
+.number-line-workspace .is-survey-overview .cylinder { max-width: 100%; }
+
+/* Full unit marks preserve the counter-to-number mapping without labelling
+   every value on the larger scales. Match the intervals in both views. */
+.number-line-workspace .y-axis-tick.is-minor::after {
+  width: 5px;
+  height: 1px;
+  background: var(--muted, #68736a);
+}
+/* The eight-unit elephant stack has 10px between labels. Keep them
+   distinct while the counters are present; the line-only view is larger. */
+.number-line-workspace .bar-stack-chart:not(.counters-hidden) .y-axis-tick {
+  line-height: 1;
+}
+.number-line-workspace .bar-stack-chart:not(.counters-hidden) .y-axis.is-unit-labelled .y-axis-tick {
+  font-size: 10px;
+}
+@media (max-width: 900px) {
+  .number-line-workspace .y-axis-tick.is-minor::after { width: 3px; }
 }
 </style>
