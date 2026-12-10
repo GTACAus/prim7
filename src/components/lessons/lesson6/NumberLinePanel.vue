@@ -147,13 +147,10 @@ function overlayStyle(spot) {
         </div>
         <div v-if="species" class="quadrat-task-row">
           <div class="quadrat-task-copy">
-            <p v-if="progress.total === 0" class="quadrat-task-text">{{ zeroRecorded ? '✓ Recorded 0 in this quadrat.' : `Look carefully for ${species.toLowerCase()}s in the 1 m² quadrat.` }}</p>
+            <p v-if="progress.total === 0" class="quadrat-task-text">{{ zeroRecorded ? '✓ Recorded 0 in this quadrat.' : `Look carefully for ${species.toLowerCase()}s in the 1 m² quadrat. If you find none, record 0 below the photo.` }}</p>
             <p v-else-if="progress.found === progress.total" class="quadrat-task-text is-complete">✓ All found!</p>
             <p v-else :key="species" class="quadrat-task-text quadrat-task-arrival" :class="{ 'is-task-coached': searchCoach, 'is-task-quiet': searchCoachQuiet }">Click each {{ species.toLowerCase() }} within the 1 m² quadrat.</p>
             <p v-if="hasGlowingAnimal && progress.found < progress.total" class="survey-clue-note">Look for the glowing animal.</p>
-          </div>
-          <div v-if="progress.total === 0 && !zeroRecorded && interactive && revealComplete" class="quadrat-task-tools">
-            <button type="button" class="survey-clue-button zero-record-button" @click="emit('zero', distance)">None found? Record 0</button>
           </div>
           <div v-if="progress.total > 0" class="quadrat-task-tools">
             <button v-if="clueAvailable" type="button" class="survey-clue-button" :disabled="!interactive" @click="interactive && emit('clue')">
@@ -217,6 +214,22 @@ function overlayStyle(spot) {
       </div>
       <span class="quadrat-dimension-side" aria-hidden="true">1 m</span>
       </div>
+      <!-- Recording a zero is an observation after checking the photo,
+           not a clue or an alternative to looking for animals. -->
+      <div v-if="species && progress.total === 0" class="zero-observation" :class="{ 'is-recorded': zeroRecorded }">
+        <template v-if="zeroRecorded">
+          <span role="status">✓ 0 {{ species.toLowerCase() }}s recorded</span>
+        </template>
+        <template v-else>
+          <span>No {{ species.toLowerCase() }}s found?</span>
+          <button type="button" class="survey-clue-button zero-record-button"
+            :disabled="!interactive || !revealComplete || failed"
+            @click="interactive && revealComplete && !failed && emit('zero', distance)">Record 0</button>
+        </template>
+      </div>
+      <!-- The zero observation always takes priority. A non-empty photo
+           may instead offer the parent-owned recorded-data shortcut. -->
+      <slot v-else-if="species" name="recorded-data" />
     </div>
   </div>
 </template>
@@ -704,5 +717,40 @@ function overlayStyle(spot) {
 .quadrat-dimension-side::before,.quadrat-dimension-side::after { content:""; flex:1; width:5px; border-right:1px solid currentColor; }
 .quadrat-dimension-side::before {border-top:1px solid currentColor;} .quadrat-dimension-side::after {border-bottom:1px solid currentColor;}
 @media(max-width:900px){.quadrat-measured-photo{width:100%;}}
-.zero-record-button { border-color:#2c6b56; background:#d4f2e7; }
+/* The zero observation follows the photograph, in the natural reading order. */
+.zero-observation {
+  box-sizing: border-box;
+  width: 96%;
+  margin: 8px auto 0;
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  min-height: 52px;
+  background: #f5f8f5;
+  border: 1px solid #b8c8c0;
+  border-radius: 10px;
+  color: var(--text, #30332f);
+  font-size: .9rem;
+  font-weight: 600;
+}
+.zero-observation .zero-record-button {
+  border-color: #2c6b56;
+  background: var(--soft-green, #d4f2e7);
+  min-height: 38px;
+  padding: 7px 16px;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+.zero-observation .zero-record-button:hover:not(:disabled),
+.zero-observation .zero-record-button:focus-visible:not(:disabled) {
+  background: #b7e5cf;
+  outline: 2px solid #2c6b56;
+  outline-offset: 2px;
+}
+.zero-observation .zero-record-button:disabled { opacity: .5; cursor: default; }
+.zero-observation.is-recorded { background: #e7f5ed; color: #285c44; }
+@media (max-width: 900px) { .zero-observation { width: 100%; } }
 </style>
