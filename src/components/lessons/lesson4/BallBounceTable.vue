@@ -446,7 +446,7 @@ defineExpose({ reset });
   background: var(--paper);
   border: 3px solid var(--charcoal);
   border-radius: 18px;
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-sm);
 
   box-sizing: border-box;
   animation: pop-fade-in 0.3s ease;
@@ -603,7 +603,6 @@ defineExpose({ reset });
 </style>
 
 <style scoped>
-
 .custom-table-note {
   margin: 0 0 7px !important;
   padding: 0 12px;

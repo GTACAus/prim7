@@ -67,10 +67,14 @@
   --radius-large: 26px;
   --radius-pill: 999px;
 
-  --shadow-small: 0 4px 0 var(--line);
-  --shadow-medium: 0 6px 0 var(--line);
+  --shadow-sm: 0 4px 0 var(--line);
+  --shadow-md: 0 6px 0 var(--line);
   --shadow-card: 0 5px 0 var(--line);
   --shadow-soft: 0 4px 0 var(--shadow-soft-color, rgb(48 51 47 / 0.2));
+
+  /*----- Font Styling -----*/
+  /* Colors */
+  --text-color-muted: var(--muted);
 
   /* Font Size */
   --text-xs: 0.75rem;
@@ -79,6 +83,10 @@
   --text-lg: 1.25rem;
   --text-xl: clamp(1.3rem, 2vw, 1.7rem);
   --text-2xl: clamp(2.1rem, 3.2vw, 3rem);
+
+  --letter-spacing-sm: 0.05rem;
+  --letter-spacing-md: 0.1rem;
+  --letter-spacing-lg: 0.2rem;
 
   /* spacing scale */
   --space-xs: 4px;
@@ -96,10 +104,17 @@
   --border-size-sm: 1px;
   --border-size-md: 2px;
   --border-size-lg: 5px;
+  --border-size-bold-sm: calc(var(--border-size-sm) * 2);
+  --border-size-bold-md: calc(var(--border-size-md) * 2);
+  --border-size-bold-lg: calc(var(--border-size-lg) * 2);
 
   --border-small: var(--border-size-sm) solid var(--line);
   --border-md: var(--border-size-md) solid var(--line);
   --border-large: var(--border-size-lg) solid var(--line);
+
+  --border-bold-sm: var(--border-size-bold-sm) solid var(--line);
+  --border-bold-md: var(--border-size-bold-md) solid var(--line);
+  --border-bold-lg: var(--border-size-bold-lg) solid var(--line);
 
   --animation-pop-in: pop-fade-in 0.5s ease;
 
@@ -417,7 +432,7 @@ input[type="checkbox"]:active {
 .general-button:hover {
   background: var(--button-hover);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-medium);
+  box-shadow: var(--shadow-md);
 }
 
 .general-button:active {

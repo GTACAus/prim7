@@ -146,7 +146,7 @@ const tag = computed(() => {
   cursor: not-allowed;
   pointer-events: none;
   transform: none;
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-sm);
 }
 
 :is(button, a):active,

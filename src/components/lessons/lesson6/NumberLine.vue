@@ -155,7 +155,12 @@ const maxUnits = computed(() =>
   ),
 );
 
-const allFound = computed(() => Boolean(selectedSpecies.value) && surveySites.value.length === DISTANCES.length && surveySites.value.every(site => site.complete));
+const allFound = computed(
+  () =>
+    Boolean(selectedSpecies.value) &&
+    surveySites.value.length === DISTANCES.length &&
+    surveySites.value.every((site) => site.complete),
+);
 
 /* ---------- survey progress, across ALL five distances ----------
    Each species has its own five checkpoints. A checkpoint is complete only
@@ -176,8 +181,16 @@ const surveyProgressBySpecies = computed(() =>
           distance,
           found: foundCount,
           total,
-          complete: total === 0 ? Boolean(recordedZeros[species.name]?.includes(distance)) : foundCount === total,
-          percent: total === 0 ? (recordedZeros[species.name]?.includes(distance) ? 100 : 0) : Math.round((100 * foundCount) / total),
+          complete:
+            total === 0
+              ? Boolean(recordedZeros[species.name]?.includes(distance))
+              : foundCount === total,
+          percent:
+            total === 0
+              ? recordedZeros[species.name]?.includes(distance)
+                ? 100
+                : 0
+              : Math.round((100 * foundCount) / total),
         };
       }),
     ]),
@@ -209,7 +222,8 @@ const completedSurveySites = computed(
 function surveyPointLabel(distance, site) {
   const prefix = `Open content for ${distance} metres`;
   if (!site) return prefix;
-  if (site.total === 0) return site.complete ? `${prefix}: zero animals recorded` : prefix;
+  if (site.total === 0)
+    return site.complete ? `${prefix}: zero animals recorded` : prefix;
   return `${prefix}: ${site.found} of ${site.total} found (${site.percent}%${site.complete ? ", complete" : ""})`;
 }
 
@@ -225,10 +239,22 @@ const allSurveyCountsFound = allFound;
 // zero-animal site. Once a find has earned credit, keep the tally visible
 // even if the student temporarily un-finds it or changes species.
 // Derive this from existing saved data so reset/restore stay consistent.
-const hasCollectedData = computed(() => Boolean(selectedSpecies.value) && surveySites.value.some(site => site.found > 0 || site.complete));
+const hasCollectedData = computed(
+  () =>
+    Boolean(selectedSpecies.value) &&
+    surveySites.value.some((site) => site.found > 0 || site.complete),
+);
 const startComplete = computed(() => Boolean(surveySites.value[0]?.complete));
-const showTally = computed(() => Boolean(selectedSpecies.value) && (startComplete.value || allFound.value || surveyCountsRevealed.value));
-const currentSiteComplete = computed(() => surveySites.value.some(site => site.distance === panelDistance.value && site.complete));
+const showTally = computed(
+  () =>
+    Boolean(selectedSpecies.value) &&
+    (startComplete.value || allFound.value || surveyCountsRevealed.value),
+);
+const currentSiteComplete = computed(() =>
+  surveySites.value.some(
+    (site) => site.distance === panelDistance.value && site.complete,
+  ),
+);
 // Transient, one-time coaching. A real first click triggers it; saved finds,
 // recorded counts and undoing a click never replay the tour.
 const firstCountCoach = ref(false);
@@ -488,9 +514,16 @@ function scrollToSurveyOverview() {
   // The PRIM7 header floats above the page. Reserve space only if one of its
   // actual controls overlaps the platform horizontally (especially phones).
   let topInset = 16;
-  for (const control of document.querySelectorAll('.page-header a, .page-header button')) {
+  for (const control of document.querySelectorAll(
+    ".page-header a, .page-header button",
+  )) {
     const bounds = control.getBoundingClientRect();
-    if (bounds.width > 0 && bounds.height > 0 && bounds.right > rect.left && bounds.left < rect.right) {
+    if (
+      bounds.width > 0 &&
+      bounds.height > 0 &&
+      bounds.right > rect.left &&
+      bounds.left < rect.right
+    ) {
       topInset = Math.max(topInset, bounds.bottom + 8);
     }
   }
@@ -520,7 +553,12 @@ function coachAfterQuadrat(distance) {
     const name = selectedSpecies.value;
     clearTimeout(completionCoachTimer);
     completionCoachTimer = setTimeout(() => {
-      if (!allFound.value || selectedSpecies.value !== name || isGraphMode.value) return;
+      if (
+        !allFound.value ||
+        selectedSpecies.value !== name ||
+        isGraphMode.value
+      )
+        return;
       scrollAfterPanelClose = panelDistance.value !== null;
       closePanel();
       if (!scrollAfterPanelClose) nextTick(scrollToSurveyOverview);
@@ -537,13 +575,27 @@ function coachAfterQuadrat(distance) {
 }
 
 function isDistanceCoachTarget(distance) {
-  return choosingDistance.value && showDistanceCoach.value && distance === DISTANCES[1];
+  return (
+    choosingDistance.value &&
+    showDistanceCoach.value &&
+    distance === DISTANCES[1]
+  );
 }
 
 function recordZero(distance) {
   const name = selectedSpecies.value;
-  if (!name || !panelReady.value || distance !== panelDistance.value || distance !== activePoint.value || spotsOf(name, distance).length !== 0 || currentSiteComplete.value) return;
-  recordedZeros[name] = [...new Set([...(recordedZeros[name] || []), distance])];
+  if (
+    !name ||
+    !panelReady.value ||
+    distance !== panelDistance.value ||
+    distance !== activePoint.value ||
+    spotsOf(name, distance).length !== 0 ||
+    currentSiteComplete.value
+  )
+    return;
+  recordedZeros[name] = [
+    ...new Set([...(recordedZeros[name] || []), distance]),
+  ];
   coachAfterQuadrat(distance);
 }
 
@@ -590,7 +642,9 @@ function reviewingFirstCounter() {
 // observation (including restored data or recorded-counts assistance).
 // No extra saved field: reset and existing student progress work as before.
 function distanceLocked(distance) {
-  return isGraphMode.value || (distance !== DISTANCES[0] && !startComplete.value);
+  return (
+    isGraphMode.value || (distance !== DISTANCES[0] && !startComplete.value)
+  );
 }
 // A zero is valid survey data, but is not a first animal click. Keep the
 // one-time search coaching available until a real find (or recorded counts).
@@ -605,7 +659,9 @@ const hasMadeFind = computed(
 
 const connected = computed(() => connections[selectedSpecies.value] ?? []);
 const nextDistance = computed(() => DISTANCES[connected.value.length] ?? null);
-const graphComplete = computed(() => allFound.value && connected.value.length === DISTANCES.length);
+const graphComplete = computed(
+  () => allFound.value && connected.value.length === DISTANCES.length,
+);
 const complete = computed(() => graphComplete.value && lineReviewed.value);
 
 function clearConnections() {
@@ -615,15 +671,24 @@ function clearConnections() {
 
 const unitHeight = computed(() =>
   isGraphMode.value && isCountersHidden.value
-    ? Math.max(UNIT_HEIGHT, Math.min(UNIT_HEIGHT * STRETCH_FACTOR, MAX_LINE_PLOT_HEIGHT / maxUnits.value))
+    ? Math.max(
+        UNIT_HEIGHT,
+        Math.min(
+          UNIT_HEIGHT * STRETCH_FACTOR,
+          MAX_LINE_PLOT_HEIGHT / maxUnits.value,
+        ),
+      )
     : UNIT_HEIGHT,
 );
 const rowHeight = computed(() => maxUnits.value * unitHeight.value);
 // Label the same numerical intervals with or without counters. The smaller
 // ticks still represent one animal; neither the data nor plot height changes.
 const surveyTickInterval = computed(() =>
-  selectedSpecies.value === "Elephant Snail" ? 1 :
-  selectedSpecies.value === "Smooth Limpet" ? 2 : 5,
+  selectedSpecies.value === "Elephant Snail"
+    ? 1
+    : selectedSpecies.value === "Smooth Limpet"
+      ? 2
+      : 5,
 );
 
 /*
@@ -698,13 +763,18 @@ function connect(distance) {
 watch(connected, () => (connectHint.value = ""));
 
 const trendText = computed(() => {
-  if (selectedSpecies.value === "Elephant Snail") return "The number of elephant snails decreases as you move from low tide towards high tide.";
-  if (selectedSpecies.value === "Smooth Limpet") return "The number of smooth limpets increases towards the middle of the rock platform, then decreases towards high tide.";
+  if (selectedSpecies.value === "Elephant Snail")
+    return "The number of elephant snails decreases as you move from low tide towards high tide.";
+  if (selectedSpecies.value === "Smooth Limpet")
+    return "The number of smooth limpets increases towards the middle of the rock platform, then decreases towards high tide.";
   return "The number of striped conniwinks increases towards high tide, then decreases at 20 m.";
 });
 const buildInstruction = computed(() => {
   if (!isGraphMode.value) return "";
-  if (graphComplete.value) return isCountersHidden.value ? trendText.value : "Remove counters to see the line graph.";
+  if (graphComplete.value)
+    return isCountersHidden.value
+      ? trendText.value
+      : "Remove counters to see the line graph.";
   return connectHint.value || "Connect the data points to draw a line graph.";
 });
 
@@ -728,7 +798,12 @@ function showDataPoints() {
 /* ---------- choosing a snail, finding animals ---------- */
 
 function selectSpecies(name) {
-  if (selectedSpecies.value || !canChooseSpecies.value || !SPECIES.some(s => s.name === name)) return;
+  if (
+    selectedSpecies.value ||
+    !canChooseSpecies.value ||
+    !SPECIES.some((s) => s.name === name)
+  )
+    return;
   tickSearch();
   const shouldHandoff =
     !hasMadeFind.value &&
@@ -792,7 +867,8 @@ function toggleFound(id) {
   isGraphMode.value = false;
   isCountersHidden.value = false;
   clearConnections();
-  if (!wasFound && currentSiteComplete.value) coachAfterQuadrat(panelDistance.value);
+  if (!wasFound && currentSiteComplete.value)
+    coachAfterQuadrat(panelDistance.value);
 }
 
 /* ---------- the number line and the quadrat panel ---------- */
@@ -800,7 +876,9 @@ function toggleFound(id) {
 const selectedDistance = ref(null); // last chosen survey location
 // Restored surveys already have data: students should not have to reopen a
 // photo just to switch species and view their recorded counts.
-const canChooseSpecies = computed(() => selectedDistance.value !== null || hasCollectedData.value);
+const canChooseSpecies = computed(
+  () => selectedDistance.value !== null || hasCollectedData.value,
+);
 const activePoint = ref(null); // the point shown as selected
 const panelDistance = ref(null); // the open quadrat
 // Keep the currently displayed quadrat mounted while walking to a new one.
@@ -1001,9 +1079,12 @@ const canRevealAllCounts = computed(
 // Keep the explicit confirmation in the parent so the two placements
 // share the same decision. Changing location/species dismisses it.
 const confirmRecordedCounts = ref(false);
-watch([canRevealAllCounts, panelDistance, selectedSpecies, travellingTo], () => {
-  confirmRecordedCounts.value = false;
-});
+watch(
+  [canRevealAllCounts, panelDistance, selectedSpecies, travellingTo],
+  () => {
+    confirmRecordedCounts.value = false;
+  },
+);
 
 function revealAllSurveyCounts() {
   tickSearch();
@@ -1081,10 +1162,10 @@ function flipElement(el, mutate) {
   mutate();
   const delta = before - el.getBoundingClientRect().top;
   if (!delta || !el.animate || prefersReducedMotion()) return;
-  el.animate(
-    [{ transform: `translateY(${delta}px)` }, { transform: "none" }],
-    { duration: PANEL_GROW_MS, easing: "ease-in-out" },
-  );
+  el.animate([{ transform: `translateY(${delta}px)` }, { transform: "none" }], {
+    duration: PANEL_GROW_MS,
+    easing: "ease-in-out",
+  });
 }
 
 function setPanelResizing(on, slideButtons) {
@@ -1188,7 +1269,8 @@ function scrollPanelBoxIntoView(token) {
     return;
   }
   const margin = parseFloat(getComputedStyle(box).scrollMarginTop) || 0;
-  const target = () => window.scrollY + box.getBoundingClientRect().top - margin;
+  const target = () =>
+    window.scrollY + box.getBoundingClientRect().top - margin;
   const startY = window.scrollY;
   const startAt = performance.now();
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
@@ -1406,8 +1488,14 @@ function clear(object) {
 // Older localStorage may contain a completed graph from the former workflow.
 // Preserve completed legacy graphs; incomplete ones must explicitly record zero.
 function restoreSurvey(saved) {
-  if (selectedSpecies.value && !saved?.recordedZeros && connections[selectedSpecies.value]?.length === DISTANCES.length) {
-    recordedZeros[selectedSpecies.value] = DISTANCES.filter(d => spotsOf(selectedSpecies.value, d).length === 0);
+  if (
+    selectedSpecies.value &&
+    !saved?.recordedZeros &&
+    connections[selectedSpecies.value]?.length === DISTANCES.length
+  ) {
+    recordedZeros[selectedSpecies.value] = DISTANCES.filter(
+      (d) => spotsOf(selectedSpecies.value, d).length === 0,
+    );
   }
   if (isGraphMode.value && !allFound.value) {
     isGraphMode.value = false;
@@ -1415,7 +1503,11 @@ function restoreSurvey(saved) {
     clearConnections();
   }
   if (startComplete.value) firstQuadratReviewed.value = true;
-  if (graphComplete.value && (!Object.hasOwn(saved || {}, "lineReviewed") || isCountersHidden.value)) lineReviewed.value = true;
+  if (
+    graphComplete.value &&
+    (!Object.hasOwn(saved || {}, "lineReviewed") || isCountersHidden.value)
+  )
+    lineReviewed.value = true;
 }
 
 function reset() {
@@ -1493,16 +1585,26 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Activity :complete="complete" :state="state" @reset="reset" @restore="restoreSurvey">
+  <Activity
+    :complete="complete"
+    :state="state"
+    @reset="reset"
+    @restore="restoreSurvey"
+  >
     <ContentBox
       class="number-line-workspace"
       aria-label="Interactive 0 to 20 metre number line"
     >
       <p v-if="!allFound" class="activity-instruction">
-        Explore the rock platform. Choose one snail and count it in a 1 m² quadrat every 5 m, from low tide towards high tide.
+        Explore the rock platform. Choose one snail and count it in a 1 m²
+        quadrat every 5 m, from low tide towards high tide.
       </p>
       <div class="line-frame">
-        <div ref="panelBox" class="line-panel-box" :class="{ 'is-survey-overview': allFound && panelDistance === null }">
+        <div
+          ref="panelBox"
+          class="line-panel-box"
+          :class="{ 'is-survey-overview': allFound && panelDistance === null }"
+        >
           <div
             id="number-line-animal-buttons"
             class="species-select-row"
@@ -1525,7 +1627,9 @@ onBeforeUnmount(() => {
               </span>
             </div>
             <div
-              v-for="snail in (selectedSpecies ? SPECIES.filter(s => s.name === selectedSpecies) : SPECIES)"
+              v-for="snail in selectedSpecies
+                ? SPECIES.filter((s) => s.name === selectedSpecies)
+                : SPECIES"
               :key="snail.name"
               class="species-select-button-wrap"
             >
@@ -1559,7 +1663,9 @@ onBeforeUnmount(() => {
               :distance="panelDistance"
               :reveal-origin="pointLeft(panelDistance)"
               :travelling-to="travellingTo"
-              :interactive="panelReady && travellingTo === null && !currentSiteComplete"
+              :interactive="
+                panelReady && travellingTo === null && !currentSiteComplete
+              "
               :zero-recorded="currentSiteComplete"
               :style="{
                 '--quadrat-heading-min-height': panelHeaderFloor + 'px',
@@ -1579,7 +1685,9 @@ onBeforeUnmount(() => {
             >
               <template #recorded-data>
                 <RecordedDataOption
-                  v-if="canRevealAllCounts && panelReady && travellingTo === null"
+                  v-if="
+                    canRevealAllCounts && panelReady && travellingTo === null
+                  "
                   v-model:confirm="confirmRecordedCounts"
                   in-photo
                   @accept="revealAllSurveyCounts"
@@ -1606,12 +1714,18 @@ onBeforeUnmount(() => {
               role="status"
             >
               <template v-if="completionDistanceCoach">
-                <span class="completion-coach-success">✓ All found at 0 m!</span>
+                <span class="completion-coach-success"
+                  >✓ All found at 0 m!</span
+                >
                 <span>Next, count at 5 m.</span>
               </template>
-              <template v-else>Pick another distance on the yellow line.</template>
+              <template v-else
+                >Pick another distance on the yellow line.</template
+              >
             </div>
-            <div class="survey-tide-labels" aria-hidden="true"><span>Low tide</span><span>High tide</span></div>
+            <div class="survey-tide-labels" aria-hidden="true">
+              <span>Low tide</span><span>High tide</span>
+            </div>
             <img
               class="person-marker noselect"
               :src="PERSON_IMAGES[person.state]"
@@ -1646,7 +1760,9 @@ onBeforeUnmount(() => {
                 :disabled="distanceLocked(distance)"
                 :title="
                   distanceLocked(distance)
-                    ? (isGraphMode ? 'Survey finished' : 'Finish counting at 0 m first.')
+                    ? isGraphMode
+                      ? 'Survey finished'
+                      : 'Finish counting at 0 m first.'
                     : null
                 "
                 :aria-label="
@@ -1708,14 +1824,21 @@ onBeforeUnmount(() => {
                     :style="{ '--colour': colour }"
                   ></span>
                 </div>
-                <strong>1 {{ selectedSpecies.toLowerCase() }} = 1 counter</strong>
+                <strong
+                  >1 {{ selectedSpecies.toLowerCase() }} = 1 counter</strong
+                >
               </div>
-              <span v-if="firstCountCoach" class="first-count-coach-pointer" aria-hidden="true"
+              <span
+                v-if="firstCountCoach"
+                class="first-count-coach-pointer"
+                aria-hidden="true"
                 >↓</span
               >
             </div>
             <div class="graph-area">
-              <p v-if="showTally" class="survey-axis-title">Number of {{ selectedSpecies.toLowerCase() }}s per m²</p>
+              <p v-if="showTally" class="survey-axis-title">
+                Number of {{ selectedSpecies.toLowerCase() }}s per m²
+              </p>
               <div
                 v-if="showTally"
                 class="bar-stack-chart"
@@ -1729,17 +1852,26 @@ onBeforeUnmount(() => {
                   selectedSpecies ? { '--row-height': rowHeight + 'px' } : null
                 "
               >
-                <div class="y-axis" :class="{ 'is-unit-labelled': surveyTickInterval === 1 }">
+                <div
+                  class="y-axis"
+                  :class="{ 'is-unit-labelled': surveyTickInterval === 1 }"
+                >
                   <template v-if="selectedSpecies">
                     <div
                       v-for="value in maxUnits + 1"
                       :key="value"
                       class="y-axis-tick"
-                      :class="{ 'is-minor': (value - 1) % surveyTickInterval !== 0 }"
-                      :aria-hidden="(value - 1) % surveyTickInterval !== 0 ? 'true' : null"
+                      :class="{
+                        'is-minor': (value - 1) % surveyTickInterval !== 0,
+                      }"
+                      :aria-hidden="
+                        (value - 1) % surveyTickInterval !== 0 ? 'true' : null
+                      "
                       :style="{ bottom: (value - 1) * unitHeight + 'px' }"
                     >
-                      {{ (value - 1) % surveyTickInterval === 0 ? value - 1 : '' }}
+                      {{
+                        (value - 1) % surveyTickInterval === 0 ? value - 1 : ""
+                      }}
                     </div>
                   </template>
                 </div>
@@ -1757,7 +1889,10 @@ onBeforeUnmount(() => {
                       :key="selectedSpecies + distance"
                       class="stack-group"
                       :class="{
-                        'is-current-distance': !allFound && !isGraphMode && selectedDistance === distance,
+                        'is-current-distance':
+                          !allFound &&
+                          !isGraphMode &&
+                          selectedDistance === distance,
                         'is-first-count-coached':
                           firstCountCoach && selectedDistance === distance,
                         'is-count-cue-settled':
@@ -1781,7 +1916,10 @@ onBeforeUnmount(() => {
                           />
                         </div>
                       </div>
-                      <div class="bar-stack-label" :aria-label="`${distance} m: ${surveySites[i]?.complete ? counts[i] + ' recorded' : 'not complete'}`">
+                      <div
+                        class="bar-stack-label"
+                        :aria-label="`${distance} m: ${surveySites[i]?.complete ? counts[i] + ' recorded' : 'not complete'}`"
+                      >
                         {{ distance }} m
                       </div>
                     </div>
@@ -1818,8 +1956,14 @@ onBeforeUnmount(() => {
                         :cx="point.x"
                         :cy="point.y"
                         r="7"
-                        :tabindex="isGraphMode && point.distance === nextDistance ? 0 : -1"
-                        :aria-disabled="!isGraphMode || point.distance !== nextDistance"
+                        :tabindex="
+                          isGraphMode && point.distance === nextDistance
+                            ? 0
+                            : -1
+                        "
+                        :aria-disabled="
+                          !isGraphMode || point.distance !== nextDistance
+                        "
                         role="button"
                         :aria-label="point.distance + ' metres point'"
                         @click="connect(point.distance)"
@@ -1830,8 +1974,16 @@ onBeforeUnmount(() => {
                 </div>
               </div>
 
-              <p v-if="showTally" class="survey-axis-title survey-x-title">Distance from low tide mark (m)</p>
-              <p v-if="surveyCountsRevealed && !allFound" class="survey-zero-reminder" role="status">Visit the remaining quadrat and record what you see.</p>
+              <p v-if="showTally" class="survey-axis-title survey-x-title">
+                Distance from low tide mark (m)
+              </p>
+              <p
+                v-if="surveyCountsRevealed && !allFound"
+                class="survey-zero-reminder"
+                role="status"
+              >
+                Visit the remaining quadrat and record what you see.
+              </p>
               <RecordedDataOption
                 v-if="canRevealAllCounts && panelDistance === null"
                 v-model:confirm="confirmRecordedCounts"
@@ -1839,7 +1991,13 @@ onBeforeUnmount(() => {
               />
 
               <div v-if="allFound" class="graph-build-prompt">
-                <p v-if="buildInstruction" class="graph-build-instruction" role="status">{{ buildInstruction }}</p>
+                <p
+                  v-if="buildInstruction"
+                  class="graph-build-instruction"
+                  role="status"
+                >
+                  {{ buildInstruction }}
+                </p>
                 <div class="graph-toggle-row">
                   <Button
                     v-if="!isGraphMode"
@@ -1859,13 +2017,14 @@ onBeforeUnmount(() => {
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
 
       <div class="instruction-card-actions">
-        <Button v-if="graphComplete" @click="reset">Reset to try another snail</Button>
+        <Button v-if="graphComplete" @click="reset"
+          >Reset to try another snail</Button
+        >
         <Button v-else :is-reset="true" @click="reset" />
       </div>
     </ContentBox>
@@ -2126,7 +2285,7 @@ onBeforeUnmount(() => {
   background: var(--soft-green);
   border: 3px solid var(--charcoal);
   border-radius: 18px;
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-sm);
   color: var(--text);
   font-weight: 700;
   line-height: 1.5;
@@ -3510,30 +3669,115 @@ onBeforeUnmount(() => {
   }
 }
 
-.survey-tide-labels { position:absolute; top:8px; left:10px; right:10px; display:flex; justify-content:space-between; pointer-events:none; }
-.survey-tide-labels span { background:rgba(255,255,255,.92); color:#30332f; padding:3px 8px; border-radius:6px; font-size:.78rem; font-weight:700; }
-.number-line-workspace .survey-axis-title { width:100%; text-align:center; font-size:.86rem; font-weight:700; margin:2px 0; }
-.number-line-workspace .survey-x-title { margin-top:8px; }
-.number-line-workspace .first-count-coach-wrap:not(.is-first-review) { padding-bottom:0; margin-bottom:8px; }
-.number-line-workspace .first-count-coach-wrap:not(.is-first-review) .first-count-coach { background:#f5f6f3; border-color:#b1b9b1; }
-.number-line-workspace .species-select-button.is-active:disabled { opacity:1; filter:none; cursor:default; }
-.number-line-workspace .bar-stack-chart .y-axis { opacity:1; }
-.number-line-workspace .graph-build-prompt { background:transparent; border:0; box-shadow:none; padding:4px 0; margin-top:6px; }
-.number-line-workspace .survey-next-action, .number-line-workspace .line-graph-point.is-next:not(.is-connected) { animation:survey-next-pulse 2s ease-in-out infinite; }
-@keyframes survey-next-pulse { 0%,100%{filter:drop-shadow(0 0 2px #d6a327);} 50%{filter:drop-shadow(0 0 7px #ffcc25);} }
-@media(prefers-reduced-motion:reduce){ .number-line-workspace .survey-next-action,.number-line-workspace .line-graph-point.is-next:not(.is-connected){animation:none; outline:2px solid #d6a327;} }
-
+.survey-tide-labels {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.survey-tide-labels span {
+  background: rgba(255, 255, 255, 0.92);
+  color: #30332f;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.number-line-workspace .survey-axis-title {
+  width: 100%;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin: 2px 0;
+}
+.number-line-workspace .survey-x-title {
+  margin-top: 8px;
+}
+.number-line-workspace .first-count-coach-wrap:not(.is-first-review) {
+  padding-bottom: 0;
+  margin-bottom: 8px;
+}
+.number-line-workspace
+  .first-count-coach-wrap:not(.is-first-review)
+  .first-count-coach {
+  background: #f5f6f3;
+  border-color: #b1b9b1;
+}
+.number-line-workspace .species-select-button.is-active:disabled {
+  opacity: 1;
+  filter: none;
+  cursor: default;
+}
+.number-line-workspace .bar-stack-chart .y-axis {
+  opacity: 1;
+}
+.number-line-workspace .graph-build-prompt {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 4px 0;
+  margin-top: 6px;
+}
+.number-line-workspace .survey-next-action,
+.number-line-workspace .line-graph-point.is-next:not(.is-connected) {
+  animation: survey-next-pulse 2s ease-in-out infinite;
+}
+@keyframes survey-next-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px #d6a327);
+  }
+  50% {
+    filter: drop-shadow(0 0 7px #ffcc25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .number-line-workspace .survey-next-action,
+  .number-line-workspace .line-graph-point.is-next:not(.is-connected) {
+    animation: none;
+    outline: 2px solid #d6a327;
+  }
+}
 
 /* Keep the graph and map centres aligned on narrow displays; reserve room for y-axis numbers. */
-.number-line-workspace .line-point.is-survey-complete:disabled { background: var(--green); border-color: var(--yellow); opacity:1; cursor:default; }
-.number-line-workspace .graph-build-prompt .graph-toggle-row { margin-top:8px; }
-.number-line-workspace .graph-build-prompt:has(.survey-next-action) .graph-toggle-row { margin-top:0; }
-@media(max-width:900px){
-  .number-line-workspace .line-stage,.number-line-workspace .number-line-inline-results { width:calc(100% - 30px); margin-left:30px; }
-  .number-line-workspace .y-axis { left:-29px; width:25px; }
-  .number-line-workspace .bar-stack-chart.is-graph-mode .y-axis { width:25px; }
-  .number-line-workspace .y-axis-tick { font-size:.68rem; right:8px; }
-  .number-line-workspace .y-axis-tick::after { right:-8px; width:6px; }
+.number-line-workspace .line-point.is-survey-complete:disabled {
+  background: var(--green);
+  border-color: var(--yellow);
+  opacity: 1;
+  cursor: default;
+}
+.number-line-workspace .graph-build-prompt .graph-toggle-row {
+  margin-top: 8px;
+}
+.number-line-workspace
+  .graph-build-prompt:has(.survey-next-action)
+  .graph-toggle-row {
+  margin-top: 0;
+}
+@media (max-width: 900px) {
+  .number-line-workspace .line-stage,
+  .number-line-workspace .number-line-inline-results {
+    width: calc(100% - 30px);
+    margin-left: 30px;
+  }
+  .number-line-workspace .y-axis {
+    left: -29px;
+    width: 25px;
+  }
+  .number-line-workspace .bar-stack-chart.is-graph-mode .y-axis {
+    width: 25px;
+  }
+  .number-line-workspace .y-axis-tick {
+    font-size: 0.68rem;
+    right: 8px;
+  }
+  .number-line-workspace .y-axis-tick::after {
+    right: -8px;
+    width: 6px;
+  }
 }
 /* Finished survey: one compact, aligned platform-to-graph workspace.
    These rules never affect searching or the 5m guidance. */
@@ -3560,11 +3804,21 @@ onBeforeUnmount(() => {
   width: 25px;
   height: 25px;
 }
-.number-line-workspace .is-survey-overview .graph-area { gap: 5px; }
-.number-line-workspace .is-survey-overview .survey-x-title { margin-top: 3px; }
-.number-line-workspace .is-survey-overview .graph-build-prompt { margin-top: 2px; }
-.number-line-workspace .is-survey-overview .stack-unit { max-width: 85%; }
-.number-line-workspace .is-survey-overview .cylinder { max-width: 100%; }
+.number-line-workspace .is-survey-overview .graph-area {
+  gap: 5px;
+}
+.number-line-workspace .is-survey-overview .survey-x-title {
+  margin-top: 3px;
+}
+.number-line-workspace .is-survey-overview .graph-build-prompt {
+  margin-top: 2px;
+}
+.number-line-workspace .is-survey-overview .stack-unit {
+  max-width: 85%;
+}
+.number-line-workspace .is-survey-overview .cylinder {
+  max-width: 100%;
+}
 
 /* Full unit marks preserve the counter-to-number mapping without labelling
    every value on the larger scales. Match the intervals in both views. */
@@ -3578,10 +3832,15 @@ onBeforeUnmount(() => {
 .number-line-workspace .bar-stack-chart:not(.counters-hidden) .y-axis-tick {
   line-height: 1;
 }
-.number-line-workspace .bar-stack-chart:not(.counters-hidden) .y-axis.is-unit-labelled .y-axis-tick {
+.number-line-workspace
+  .bar-stack-chart:not(.counters-hidden)
+  .y-axis.is-unit-labelled
+  .y-axis-tick {
   font-size: 10px;
 }
 @media (max-width: 900px) {
-  .number-line-workspace .y-axis-tick.is-minor::after { width: 3px; }
+  .number-line-workspace .y-axis-tick.is-minor::after {
+    width: 3px;
+  }
 }
 </style>

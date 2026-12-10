@@ -61,7 +61,7 @@
     background: white;
     border: 3px solid var(--charcoal);
     border-radius: 22px;
-    box-shadow: var(--shadow-small);
+    box-shadow: var(--shadow-sm);
   }
 
   .bar-data-preamble h2 {
@@ -257,7 +257,7 @@
       var(--paper);
     border: 3px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--shadow-small);
+    box-shadow: var(--shadow-sm);
   }
 
   .partc-site-image {
@@ -299,7 +299,7 @@
     background: white;
     border: 3px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--shadow-small);
+    box-shadow: var(--shadow-sm);
   }
 
   .project-step-card {
@@ -701,7 +701,7 @@
     padding: 22px;
     border: 3px solid var(--line);
     border-radius: 22px;
-    box-shadow: var(--shadow-small);
+    box-shadow: var(--shadow-sm);
     background: var(--paper);
   }
 

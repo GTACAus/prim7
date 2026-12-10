@@ -127,35 +127,37 @@ defineProps({
   border: var(--border-md);
   border-radius: var(--radius-pill);
 
-  box-shadow: 0 3px 0 var(--line);
+  box-shadow: var(--shadow-sm);
 
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-sm);
   text-transform: uppercase;
 }
 
 .lesson-summary {
   max-width: 700px;
   margin: 0 auto;
-  margin-bottom: 10px;
+  margin-bottom: var(--space-md);
 
-  color: var(--muted);
+  color: var(--text-color-muted);
 
-  font-size: 1.06rem;
+  font-size: var(--text-base);
   line-height: 1.7;
 }
 
 :deep(.objectives-card) {
-  border-top: 10px solid var(--orange);
+  border-top: var(--border-bold-lg);
+  border-top-color: var(--orange);
 }
 
 :deep(.observation-card) {
-  border-top: 10px solid var(--purple);
+  border-top: var(--border-bold-lg);
+  border-top-color: var(--purple);
 }
 
 :deep(.objective-list) {
-  margin: 16px 0 0;
+  margin: var(--space-lg) 0 0;
   padding: 0;
 
   list-style: none;
@@ -167,7 +169,7 @@ defineProps({
   position: relative;
   display: block;
   min-height: 42px;
-  margin-bottom: 12px;
+  margin-bottom: var(--space-md);
   padding: 30px 12px 30px 50px;
 
   background: var(--surface);
@@ -184,12 +186,12 @@ defineProps({
 
 :deep(.objective-list > li ul) {
   list-style: none;
-  padding-left: 10px;
+  padding-left: var(--space-md);
 }
 
 :deep(.objective-list > li li) {
   position: relative;
-  padding-left: 1.4rem;
+  padding-left: var(--space-lg);
 }
 
 :deep(.objective-list > li li::before) {
@@ -199,9 +201,9 @@ defineProps({
   top: 0.4rem;
   width: 0.5rem;
   height: 0.5rem;
-  border: 2px solid var(--charcoal);
-  border-radius: 50%;
-  background: var(--yellow);
+  border: var(--border-md);
+  border-radius: var(--radius-round);
+  background: var(--marker);
 }
 
 :deep(.objective-list > li li:nth-child(2n)::before) {
@@ -230,16 +232,16 @@ defineProps({
   height: 30px;
 
   background: var(--marker);
-  border: 2px solid var(--line);
-  border-radius: 50%;
+  border: var(--border-md);
+  border-radius: var(--radius-round);
 
   color: var(--on-marker);
   font-weight: 700;
 }
 
 :deep(.learning-objective-text) {
-  margin: 12px 0 18px;
-  padding: 14px 16px;
+  margin: var(--space-md) 0 var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
 
   background: var(--soft-yellow);
   border: 2px solid var(--line);

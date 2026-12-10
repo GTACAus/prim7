@@ -22,7 +22,7 @@ defineProps({
   margin-bottom: 20px;
   background: white;
   border: var(--border-md);
-  box-shadow: var(--shadow-medium);
+  box-shadow: var(--shadow-md);
 
   animation: pop-fade-in 0.5s ease;
 }

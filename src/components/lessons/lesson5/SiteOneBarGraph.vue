@@ -599,7 +599,10 @@ defineExpose({ buildActive: calculated, reset });
                 <li>Click an animal name on the <strong>x-axis</strong>.</li>
                 <li>Find its <strong>average</strong> in Table 1.</li>
                 <li>Click that number on the <strong>y-axis</strong>.</li>
-                <li>Click where the dotted lines meet. The bar draws automatically.</li>
+                <li>
+                  Click where the dotted lines meet. The bar draws
+                  automatically.
+                </li>
                 <li>Repeat for all five animals.</li>
               </ol>
             </div>
@@ -877,7 +880,6 @@ defineExpose({ buildActive: calculated, reset });
 </style>
 
 <style scoped>
-
 .partb-table-actions {
   display: flex;
   flex-wrap: wrap;
@@ -970,7 +972,7 @@ defineExpose({ buildActive: calculated, reset });
   background: white;
   border: 3px solid var(--charcoal);
   border-radius: 18px;
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-sm);
 }
 
 .partb-graph-check :deep(h3),

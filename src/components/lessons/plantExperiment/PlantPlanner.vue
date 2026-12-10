@@ -737,7 +737,7 @@ defineExpose({ reset, isComplete });
   background: var(--paper);
   border: 3px solid var(--line);
   border-radius: 24px;
-  box-shadow: var(--shadow-medium);
+  box-shadow: var(--shadow-md);
 }
 .pk-card h3 {
   margin: 0;

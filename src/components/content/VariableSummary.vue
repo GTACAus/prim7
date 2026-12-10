@@ -36,7 +36,7 @@ import ContentBox from "../ui/ContentBox.vue";
   padding: 22px;
   border: 3px solid var(--line);
   border-radius: 22px;
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-sm);
   background: var(--paper);
 }
 
