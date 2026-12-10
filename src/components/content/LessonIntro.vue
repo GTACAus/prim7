@@ -176,7 +176,7 @@ defineProps({
   border: 2px solid var(--line);
   border-radius: 14px;
 
-  box-shadow: 0 3px 0 var(--shadow-soft);
+  box-shadow: 0 3px 0 var(--soft);
 
   color: var(--text);
   line-height: 1.45;
@@ -244,43 +244,43 @@ defineProps({
   padding: var(--space-md) var(--space-lg);
 
   background: var(--soft-yellow);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  border: var(--border-md);
+  border-radius: var(--radius-sm);
 
-  box-shadow: 0 3px 0 var(--shadow-soft);
+  box-shadow: var(--shadow-sm);
 
-  color: var(--text) !important;
+  color: var(--text);
   font-weight: 600;
   line-height: 1.55;
 }
 
 :deep(.success-heading) {
-  margin: 0 0 10px !important;
+  margin: 0 0 var(--space-md);
 
-  color: var(--text) !important;
+  color: var(--text);
 
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
 :deep(.stw-explanation) {
   display: grid;
-  gap: 9px;
+  gap: var(--space-sm);
 
-  margin-top: 16px;
+  margin-top: var(--space-lg);
 }
 
 :deep(.stw-explanation div) {
   display: grid;
   grid-template-columns: 76px 1fr;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-md);
 
-  padding: 10px 12px;
+  padding: var(--space-md);
 
   background: var(--soft-yellow);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  border: var(--border-md);
+  border-radius: var(--radius-md);
 }
 
 :deep(.stw-explanation strong) {
@@ -303,7 +303,7 @@ defineProps({
   display: inline-block;
   --background: var(--marker);
   --color: var(--on-marker);
-  --padding: 8px;
+  --padding: var(--space-sm);
   --background-hover: var(--marker-2);
   --color-hover: var(--on-marker);
 
@@ -319,8 +319,8 @@ defineProps({
   .worksheet-button {
     position: relative;
     margin: 0;
-    padding: 10px 14px;
-    font-size: 0.7rem;
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-xs);
     white-space: nowrap;
   }
 }

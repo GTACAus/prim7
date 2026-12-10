@@ -46,7 +46,7 @@
   --paper: var(--exp-navy-dark);
   --card: var(--exp-navy);
   --surface: rgba(255, 255, 255, 0.05);
-  --shadow-soft: rgba(0, 0, 0, 0.3);
+  --soft: rgba(0, 0, 0, 0.3);
   --accent: var(--exp-panel);
   --on-accent: var(--exp-cyan-soft);
   --accent-text: var(--exp-cyan);

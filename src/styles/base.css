@@ -40,6 +40,7 @@
   --card: var(--paper);
   --text: var(--charcoal);
   --muted: #62655f;
+  --soft: rgba(48, 51, 47, 0.16);
   --line: var(--charcoal);
 
   --soft-yellow: #fff0a8;
@@ -54,7 +55,6 @@
   /* Theme tokens: components use these (not the palette) for anything a theme
      may change. A theme overrides them in src/styles/themes.css. */
   --surface: white; /* inset cards on a card */
-  --shadow-soft: rgba(48, 51, 47, 0.16);
   --accent: var(--purple); /* label backgrounds */
   --on-accent: white;
   --accent-text: var(--purple); /* eyebrows, small headings */
@@ -62,15 +62,22 @@
   --on-marker: var(--text);
   --marker-2: var(--mint);
 
-  --radius-small: 12px;
-  --radius-medium: 20px;
-  --radius-large: 26px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
+  --radius-round: 50%;
 
-  --shadow-sm: 0 4px 0 var(--line);
-  --shadow-md: 0 6px 0 var(--line);
-  --shadow-card: 0 5px 0 var(--line);
-  --shadow-soft: 0 4px 0 var(--shadow-soft-color, rgb(48 51 47 / 0.2));
+  --shadow-size-sm: 4px;
+  --shadow-size-md: 6px;
+  --shadow-size-soft: 4px;
+  --shadow-sm: 0 var(--shadow-size-sm) 0 var(--line);
+  --shadow-md: 0 var(--shadow-size-md) 0 var(--line);
+  --shadow-soft: 0 var(--shadow-size-soft) 0 var(--soft);
+
+  --opacity-light: 0.2;
+  --opacity-medium: 0.5;
+  --opacity-strong: 0.8;
 
   /*----- Font Styling -----*/
   /* Colors */
@@ -108,9 +115,9 @@
   --border-size-bold-md: calc(var(--border-size-md) * 2);
   --border-size-bold-lg: calc(var(--border-size-lg) * 2);
 
-  --border-small: var(--border-size-sm) solid var(--line);
+  --border-sm: var(--border-size-sm) solid var(--line);
   --border-md: var(--border-size-md) solid var(--line);
-  --border-large: var(--border-size-lg) solid var(--line);
+  --border-lg: var(--border-size-lg) solid var(--line);
 
   --border-bold-sm: var(--border-size-bold-sm) solid var(--line);
   --border-bold-md: var(--border-size-bold-md) solid var(--line);
@@ -541,7 +548,7 @@ input[type="checkbox"]:active {
   border: 2px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
-  box-shadow: 0 3px 0 var(--shadow-soft);
+  box-shadow: 0 3px 0 var(--soft);
 }
 
 .formula-step-number {

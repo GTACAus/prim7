@@ -15,7 +15,7 @@ defineProps({
 
 <style scoped>
 :where(.content-box) {
-  border-radius: var(--radius-large);
+  border-radius: var(--radius-lg);
   color: var(--muted);
   display: block;
   padding: 20px;

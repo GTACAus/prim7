@@ -46,12 +46,12 @@ const tag = computed(() => {
 
 <style scoped>
 :where(button, a) {
-  --padding: 12px 20px;
+  --padding: var(--space-md) var(--space-lg);
   --background: var(--green);
   --color: white;
   --border: var(--border-md);
-  --border-radius: var(--radius-small);
-  --box-shadow-size: 3px;
+  --border-radius: var(--radius-sm);
+  --box-shadow-size: var(--shadow-size-sm);
   --box-shadow: 0 var(--box-shadow-size) 0 var(--line);
   --font-weight: 700;
 
@@ -72,7 +72,7 @@ const tag = computed(() => {
   --box-shadow-active: none;
   --border-color-active: var(--border);
 
-  --animation: pop-fade-in 0.5s ease;
+  --animation: var(--animation-pop-in);
 
   padding: var(--padding);
   width: var(--width, auto);
@@ -106,8 +106,8 @@ const tag = computed(() => {
   --background: var(--soft-orange);
   --color: var(--text);
   --box-shadow: none;
-  --border: 2px solid var(--line);
-  --border-radius: 50%;
+  --border: var(--border-md);
+  --border-radius: var(--radius-round);
   --padding: 0;
   --width: 26px;
   --height: 26px;
@@ -124,12 +124,11 @@ const tag = computed(() => {
 
 .watch-video-button {
   display: flex;
-  gap: 5px;
+  gap: var(--space-xs);
   align-items: center;
   --color: var(--charcoal);
   --background: var(--soft-green);
-  --border-radius: 6px;
-  --padding: 5px;
+  --padding: var(--space-xs);
 
   --background-hover: var(--soft-yellow);
   --color-hover: var(--charcoal);
@@ -142,7 +141,7 @@ const tag = computed(() => {
 }
 
 :where(button:disabled, a[aria-disabled="true"]) {
-  opacity: 0.5;
+  opacity: var(--opacity-medium);
   cursor: not-allowed;
   pointer-events: none;
   transform: none;
