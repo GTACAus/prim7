@@ -138,25 +138,25 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   display: inline-block;
   align-items: center;
 
-  margin: -8px 0 22px;
-  padding: 9px 18px;
+  margin: 0 0 var(--space-xl);
+  padding: var(--space-sm) var(--space-lg);
 
   background: var(--yellow);
   color: var(--charcoal);
 
-  border: 2px solid var(--charcoal);
-  border-radius: 12px;
+  border: var(--border-md);
+  border-radius: var(--radius-sm);
 
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: var(--shadow-sm);
 
-  font-size: 0.84rem;
+  font-size: var(--text-sm);
   font-weight: 700;
-  letter-spacing: 0.035em;
+  letter-spacing: var(--letter-spacing-sm);
   text-transform: uppercase;
 }
 
 .next-button {
-  --padding: 12px 22px;
+  --padding: var(--space-md) var(--space-lg);
   --background: var(--orange);
 
   --background-hover: var(--purple);
@@ -164,13 +164,13 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   --background-active: var(--purple);
   --border-color-active: var(--charcoal);
 
-  margin-top: 20px;
+  margin-top: var(--space-xl);
   width: fit-content;
-  font-size: 0.95rem;
+  font-size: var(--text-base);
 }
 
 .next-button::after {
-  content: "  →";
+  content: "→";
   display: inline-block;
   transition: transform 0.2s ease;
 }
@@ -185,14 +185,13 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   display: none;
 
   width: fit-content;
-  padding: 9px 13px;
+  padding: var(--space-sm) var(--space-md);
 
   background: var(--soft-green);
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  border: var(--border-md);
+  border-radius: var(--radius-sm);
 
-  color: var(--text);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -204,8 +203,8 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
 /* Tablet / mobile rules for this component go here, last in the block (see src/styles/base.css). */
 @media (max-width: 800px) {
   .section {
-    padding: 18px;
-    border-radius: 20px;
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
   }
 }
 </style>

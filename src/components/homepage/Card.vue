@@ -186,7 +186,7 @@ function onClick(event, navigate) {
 }
 .lesson-card.is-current:not(.unavailable):hover .lesson-complete {
   transform: scale(1.1) translateY(-5px);
-  box-shadow: var(--shadow-medium);
+  box-shadow: var(--shadow-md);
 }
 
 /* ---------- overview: description + experiment ---------- */
@@ -207,7 +207,7 @@ function onClick(event, navigate) {
   background: transparent;
   border: 2px solid var(--charcoal);
   border-radius: clamp(12px, 1.7vw, 20px);
-  box-shadow: var(--shadow-medium);
+  box-shadow: var(--shadow-md);
   text-align: center;
   text-transform: none;
   transition: background 0.25s ease;

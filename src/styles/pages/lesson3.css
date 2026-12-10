@@ -122,7 +122,7 @@
     border: 3px solid var(--charcoal);
     border-radius: 18px;
 
-    box-shadow: var(--shadow-small);
+    box-shadow: var(--shadow-sm);
 
     transition: transform 0.2s ease-out;
   }

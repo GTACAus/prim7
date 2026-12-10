@@ -393,7 +393,7 @@ defineExpose({ open: show, close });
   background: var(--surface);
   border: 2px solid var(--line);
   border-radius: 14px;
-  box-shadow: 0 3px 0 var(--shadow-soft);
+  box-shadow: 0 3px 0 var(--soft);
 }
 
 .vocab-card :deep(h3) {

@@ -46,7 +46,7 @@
   --paper: var(--exp-navy-dark);
   --card: var(--exp-navy);
   --surface: rgba(255, 255, 255, 0.05);
-  --shadow-soft: rgba(0, 0, 0, 0.3);
+  --soft: rgba(0, 0, 0, 0.3);
   --accent: var(--exp-panel);
   --on-accent: var(--exp-cyan-soft);
   --accent-text: var(--exp-cyan);
@@ -54,8 +54,8 @@
   --on-marker: var(--exp-navy);
   --marker-2: var(--exp-cyan);
 
-  --shadow-small: 0 4px 0 var(--exp-cyan-soft);
-  --shadow-medium: 0 6px 0 var(--exp-cyan-soft);
+  --shadow-sm: 0 4px 0 var(--exp-cyan-soft);
+  --shadow-md: 0 6px 0 var(--exp-cyan-soft);
 
   background-color: #05101f;
   color-scheme: dark;

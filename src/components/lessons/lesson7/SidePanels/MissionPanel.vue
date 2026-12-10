@@ -65,6 +65,10 @@ const depthFraction = computed(
 const depthMetres = computed(() =>
   Math.round(depthFraction.value * MAX_DEPTH).toLocaleString("en-AU"),
 );
+
+// at the bottom the marker's label would just repeat the MAX_DEPTH label
+// (compare the fraction: depthMetres is a formatted string, e.g. "1,250")
+const isBelowMaxDepth = computed(() => depthFraction.value < 1);
 </script>
 
 <template>
@@ -154,7 +158,9 @@ const depthMetres = computed(() =>
             >
               <polygon points="5,2 21,12 5,22" fill="currentColor" />
             </svg>
-            <span class="depth-value">{{ depthMetres }} m</span>
+            <span v-if="isBelowMaxDepth" class="depth-value">
+              {{ depthMetres }} m
+            </span>
           </div>
           <div class="depth-track" aria-hidden="true">
             <div

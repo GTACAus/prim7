@@ -725,7 +725,7 @@ const plants = ref(null);
   background: color-mix(in srgb, var(--soft-blue) 48%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--line) 40%, var(--surface));
   border-left: 4px solid var(--blue);
-  border-radius: var(--radius-small);
+  border-radius: var(--border-sm);
 }
 .lesson6-concept h3 {
   margin: 0 0 5px;

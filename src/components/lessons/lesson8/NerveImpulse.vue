@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
   background: white;
   border: 2px solid var(--line);
   border-radius: 20px;
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-sm);
   color: #13202e;
 }
 
