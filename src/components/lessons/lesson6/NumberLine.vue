@@ -2285,7 +2285,7 @@ onBeforeUnmount(() => {
   background: var(--soft-green);
   border: 3px solid var(--charcoal);
   border-radius: 18px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
   color: var(--text);
   font-weight: 700;
   line-height: 1.5;

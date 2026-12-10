@@ -42,8 +42,8 @@
   --button: var(--green);
   --button-hover: var(--purple);
 
-  --shadow-sm: 0 4px 0 var(--charcoal);
-  --shadow-md: 0 6px 0 var(--charcoal);
+  --box-shadow--sm: 0 4px 0 var(--charcoal);
+  --box-shadow--md: 0 6px 0 var(--charcoal);
   --shadow: rgb(0 0 0 / 0.05);
 
   touch-action: pan-x pan-y;
@@ -290,7 +290,7 @@ input[type="checkbox"]:active {
   border: 3px solid var(--charcoal);
   border-radius: 24px;
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
 }
 
 .intro-card::before {
@@ -1199,7 +1199,7 @@ input[type="checkbox"]:active {
   border: 3px solid var(--charcoal);
   border-radius: 26px;
 
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--box-shadow--md);
 }
 
 .section-title {
@@ -1408,7 +1408,7 @@ input[type="checkbox"]:active {
 .general-button:hover {
   background: var(--button-hover);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--box-shadow--md);
 }
 
 .general-button:active {
@@ -1823,7 +1823,7 @@ input[type="checkbox"]:active {
   border-top: 8px solid var(--purple);
   border-radius: 18px;
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
 
   text-align: center;
   box-sizing: border-box;

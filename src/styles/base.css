@@ -62,66 +62,87 @@
   --on-marker: var(--text);
   --marker-2: var(--mint);
 
-  --radius-sm: 12px;
-  --radius-md: 20px;
-  --radius-lg: 26px;
-  --radius-pill: 999px;
-  --radius-round: 50%;
+  --radius--sm: 12px;
+  --radius--md: 20px;
+  --radius--lg: 26px;
+  --radius--pill: 999px;
+  --radius--round: 50%;
 
-  --shadow-size-sm: 4px;
-  --shadow-size-md: 6px;
-  --shadow-size-soft: 4px;
-  --shadow-sm: 0 var(--shadow-size-sm) 0 var(--line);
-  --shadow-md: 0 var(--shadow-size-md) 0 var(--line);
-  --shadow-soft: 0 var(--shadow-size-soft) 0 var(--soft);
+  --box-shadow--size--sm: 4px;
+  --box-shadow--size--md: 6px;
+  --box-shadow--size--soft: 4px;
+  --box-shadow--sm: 0 var(--box-shadow--size--sm) 0 var(--line);
+  --box-shadow--md: 0 var(--box-shadow--size--md) 0 var(--line);
+  --box-shadow--soft: 0 var(--box-shadow--size--soft) 0 var(--soft);
 
-  --opacity-light: 0.2;
-  --opacity-medium: 0.5;
-  --opacity-strong: 0.8;
+  --opacity--light: 0.2;
+  --opacity--medium: 0.5;
+  --opacity--strong: 0.8;
 
   /*----- Font Styling -----*/
   /* Colors */
-  --text-color-muted: var(--muted);
+  --color--muted: var(--muted);
 
   /* Font Size */
-  --text-xs: 0.75rem;
-  --text-sm: 0.85rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.3rem, 2vw, 1.7rem);
-  --text-2xl: clamp(2.1rem, 3.2vw, 3rem);
+  --font-size--xs: 0.75rem;
+  --font-size--sm: 0.85rem;
+  --font-size--base: 1rem;
+  --font-size--lg: 1.25rem;
+  --font-size--xl: clamp(1.3rem, 2vw, 1.7rem);
+  --font-size--2xl: clamp(2.1rem, 3.2vw, 3rem);
 
-  --letter-spacing-sm: 0.05rem;
-  --letter-spacing-md: 0.1rem;
-  --letter-spacing-lg: 0.2rem;
+  --letter-spacing--sm: 0.05rem;
+  --letter-spacing--md: 0.1rem;
+  --letter-spacing--lg: 0.2rem;
 
   /* spacing scale */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 12px;
-  --space-lg: 16px;
-  --space-xl: 24px;
-  --space-2xl: 32px;
+  --space--xs: 4px;
+  --space--sm: 8px;
+  --space--md: 12px;
+  --space--lg: 16px;
+  --space--xl: 24px;
+  --space--2xl: 32px;
+
+  /* padding size */
+  --padding--xs: 4px;
+  --padding--sm: 8px;
+  --padding--md: 12px;
+  --padding--lg: 16px;
+  --padding--xl: 24px;
+  --padding--2xl: 32px;
+
+  /* margin size */
+  --margin--xs: 4px;
+  --margin--sm: 8px;
+  --margin--md: 12px;
+  --margin--lg: 16px;
+  --margin--xl: 24px;
+  --margin--2xl: 32px;
+
+  /* page dimensions */
+  --page-sm: 900px;
+  --page-base: 1200px;
+  --page-lg: 1700px;
 
   /* named z-index layers (kill 2000/3000/9999/10000) */
   --z-header: 100;
   --z-modal: 200;
   --z-drag-ghost: 300;
 
-  --border-size-sm: 1px;
-  --border-size-md: 2px;
-  --border-size-lg: 5px;
-  --border-size-bold-sm: calc(var(--border-size-sm) * 2);
-  --border-size-bold-md: calc(var(--border-size-md) * 2);
-  --border-size-bold-lg: calc(var(--border-size-lg) * 2);
+  --border-width--sm: 1px;
+  --border-width--md: 2px;
+  --border-width--lg: 5px;
+  --border-width--bold-sm: calc(var(--border-width--sm) * 2);
+  --border-width--bold-md: calc(var(--border-width--md) * 2);
+  --border-width--bold-lg: calc(var(--border-width--lg) * 2);
 
-  --border-sm: var(--border-size-sm) solid var(--line);
-  --border-md: var(--border-size-md) solid var(--line);
-  --border-lg: var(--border-size-lg) solid var(--line);
+  --border--sm: var(--border-width--sm) solid var(--line);
+  --border--md: var(--border-width--md) solid var(--line);
+  --border--lg: var(--border-width--lg) solid var(--line);
 
-  --border-bold-sm: var(--border-size-bold-sm) solid var(--line);
-  --border-bold-md: var(--border-size-bold-md) solid var(--line);
-  --border-bold-lg: var(--border-size-bold-lg) solid var(--line);
+  --border--sm--bold: var(--border-width--bold-sm) solid var(--line);
+  --border--md--bold: var(--border-width--bold-md) solid var(--line);
+  --border--lg--bold: var(--border-width--bold-lg) solid var(--line);
 
   --animation-pop-in: pop-fade-in 0.5s ease;
 
@@ -439,7 +460,7 @@ input[type="checkbox"]:active {
 .general-button:hover {
   background: var(--button-hover);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--box-shadow--md);
 }
 
 .general-button:active {

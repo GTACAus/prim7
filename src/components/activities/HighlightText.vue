@@ -136,7 +136,7 @@ defineExpose({ reset, complete });
 
   background: transparent;
   color: inherit;
-  border-radius: var(--border-sm);
+  border-radius: var(--border--sm);
 
   cursor: pointer;
   box-decoration-break: clone;
@@ -168,7 +168,7 @@ defineExpose({ reset, complete });
 
   background: var(--soft-blue);
   border: 2px solid var(--line);
-  border-radius: var(--border-sm);
+  border-radius: var(--border--sm);
 
   font-size: 0.88rem;
   font-weight: 700;

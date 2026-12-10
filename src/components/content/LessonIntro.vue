@@ -103,7 +103,7 @@ defineProps({
 .intro-actions {
   display: inline-flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space--sm);
   align-items: center;
 }
 
@@ -112,52 +112,52 @@ defineProps({
 .lesson-intro {
   position: relative;
 
-  padding-top: var(--space-2xl);
+  padding-top: var(--padding--2xl);
 }
 
 .lesson-label {
   display: inline-block;
 
-  margin-bottom: var(--space-md);
-  padding: var(--space-sm) var(--space-lg);
+  margin-bottom: var(--margin--md);
+  padding: var(--padding--sm) var(--padding--lg);
 
   background: var(--accent);
   color: var(--on-accent);
 
-  border: var(--border-md);
-  border-radius: var(--radius-pill);
+  border: var(--border--md);
+  border-radius: var(--radius--pill);
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
 
-  font-size: var(--text-sm);
+  font-size: var(--font-size--sm);
   font-weight: 700;
-  letter-spacing: var(--letter-spacing-sm);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .lesson-summary {
   max-width: 700px;
   margin: 0 auto;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--margin--md);
 
-  color: var(--text-color-muted);
+  color: var(--color--muted);
 
-  font-size: var(--text-base);
+  font-size: var(--font-size--base);
   line-height: 1.7;
 }
 
 :deep(.objectives-card) {
-  border-top: var(--border-bold-lg);
+  border-top: var(--border--bold--lg);
   border-top-color: var(--orange);
 }
 
 :deep(.observation-card) {
-  border-top: var(--border-bold-lg);
+  border-top: var(--border--bold--lg);
   border-top-color: var(--purple);
 }
 
 :deep(.objective-list) {
-  margin: var(--space-lg) 0 0;
+  margin: var(--margin--lg) 0 0;
   padding: 0;
 
   list-style: none;
@@ -169,7 +169,7 @@ defineProps({
   position: relative;
   display: block;
   min-height: 42px;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--margin--md);
   padding: 30px 12px 30px 50px;
 
   background: var(--surface);
@@ -186,12 +186,12 @@ defineProps({
 
 :deep(.objective-list > li ul) {
   list-style: none;
-  padding-left: var(--space-md);
+  padding-left: var(--padding--md);
 }
 
 :deep(.objective-list > li li) {
   position: relative;
-  padding-left: var(--space-lg);
+  padding-left: var(--padding--lg);
 }
 
 :deep(.objective-list > li li::before) {
@@ -201,8 +201,8 @@ defineProps({
   top: 0.4rem;
   width: 0.5rem;
   height: 0.5rem;
-  border: var(--border-md);
-  border-radius: var(--radius-round);
+  border: var(--border--md);
+  border-radius: var(--radius--round);
   background: var(--marker);
 }
 
@@ -232,22 +232,22 @@ defineProps({
   height: 30px;
 
   background: var(--marker);
-  border: var(--border-md);
-  border-radius: var(--radius-round);
+  border: var(--border--md);
+  border-radius: var(--radius--round);
 
   color: var(--on-marker);
   font-weight: 700;
 }
 
 :deep(.learning-objective-text) {
-  margin: var(--space-md) 0 var(--space-lg);
-  padding: var(--space-md) var(--space-lg);
+  margin: var(--margin--md) 0 var(--margin--lg);
+  padding: var(--padding--md) var(--padding--lg);
 
   background: var(--soft-yellow);
-  border: var(--border-md);
-  border-radius: var(--radius-sm);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
 
   color: var(--text);
   font-weight: 600;
@@ -255,32 +255,32 @@ defineProps({
 }
 
 :deep(.success-heading) {
-  margin: 0 0 var(--space-md);
+  margin: 0 0 var(--margin--md);
 
   color: var(--text);
 
-  font-size: var(--text-base);
+  font-size: var(--font-size--base);
   font-weight: 700;
 }
 
 :deep(.stw-explanation) {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space--sm);
 
-  margin-top: var(--space-lg);
+  margin-top: var(--margin--lg);
 }
 
 :deep(.stw-explanation div) {
   display: grid;
   grid-template-columns: 76px 1fr;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space--md);
 
-  padding: var(--space-md);
+  padding: var(--padding--md);
 
   background: var(--soft-yellow);
-  border: var(--border-md);
-  border-radius: var(--radius-md);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
 }
 
 :deep(.stw-explanation strong) {
@@ -303,7 +303,7 @@ defineProps({
   display: inline-block;
   --background: var(--marker);
   --color: var(--on-marker);
-  --padding: var(--space-sm);
+  --padding: var(--padding--sm);
   --background-hover: var(--marker-2);
   --color-hover: var(--on-marker);
 
@@ -319,8 +319,8 @@ defineProps({
   .worksheet-button {
     position: relative;
     margin: 0;
-    padding: var(--space-sm) var(--space-md);
-    font-size: var(--text-xs);
+    padding: var(--padding--sm) var(--padding--md);
+    font-size: var(--font-size--xs);
     white-space: nowrap;
   }
 }

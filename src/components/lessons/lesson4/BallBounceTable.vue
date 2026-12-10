@@ -446,7 +446,7 @@ defineExpose({ reset });
   background: var(--paper);
   border: 3px solid var(--charcoal);
   border-radius: 18px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
 
   box-sizing: border-box;
   animation: pop-fade-in 0.3s ease;

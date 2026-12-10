@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
   --nerve-accent: var(--blue);
   --nerve-chip: var(--paper);
   --nerve-line: var(--line);
-  --text-color: var(--muted);
+  --text-color: var(--color--muted);
 
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
   background: white;
   border: 2px solid var(--line);
   border-radius: 20px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
   color: #13202e;
 }
 
@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
 .nerve-lede {
   max-width: 46ch;
   margin: 0 0 20px;
-  color: var(--text-color);
+  color: var(--color--muted);
 }
 
 .nerve-fig {

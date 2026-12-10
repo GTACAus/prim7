@@ -57,7 +57,7 @@
       var(--paper);
     border: 3px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--box-shadow--sm);
   }
 
   .partc-site-image {
@@ -100,7 +100,7 @@
     background: white;
     border: 3px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--box-shadow--sm);
   }
 
   .project-step-card {
@@ -467,7 +467,7 @@
     background: white;
     border: 3px solid var(--line);
     border-radius: 22px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--box-shadow--sm);
   }
 
   #bar-practice .variable-type-card h3 {

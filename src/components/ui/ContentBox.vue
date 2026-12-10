@@ -15,14 +15,14 @@ defineProps({
 
 <style scoped>
 :where(.content-box) {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius--lg);
   color: var(--muted);
   display: block;
   padding: 20px;
   margin-bottom: 20px;
   background: white;
-  border: var(--border-md);
-  box-shadow: var(--shadow-md);
+  border: var(--border--md);
+  box-shadow: var(--box-shadow--md);
 
   animation: pop-fade-in 0.5s ease;
 }

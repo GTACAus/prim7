@@ -138,25 +138,25 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   display: inline-block;
   align-items: center;
 
-  margin: 0 0 var(--space-xl);
-  padding: var(--space-sm) var(--space-lg);
+  margin: 0 0 var(--margin--xl);
+  padding: var(--padding--sm) var(--padding--lg);
 
   background: var(--yellow);
   color: var(--charcoal);
 
-  border: var(--border-md);
-  border-radius: var(--radius-sm);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
 
-  font-size: var(--text-sm);
+  font-size: var(--font-size--sm);
   font-weight: 700;
-  letter-spacing: var(--letter-spacing-sm);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .next-button {
-  --padding: var(--space-md) var(--space-lg);
+  --padding: var(--padding--md) var(--padding--lg);
   --background: var(--orange);
 
   --background-hover: var(--purple);
@@ -164,9 +164,9 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   --background-active: var(--purple);
   --border-color-active: var(--charcoal);
 
-  margin-top: var(--space-xl);
+  margin-top: var(--margin--xl);
   width: fit-content;
-  font-size: var(--text-base);
+  font-size: var(--font-size--base);
 }
 
 .next-button::after {
@@ -185,13 +185,13 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   display: none;
 
   width: fit-content;
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--padding--sm) var(--padding--md);
 
   background: var(--soft-green);
-  border: var(--border-md);
-  border-radius: var(--radius-sm);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
-  font-size: var(--text-sm);
+  font-size: var(--font-size--sm);
   font-weight: 700;
 }
 
@@ -203,8 +203,8 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
 /* Tablet / mobile rules for this component go here, last in the block (see src/styles/base.css). */
 @media (max-width: 800px) {
   .section {
-    padding: var(--space-lg);
-    border-radius: var(--radius-md);
+    padding: var(--padding--lg);
+    border-radius: var(--radius--md);
   }
 }
 </style>

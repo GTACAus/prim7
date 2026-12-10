@@ -766,7 +766,7 @@ const choices = [
   border: 3px solid var(--line);
   border-radius: 20px;
 
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
 }
 
 /* ---------- Draggable labels ----------

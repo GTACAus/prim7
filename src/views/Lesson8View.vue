@@ -680,7 +680,7 @@ const posterCheck = ref(null);
     background: var(--soft-green);
     border: 2px solid var(--line);
     border-radius: 14px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--box-shadow--sm);
 
     font-weight: 600;
   }

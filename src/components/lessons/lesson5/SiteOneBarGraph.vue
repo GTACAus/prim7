@@ -972,7 +972,7 @@ defineExpose({ buildActive: calculated, reset });
   background: white;
   border: 3px solid var(--charcoal);
   border-radius: 18px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--box-shadow--sm);
 }
 
 .partb-graph-check :deep(h3),

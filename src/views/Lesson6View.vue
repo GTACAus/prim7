@@ -838,7 +838,7 @@ const plants = ref(null);
 }
 .lesson6-tides figure {
   margin: 0;
-  border: var(--border-md);
+  border: var(--border--md);
   border-radius: 14px;
   overflow: hidden;
   background: var(--surface);
@@ -870,7 +870,7 @@ const plants = ref(null);
 .lesson6-fair-test .lesson6-illustration,
 .lesson6-tide-details .lesson6-illustration {
   margin: 0 0 16px;
-  border: var(--border-md);
+  border: var(--border--md);
   border-radius: 14px;
   box-shadow: none;
 }
@@ -889,7 +889,7 @@ const plants = ref(null);
   background: color-mix(in srgb, var(--soft-blue) 48%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--line) 40%, var(--surface));
   border-left: 4px solid var(--blue);
-  border-radius: var(--border-sm);
+  border-radius: var(--border--sm);
 }
 .lesson6-concept h3 {
   margin: 0 0 5px;

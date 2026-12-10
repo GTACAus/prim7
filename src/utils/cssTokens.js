@@ -1,0 +1,1 @@
+const SIZE_ALIASES = () => {};
