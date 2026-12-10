@@ -96,19 +96,15 @@ defineProps({
 </template>
 
 <style scoped>
-#teacherTrigger {
+.lesson-title {
   user-select: none;
 }
 
 .intro-actions {
   display: inline-flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-sm);
   align-items: center;
-}
-
-.intro-actions :deep(.general-button) {
-  width: 220px;
 }
 
 /* ---------- Lesson introduction ---------- */
@@ -116,15 +112,14 @@ defineProps({
 .lesson-intro {
   position: relative;
 
-  padding-top: 40px;
-  animation: pop-fade-in 0.5s ease;
+  padding-top: var(--space-2xl);
 }
 
 .lesson-label {
   display: inline-block;
 
-  margin-bottom: 12px;
-  padding: 8px 16px;
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
 
   background: var(--accent);
   color: var(--on-accent);
