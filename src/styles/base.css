@@ -65,14 +65,41 @@
   --radius-small: 12px;
   --radius-medium: 20px;
   --radius-large: 26px;
+  --radius-pill: 999px;
 
   --shadow-small: 0 4px 0 var(--line);
   --shadow-medium: 0 6px 0 var(--line);
-  --shadow: rgb(0 0 0 / 0.05);
+  --shadow-card: 0 5px 0 var(--line);
+  --shadow-soft: 0 4px 0 var(--shadow-soft-color, rgb(48 51 47 / 0.2));
 
-  --border-small: 1px solid var(--line);
-  --border-medium: 2px solid var(--line);
-  --border-large: 4px solid var(--line);
+  /* Font Size */
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.3rem, 2vw, 1.7rem);
+  --text-2xl: clamp(2.1rem, 3.2vw, 3rem);
+
+  /* spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* named z-index layers (kill 2000/3000/9999/10000) */
+  --z-header: 100;
+  --z-modal: 200;
+  --z-drag-ghost: 300;
+
+  --border-size-sm: 1px;
+  --border-size-md: 2px;
+  --border-size-lg: 5px;
+
+  --border-small: var(--border-size-sm) solid var(--line);
+  --border-medium: var(--border-size-md) solid var(--line);
+  --border-large: var(--border-size-lg) solid var(--line);
 
   touch-action: pan-x pan-y;
   height: 100%;

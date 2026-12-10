@@ -28,8 +28,8 @@ import {
   watchEffect,
 } from "vue";
 import Modal from "@/components/ui/Modal.vue";
-import SidePanel from "./SidePanel.vue";
-import MissionPanel from "./MissionPanel.vue";
+import MissionPanel from "./SidePanels/MissionPanel.vue";
+import SciencePanel from "./SidePanels/SciencePanel.vue";
 import DragDrop from "@/components/activities/DragDrop.vue";
 import DragItem from "@/components/activities/DragItem.vue";
 import DropSlot from "@/components/activities/DropSlot.vue";
@@ -49,7 +49,6 @@ import { openGlossary, openModal } from "@/composables/useModal.js";
 import {
   FROGFISH_LABELS,
   RUST_SYMBOL_ROUNDS,
-  SCIENCE_CHECK_RULES,
   SPECIES_OPTION_COUNT,
   createFreshState,
   mission5SpeciesPool,
@@ -926,39 +925,18 @@ function setStage(index) {
   state.currentStageIndex = index;
 }
 
-// on narrow screens the stage list sits under the whole mission list
+// on narrow screens the mission log and the checklist become drawers
+// (see SidePanels/SidePanel.vue)
 const NARROW = "(max-width: 1000px)";
 const media = window.matchMedia(NARROW);
 const narrow = ref(media.matches);
-const onMedia = () => {
-  narrow.value = media.matches;
-  if (narrow.value) return;
-  checklistOpen.value = false;
-  missionsOpen.value = false;
-};
+const onMedia = () => (narrow.value = media.matches);
 media.addEventListener("change", onMedia);
 
-// on narrow screens the checklist is a drawer that slides in from the right
-const checklistOpen = ref(false);
-// ... and the full mission log is a drawer that slides in from the left
-const missionsOpen = ref(false);
-// only one drawer at a time
-watch(checklistOpen, (open) => open && (missionsOpen.value = false));
-watch(missionsOpen, (open) => open && (checklistOpen.value = false));
-
-const scienceUnlocked = computed(() =>
-  Boolean(state.completedStages["m2-drag-and-drop"]),
-);
-
-// the checklist ticks are for the current mission only
-const checklistTicks = reactive({});
-watch(
-  () => state.currentMissionIndex,
-  () => {
-    for (const rule of SCIENCE_CHECK_RULES) checklistTicks[rule] = false;
-  },
-  { immediate: true },
-);
+// whether each drawer is open (from the panels' @toggle), so the stage
+// behind an open drawer can be made inert
+const missionPanelOpen = ref(false);
+const sciencePanelOpen = ref(false);
 
 // bring the mission into view whenever the stage changes
 const missionEls = ref([]);
@@ -1430,11 +1408,11 @@ onBeforeUnmount(() => {
              LEFT: mission navigation / game progress
              ================================================== -->
         <MissionPanel
-          v-model:open="missionsOpen"
           :state="state"
           :narrow="narrow"
           @select-mission="setMission"
           @select-stage="setStage"
+          @toggle="missionPanelOpen = $event"
         />
 
         <!-- ==================================================
@@ -1442,7 +1420,9 @@ onBeforeUnmount(() => {
              ================================================== -->
         <section
           class="console-panel stage-panel"
-          :inert="narrow && (missionsOpen || checklistOpen) ? true : undefined"
+          :inert="
+            narrow && (missionPanelOpen || sciencePanelOpen) ? true : undefined
+          "
           aria-label="Mission stage"
         >
           <div ref="stageScreen" class="stage-screen">
@@ -2473,114 +2453,15 @@ onBeforeUnmount(() => {
         <!-- ==================================================
              RIGHT: Checklist (reference only) and the controls
              ================================================== -->
-        <SidePanel
-          id="science-drawer"
-          v-model:open="checklistOpen"
-          side="right"
-          label="Checklist"
+        <SciencePanel
+          :state="state"
           :narrow="narrow"
-          class="science-panel"
-          :class="{ unlocked: scienceUnlocked }"
-          drawer-class="science-drawer"
-        >
-          <div class="science-body">
-            <div class="science-lock">
-              <div class="lock-icon" aria-hidden="true">
-                <svg viewBox="0 0 64 80" width="64" height="80">
-                  <defs>
-                    <mask id="keyhole-mask">
-                      <rect width="64" height="80" fill="white" />
-                      <circle cx="32" cy="49" r="4" fill="black" />
-                      <path d="M30 51L28 60H36L34 51Z" fill="black" />
-                    </mask>
-                  </defs>
-
-                  <!-- Shackle -->
-                  <path
-                    d="M16 34V22a16 16 0 0 1 32 0v12"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="5"
-                    stroke-linecap="round"
-                  />
-
-                  <!-- Body with transparent keyhole -->
-                  <rect
-                    x="8"
-                    y="32"
-                    width="48"
-                    height="40"
-                    rx="7"
-                    fill="currentColor"
-                    mask="url(#keyhole-mask)"
-                  />
-                </svg>
-              </div>
-              <strong>Checklist locked</strong>
-              <p>Unlocks after you label the scientific diagram.</p>
-            </div>
-            <div class="checkpoint-list">
-              <label
-                v-for="rule in SCIENCE_CHECK_RULES"
-                :key="rule"
-                class="checkpoint"
-              >
-                <input v-model="checklistTicks[rule]" type="checkbox" />
-                {{ rule }}
-              </label>
-            </div>
-          </div>
-
-          <template #footer>
-            <footer class="stage-controls" aria-label="Mission controls">
-              <button
-                type="button"
-                class="drawer-toggle checklist-toggle"
-                aria-controls="science-drawer"
-                :aria-expanded="checklistOpen"
-                @click="checklistOpen = !checklistOpen"
-              >
-                <span aria-hidden="true">&#9664;</span> Checklist
-              </button>
-              <div class="control-status" aria-live="polite">
-                <strong>{{ controls.status[0] }}</strong
-                >{{ controls.status[1] }}
-              </div>
-              <div class="control-buttons">
-                <button
-                  v-show="!controls.check.hidden"
-                  id="checkButton"
-                  type="button"
-                  class="expedition-button control-button"
-                  :disabled="controls.check.disabled"
-                  @click="check"
-                >
-                  <span>{{ controls.check.label }}</span>
-                </button>
-                <button
-                  v-show="!controls.reset.hidden"
-                  id="resetButton"
-                  type="button"
-                  class="expedition-button control-button"
-                  :disabled="controls.reset.disabled"
-                  @click="reset"
-                >
-                  <span>{{ controls.reset.label }}</span>
-                </button>
-                <button
-                  v-show="!controls.next.hidden"
-                  id="nextButton"
-                  type="button"
-                  class="expedition-button control-button"
-                  :disabled="controls.next.disabled"
-                  @click="next"
-                >
-                  <span>Next</span>
-                </button>
-              </div>
-            </footer>
-          </template>
-        </SidePanel>
+          :controls="controls"
+          @check="check"
+          @reset="reset"
+          @next="next"
+          @toggle="sciencePanelOpen = $event"
+        />
       </div>
     </div>
   </div>
@@ -3568,40 +3449,6 @@ onBeforeUnmount(() => {
     border-color: var(--orange);
   }
 
-  /* ---------- Bottom controls ---------- */
-
-  .stage-controls {
-    display: grid;
-
-    gap: 12px;
-    margin-top: auto;
-    padding: 14px;
-    border-top: 3px solid var(--exp-cyan);
-    background: #03101f;
-  }
-
-  .control-buttons {
-    display: grid;
-    gap: 12px;
-  }
-
-  .control-buttons .control-button {
-    width: 100%;
-  }
-
-  .control-status {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    min-width: 0;
-    color: var(--exp-muted);
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
-
-  .control-status strong {
-    color: white;
-  }
-
   .expedition-button {
     position: relative;
     width: fit-content;
@@ -3662,44 +3509,6 @@ onBeforeUnmount(() => {
     cursor: pointer;
   }
 
-  .control-button {
-    height: 45px;
-  }
-
-  #checkButton {
-    --background-colour: var(--green);
-  }
-
-  #checkButton::before {
-    content: "✓";
-  }
-
-  #resetButton {
-    --background-colour: var(--orange);
-  }
-
-  #resetButton::before {
-    content: "↻";
-  }
-
-  #nextButton {
-    --background-colour: var(--blue);
-    /* color: var(--charcoal) !important; */
-  }
-
-  #nextButton::before {
-    content: ">>";
-    /* color: white; */
-  }
-
-  .stage-controls .expedition-button:disabled {
-    opacity: 0.35;
-    filter: grayscale(1);
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: 0 4px 0 var(--charcoal);
-  }
-
   .expedition-button::before {
     position: absolute;
     left: 50%;
@@ -3719,101 +3528,6 @@ onBeforeUnmount(() => {
     transition:
       color 0.15s ease,
       transform 0.15s ease;
-  }
-
-  .control-button:not(:disabled):hover::before {
-    color: black;
-    border: none;
-    transform: translateX(80%);
-  }
-
-  .control-button span {
-    position: absolute;
-    inset: 0;
-    top: 25%;
-    transition: transform 0.15s ease;
-  }
-
-  .control-button:not(:disabled):hover span {
-    transform: translate(-10%);
-  }
-
-  /* ---------- Right science check ---------- */
-
-  .science-panel {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* the buttons that open the side-panel drawers (narrow screens only) */
-  .drawer-toggle {
-    display: none;
-  }
-
-  .science-body {
-    padding: 14px;
-    overflow-y: auto;
-  }
-
-  .science-lock {
-    padding: 18px 0;
-    display: grid;
-    place-items: center;
-    align-content: center;
-    gap: 10px;
-    text-align: center;
-    color: white;
-  }
-
-  .lock-icon {
-    width: 82px;
-    height: 82px;
-    display: grid;
-    place-items: center;
-    border: 3px solid white;
-    border-radius: 20px;
-    font-size: 2.6rem;
-  }
-
-  .science-lock p {
-    margin: 0;
-    color: var(--exp-muted);
-    line-height: 1.5;
-  }
-
-  .checkpoint-list {
-    display: none;
-    gap: 11px;
-  }
-
-  .science-panel.unlocked .science-lock {
-    display: none;
-  }
-
-  .science-panel.unlocked .checkpoint-list {
-    display: grid;
-  }
-
-  .checkpoint {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 11px;
-    align-items: center;
-    padding: 12px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.3;
-    cursor: pointer;
-  }
-
-  .checkpoint input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    margin: 0;
-    accent-color: var(--green);
   }
 
   .sonar-contact.selected::before {
@@ -3892,20 +3606,6 @@ onBeforeUnmount(() => {
     background: var(--yellow);
     color: var(--charcoal);
     font-weight: 900;
-  }
-
-  .science-panel.final-drawing-active .checkpoint {
-    background: rgba(215, 245, 233, 0.12);
-  }
-
-  .science-panel .checkpoint input:disabled:checked {
-    opacity: 1;
-    cursor: default;
-  }
-
-  .science-panel .checkpoint input:disabled {
-    opacity: 0.48;
-    cursor: not-allowed;
   }
 
   @media (max-width: 1280px) {
@@ -4499,68 +4199,6 @@ onBeforeUnmount(() => {
       position: relative;
     }
 
-    /* the controls stay in the bottom-right cell when the checklist
-       becomes a drawer */
-    .science-panel .stage-controls {
-      grid-column: 2;
-      grid-row: 2;
-      /* status | Checklist button, then the buttons side by side */
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-content: start;
-      align-items: start;
-      margin-top: 0;
-      border: 3px solid var(--exp-cyan);
-      border-radius: 22px;
-      box-shadow: var(--exp-shadow);
-    }
-    .stage-controls .control-status {
-      grid-row: 2;
-      grid-column: 1 / -1;
-    }
-    .stage-controls .control-buttons {
-      grid-column: 1 / -1;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-    }
-    .stage-controls .control-buttons .control-button {
-      min-width: 0;
-      padding-inline: 10px;
-    }
-    .checklist-toggle {
-      grid-row: 1;
-      grid-column: 2;
-      justify-self: end;
-    }
-    .drawer-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border: 2px solid var(--exp-cyan);
-      border-radius: 999px;
-      background: var(--exp-navy-dark);
-      color: white;
-      font: inherit;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .drawer-toggle:hover {
-      background: color-mix(in srgb, var(--exp-cyan) 25%, transparent);
-    }
-    .science-drawer {
-      /* the console's navy over a solid base, so the stage doesn't show
-         through the drawer */
-      background-image: linear-gradient(
-        var(--exp-navy-dark),
-        var(--exp-navy-dark)
-      );
-    }
-    .science-drawer .science-body {
-      flex: 1 1 auto;
-    }
     .rov-layout,
     .draw-stage-grid {
       grid-template-columns: 1fr;

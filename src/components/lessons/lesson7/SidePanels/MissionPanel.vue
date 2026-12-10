@@ -4,23 +4,24 @@
   and the expedition depth meter.
 
     <MissionPanel
-      v-model:open="missionsOpen"
       :state="state"
       :narrow="narrow"
       @select-mission="setMission"
       @select-stage="setStage"
+      @toggle="missionPanelOpen = $event"
     />
 
   state:  the expedition's saved state (read only here; changes go through
           the select-mission / select-stage events)
   narrow: below the breakpoint the full log is a drawer from the left (see
-          SidePanel) and a small panel with just the current mission and a
-          "Mission log" button takes its place in the console grid
-  open:   v-model:open, whether that drawer is open
+          SidePanel) and a small panel with just the current mission and
+          SidePanel's "Mission log" button takes its place in the console grid
+  @toggle(open): SidePanel's event (falls through), when the drawer opens
+          or closes
 */
 import { computed } from "vue";
 import SidePanel from "./SidePanel.vue";
-import { missionConfig } from "./expedition.js";
+import { missionConfig } from "../expedition.js";
 import sidePanelDiverImg from "@/assets/lesson7/side-panel-diver.png";
 
 const props = defineProps({
@@ -28,13 +29,9 @@ const props = defineProps({
   narrow: { type: Boolean, default: false },
 });
 
-const open = defineModel("open", { type: Boolean, default: false });
-
 const emit = defineEmits(["select-mission", "select-stage"]);
 
-const mission = computed(
-  () => missionConfig[props.state.currentMissionIndex],
-);
+const mission = computed(() => missionConfig[props.state.currentMissionIndex]);
 
 const missionAvailable = computed(
   () => props.state.started || props.state.unlockedMissionIndex > 0,
@@ -71,43 +68,11 @@ const depthMetres = computed(() =>
 </script>
 
 <template>
-  <!-- narrow screens: just the current mission; the full log below
-       becomes a drawer that slides in from the left -->
-  <section
-    v-if="narrow"
-    class="console-panel mission-current"
-    aria-label="Current mission"
-  >
-    <button
-      type="button"
-      class="drawer-toggle"
-      aria-controls="mission-drawer"
-      :aria-expanded="open"
-      @click="open = !open"
-    >
-      Mission log <span aria-hidden="true">&#9654;</span>
-    </button>
-    <button
-      type="button"
-      class="mission-button"
-      :class="{
-        active: state.started,
-        complete: state.completedMissions[state.currentMissionIndex],
-      }"
-      :data-number="mission.nav.number"
-      :disabled="!missionAvailable"
-      @click="emit('select-mission', state.currentMissionIndex)"
-    >
-      <strong>{{ mission.nav.title }}</strong>
-      <span>{{ mission.nav.subtitle }}</span>
-    </button>
-  </section>
-
   <SidePanel
     id="mission-drawer"
-    v-model:open="open"
     side="left"
     label="Mission log"
+    toggle-label="Mission log"
     :narrow="narrow"
     drawer-class="mission-nav"
     close-on=".mission-button, .substage-button"
@@ -205,6 +170,32 @@ const depthMetres = computed(() =>
         </div>
       </div>
     </div>
+
+    <template #footer="{ Toggle }">
+      <!-- narrow screens: just the current mission; the full log below
+           becomes a drawer that slides in from the left -->
+      <section
+        v-if="narrow"
+        class="console-panel mission-current"
+        aria-label="Current mission"
+      >
+        <component :is="Toggle" />
+        <button
+          type="button"
+          class="mission-button"
+          :class="{
+            active: state.started,
+            complete: state.completedMissions[state.currentMissionIndex],
+          }"
+          :data-number="mission.nav.number"
+          :disabled="!missionAvailable"
+          @click="emit('select-mission', state.currentMissionIndex)"
+        >
+          <strong>{{ mission.nav.title }}</strong>
+          <span>{{ mission.nav.subtitle }}</span>
+        </button>
+      </section>
+    </template>
   </SidePanel>
 </template>
 

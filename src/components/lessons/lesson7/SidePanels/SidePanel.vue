@@ -3,44 +3,59 @@
   A console side panel (the mission log on the left, the checklist on the
   right). On wide screens it is an ordinary panel in its grid cell. On narrow
   screens it becomes a drawer that slides in from its side over the console,
-  with a dimmed backdrop behind it.
+  with a dimmed backdrop behind it, and a button opens it.
 
     <SidePanel
       id="mission-drawer"
-      v-model:open="missionsOpen"
       side="left"
       label="Mission log"
       :narrow="narrow"
       drawer-class="mission-nav"
       close-on=".mission-button, .substage-button"
+      @toggle="missionPanelOpen = $event"
     >
       <template #heading>Mission log</template>
       ...panel content...
-      <template #footer>...stays in the grid on narrow screens...</template>
+      <template #footer="{ Toggle }">
+        <section>
+          <component :is="Toggle" />
+          ...stays in the console grid on narrow screens...
+        </section>
+      </template>
     </SidePanel>
 
-  id:          the drawer's id; the button that opens it should have
-               aria-controls="<id>" (taps on it don't count as "outside")
-  open:        v-model:open; only used on narrow screens
+  id:          the drawer's id
+  label:       the drawer's accessible name (and default heading)
+  toggleLabel: text of the button that opens the drawer (default: label)
   side:        "left" or "right": the edge the drawer slides in from
   narrow:      true below the breakpoint, where the panel is a drawer
   drawerClass: class(es) for the drawer element itself
   closeOn:     selector; clicking a matching (enabled) element inside the
                drawer closes it, e.g. picking a mission
 
-  On narrow screens the panel closes on Escape, on a tap on the backdrop and
-  on a tap anywhere else outside the drawer.
+  @toggle(open): emitted whenever the drawer opens or closes, however it
+               happened. MissionPanel and SciencePanel have a SidePanel as
+               their only root, so a @toggle on them falls through to here.
+
+  The drawer keeps its own open state. The button that opens it: the footer
+  slot gets a Toggle component to place wherever it should go. It only
+  renders on narrow screens, with an arrow pointing the way the drawer
+  slides in.
+
+  The drawer closes on its own close button, Escape, a tap on the backdrop,
+  a tap anywhere else outside it (including the other drawer's button, so
+  only one is open at a time), and when the screen is no longer narrow.
 
   The root is display: contents on narrow screens, so the drawer, backdrop
   and footer all sit straight in the parent grid. The parent should be
   position: relative: the drawer and backdrop cover it.
 */
-import { onBeforeUnmount, watch } from "vue";
+import { defineComponent, h, onBeforeUnmount, ref, watch } from "vue";
 
 const props = defineProps({
   id: { type: String, required: true },
   label: { type: String, default: "Side panel" },
-  open: { type: Boolean, default: false },
+  toggleLabel: { type: String, default: "" },
   side: {
     type: String,
     default: "left",
@@ -51,9 +66,48 @@ const props = defineProps({
   closeOn: { type: String, default: "" },
 });
 
-const emit = defineEmits(["update:open"]);
+const emit = defineEmits(["toggle"]);
 
-const close = () => emit("update:open", false);
+const open = ref(false);
+// tell the parent about every change, whichever way it was opened or closed
+watch(open, (value) => emit("toggle", value));
+
+const toggle = () => (open.value = !open.value);
+const close = () => (open.value = false);
+
+// the drawer only exists on narrow screens
+watch(
+  () => props.narrow,
+  (narrow) => narrow || close(),
+);
+
+// the button that opens and closes the drawer, handed to the footer slot
+const Toggle = defineComponent({
+  name: "SidePanelToggle",
+  setup() {
+    return () => {
+      if (!props.narrow) return null;
+      const arrow = h(
+        "span",
+        { "aria-hidden": "true" },
+        props.side === "left" ? "\u25B6" : "\u25C0",
+      );
+      const text = props.toggleLabel || props.label;
+      return h(
+        "button",
+        {
+          type: "button",
+          class: "drawer-toggle",
+          "aria-controls": props.id,
+          "aria-expanded": open.value,
+          onClick: toggle,
+        },
+        // the arrow on the side the drawer comes from
+        props.side === "left" ? [text, arrow] : [arrow, text],
+      );
+    };
+  },
+});
 
 function onDrawerClick(event) {
   if (!props.narrow || !props.closeOn) return;
@@ -83,7 +137,7 @@ function listen(on) {
 }
 
 watch(
-  () => props.narrow && props.open,
+  () => props.narrow && open.value,
   (active) => listen(active),
   { immediate: true },
 );
@@ -127,7 +181,7 @@ onBeforeUnmount(() => listen(false));
       <slot />
     </aside>
 
-    <slot name="footer" />
+    <slot name="footer" :Toggle="Toggle" />
   </div>
 </template>
 
@@ -227,5 +281,32 @@ onBeforeUnmount(() => listen(false));
   .side-panel-backdrop {
     transition: none;
   }
+}
+</style>
+
+<style>
+/* The button that opens the drawer (SidePanelToggle above). Not scoped: it
+   is a render-function component placed in the parent's footer slot, so
+   this file's scoped styles don't reach it. It only renders on narrow
+   screens. */
+[data-page="lesson7"] .drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 2px solid var(--exp-cyan);
+  border-radius: 999px;
+  background: var(--exp-navy-dark);
+  color: white;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+[data-page="lesson7"] .drawer-toggle:hover {
+  background: color-mix(in srgb, var(--exp-cyan) 25%, transparent);
 }
 </style>
