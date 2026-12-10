@@ -28,6 +28,7 @@ const props = defineProps({
   credit: { type: String, default: "" },
   framed: { type: Boolean, default: true },
   controls: { type: Boolean, default: true },
+  autoplay: { type: Boolean, default: false },
 });
 
 const slots = useSlots();
@@ -49,6 +50,7 @@ const hasCaption = computed(
       :aria-label="alt || undefined"
       :controls="controls"
       preload="metadata"
+      :autoplay="autoplay"
     >
       Your browser does not support video playback.
     </video>

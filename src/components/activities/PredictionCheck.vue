@@ -253,7 +253,7 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 
   background: var(--soft-green);
   color: var(--charcoal);
-  border: var(--border-medium);
+  border: var(--border-md);
   border-radius: var(--radius-small);
   box-shadow: var(--shadow-small);
 

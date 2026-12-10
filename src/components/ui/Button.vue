@@ -49,7 +49,7 @@ const tag = computed(() => {
   --padding: 12px 20px;
   --background: var(--green);
   --color: white;
-  --border: var(--border-medium);
+  --border: var(--border-md);
   --border-radius: var(--radius-small);
   --box-shadow-size: 3px;
   --box-shadow: 0 var(--box-shadow-size) 0 var(--line);

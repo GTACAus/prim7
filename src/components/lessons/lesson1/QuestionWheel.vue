@@ -690,7 +690,7 @@ defineExpose({ reset });
   margin: 0;
   --padding: 8px 10px;
 
-  --border: var(--border-medium);
+  --border: var(--border-md);
   --border-radius: 10px;
 
   --color: var(--text);

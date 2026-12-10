@@ -362,7 +362,7 @@ defineExpose({ open: show, close });
 
   --border-radius: 50%;
   --background: var(--soft-orange);
-  --border: var(--border-medium);
+  --border: var(--border-md);
   --box-shadow: none;
   --color: var(--text);
   --font-size: 1.4rem;

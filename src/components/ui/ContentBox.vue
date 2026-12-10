@@ -21,7 +21,7 @@ defineProps({
   padding: 20px;
   margin-bottom: 20px;
   background: white;
-  border: var(--border-medium);
+  border: var(--border-md);
   box-shadow: var(--shadow-medium);
 
   animation: pop-fade-in 0.5s ease;

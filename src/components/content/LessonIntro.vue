@@ -124,8 +124,8 @@ defineProps({
   background: var(--accent);
   color: var(--on-accent);
 
-  border: 2px solid var(--line);
-  border-radius: 999px;
+  border: var(--border-md);
+  border-radius: var(--radius-pill);
 
   box-shadow: 0 3px 0 var(--line);
 

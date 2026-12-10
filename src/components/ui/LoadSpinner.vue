@@ -71,7 +71,7 @@ onBeforeUnmount(() => clearInterval(timer));
   height: var(--spinner-size);
 
   background: var(--surface);
-  border: var(--border-medium);
+  border: var(--border-md);
   border-radius: 50%;
   box-shadow: var(--shadow-small);
 }

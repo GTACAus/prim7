@@ -98,8 +98,10 @@
   --border-size-lg: 5px;
 
   --border-small: var(--border-size-sm) solid var(--line);
-  --border-medium: var(--border-size-md) solid var(--line);
+  --border-md: var(--border-size-md) solid var(--line);
   --border-large: var(--border-size-lg) solid var(--line);
+
+  --animation-pop-in: pop-fade-in 0.5s ease;
 
   touch-action: pan-x pan-y;
   height: 100%;

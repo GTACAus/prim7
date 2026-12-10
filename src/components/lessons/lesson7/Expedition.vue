@@ -2079,6 +2079,7 @@ onBeforeUnmount(() => {
                       :src="asset('videos/lesson5/visdeurbel-fish-1.mp4')"
                       alt="Underwater camera footage showing a fish to identify"
                       :controls="false"
+                      autoplay
                       style="width: 100%; display: block"
                     />
                     <div v-if="fishPreview" class="m4-fish-preview pop-in">
