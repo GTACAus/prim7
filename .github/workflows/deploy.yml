@@ -33,8 +33,7 @@ jobs:
 
       - run: npm run build
         env:
-          # BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-          BASE_PATH: /
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
 
       # GitHub Pages has no URL rewriting: serve the app for unknown paths so
       # refreshing /prim7_vue/lesson1 works.
