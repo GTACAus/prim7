@@ -689,7 +689,7 @@ function connect(distance) {
     shaking.value = null;
     requestAnimationFrame(() => (shaking.value = distance));
     setTimeout(() => (shaking.value = null), 320);
-    connectHint.value = `Connect the points from left to right. Click ${nextDistance.value} m next.`;
+    connectHint.value = `Click the next unconnected point at ${nextDistance.value} m.`;
     return;
   }
   connections[selectedSpecies.value] = [...connected.value, distance];
@@ -705,7 +705,9 @@ const trendText = computed(() => {
 const buildInstruction = computed(() => {
   if (!isGraphMode.value) return "";
   if (graphComplete.value) return isCountersHidden.value ? trendText.value : "Remove counters to see the line graph.";
-  return connectHint.value || "Connect the data points to draw a line graph.";
+  return connectHint.value || (connected.value.length === 0
+    ? "Start at 0 m. Connect the data points to draw a line graph."
+    : "Click the next unconnected point.");
 });
 
 function toggleCounters() {
@@ -1625,6 +1627,7 @@ onBeforeUnmount(() => {
 
             <div
               class="line-track number-line"
+              :style="{ '--survey-track-start': pointLeft(DISTANCES[0]) + '%', '--survey-track-end': (100 - pointLeft(DISTANCES[DISTANCES.length - 1])) + '%' }"
               :class="{ 'is-count-review': firstCountCoach }"
             >
               <button
@@ -1715,7 +1718,7 @@ onBeforeUnmount(() => {
               >
             </div>
             <div class="graph-area">
-              <p v-if="showTally" class="survey-axis-title">Number of {{ selectedSpecies.toLowerCase() }}s per m²</p>
+              
               <div
                 v-if="showTally"
                 class="bar-stack-chart"
@@ -1729,6 +1732,7 @@ onBeforeUnmount(() => {
                   selectedSpecies ? { '--row-height': rowHeight + 'px' } : null
                 "
               >
+                <div class="survey-y-title"><span>Number of {{ selectedSpecies.toLowerCase() }}s per m²</span></div>
                 <div class="y-axis" :class="{ 'is-unit-labelled': surveyTickInterval === 1 }">
                   <template v-if="selectedSpecies">
                     <div
@@ -3583,5 +3587,37 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 900px) {
   .number-line-workspace .y-axis-tick.is-minor::after { width: 3px; }
+}
+/* The visible track begins at 0 m and ends at 20 m. The full-width
+   positioning surface still matches the five graph column centres. */
+.number-line-workspace .line-track { background: transparent; }
+.number-line-workspace .line-track::before {
+  left: var(--survey-track-start, 10%); right: var(--survey-track-end, 10%);
+  width: auto; height: 8px; border: 0; border-radius: 999px;
+  background: var(--yellow); transform: translateY(-50%); pointer-events: none;
+}
+.number-line-workspace .line-track::after {
+  right: calc(var(--survey-track-end, 10%) + 17px);
+  border: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+  border-left: 12px solid var(--yellow); transform: translateY(-50%);
+  pointer-events: none;
+}
+/* Keep the y-axis title beside the numerical scale, not above the graph.
+   Short counter stacks wrap the title into more than one vertical line. */
+.number-line-workspace .survey-y-title {
+  position: absolute; top: 0; left: -86px; width: 42px;
+  height: var(--row-height); display: flex; align-items: center; justify-content: center;
+  pointer-events: none; color: var(--charcoal); font-size: .79rem; font-weight: 700; line-height: 1.1;
+}
+.number-line-workspace .survey-y-title span {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  max-height: 100%; text-align: center;
+}
+@media (max-width:900px) {
+  /* Reserve equal space for the platform and graph to preserve alignment. */
+  .number-line-workspace .line-stage,.number-line-workspace .number-line-inline-results {
+    width: calc(100% - 66px); margin-left: 66px;
+  }
+  .number-line-workspace .survey-y-title { left: -65px; width: 34px; font-size: .73rem; }
 }
 </style>

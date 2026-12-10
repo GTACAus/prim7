@@ -84,19 +84,58 @@ const state = { calculated, plotted, connected };
 
 const allCalculated = computed(() => calculated.value.every(Boolean));
 const stage = ref(null);
+const tablesArea = ref(null);
 
-function calculate(i) {
+// Keep the source data visible when the next task appears. Only scroll in
+// response to the student's Calculate averages click (not saved-state restore).
+async function calculate(i) {
+  if (calculated.value[i]) return;
   calculated.value = calculated.value.map((done, j) => done || j === i);
+  if (!allCalculated.value) return;
+  await nextTick();
+  if (allCalculated.value) revealTableAndGraph();
 }
 
-watch(allCalculated, async (all, before) => {
-  if (!all || before) return;
-  await nextTick();
-  setTimeout(
-    () => stage.value?.scrollIntoView({ behavior: "smooth", block: "start" }),
-    120,
-  );
-});
+function revealTableAndGraph() {
+  if (!stage.value || !tablesArea.value) return;
+  const cards = Array.from(tablesArea.value.querySelectorAll(".linegraph-data-card"));
+  if (!cards.length) return;
+
+  // On wide screens both plant tables are on the same row; on narrow screens
+  // retain the table immediately above the graph instead of the distant one.
+  const last = cards[cards.length - 1].getBoundingClientRect();
+  const nearby = cards.filter((card) => {
+    const rect = card.getBoundingClientRect();
+    return rect.top < last.bottom && rect.bottom > last.top;
+  });
+  const tableTop = Math.min(...nearby.map((card) =>
+    (card.querySelector(".linegraph-table-title") || card).getBoundingClientRect().top,
+  ));
+  const tableBottom = Math.max(...nearby.map((card) =>
+    (card.querySelector(".partb-table-wrap") || card).getBoundingClientRect().bottom,
+  ));
+  const task = stage.value.getBoundingClientRect();
+  const header = document.querySelector(".page-header");
+  const topInset = Math.max(12, (header?.getBoundingClientRect().bottom || 0) + 12);
+  const bottomInset = window.innerHeight - 12;
+
+  // Reveal as much of the axis-labelling task as the viewport permits, but
+  // never push the full table off screen just to reveal more of the graph.
+  const keepWholeTable = tableTop - topInset;
+  const revealTaskStart = task.top + Math.min(120, task.height) - bottomInset;
+  let scrollLimit = keepWholeTable;
+  if (revealTaskStart > keepWholeTable) {
+    // Short-screen fallback: make the next task discoverable while preserving
+    // at least part of the table (unless the viewport physically cannot fit it).
+    const keepSomeRows = tableBottom - topInset - Math.min(100, (tableBottom - tableTop) / 2);
+    scrollLimit = Math.max(keepWholeTable, Math.min(keepSomeRows, revealTaskStart));
+  }
+  const delta = Math.min(Math.max(0, task.bottom - bottomInset), scrollLimit);
+  if (Math.abs(delta) < 2) return;
+  const reduced = typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollBy({ top: delta, behavior: reduced ? "instant" : "smooth" });
+}
 
 /* ---------- step 2: axes ---------- */
 
@@ -255,10 +294,8 @@ const connectPrompt = computed(() => {
   return {
     title: custom?.[0] ?? "Connect the data points.",
     text: joinedCount === 0
-      ? (custom?.[1] ?? "Start with the leftmost point. Connect each point to the next.")
-      : joinedCount === 1
-        ? "Click a point next to the one you selected."
-        : "Click the next unconnected point beside an end of your line.",
+      ? (custom?.[1] ?? "Start with the leftmost point.")
+      : "Click the next unconnected point beside your line.",
   };
 });
 
@@ -360,7 +397,7 @@ function insidePlot(p) {
 }
 
 function onPointerMove(event) {
-  if (g.guided || phase.value !== "plot") return;
+  if (g.guided || phase.value !== "plot" || adjusting.value) return;
   const p = svgPoint(event);
   if (!p || !insidePlot(p)) {
     hideGuides();
@@ -371,7 +408,7 @@ function onPointerMove(event) {
 }
 
 function onPointerLeave() {
-  if (!g.guided) hideGuides();
+  if (!g.guided && !adjusting.value) hideGuides();
 }
 
 function onSvgClick(event) {
@@ -380,34 +417,97 @@ function onSvgClick(event) {
   else if (guidedStep.value === "intersection") placeFromGuides(event);
 }
 
+// Validate each axis independently. One y-unit occupies different SVG
+// distances on different graphs; a fixed radius can accept a wrong value.
+// Half a unit is the boundary between adjacent integer grid lines. Keep the
+// existing x slack (capped below half the nearest sample spacing).
+const yUnitHeight = (plot.bottom - plot.top) / plot.maxY;
+const xSpacing = Math.min(...series[0].points.slice(1).map((p, i) =>
+  Math.abs(p.px - series[0].points[i].px)));
+const xTolerance = Math.min(g.tolerance, xSpacing * 0.45);
+const yTolerance = yUnitHeight * 0.5;
+
+// An optional fine adjustment for small/touch screens after a missed tap.
+// These are the student's chosen coordinates, never the target values.
+const retryCandidate = ref(null);
+const adjusting = ref(false);
+const adjustment = ref({ xIndex: 0, y: 0 });
+const adjustmentX = computed(() => current.value.points[adjustment.value.xIndex]);
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+function candidateAt(p) {
+  const points = current.value.points;
+  let xIndex = 0;
+  for (let i = 1; i < points.length; i++) {
+    if (Math.abs(points[i].px - p.x) < Math.abs(points[xIndex].px - p.x)) xIndex = i;
+  }
+  return { xIndex, y: clamp(Math.round((plot.bottom - p.y) / yUnitHeight), 0, plot.maxY) };
+}
+function previewAdjustment(candidate) {
+  adjustment.value = { ...candidate };
+  guideX.value = adjustmentX.value.px;
+  guideY.value = yOf(adjustment.value.y);
+}
+function openAdjustment() {
+  if (!retryCandidate.value || phase.value !== "plot" || g.guided) return;
+  adjusting.value = true;
+  previewAdjustment(retryCandidate.value);
+}
+function nudgeAdjustment(axis, direction) {
+  if (!adjusting.value) return;
+  const c = { ...adjustment.value };
+  if (axis === "x") c.xIndex = clamp(c.xIndex + direction, 0, current.value.points.length - 1);
+  else c.y = clamp(c.y + direction, 0, plot.maxY);
+  previewAdjustment(c);
+}
+function closeAdjustment() {
+  adjusting.value = false;
+  hideGuides();
+}
+function clearAdjustment() {
+  adjusting.value = false;
+  retryCandidate.value = null;
+}
+
 // Retry feedback is graduated per point. Try using the table before
 // providing an explicit numeric clue. No additional saved state is needed.
 let crosshairMisses = 0;
-
-function tableRetryHint(dx, dy) {
-  if (dx <= 26 && dy > 26)
-    return " Your x-value is close. Check the average for the y-axis.";
-  if (dy <= 26 && dx > 26)
-    return " Your y-value is close. Check the first column for the x-axis.";
+function tableRetryHint(xClose, yClose) {
+  if (xClose && !yClose)
+    return " Check the average for the y-axis.";
+  if (yClose && !xClose)
+    return " Check the first column for the x-axis.";
   return " Use the first column for the x-axis and the average for the y-axis.";
 }
-
-function placeFromCrosshair(event) {
-  const p = svgPoint(event);
-  if (!p || !insidePlot(p)) return;
+function checkCrosshair(p, offerAdjustment = false) {
   const target = context().pt;
   const dx = Math.abs(p.x - target.px);
   const dy = Math.abs(p.y - target.py);
-  if (Math.hypot(dx, dy) > g.tolerance) {
+  const xClose = dx <= xTolerance;
+  const yClose = dy < yTolerance;
+  if (!xClose || !yClose) {
+    if (offerAdjustment) retryCandidate.value = candidateAt(p);
     crosshairMisses += 1;
     if (crosshairMisses <= 2) {
-      say("try-again", "Check the highlighted row.", tableRetryHint(dx, dy));
+      say("try-again", "Check the highlighted row.", tableRetryHint(xClose, yClose));
     } else {
-      say("try-again", "Use both axes.", messages.hint(context({ dx, dy })));
+      say("try-again", "Use both axes.", messages.hint(context({ dx, dy, xClose, yClose })));
     }
     return;
   }
   plotPoint();
+}
+function placeFromCrosshair(event) {
+  const p = svgPoint(event);
+  if (!p || !insidePlot(p)) return;
+  if (adjusting.value) {
+    previewAdjustment(candidateAt(p));
+    return;
+  }
+  checkCrosshair(p, wrapWidth.value < 640 || event.pointerType === "touch" || event.pointerType === "pen");
+}
+function submitAdjustment() {
+  if (!adjusting.value || phase.value !== "plot") return;
+  checkCrosshair({ x: adjustmentX.value.px, y: yOf(adjustment.value.y) }, true);
 }
 
 let flashTimer = null;
@@ -496,6 +596,7 @@ function finishGuidedPoint() {
 }
 
 function plotPoint() {
+  clearAdjustment();
   crosshairMisses = 0;
   guidedMisses.value = 0;
   const c = context();
@@ -547,6 +648,7 @@ const linePoints = (si) =>
 
 // removing an axis card puts the plotting back to the start
 function resetPlot() {
+  clearAdjustment();
   if (workedGuide) clearFlash();
   crosshairMisses = 0;
   guidedMisses.value = 0;
@@ -616,7 +718,7 @@ defineExpose({ complete, predictionComplete });
     @reset="reset"
   >
     <!-- ---------- step 1: the tables ---------- -->
-    <div :class="multi ? 'plant-tables-grid spaced-block' : null">
+    <div ref="tablesArea" :class="multi ? 'plant-tables-grid spaced-block' : null">
       <div
         v-for="(table, ti) in g.tables"
         :key="table.heading"
@@ -674,7 +776,7 @@ defineExpose({ complete, predictionComplete });
             Calculate averages
           </Button>
           <span v-else class="linegraph-average-done" role="status">✓ Averages calculated</span>
-          <button v-if="phase === 'plot' && ti === seriesIndex && (g.guided || g.tableGuidePoints)"
+          <button v-if="phase === 'plot' && ti === seriesIndex"
             type="button" class="linegraph-source-link" @click="scrollToSource('graph-action')">
             Back to graph ↓
           </button>
@@ -751,6 +853,8 @@ defineExpose({ complete, predictionComplete });
                 <template v-if="correction">
                   <strong>{{ correction.title }}</strong>
                   <span>{{ correction.text.trim() }}</span>
+                  <button v-if="plotPrompt && retryCandidate && !adjusting" type="button"
+                    class="linegraph-source-link linegraph-adjust-link" @click="openAdjustment">Adjust point</button>
                 </template>
                 <template v-else>
                   <strong v-if="connectPrompt">{{ connectPrompt.title }}</strong>
@@ -766,8 +870,33 @@ defineExpose({ complete, predictionComplete });
                 </div>
               </div>
             </div>
-            <button v-if="plotPrompt && (g.guided || g.tableGuidePoints)" type="button"
+            <button v-if="plotPrompt" type="button"
               class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View highlighted row</button>
+            </div>
+            <div v-if="adjusting && plotPrompt" class="linegraph-fine-adjust" role="group" aria-label="Adjust the point">
+              <p>Adjust your point, then select Plot point.</p>
+              <div class="linegraph-adjust-controls">
+                <div class="linegraph-adjust-axis">
+                  <span>x-axis</span>
+                  <div class="linegraph-adjust-stepper">
+                    <button type="button" aria-label="Previous x-value" :disabled="adjustment.xIndex === 0" @click="nudgeAdjustment('x', -1)">−</button>
+                    <strong aria-live="polite">{{ adjustmentX.x }}</strong>
+                    <button type="button" aria-label="Next x-value" :disabled="adjustment.xIndex === current.points.length - 1" @click="nudgeAdjustment('x', 1)">+</button>
+                  </div>
+                </div>
+                <div class="linegraph-adjust-axis">
+                  <span>y-axis</span>
+                  <div class="linegraph-adjust-stepper">
+                    <button type="button" aria-label="Decrease y-value" :disabled="adjustment.y === 0" @click="nudgeAdjustment('y', -1)">−</button>
+                    <strong aria-live="polite">{{ adjustment.y }}</strong>
+                    <button type="button" aria-label="Increase y-value" :disabled="adjustment.y === plot.maxY" @click="nudgeAdjustment('y', 1)">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="linegraph-adjust-actions">
+                <button type="button" class="linegraph-source-link" @click="closeAdjustment">Cancel</button>
+                <Button @click="submitAdjustment">Plot point</Button>
+              </div>
             </div>
           </div>
           <div class="graph-stage-heading">
@@ -987,6 +1116,9 @@ defineExpose({ complete, predictionComplete });
                 :cy="displayY(marker?.y ?? plot.bottom)"
                 r="8"
               />
+
+              <circle v-if="adjusting && plotPrompt" class="linegraph-adjust-marker" aria-hidden="true"
+                :cx="adjustmentX.px" :cy="displayY(yOf(adjustment.y))" r="9" />
 
               <!-- The target is decorative: clicks still use the actual SVG
                    coordinates and the original tolerance. Keyboard users can
@@ -1370,4 +1502,27 @@ defineExpose({ complete, predictionComplete });
 
 .linegraph-data-card .linegraph-table-title { text-align:center; margin:12px 0 8px; }
 .linegraph-expanded-card .graph-stage-heading { margin-top:8px; }
+/* Optional fine positioning is only offered after a missed tap on a small
+   or touch screen. Keep it visually distinct from committed data points. */
+.linegraph-adjust-link { margin-top: 4px; }
+.linegraph-fine-adjust {
+  margin: 6px 0 10px; padding: 10px 12px; border: 1px solid #bdc9c5;
+  border-radius: 8px; background: #f4f7f6; color: var(--text);
+  font-size: .88rem;
+}
+.linegraph-fine-adjust p { margin: 0 0 8px; }
+.linegraph-adjust-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
+.linegraph-adjust-axis { text-align: center; flex: 0 1 auto; min-width: 0; }
+.linegraph-adjust-axis > span { display: block; font-weight: 650; }
+.linegraph-adjust-stepper { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.linegraph-adjust-stepper button {
+  width: 44px; height: 44px; padding: 0; border: 1px solid #698378;
+  border-radius: 7px; background: white; color: #30332f; font: inherit;
+  font-size: 1.2rem; cursor: pointer; box-shadow: none;
+}
+.linegraph-adjust-stepper button:disabled { opacity: .4; cursor: default; }
+.linegraph-adjust-stepper strong { min-width: 2.1em; font-variant-numeric: tabular-nums; }
+.linegraph-adjust-actions { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
+.linegraph-adjust-actions .linegraph-source-link { margin: 0; }
+.linegraph-adjust-marker { fill: white; stroke: #7955d1; stroke-width: 2.5; stroke-dasharray: 3 2; pointer-events: none; }
 </style>
