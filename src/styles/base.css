@@ -75,6 +75,21 @@
   --shadow--md: 0 var(--shadow--size--md) 0 var(--line);
   --shadow--soft: 0 var(--shadow--size--soft) 0 var(--soft);
 
+  --border-width--sm: 1px;
+  --border-width--md: 2px;
+  --border-width--lg: 4px;
+  --border-width--sm--bold: calc(var(--border-width--sm) * 2);
+  --border-width--md--bold: calc(var(--border-width--md) * 2);
+  --border-width--lg--bold: calc(var(--border-width--lg) * 2);
+
+  --border--sm: var(--border-width--sm) solid var(--line);
+  --border--md: var(--border-width--md) solid var(--line);
+  --border--lg: var(--border-width--lg) solid var(--line);
+
+  --border--sm--bold: var(--border-width--sm--bold) solid var(--line);
+  --border--md--bold: var(--border-width--md--bold) solid var(--line);
+  --border--lg--bold: var(--border-width--lg--bold) solid var(--line);
+
   --opacity--light: 0.2;
   --opacity--medium: 0.5;
   --opacity--strong: 0.8;
@@ -128,21 +143,6 @@
   --z-header: 100;
   --z-modal: 200;
   --z-drag-ghost: 300;
-
-  --border-width--sm: 1px;
-  --border-width--md: 2px;
-  --border-width--lg: 5px;
-  --border-width--sm--bold: calc(var(--border-width--sm) * 2);
-  --border-width--md--bold: calc(var(--border-width--md) * 2);
-  --border-width--lg--bold: calc(var(--border-width--lg) * 2);
-
-  --border--sm: var(--border-width--sm) solid var(--line);
-  --border--md: var(--border-width--md) solid var(--line);
-  --border--lg: var(--border-width--lg) solid var(--line);
-
-  --border--sm--bold: var(--border-width--sm--bold) solid var(--line);
-  --border--md--bold: var(--border-width--md--bold) solid var(--line);
-  --border--lg--bold: var(--border-width--lg--bold) solid var(--line);
 
   --animation-pop-in: pop-fade-in 0.5s ease;
 

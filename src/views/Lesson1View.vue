@@ -19,6 +19,7 @@ import l1Example1Img from "@/assets/lesson1/l1-example1.png";
 import l1Example2Img from "@/assets/lesson1/l1-example2.png";
 import l1Example3Img from "@/assets/lesson1/l1-example3.png";
 import l1Example4Img from "@/assets/lesson1/l1-example4.png";
+import Card from "@/components/ui/Card.vue";
 
 // Learning objective and success criteria shown in the lesson intro
 const objective =
@@ -196,19 +197,19 @@ const sections = [
             Follow these steps to make <strong>observations</strong> and ask
             <strong>questions</strong>:
           </p>
-          <div class="stw-explanation">
-            <div>
-              <strong>See</strong>
-              <span>What do you notice?</span>
-            </div>
-            <div>
-              <strong>Think</strong>
-              <span>What do you think is happening?</span>
-            </div>
-            <div>
-              <strong>Wonder</strong>
-              <span>What questions do you have?</span>
-            </div>
+        </template>
+        <template #stw>
+          <div>
+            <strong>See</strong>
+            <span>What do you notice?</span>
+          </div>
+          <div>
+            <strong>Think</strong>
+            <span>What do you think is happening?</span>
+          </div>
+          <div>
+            <strong>Wonder</strong>
+            <span>What questions do you have?</span>
           </div>
         </template>
       </LessonIntro>
@@ -217,24 +218,25 @@ const sections = [
     <template #sections>
       <!-- ---------- Explicit Teaching: Introduction Image ---------- -->
       <Section name="observe-experiment">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Look at the image below. It shows a fair test being done. Use the
             <strong><i>See, Think, Wonder</i></strong> tool to make
             <strong>observations</strong> and ask <strong>questions</strong>.
           </p>
-        </div>
-        <div class="observe-experiment-grid">
+        </Card>
+        <Grid cols="minmax(0, 2fr) minmax(290px, 0.85fr)">
           <Media
+            framed
             :src="asset('images/lesson1/l1-default.png')"
             alt="Toy car example"
           />
           <ThinkBox class="stw-box" :groups="stwGroups" />
-        </div>
+        </Grid>
       </Section>
       <!-- ---------- Explicit Teaching: What is a Testable Question? ---------- -->
       <Section name="testable-question-intro">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p>
             You came up with some questions in the see, think, wonder activity.
             Now learn how to turn these into testable questions.
@@ -246,8 +248,8 @@ const sections = [
             the relationship between two different things. Compare the rules for
             a testable and an untestable question below.
           </p>
-        </div>
-        <Grid :cols="2" gap="lg">
+        </Card>
+        <Grid :cols="2" gap="sm">
           <LessonCard class="testable-card">
             <template #eyebrow>
               <p>Testable questions</p>
@@ -284,13 +286,13 @@ const sections = [
             </template>
           </LessonCard>
         </Grid>
-        <div class="diagram-box diagram-activity question-example-intro">
+        <Card>
           <p class="activity-instruction">
             Look at the four questions below for the cars rolling down ramps
             experiment. Learn to identify what makes a question testable.
           </p>
-        </div>
-        <Grid :cols="2" gap="lg">
+        </Card>
+        <Grid :cols="2" gap="sm">
           <LessonCard class="testable-card">
             <template #eyebrow>
               <p>Testable question</p>
@@ -763,13 +765,13 @@ const sections = [
      ================================================== */
 
   .testable-card {
-    background: color-mix(in srgb, var(--soft-green) 50%, white 50%);
-    border-top: 10px solid var(--green);
+    background: color-mix(in srgb, var(--soft-green) 50%, var(--surface) 50%);
+    border-top: var(--border-width--lg--bold) solid var(--green);
   }
 
   .untestable-card {
-    background: color-mix(in srgb, var(--soft-orange) 20%, white 80%);
-    border-top: 10px solid var(--orange);
+    background: color-mix(in srgb, var(--soft-orange) 20%, var(--surface) 80%);
+    border-top: var(--border-width--lg--bold) solid var(--orange);
   }
 
   .question-check-list {
@@ -827,67 +829,6 @@ const sections = [
   /* ==================================================
           OBSERVATION AND TESTABLE-QUESTION ACTIVITIES
           ================================================== */
-
-  .observe-experiment-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(290px, 0.85fr);
-    align-items: stretch;
-    gap: 20px;
-  }
-
-  #observe-experiment .media,
-  #observe-experiment .stw-box {
-    min-width: 0;
-    min-height: 480px;
-    margin: 20px 0;
-  }
-
-  #observe-experiment .media {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  #observe-experiment .media img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .stw-box {
-    display: flex;
-    flex-direction: column;
-    background: var(--soft-yellow);
-    border: 3px solid var(--line);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 5px 0 var(--line);
-  }
-
-  .stw-box .stw-column {
-    flex: 1;
-    padding: 14px 16px;
-    border-bottom: 2px dashed rgba(48, 51, 47, 0.32);
-  }
-
-  .stw-box .stw-column:last-child {
-    border-bottom: none;
-  }
-
-  .stw-box .stw-column h3 {
-    margin: 0 0 6px;
-    color: var(--purple);
-    font-size: 1rem;
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-
-  .stw-box .stw-column p {
-    margin: 0 0 8px;
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-
   .stw-box .stw-input-row {
     display: flex;
     gap: 8px;
@@ -1053,22 +994,12 @@ const sections = [
   }
 
   @media (max-width: 960px) {
-    .observe-experiment-grid,
     .flashcards-learning-grid {
       grid-template-columns: 1fr;
     }
 
     .flashcards-learning-grid .testable-card {
       grid-row: 1;
-    }
-
-    #observe-experiment .media,
-    #observe-experiment .stw-box {
-      min-height: 0;
-    }
-
-    #observe-experiment .media {
-      min-height: 320px;
     }
   }
 

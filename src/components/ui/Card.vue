@@ -27,7 +27,7 @@ const props = defineProps({
   border: { type: Object, default: () => ({}) }, // { color, width, style, radius, bold }
   shadow: { type: Object, default: () => ({}) }, // { color, size } - size "none" removes it
 
-  // { border-color, border-top, border-right, border-bottom, border-left }
+  // { color, top, right, bottom, left }
   accent: { type: Object, default: () => ({}) },
 });
 
@@ -161,7 +161,7 @@ const cardStyle = computed(() => {
   padding: 20px;
   margin-bottom: 20px;
 
-  color: var(--muted);
+  color: var(--text);
   background: var(--card-bg);
   border-style: var(--card-border-style);
   border-width: var(--card-border-top-width) var(--card-border-right-width)

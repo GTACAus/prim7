@@ -4,10 +4,10 @@
 
   Fixed columns (collapse automatically on smaller screens):
     <Grid :cols="3" gap="lg"> ... </Grid>
-      3+ columns -> 2 columns below 900px -> 1 column below 650px
-      2 columns  -> 1 column below 650px
+      3+ columns -> 2 columns below 900px -> 1 column below wrapWidth
+      2 columns  -> 1 column below wrapWidth
 
-  Custom widths (any CSS column sizes, one per column; 1 column below 650px):
+  Custom widths (any CSS column sizes, one per column; 1 column below wrapWidth):
     <Grid cols="1fr 200px"> ... </Grid>          text + fixed-width sidebar
     <Grid cols="2fr 1fr"> ... </Grid>            two-thirds / one-third
     <Grid cols="1fr minmax(140px, 20%)"> ... </Grid>
@@ -22,12 +22,14 @@
     are all as tall as the tallest) | "start" | "center" | "end" (items keep
     their own height).
   tag: element to render (default "div"), e.g. "ul" or "section".
+  wrapWidth: window width at or below which fixed and custom grids drop to
+    one column (default "800px"). Auto-fill grids already wrap on their own.
 
   Grid only handles columns and gaps. Spacing around the grid (margins)
   belongs to the page, so add a class for that if it's needed.
   A child can still span the full row with `grid-column: 1 / -1`.
 */
-import { computed } from "vue";
+import { computed, ref, watchEffect } from "vue";
 
 const props = defineProps({
   // A number (or "3") for equal columns, or a list of CSS column sizes.
@@ -44,12 +46,25 @@ const props = defineProps({
     validator: (value) => ["stretch", "start", "center", "end"].includes(value),
   },
   tag: { type: String, default: "div" },
+  wrapWidth: { type: String, default: "800px" },
 });
 
 // "3" and 3 both mean three equal columns; anything else is a custom list.
 const count = computed(() =>
   /^\s*\d+\s*$/.test(String(props.cols)) ? Number(props.cols) : null,
 );
+
+// True while the window is at or below wrapWidth. Done in JS because a CSS
+// media query can't read a prop. Re-runs if wrapWidth changes; the cleanup
+// removes the listener then and when the Grid unmounts.
+const narrow = ref(false);
+watchEffect((onCleanup) => {
+  const media = window.matchMedia(`(max-width: ${props.wrapWidth})`);
+  const update = () => (narrow.value = media.matches);
+  update();
+  media.addEventListener("change", update);
+  onCleanup(() => media.removeEventListener("change", update));
+});
 
 // Wrap bare fr sizes ("2fr", not the one inside "minmax(0, 1fr)") so content
 // can't stretch a column past its share.
@@ -77,7 +92,12 @@ const style = computed(() => {
   <component
     :is="tag"
     class="grid"
-    :class="[`grid--gap-${gap}`, `grid--align-${align}`, `grid--${mode}`]"
+    :class="[
+      `grid--gap-${gap}`,
+      `grid--align-${align}`,
+      `grid--${mode}`,
+      { 'grid--narrow': narrow },
+    ]"
     :style="style"
   >
     <slot />
@@ -90,15 +110,15 @@ const style = computed(() => {
 }
 
 .grid--gap-sm {
-  gap: 12px;
+  gap: var(--space--md);
 }
 
 .grid--gap-md {
-  gap: 16px;
+  gap: var(--space--lg);
 }
 
 .grid--gap-lg {
-  gap: 22px;
+  gap: var(--space--xl);
 }
 
 .grid--align-stretch {
@@ -132,16 +152,16 @@ const style = computed(() => {
   );
 }
 
+/* Tablet: 3+ equal columns drop to 2. */
 @media (max-width: 900px) {
   .grid--fixed {
     grid-template-columns: repeat(var(--grid-cols-md), minmax(0, 1fr));
   }
 }
 
-@media (max-width: 650px) {
-  .grid--fixed,
-  .grid--custom {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* At or below wrapWidth: one column. Comes last so it wins over the rules above. */
+.grid--fixed.grid--narrow,
+.grid--custom.grid--narrow {
+  grid-template-columns: minmax(0, 1fr);
 }
 </style>

@@ -10,7 +10,7 @@ import {
   watch,
 } from "vue";
 import Button from "@/components/ui/Button.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "../ui/Card.vue";
 
 const props = defineProps({
   name: { type: String, default: "" },
@@ -111,7 +111,7 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
 </script>
 
 <template>
-  <ContentBox
+  <Card
     ref="element"
     tag="section"
     class="section pdf-page-break"
@@ -129,7 +129,7 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
         Completed — next activity unlocked.
       </p>
     </template>
-  </ContentBox>
+  </Card>
 </template>
 
 <style scoped>

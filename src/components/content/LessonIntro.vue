@@ -89,6 +89,10 @@ defineProps({
         </template>
         <template #content>
           <slot name="observation" />
+          <!-- See / Think / Wonder steps: styled by .stw-explanation below -->
+          <div v-if="$slots.stw" class="stw-explanation">
+            <slot name="stw" />
+          </div>
         </template>
       </LessonCard>
     </Grid>

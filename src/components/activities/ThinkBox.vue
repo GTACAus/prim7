@@ -38,21 +38,20 @@ defineProps({
 </template>
 
 <style scoped>
-
 .think-box {
   min-height: 500px;
   background: var(--soft-yellow);
-  border: 3px solid var(--line);
-  border-radius: 20px;
+  border: var(--border--md);
+  border-radius: var(--radius--md);
   padding: 0;
-  color: var(--muted);
+  color: var(--color--muted);
   overflow: hidden;
-  box-shadow: 0 5px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 .stw-column {
-  padding: 17px;
-  border-bottom: 2px dashed rgba(48, 51, 47, 0.32);
+  padding: var(--padding--lg);
+  border-bottom: var(--border-width--md) dashed var(--color--muted);
 }
 
 .stw-column:last-child {
@@ -60,22 +59,22 @@ defineProps({
 }
 
 .stw-column :deep(h3) {
-  margin: 0 0 8px;
-  color: var(--purple);
-  font-size: 1rem;
+  margin: 0 0 var(--margin--sm);
+  color: var(--accent-text);
+  font-size: var(--font-size--base);
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .stw-column :deep(p) {
-  margin: 0 0 10px;
-  font-size: 0.85rem;
-  color: var(--muted);
+  margin: 0 0 var(--margin--md);
+  font-size: var(--font-size--sm);
+  color: var(--color--muted);
 }
 
 :deep(.stw-list) {
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: var(--font-size--base);
   line-height: 1.5;
 }
 </style>
