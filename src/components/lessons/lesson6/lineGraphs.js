@@ -36,9 +36,9 @@ export const DEFAULT_MESSAGES = {
   hint: (c) => {
     const x = c.pt.x;
     const y = formatNumber(c.pt.y);
-    if (c.dx <= 26 && c.dy > 26)
+    if (c.xClose && !c.yClose)
       return ` Your x-position is close. Check the y-value: ${y}.`;
-    if (c.dy <= 26 && c.dx > 26)
+    if (c.yClose && !c.xClose)
       return ` Your y-position is close. Check the x-value: ${x}.`;
     return ` Find ${x} on the x-axis and ${y} on the y-axis. Click where the dotted lines cross.`;
   },
@@ -49,15 +49,15 @@ export const DEFAULT_MESSAGES = {
   ],
   connectBegin: (c) => [
     `All ${c.word} data points are plotted.`,
-    " Start with the leftmost point, then connect neighbouring points until all the points are joined.",
+    " Start with the leftmost point.",
   ],
   connectBad: () => [
     "Connect neighbouring points.",
-    " Choose an unconnected point next to an end of your line.",
+    " Click the next unconnected point next to your line.",
   ],
   connectOk: (c) => [
     "Point connected.",
-    ` Keep joining neighbouring points until all ${c.word} points make a continuous line.`,
+    " Click the next unconnected point beside your line.",
   ],
   /* guided style only */
   xWrong: (c) => [
@@ -105,9 +105,9 @@ function crosshairHint(xUnit, yUnit, closeX, closeY) {
   return (c) => {
     const x = c.pt.x;
     const y = formatNumber(c.pt.y);
-    if (c.dx <= 26 && c.dy > 26)
+    if (c.xClose && !c.yClose)
       return ` Your ${closeX} is close. Check the ${closeY}: ${y}${yUnit}.`;
-    if (c.dy <= 26 && c.dx > 26)
+    if (c.yClose && !c.xClose)
       return ` Your ${closeY} is close. Check the ${closeX}: ${x}${xUnit}.`;
     return ` Find ${x}${xUnit} on the x-axis and ${y}${yUnit} on the y-axis. Click where the dotted lines cross.`;
   };
@@ -171,7 +171,7 @@ export const ELEPHANT = {
     },
   ],
   averageMessage: singleAverages("construct"),
-  axisIntro: "Drag each label and unit onto the correct axis.",
+  axisIntro: "Drag each label and unit to the correct axis, or tap a card and then its place on the graph.",
   cards: [
     { name: "distance", text: "Distance from low tide mark" },
     { name: "snails", text: "Number of elephant snails" },
@@ -184,7 +184,7 @@ export const ELEPHANT = {
   xLabel: "Distance from low tide mark (m)",
   yLabel: "Number of elephant snails per m²",
   graphTitle:
-    "Number of elephant snails from low tide to high tide",
+    "Average number of elephant snails from low tide to high tide",
   svgAria:
     "Interactive line graph of average elephant snail count by distance from the low tide mark",
   startFeedback: LABEL_FIRST,
@@ -199,7 +199,7 @@ export const ELEPHANT = {
     plotTitle: (c) =>
       `Point ${c.i + 1} of ${c.n}: ${c.pt.x} m and ${formatNumber(c.pt.y)} snails per m²`,
     plotText: (c) => {
-      if (c.stage === "x") return c.i === 0 ? `Select ${c.pt.x} m on the x-axis.` : "Select the distance from the table on the x-axis.";
+      if (c.stage === "x") return `${c.i === 0 ? "Select" : "Now select"} ${c.pt.x} m from the low tide mark on the x-axis.`;
       if (c.stage === "y") return c.i === 0
         ? `Find the average number of elephant snails at ${c.pt.x} m. Select it on the y-axis.`
         : `Find the average count at ${c.pt.x} m. Select it on the y-axis.`;
@@ -211,16 +211,16 @@ export const ELEPHANT = {
     ],
     aria: (c) =>
       `Point at ${c.pt.x} metres and ${formatNumber(c.pt.y)} elephant snails per square metre`,
-    completeHint: "The line shows how the average number of elephant snails changes with distance.",
+    completeHint: "The line shows how the average number of elephant snails changes as you move from the low tide mark towards the high tide mark.",
   },
   prediction: {
     text: "As the distance from the low tide mark increases, the number of elephant snails decreases.",
     answer: "supported",
     correctTitle: "Supported.",
-    correctText: " At 0 m, the average was 10 elephant snails per m². At 20 m, it was 0. The averages decrease as distance increases, just as predicted.",
+    correctText: " The average number of elephant snails decreases as distance from the low tide mark increases, from 10 per m² at 0 m to 0 at 20 m.",
     incorrectTitle: "Look at the trend again.",
     incorrectText:
-      " Look at the average count at 0 m and at 20 m. Does the number of elephant snails decrease as distance increases?",
+      " What happens to the average number of elephant snails as distance from the low tide mark increases?",
   },
 };
 
@@ -260,7 +260,7 @@ export const CONNIWINKS = {
     },
   ],
   averageMessage: singleAverages("construct"),
-  axisIntro: "Drag each label and unit onto the correct axis.",
+  axisIntro: "Drag each label and unit to the correct axis, or tap a card and then its place on the graph.",
   cards: [
     { name: "distance", text: "Distance from low tide mark" },
     { name: "conniwinks", text: "Number of striped conniwinks" },
@@ -278,7 +278,7 @@ export const CONNIWINKS = {
   xLabel: "Distance from low tide mark (m)",
   yLabel: "Number of striped conniwinks per m²",
   graphTitle:
-    "Number of striped conniwinks from low tide to high tide",
+    "Average number of striped conniwinks from low tide to high tide",
   svgAria:
     "Interactive line graph of average striped conniwinks count by distance from the low tide mark",
   startFeedback: LABEL_FIRST,
@@ -298,16 +298,16 @@ export const CONNIWINKS = {
           : "Plot the point for the highlighted row.",
     hint: crosshairHint("", "", "x-position", "y-value"),
     aria: (c) => `${c.pt.x} metres, ${formatNumber(c.pt.y)} striped conniwinks`,
-    completeHint: "The line shows how the average number of striped conniwinks changes with distance.",
+    completeHint: "The line shows how the average number of striped conniwinks changes as you move from the low tide mark towards the high tide mark.",
   },
   prediction: {
     text: "As the distance from the low tide mark increases, the number of striped conniwinks decreases.",
     answer: "not-supported",
     correctTitle: "Not supported.",
-    correctText: " The average count rises from 2 conniwinks per m² at 0 m to 16 at 15 m, then falls to 6 at 20 m. The count does not keep decreasing as predicted.",
+    correctText: " The average number of striped conniwinks rises from 2 per m² at 0 m to 16 at 15 m, then falls to 6 at 20 m.",
     incorrectTitle: "Look at the whole trend again.",
     incorrectText:
-      " Follow the whole line from 0 m to 20 m. Does the average count keep decreasing, or does it rise as well?",
+      " What happens to the average number of striped conniwinks as distance from the low tide mark increases? Look at the whole line.",
   },
 };
 
@@ -345,7 +345,7 @@ export const YEAST = {
   cardClass: "spaced-block",
   averageMessage: singleAverages("build"),
   axisIntro:
-    "Drag each label and unit onto the correct axis.",
+    "Drag each label and unit to the correct axis, or tap a card and then its place on the graph.",
   cards: [
     { name: "temperature", text: "Temperature" },
     { name: "circumference", text: "Balloon circumference" },
@@ -473,7 +473,7 @@ export const PLANTS = {
           ` Now calculate the ${table.other} condition so both lines can use the same graph.`,
         ],
   axisIntro:
-    "Drag each label and unit onto the correct axis. Remember: time goes on the x-axis. Each amount of water has its own line.",
+    "Drag each label and unit to the correct axis, or tap a card and then its place on the graph. Remember: time goes on the x-axis. Each amount of water has its own line.",
   cards: [
     { name: "time", text: "Time" },
     { name: "height", text: "Plant height" },
@@ -521,7 +521,7 @@ export const PLANTS = {
     ],
     connectBegin: (c) => [
       `${c.series.shortLabel} points are plotted.`,
-      " Click any point for this condition to start the line, then connect all the neighbouring points.",
+      " Start with the leftmost point for this condition.",
     ],
     connectBad: () => [
       "Connect neighbouring points.",
@@ -529,7 +529,7 @@ export const PLANTS = {
     ],
     connectOk: (c) => [
       "Point connected.",
-      ` Keep joining neighbouring points until all ${c.word} ${c.series.shortLabel} points form one line.`,
+      " Click the next unconnected point beside your line.",
     ],
     seriesDone: () => [
       "100 mL line complete.",
@@ -537,7 +537,7 @@ export const PLANTS = {
     ],
     connectPrompt: (c) => [
       `Connect the ${c.series.shortLabel} points.`,
-      `Start with the leftmost ${c.series.shortLabel} point. Connect each point to the next.`,
+      `Start with the leftmost ${c.series.shortLabel} point.`,
     ],
     completeHint: "The two lines show how average plant height changes over time.",
   },

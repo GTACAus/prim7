@@ -67,7 +67,7 @@ const graphSteps = [
   {
     title: "On the vertical y-axis:",
     points: [
-      "The dependent variable — what you measure or count. Use the average if the investigation is repeated.",
+      "The dependent variable — what you measure or count. Use the average if the test is repeated.",
     ],
   },
   {
@@ -88,14 +88,14 @@ const sections = [
   { id: "number-line-activity", title: "From counts to a line graph" },
   { id: "line-graph-elephant", title: "Marine Biology Fair Test 1" },
   { id: "line-graph-conniwinks", title: "Marine Biology Fair Test 2" },
-  { id: "line-graph-yeast", title: "Investigating the Effect of Temperature" },
+  { id: "line-graph-yeast", title: "Fair Test: Temperature and Yeast Growth" },
   { id: "line-graph-plants", title: "Plotting Time on the x-axis" },
 ];
 
 // Testable question and reasoned prediction above each line graph
 const questions = {
   elephant: {
-    aria: "Elephant snail investigation question and prediction",
+    aria: "Elephant snail fair test question and prediction",
     question:
       "How does the distance from the low tide mark affect the number of elephant snails on the rock platform?",
     prediction:
@@ -104,7 +104,7 @@ const questions = {
       "Elephant snails can dry out, so they may be more common near the water.",
   },
   conniwinks: {
-    aria: "Striped conniwinks investigation question and prediction",
+    aria: "Striped conniwinks fair test question and prediction",
     question:
       "How does the distance from the low tide mark affect the number of striped conniwinks on the rock platform?",
     prediction:
@@ -113,13 +113,13 @@ const questions = {
       "Striped conniwinks can dry out, so they may be more common near the water.",
   },
   yeast: {
-    aria: "Yeast investigation question and prediction",
+    aria: "Yeast fair test question and prediction",
     question: "How does temperature affect yeast growth?",
     prediction: "As the temperature increases, the growth of yeast increases.",
     reason: "Warmth can help yeast grow.",
   },
   plants: {
-    aria: "Stevia plant investigation question and prediction",
+    aria: "Stevia plant fair test question and prediction",
     question:
       "What is the effect of the amount of water on Stevia plant height?",
     prediction:
@@ -129,6 +129,12 @@ const questions = {
 };
 
 // Each line graph's reset button clears everything in its section.
+// Show the tide animation by default; students can choose the still images.
+// Respect reduced-motion preferences without changing the investigation itself.
+const showTideAnimation = ref(
+  typeof window === "undefined" ||
+    !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,
+);
 const elephantSection = ref(null);
 const conniwinksSection = ref(null);
 const yeastSection = ref(null);
@@ -197,11 +203,11 @@ const plants = ref(null);
       <ContentBox
         tag="section"
         class="lesson6-overview"
-        aria-label="Lesson investigations"
+        aria-label="Lesson fair tests"
       >
         <p>
-          In this lesson, you will construct and interpret line graphs to
-          investigate three questions:
+          In this lesson, you will construct and interpret line graphs for three
+          fair tests:
         </p>
         <ol>
           <li>
@@ -222,33 +228,57 @@ const plants = ref(null);
           how the number of each type of snail changes from low tide to high
           tide.
         </p>
-        <div class="lesson6-tides">
-          <figure>
-            <img :src="lowTideImg" alt="Rock platform exposed at low tide" />
-            <figcaption>
-              <strong>Low tide</strong> · The water level is low and more of the
-              rock platform is exposed.
+        <div class="lesson6-tide-presentation">
+          <figure v-if="showTideAnimation" class="lesson6-tide-animation">
+            <div class="lesson6-tide-scene">
+              <img
+                :src="tideAnimationGif"
+                alt="Animation showing the sea covering and uncovering the rock platform as the tide changes"
+              />
+              <div class="lesson6-tide-marks" aria-hidden="true">
+                <span>Low tide mark</span><span>High tide mark</span>
+              </div>
+            </div>
+            <figcaption class="lesson6-tide-captions">
+              <p>
+                <strong>Low tide</strong> · The water level is low and more of
+                the rock platform is exposed.
+              </p>
+              <p>
+                <strong>High tide</strong> · The water level is high and more of
+                the rock platform is covered.
+              </p>
             </figcaption>
           </figure>
-          <figure>
-            <img
-              :src="highTideImg"
-              alt="Water covering more of the rock platform at high tide"
-            />
-            <figcaption>
-              <strong>High tide</strong> · The water level is high and more of
-              the rock platform is covered.
-            </figcaption>
-          </figure>
+          <div v-else class="lesson6-tides">
+            <figure>
+              <img :src="lowTideImg" alt="Rock platform exposed at low tide" />
+              <figcaption>
+                <strong>Low tide</strong> · The water level is low and more of
+                the rock platform is exposed.
+              </figcaption>
+            </figure>
+            <figure>
+              <img
+                :src="highTideImg"
+                alt="Water covering more of the rock platform at high tide"
+              />
+              <figcaption>
+                <strong>High tide</strong> · The water level is high and more of
+                the rock platform is covered.
+              </figcaption>
+            </figure>
+          </div>
+          <button
+            type="button"
+            class="lesson6-tide-switch"
+            @click="showTideAnimation = !showTideAnimation"
+          >
+            {{
+              showTideAnimation ? "View still images" : "Watch the tide change"
+            }}
+          </button>
         </div>
-        <details class="lesson6-tide-details">
-          <summary>Watch the tide change</summary>
-          <Media
-            class="lesson6-illustration"
-            :src="tideAnimationGif"
-            alt="Animation of the water covering and uncovering the rock platform"
-          />
-        </details>
         <div class="lesson6-concept lesson6-survey-method">
           <div
             class="lesson6-quadrat-sequence"
@@ -322,9 +352,9 @@ const plants = ref(null);
         class="lesson6-fair-test"
       >
         <p class="lesson6-prose">
-          Three students planned an investigation of elephant snails on the rock
-          platform. They developed a testable question and made a reasoned
-          prediction.
+          Three students each planned a fair test to count elephant snails from
+          low tide to high tide on the rock platform. They developed a testable
+          question and made a reasoned prediction.
         </p>
         <Grid
           :cols="2"
@@ -365,8 +395,9 @@ const plants = ref(null);
         class="lesson6-fair-test"
       >
         <p class="lesson6-prose">
-          Three students planned a similar investigation of striped conniwinks.
-          They developed a testable question and made a reasoned prediction.
+          Three students each planned a similar fair test to count striped
+          conniwinks from low tide to high tide on the rock platform. They
+          developed a testable question and made a reasoned prediction.
         </p>
         <Grid
           :cols="2"
@@ -407,7 +438,7 @@ const plants = ref(null);
         class="lesson6-fair-test"
       >
         <p class="lesson6-prose">
-          The students planned an investigation of yeast at different
+          The students planned a fair test exploring yeast at different
           temperatures. They developed a testable question and made a reasoned
           prediction.
         </p>
@@ -468,7 +499,7 @@ const plants = ref(null);
         :class="{ 'plant-graph-complete': plants?.complete }"
       >
         <p class="lesson6-prose">
-          The students planned an investigation of how the amount of water
+          The students planned a fair test to explore how the amount of water
           affects Stevia plant height. They developed a testable question and
           made a reasoned prediction.
         </p>
@@ -851,21 +882,70 @@ const plants = ref(null);
 .lesson6-tides figcaption {
   padding: 12px 14px;
 }
-.lesson6-tide-details {
+.lesson6-tide-presentation {
   margin: 0 0 16px;
 }
-.lesson6-tide-details summary {
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-  line-height: 1.45;
-  color: var(--text);
-  width: fit-content;
+.lesson6-tide-presentation .lesson6-tides {
+  margin: 0 0 6px;
 }
-.lesson6-tide-details summary:focus-visible {
-  outline: 2px solid var(--purple);
-  outline-offset: 4px;
-  border-radius: 4px;
+.lesson6-tide-animation {
+  margin: 0 auto 6px;
+  border: var(--border-medium);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.lesson6-tide-scene {
+  position: relative;
+}
+.lesson6-tide-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lesson6-tide-marks {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.lesson6-tide-marks span {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #30332f;
+  font-weight: 700;
+  font-size: clamp(0.7rem, 1.4vw, 0.92rem);
+}
+.lesson6-tide-captions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.lesson6-tide-captions p {
+  margin: 0;
+}
+.lesson6-tide-captions strong {
+  color: var(--text);
+}
+.lesson6-tide-switch {
+  background: transparent;
+  border: 0;
+  padding: 5px 0;
+  font: inherit;
+  font-weight: 650;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 .lesson6-fair-test .lesson6-illustration,
 .lesson6-tide-details .lesson6-illustration {
@@ -873,13 +953,22 @@ const plants = ref(null);
   border: var(--border--md);
   border-radius: 14px;
   box-shadow: none;
-}
-.lesson6-fair-test .lesson6-illustration {
   width: min(880px, 100%);
-  margin-inline: auto;
 }
-.lesson6-tide-details .lesson6-illustration {
-  margin: 12px 0 0;
+@media (max-width: 650px) {
+  .lesson6-tide-captions {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 10px;
+  }
+  .lesson6-tide-marks {
+    top: 5px;
+    left: 5px;
+    right: 5px;
+  }
+  .lesson6-tide-marks span {
+    padding: 3px 5px;
+  }
 }
 
 /* The same pale blue treatment marks a scientific idea needed for the next task. */
