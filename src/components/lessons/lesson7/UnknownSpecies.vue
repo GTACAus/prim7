@@ -7,7 +7,7 @@
     observe   the animal's gif plays for a few seconds; capture it before
               it swims away, or go back to the sonar for another animal
     capture   "writing the frame..."
-    drawing   the camera fails, so students draw it and tick when finished
+    drawing   the video feed fails; students use one saved frame to draw
 
     <UnknownSpecies :m5="state.mission5" @find-another="..." />
 
@@ -227,13 +227,11 @@ defineExpose({ clearTimers });
         <article class="sonar-instructions">
           <h4>Sonar signals found!</h4>
           <p>
-            Sonar cannot tell what is moving in the water. Pick one signal to
-            investigate.
+            Sonar uses sound waves to detect objects in dark water, but it
+            cannot show their colours or fine details. Choose one signal and
+            investigate with the camera.
           </p>
-          <p>
-            Once you pick, that creature is yours for the whole dive, even if
-            you refresh the page or restart the mission.
-          </p>
+
         </article>
       </div>
     </div>
@@ -308,7 +306,7 @@ defineExpose({ clearTimers });
   <div v-else-if="m5.phase === 'drawing'" class="m5-phase">
     <div class="drawing-mission-grid">
       <div class="creature-feed">
-        <span class="image-captured-badge">Image Captured</span>
+        <span class="image-captured-badge">Last saved frame</span>
         <img
           :src="species ? staticSrc(species) : null"
           alt="Static image of the deep-sea organism for scientific drawing"
@@ -317,8 +315,9 @@ defineExpose({ clearTimers });
       <article class="drawing-instructions-card">
         <h4>Make your expedition record</h4>
         <p>
-          Draw the creature you observed. Check your drawing against the rules
-          in the <strong>Checklist</strong> panel.
+          The video feed has stopped, but the camera saved one frame. Use that
+          frame and what you observed to make a scientific drawing. Check it
+          against the rules in the <strong>Checklist</strong> panel.
         </p>
         <p>
           The computer will not mark it, so check it yourself before you

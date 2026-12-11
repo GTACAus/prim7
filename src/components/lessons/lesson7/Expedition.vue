@@ -426,8 +426,8 @@ function damageTryAgain() {
   const wrong = picked.filter((id) => !DAMAGE_ANSWERS.includes(id)).length;
   const missed = DAMAGE_ANSWERS.filter((id) => !picked.includes(id)).length;
   if (wrong)
-    return "Some of your choices are not damage you can see. Watch the footage again and take those off.";
-  return `Good so far, but you missed ${missed === 1 ? "one" : "some"}. Watch the footage again and look closely at the whole camera.`;
+    return "Some choices do not match the visible damage. Replay the footage and check the whole camera.";
+  return `You found some of the damage, but missed ${missed === 1 ? "one type" : "some types"}. Replay the footage and look at the whole camera.`;
 }
 
 // after CHECK: picked options show ✓ or ✗ (unpicked right answers stay hidden)
@@ -448,7 +448,9 @@ const rovVideo = ref(null);
 const rovStarted = ref(false);
 function playRov() {
   rovStarted.value = true;
-  rovVideo.value?.play().catch(() => {});
+  if (!rovVideo.value) return;
+  rovVideo.value.currentTime = 0;
+  rovVideo.value.play().catch(() => {});
 }
 
 /* "New mission unlocked": the first time each mission after the first
@@ -499,6 +501,11 @@ async function goShallowWaters() {
       bubblesVisible.value = false;
       waterVisible.value = true;
       waterTimers.push(setTimeout(() => (showBubbles.value = false), 300));
+      // The transition is the activity: NEXT unlocks only after it plays.
+      if (state.selections.shallowWatersPressed) {
+        state.completedStages["m2-camera-fixed"] = true;
+        state.completedMissions[1] = true;
+      }
     }, 1500),
   );
 }
@@ -839,6 +846,42 @@ const controls = computed(() => {
       status: ["Stand by.", " Start the expedition to load Mission 1."],
     };
 
+  if (s.id === "m2-camera-fixed") {
+    const ready = Boolean(state.completedStages[s.id]);
+    return {
+      check: { hidden: true },
+      reset: { label: "Reset", disabled: !state.selections.shallowWatersPressed },
+      next: { disabled: !ready },
+      status: ready
+        ? ["Shallow-water camera ready!", " Press NEXT to begin the camera trials."]
+        : ["Camera test.", " Press GO TO SHALLOW WATERS to continue."],
+    };
+  }
+
+  if (s.id === "m2-camera-fixed") {
+    const ready = Boolean(state.completedStages[s.id]);
+    return {
+      check: { hidden: true },
+      reset: { label: "Reset", disabled: !state.selections.shallowWatersPressed },
+      next: { disabled: !ready },
+      status: ready
+        ? ["Shallow-water camera ready!", " Press NEXT to begin the camera trials."]
+        : ["Camera test.", " Press GO TO SHALLOW WATERS to continue."],
+    };
+  }
+
+  if (s.id === "m2-camera-fixed") {
+    const ready = Boolean(state.completedStages[s.id]);
+    return {
+      check: { hidden: true },
+      reset: { label: "Reset", disabled: !state.selections.shallowWatersPressed },
+      next: { disabled: !ready },
+      status: ready
+        ? ["Shallow-water camera ready!", " Press NEXT to begin the camera trials."]
+        : ["Camera test.", " Press GO TO SHALLOW WATERS to continue."],
+    };
+  }
+
   if (s.id === "m5-field-guide")
     return {
       check: { hidden: true },
@@ -861,7 +904,7 @@ const controls = computed(() => {
         : ["Creature spotted!", " Take a photo before it swims away!"],
       capture: ["Taking a photo...", ""],
       drawing: [
-        "Camera failure — make a scientific drawing.",
+        "Camera feed lost — make a scientific drawing.",
         " Use the Checklist, then tick the box when you are finished.",
       ],
     }[m5.phase];
@@ -1201,6 +1244,11 @@ onMounted(async () => {
   if (state.selections.shallowWatersPressed) {
     waterVisible.value = true;
     waterVideo.value?.play().catch(() => {});
+    // Restore a transition that was interrupted by reloading the page.
+    if (!state.completedStages["m2-camera-fixed"]) {
+      state.completedStages["m2-camera-fixed"] = true;
+      state.completedMissions[1] = true;
+    }
   }
 
   if (reduceMotion) return;
@@ -1623,9 +1671,9 @@ onBeforeUnmount(() => {
                     <p>
                       Deep-sea cameras are built tough. They sit inside a strong
                       metal case, such as steel. A glass window lets the lens
-                      see out. The deep sea squeezes very hard. If water leaks
-                      in, or air spaces inside get crushed, the camera can
-                      break.
+                      see out.                     Water pressure is extremely high in the deep sea. It
+                      pushes on equipment from every direction. Water leaking
+                      through a damaged seal can cause a camera to fail.
                     </p>
                     <p>
                       Scientists still need to keep what they saw. Careful
@@ -1643,6 +1691,7 @@ onBeforeUnmount(() => {
                       <span class="visually-hidden">Your answer</span>
                       <textarea
                         v-model="state.selections.backupAnswer"
+                        :disabled="Boolean(state.completedStages['m1-failure'])"
                         rows="2"
                         maxlength="300"
                         placeholder="Type your answer here..."
@@ -1666,9 +1715,9 @@ onBeforeUnmount(() => {
                   <h3>Inspect the camera</h3>
                   <p class="mission-subtitle">
                     Your team has sent down a Remotely Operated Vehicle (ROV) to
-                    check on the camera. Click
-                    <strong>“Access ROV Footage”</strong> to see what has gone
-                    wrong with the camera.
+                    check on the camera. Open the ROV footage and look for
+                    every type of visible damage. You can replay the video
+                    before answering.
                   </p>
                   <div class="rov-layout">
                     <div class="rov-video">
@@ -1689,6 +1738,14 @@ onBeforeUnmount(() => {
                         @click="playRov"
                       >
                         <span>▶ Access ROV Footage</span>
+                      </button>
+                      <button
+                        v-else
+                        type="button"
+                        class="expedition-button rov-replay-button"
+                        @click="playRov"
+                      >
+                        <span>↻ Replay footage</span>
                       </button>
                     </div>
                     <fieldset
@@ -1728,24 +1785,19 @@ onBeforeUnmount(() => {
                 >
                   <h3>Rust Experiment</h3>
                   <p class="mission-subtitle">
-                    Time to test! What happens when metal sits in different
-                    liquids?
+                    We found rust on the camera. But how does the liquid around
+                    steel affect rusting? Our team is planning a
+                    <strong>fair test</strong> using steel wool to represent
+                    the camera's metal casing. We'll compare three liquids
+                    while keeping the rest of the set-up the same.
                   </p>
                   <Media
                     class="media-card"
                     :framed="false"
                     :src="IMG + 'mission2/rust-experiment.png'"
                     alt="Three jars containing steel wool in water, saltwater and oil"
-                    caption="Steel wool in water, saltwater and oil"
+                    caption="Our fair-test set-up: steel wool in water, saltwater and oil"
                   />
-                  <div class="story-copy" style="margin-top: 16px">
-                    <p>
-                      In this experiment, <strong>steel wool</strong> stands in
-                      for the metal on the deep-sea camera. You will watch what
-                      happens to it in <strong>three different liquids</strong>
-                      over time.
-                    </p>
-                  </div>
                 </MissionStage>
 
                 <MissionStage
@@ -1759,8 +1811,11 @@ onBeforeUnmount(() => {
                 >
                   <h3>Draw the experiment using scientific symbols</h3>
                   <p class="mission-subtitle">
-                    <strong>Your mission:</strong>
-                    Match each photo to the right symbol!
+                    Before running a fair test, scientists can draw a clear
+                    diagram of the equipment so others understand the set-up.
+                    Instead of detailed pictures, they use simple
+                    <strong>scientific symbols</strong>. Match each photo to
+                    the correct symbol.
                   </p>
                   <RustSymbolMatch
                     v-model:index="symbolIndex"
@@ -1779,9 +1834,10 @@ onBeforeUnmount(() => {
                 >
                   <h3>Label the scientific diagram</h3>
                   <p class="mission-subtitle">
-                    <strong>Your task:</strong>
-                    Here is the diagram you built. Drag each label to the end of
-                    the line that points to it.
+                    You have built the experiment diagram using scientific
+                    symbols. Now give each part a <strong>label</strong> so
+                    another scientist can understand what the shapes mean.
+                    Drag the labels to their matching lines.
                   </p>
                   <DragDrop
                     :ref="(el) => (diagramLabels = el)"
@@ -1873,9 +1929,10 @@ onBeforeUnmount(() => {
                 >
                   <h3>Draw the rust experiment</h3>
                   <p class="mission-subtitle">
-                    <strong>Your task:</strong>
-                    Draw a scientific diagram of this experiment on your printed
-                    worksheet.
+                    You've practised choosing scientific symbols and adding
+                    labels. Now draw the <strong>fair-test set-up</strong>
+                    yourself on the printed worksheet, making it clear enough
+                    for another explorer to understand.
                   </p>
                   <div class="draw-stage-grid">
                     <Media
@@ -1912,9 +1969,10 @@ onBeforeUnmount(() => {
                 >
                   <h3>Which is the correct scientific diagram?</h3>
                   <p class="mission-subtitle">
-                    <strong>Your task:</strong> Look at the experiment. Then
-                    look at the drawings. Pick the drawing that follows the
-                    rules.
+                    You've made your own diagram. Before the team runs the
+                    fair test, compare these examples. Which diagram uses
+                    simple lines and labels to communicate the set-up most
+                    clearly?
                   </p>
                   <div class="mission-image-container">
                     <img
@@ -1958,8 +2016,10 @@ onBeforeUnmount(() => {
                 >
                   <h3>The results are in</h3>
                   <p class="mission-subtitle">
-                    Here is what happened to the steel wool after
-                    <strong>24 hours</strong>.
+                    The team used the fair-test set-up you drew. After
+                    <strong>24 hours</strong>, they compared what happened to
+                    the steel wool in each liquid. Look for differences in
+                    rusting, then use the results to make a conclusion.
                   </p>
                   <Media
                     class="media-card"
@@ -1969,23 +2029,21 @@ onBeforeUnmount(() => {
                     caption="Rust experiment after 24 hours"
                   />
                   <div class="story-copy" style="margin-top: 16px">
-                    <h4>What can you conclude?</h4>
+                    <h4>What can you conclude from this fair test?</h4>
+                    <p>
+                      Which liquid caused the most rust? Which appears to
+                      protect the steel wool?
+                    </p>
                     <label class="terminal-input">
                       <span class="visually-hidden">Your conclusion</span>
                       <textarea
                         v-model="state.selections.rustConclusion"
+                        :disabled="Boolean(state.completedStages['m2-rust-results'])"
                         rows="2"
                         maxlength="300"
                         placeholder="Type your answer here..."
                       ></textarea>
                     </label>
-                    <p>
-                      Compare the steel wool in the three jars. Which liquid
-                      caused the most rust?
-                    </p>
-                    <p style="margin-top: 10px">
-                      Which liquid appears to protect the steel from rusting?
-                    </p>
                   </div>
                 </MissionStage>
 
@@ -1997,12 +2055,13 @@ onBeforeUnmount(() => {
                   :active="isActive('m2-camera-fixed')"
                   :feedback="feedback['m2-camera-fixed']"
                 >
-                  <h3>Mission 2 Complete</h3>
+                  <h3>{{ state.completedStages['m2-camera-fixed'] ? 'Mission 2 Complete' : 'Test the repaired camera' }}</h3>
                   <div class="story-copy">
-                    <h4>The camera is fixed!</h4>
+                    <h4>The camera is working again!</h4>
                     <p>
-                      We used oil on the camera to keep it from rusting. Great
-                      work!
+                      The rust investigation helped our team understand how to
+                      protect steel. Now let's check that the repaired camera
+                      can observe animals before we head into deep water.
                     </p>
                   </div>
                   <p
@@ -2041,7 +2100,7 @@ onBeforeUnmount(() => {
                       class="choice-card media-choice"
                       @click="goShallowWaters"
                     >
-                      <h4>Press to go to shallow waters</h4>
+                      <h4>GO TO SHALLOW WATERS</h4>
                     </button>
                   </div>
                 </MissionStage>
@@ -2061,10 +2120,12 @@ onBeforeUnmount(() => {
                   <h3>Camera's back on! Time to test</h3>
                   <div class="m4-preamble">
                     <strong>System update:</strong>
-                    The camera is fixed! Before we dive deep, let's test it in
-                    shallow water. The animals are easier to see here. Watch the
-                    footage closely. Then look at the fish's
-                    <strong>main features</strong> to work out which fish it is.
+                    We have arrived in shallow water, where the camera is
+                    ready to be tested. Scientists identify animals by
+                    comparing their visible features, and
+                    scientific drawings help communicate what they see. Start
+                    by watching the footage and comparing the fish's
+                    <strong>main features</strong> with the reference pictures.
                   </div>
                   <div class="m4-feature-cues" aria-label="Features to compare">
                     <span>Body shape</span>
@@ -2074,15 +2135,17 @@ onBeforeUnmount(() => {
                   </div>
                   <article class="shallow-fish-question">
                     <h4>Live camera</h4>
-                    <p>Watch the footage. Pick the fish you see!</p>
-                    <Media
-                      :src="asset('videos/lesson5/visdeurbel-fish-1.mp4')"
-                      alt="Underwater camera footage showing a fish to identify"
-                      :controls="false"
-                      autoplay
-                      loop
-                      style="width: 100%; display: block"
-                    />
+                    <p>Watch the footage. Which reference fish matches it?</p>
+                    <div class="m4-camera-footage">
+                      <Media
+                        :src="asset('videos/lesson5/visdeurbel-fish-1.mp4')"
+                        alt="Underwater camera footage showing a fish to identify"
+                        :controls="false"
+                        autoplay
+                        loop
+                        style="width: 100%; display: block"
+                      />
+                    </div>
                     <div v-if="fishPreview" class="m4-fish-preview pop-in">
                       <p>
                         <strong>{{ fishPreview.title }}</strong>
@@ -2140,9 +2203,11 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Which clownfish is drawn like a scientist?</h3>
                   <p class="mission-subtitle">
-                    <strong>Keep it simple!</strong> A scientific drawing shows
-                    only the main parts. Colour, shading and extra details make
-                    it harder to understand.
+                    The camera has recorded a clownfish. A good scientific
+                    drawing lets other researchers recognise its important
+                    features without watching the original footage. Which
+                    drawing communicates those features most clearly?
+                    <strong>Look for simple lines and useful details.</strong>
                   </p>
                   <div class="drawing-choice-grid">
                     <button
@@ -2194,10 +2259,10 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Label the red-lipped batfish</h3>
                   <p class="mission-subtitle">
-                    <strong>Practice time!</strong> The labels are ready. Follow
-                    each line from the fish to its end. Then drag the right
-                    label to the end of the line. Soon you will label an animal
-                    on your own.
+                    Some sea creatures look very unusual! Scientists add
+                    labels to their drawings so other people can recognise
+                    specific body parts. This red-lipped batfish already has
+                    label lines. Match each label to the part it describes.
                   </p>
                   <DragDrop
                     :ref="(el) => (batfishLabels = el)"
@@ -2295,11 +2360,11 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Your turn: label the frogfish</h3>
                   <p class="mission-subtitle">
-                    This time, there is no word bank. Follow each label line
-                    from the frogfish to a blank box. Type the label yourself.
-                    Use the parts you can see in the drawing. The first one has
-                    been done for you. When all five labels are done, press
-                    <strong>CHECK</strong>.
+                    You practised adding labels to the batfish drawing.
+                    Now try it more independently with a frogfish!
+                    There is no word bank, but one example label has been
+                    provided. Follow each line, name the part and press
+                    <strong>CHECK</strong> when you have filled the boxes.
                   </p>
                   <div class="frogfish-labelling-grid">
                     <div class="frogfish-image-stage">
@@ -2353,9 +2418,11 @@ onBeforeUnmount(() => {
                 >
                   <h3>Unknown Species Detected</h3>
                   <p class="mission-subtitle">
-                    Sonar has spotted something moving near our submarine! Find
-                    it and look closely. If the camera cannot capture it, draw
-                    what you see.
+                    The camera worked in shallow water. Now we are heading
+                    deeper, where sunlight fades and it becomes harder to see.
+                    Scientists can use <strong>sonar</strong> (sound waves) to
+                    detect things in the water without light. Our sonar has
+                    picked up a moving signal. Let's investigate!
                   </p>
                   <UnknownSpecies
                     :ref="(el) => (unknownSpecies = el)"
@@ -2405,8 +2472,8 @@ onBeforeUnmount(() => {
                       <img :src="staticSrc(species)" :alt="species.name" />
                       <div>
                         <p class="mission-label">Mission complete!</p>
-                        <h4>Your drawing is saved!</h4>
-                        <p>Scientists can use it to remember what you saw.</p>
+                        <h4>Your drawing helped identify the animal!</h4>
+                        <p>Keep your drawing as a record of what you saw.</p>
                         <span class="m5-species-reveal"
                           >Field Guide Match: {{ species.name }}</span
                         >
@@ -2430,6 +2497,12 @@ onBeforeUnmount(() => {
                   :feedback="feedback['m5-field-guide']"
                 >
                   <h3>Deep-Sea Field Guide</h3>
+                  <p class="mission-subtitle">
+                    Your partner used a scientific drawing to identify an
+                    animal. What other creatures have scientists recorded in
+                    the ocean? Explore their features and discover how they
+                    survive at different depths.
+                  </p>
                   <p
                     class="activity-prompt"
                     v-html="promptOf('m5-field-guide')"
@@ -4782,7 +4855,57 @@ onBeforeUnmount(() => {
     }
   }
 
+  /* Focused Lesson 7 refinement: keep references readable without making
+     one photo dominate the learning activity. */
+  [data-stage-id="m2-rust-experiment"] .media-card,
+  [data-stage-id="m2-rust-results"] .media-card {
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .m4-camera-footage {
+    width: min(560px, 100%);
+    margin: 14px auto;
+  }
+
+  .m4-fish-preview {
+    width: min(460px, 100%);
+  }
+  .m4-fish-preview img {
+    max-height: 290px;
+  }
+
+  .rov-replay-button {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .shallow-waters-start .choice-card {
+    text-align: center;
+    border-color: var(--blue);
+    animation: shallow-water-invite 2.1s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shallow-waters-start .choice-card { animation: none; }
+  }
+
   /* END OF POKEDEX ELEMENTS */
+}
+
+@keyframes shallow-water-invite {
+  0%, 100% {
+    box-shadow: 0 4px 0 var(--mission-shadow);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(57, 211, 255, 0.18), 0 4px 0 var(--mission-shadow);
+  }
 }
 
 /* Glow from the periscope of the submarine in the banner */
