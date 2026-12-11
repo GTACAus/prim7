@@ -69,7 +69,7 @@ defineProps({
     <slot name="mission" />
 
     <Grid v-if="objective || $slots.observation" :cols="2" gap="lg">
-      <LessonCard v-if="objective" class="objectives-card">
+      <LessonCard v-if="objective" :accent="{ color: 'orange' }">
         <template #eyebrow>
           <p>Learning objective</p>
         </template>
@@ -83,7 +83,7 @@ defineProps({
         </template>
       </LessonCard>
 
-      <LessonCard v-if="$slots.observation" class="observation-card">
+      <LessonCard v-if="$slots.observation" :accent="{ color: 'purple' }">
         <template #eyebrow>
           <p>Think like a scientist</p>
         </template>
@@ -127,7 +127,7 @@ defineProps({
   border: var(--border--md);
   border-radius: var(--radius--pill);
 
-  box-shadow: var(--box-shadow--sm);
+  box-shadow: var(--shadow--sm);
 
   font-size: var(--font-size--sm);
   font-weight: 700;
@@ -144,16 +144,6 @@ defineProps({
 
   font-size: var(--font-size--base);
   line-height: 1.7;
-}
-
-:deep(.objectives-card) {
-  border-top: var(--border--bold--lg);
-  border-top-color: var(--orange);
-}
-
-:deep(.observation-card) {
-  border-top: var(--border--bold--lg);
-  border-top-color: var(--purple);
 }
 
 :deep(.objective-list) {
@@ -247,7 +237,7 @@ defineProps({
   border: var(--border--md);
   border-radius: var(--radius--sm);
 
-  box-shadow: var(--box-shadow--sm);
+  box-shadow: var(--shadow--sm);
 
   color: var(--text);
   font-weight: 600;

@@ -51,7 +51,7 @@ const tag = computed(() => {
   --color: white;
   --border: var(--border--md);
   --border-radius: var(--radius--sm);
-  --box-shadow-size: var(--box-shadow--size--sm);
+  --box-shadow-size: var(--shadow--size--sm);
   --box-shadow: 0 var(--box-shadow-size) 0 var(--line);
   --font-weight: 700;
 
@@ -145,7 +145,7 @@ const tag = computed(() => {
   cursor: not-allowed;
   pointer-events: none;
   transform: none;
-  box-shadow: var(--box-shadow--sm);
+  box-shadow: var(--shadow--sm);
 }
 
 :is(button, a):active,

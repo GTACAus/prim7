@@ -68,12 +68,12 @@
   --radius--pill: 999px;
   --radius--round: 50%;
 
-  --box-shadow--size--sm: 4px;
-  --box-shadow--size--md: 6px;
-  --box-shadow--size--soft: 4px;
-  --box-shadow--sm: 0 var(--box-shadow--size--sm) 0 var(--line);
-  --box-shadow--md: 0 var(--box-shadow--size--md) 0 var(--line);
-  --box-shadow--soft: 0 var(--box-shadow--size--soft) 0 var(--soft);
+  --shadow--size--sm: 4px;
+  --shadow--size--md: 6px;
+  --shadow--size--soft: 4px;
+  --shadow--sm: 0 var(--shadow--size--sm) 0 var(--line);
+  --shadow--md: 0 var(--shadow--size--md) 0 var(--line);
+  --shadow--soft: 0 var(--shadow--size--soft) 0 var(--soft);
 
   --opacity--light: 0.2;
   --opacity--medium: 0.5;
@@ -132,17 +132,17 @@
   --border-width--sm: 1px;
   --border-width--md: 2px;
   --border-width--lg: 5px;
-  --border-width--bold-sm: calc(var(--border-width--sm) * 2);
-  --border-width--bold-md: calc(var(--border-width--md) * 2);
-  --border-width--bold-lg: calc(var(--border-width--lg) * 2);
+  --border-width--sm--bold: calc(var(--border-width--sm) * 2);
+  --border-width--md--bold: calc(var(--border-width--md) * 2);
+  --border-width--lg--bold: calc(var(--border-width--lg) * 2);
 
   --border--sm: var(--border-width--sm) solid var(--line);
   --border--md: var(--border-width--md) solid var(--line);
   --border--lg: var(--border-width--lg) solid var(--line);
 
-  --border--sm--bold: var(--border-width--bold-sm) solid var(--line);
-  --border--md--bold: var(--border-width--bold-md) solid var(--line);
-  --border--lg--bold: var(--border-width--bold-lg) solid var(--line);
+  --border--sm--bold: var(--border-width--sm--bold) solid var(--line);
+  --border--md--bold: var(--border-width--md--bold) solid var(--line);
+  --border--lg--bold: var(--border-width--lg--bold) solid var(--line);
 
   --animation-pop-in: pop-fade-in 0.5s ease;
 
@@ -460,7 +460,7 @@ input[type="checkbox"]:active {
 .general-button:hover {
   background: var(--button-hover);
   transform: translateY(-2px);
-  box-shadow: var(--box-shadow--md);
+  box-shadow: var(--shadow--md);
 }
 
 .general-button:active {

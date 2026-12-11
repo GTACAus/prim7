@@ -1,14 +1,34 @@
 <script setup>
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
+
+// LessonCard's own look. Whatever the parent passes is spread on top, key by
+// key, so :accent="{ color: 'orange' }" keeps top: 'lg' and only adds the colour.
+const DEFAULTS = {
+  background: { color: "paper" },
+  accent: { top: "lg" },
+  eyebrow: { color: "purple", size: "sm" },
+};
+
+const props = defineProps({
+  background: { type: Object, default: () => ({}) },
+  accent: { type: Object, default: () => ({}) },
+  eyebrow: { type: Object, default: () => ({}) },
+});
 </script>
 
 <template>
-  <ContentBox class="intro-card">
-    <div class="intro-eyebrow">
+  <Card
+    :background="{ ...DEFAULTS.background, ...props.background }"
+    :accent="{ ...DEFAULTS.accent, ...props.accent }"
+    :eyebrow="{ ...DEFAULTS.eyebrow, ...props.eyebrow }"
+  >
+    <!-- Pass the eyebrow on to Card's #eyebrow slot (only when one was given,
+         so Card doesn't draw an empty eyebrow). -->
+    <template v-if="$slots.eyebrow" #eyebrow>
       <slot name="eyebrow" />
-    </div>
+    </template>
     <slot name="content" />
-  </ContentBox>
+  </Card>
 </template>
 
 <style scoped>

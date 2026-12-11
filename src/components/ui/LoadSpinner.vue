@@ -73,7 +73,7 @@ onBeforeUnmount(() => clearInterval(timer));
   background: var(--surface);
   border: var(--border--md);
   border-radius: 50%;
-  box-shadow: var(--box-shadow--sm);
+  box-shadow: var(--shadow--sm);
 }
 
 /* four coloured quarters, each with a rounded end */

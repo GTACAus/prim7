@@ -177,7 +177,7 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
   border: 3px solid var(--charcoal);
   border-top: 8px solid var(--purple);
   border-radius: 18px;
-  box-shadow: var(--box-shadow--sm);
+  box-shadow: var(--shadow--sm);
 
   text-align: center;
   box-sizing: border-box;
@@ -255,7 +255,7 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
   color: var(--charcoal);
   border: var(--border--md);
   border-radius: var(--border--sm);
-  box-shadow: var(--box-shadow--sm);
+  box-shadow: var(--shadow--sm);
 
   font: inherit;
   font-weight: 700;
@@ -270,7 +270,7 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 .prediction-check :deep(.prediction-button:hover) {
   background: var(--green);
   transform: translateY(-2px);
-  box-shadow: var(--box-shadow--md);
+  box-shadow: var(--shadow--md);
 }
 
 .prediction-check :deep(.prediction-button.selected-answer),

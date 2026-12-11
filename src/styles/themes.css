@@ -54,8 +54,8 @@
   --on-marker: var(--exp-navy);
   --marker-2: var(--exp-cyan);
 
-  --box-shadow--sm: 0 4px 0 var(--exp-cyan-soft);
-  --box-shadow--md: 0 6px 0 var(--exp-cyan-soft);
+  --shadow--sm: 0 4px 0 var(--exp-cyan-soft);
+  --shadow--md: 0 6px 0 var(--exp-cyan-soft);
 
   background-color: #05101f;
   color-scheme: dark;

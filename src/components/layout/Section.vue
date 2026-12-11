@@ -147,7 +147,7 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   border: var(--border--md);
   border-radius: var(--radius--sm);
 
-  box-shadow: var(--box-shadow--sm);
+  box-shadow: var(--shadow--sm);
 
   font-size: var(--font-size--sm);
   font-weight: 700;
