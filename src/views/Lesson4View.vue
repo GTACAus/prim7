@@ -410,7 +410,7 @@ const predictionActivity = ref(null);
     background: var(--paper);
     border: 2px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--box-shadow--sm);
+    box-shadow: var(--shadow--sm);
   }
 
   .step-card.setup-card {
@@ -519,7 +519,7 @@ const predictionActivity = ref(null);
     background: white;
     border: 2px solid var(--charcoal);
     border-radius: 18px;
-    box-shadow: var(--box-shadow--sm);
+    box-shadow: var(--shadow--sm);
   }
 
   .repeat-tests-explanation {

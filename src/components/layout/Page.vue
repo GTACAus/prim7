@@ -345,7 +345,7 @@ defineExpose({
 .page {
   width: min(var(--page-base), 94%);
   margin: 0 auto;
-  padding: var(--padding--2xl) 0 var(--);
+  padding: var(--padding--2xl) 0 var(--padding--2xl);
 }
 .page :deep(.section:nth-child(2n) .section-title) {
   background: var(--green);

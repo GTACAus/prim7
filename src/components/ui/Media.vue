@@ -74,7 +74,7 @@ const hasCaption = computed(
 }
 
 :where(.media--framed) {
-  margin: 20px 0;
+  margin: var(--margin--lg) 0;
 }
 </style>
 
@@ -83,22 +83,23 @@ const hasCaption = computed(
 .media > video {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
 
 .media--framed {
   overflow: hidden;
-  background: white;
-  border: 3px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 5px 0 var(--line);
+  background: var(--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
+  box-shadow: var(--shadow--md);
 }
 
 .media-credit {
   display: block;
-  margin-top: 2px;
-  font-size: 0.8em;
+  margin-top: var(--margin--xs);
+  font-size: var(--font-size--sm);
   font-weight: 400;
-  opacity: 0.8;
+  opacity: var(--opacity--strong);
 }
 </style>

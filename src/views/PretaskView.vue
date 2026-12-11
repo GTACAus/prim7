@@ -152,10 +152,7 @@ const glossary = {
         <template #mission>
           <div class="botanist-mission">
             <div class="mission-icon">
-              <img
-                :src="botanistImg"
-                alt="A botanist studying plants"
-              />
+              <img :src="botanistImg" alt="A botanist studying plants" />
             </div>
             <div>
               <p class="intro-eyebrow">Your mission</p>
@@ -180,22 +177,21 @@ const glossary = {
             <strong><i>See, Think, Wonder</i></strong> to make scientific
             <strong>observations</strong>.
           </p>
+        </template>
+        <template #stw>
+          <div>
+            <strong>See</strong>
+            <span>What do you notice?</span>
+          </div>
 
-          <div class="stw-explanation">
-            <div>
-              <strong>See</strong>
-              <span>What do you notice?</span>
-            </div>
+          <div>
+            <strong>Think</strong>
+            <span>What do you think is happening?</span>
+          </div>
 
-            <div>
-              <strong>Think</strong>
-              <span>What do you think is happening?</span>
-            </div>
-
-            <div>
-              <strong>Wonder</strong>
-              <span>What questions do you have?</span>
-            </div>
+          <div>
+            <strong>Wonder</strong>
+            <span>What questions do you have?</span>
           </div>
         </template>
       </LessonIntro>

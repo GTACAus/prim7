@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref } from "vue";
-import Card from "@/components/homepage/Card.vue";
+import Card from "@/components/homepage/HoverCard.vue";
 import Button from "@/components/ui/Button.vue";
 import { useHomeStore } from "@/stores/home.js";
 import lesson1CardImg from "@/assets/homepage/lesson1.png";

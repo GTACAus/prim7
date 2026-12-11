@@ -852,7 +852,7 @@ defineExpose({ countsCorrect, reset });
   background: white;
   border: 2px solid var(--charcoal);
   border-radius: 18px;
-  box-shadow: var(--box-shadow--sm);
+  box-shadow: var(--shadow--sm);
 }
 
 .stack-visual-title {

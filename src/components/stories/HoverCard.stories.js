@@ -1,5 +1,5 @@
 import { fn, expect, userEvent, within } from "storybook/test";
-import Card from "@/components/homepage/Card.vue";
+import Card from "@/components/homepage/HoverCard.vue";
 
 export default {
   title: "UI/Card",

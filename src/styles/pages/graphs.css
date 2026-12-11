@@ -11,7 +11,7 @@
   .graph-stage-card {
     border: 3px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--box-shadow--sm);
+    box-shadow: var(--shadow--sm);
   }
   .graph-control-card {
     padding: 20px;
@@ -202,7 +202,7 @@
     background: linear-gradient(to bottom, var(--paper), var(--soft-blue) 190%);
     border: 3px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--box-shadow--sm);
+    box-shadow: var(--shadow--sm);
   }
 
   .partb-data-card h3,
@@ -665,7 +665,7 @@
     background: white;
     border: 3px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--box-shadow--sm);
+    box-shadow: var(--shadow--sm);
   }
 
   .partc-story-card {
@@ -721,7 +721,7 @@
     background: white;
     border: 3px solid var(--charcoal);
     border-radius: 20px;
-    box-shadow: var(--box-shadow--sm);
+    box-shadow: var(--shadow--sm);
   }
 
   .partd-intro-card,

@@ -314,7 +314,7 @@ defineExpose({ reset, isComplete });
   background: linear-gradient(to bottom, white, rgba(117, 221, 232, 0.18));
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.9),
-    var(--box-shadow--sm);
+    var(--shadow--sm);
 }
 
 /* ---------- Testable question ---------- */

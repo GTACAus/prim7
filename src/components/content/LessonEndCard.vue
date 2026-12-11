@@ -77,7 +77,7 @@ defineProps({
   background: var(--paper);
   border: 3px solid var(--line);
   border-radius: 18px;
-  box-shadow: var(--box-shadow--md);
+  box-shadow: var(--shadow--md);
 
   color: var(--text);
   text-align: center;

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import Button from "@/components/ui/Button.vue";
 import Activity from "@/components/activities/Activity.vue";
+import Card from "@/components/ui/Card.vue";
 
 const FLY_DELAY = 400;
 const BOUNCE_DELAY = 600;
@@ -140,20 +141,23 @@ defineExpose({ reset });
             <div
               v-for="(text, i) in piles.left"
               :key="i"
-              class="pile-card animate-in"
+              class="pile-card pop-in"
             >
               <span class="pdf-exclude">{{ shortText(text) }}</span>
               <span class="pdf-only">{{ text }}</span>
             </div>
           </div>
-          <p class="left-count">{{ piles.left.length }}</p>
+          <p class="card-count left-count">{{ piles.left.length }}</p>
         </div>
 
         <div class="center-section pdf-exclude">
           <div class="card-area">
-            <div
+            <Card
               v-if="!done"
               class="current-card"
+              :accent="{ top: 'lg', color: 'green' }"
+              :border="{ width: 'md', radius: 'sm' }"
+              :shadow="{ size: 'sm' }"
               :class="{
                 'card-fly-left': flying === 'left',
                 'card-fly-right': flying === 'right',
@@ -162,7 +166,7 @@ defineExpose({ reset });
               :style="{ opacity: flying === 'up' ? 0.5 : 1 }"
             >
               {{ currentText }}
-            </div>
+            </Card>
 
             <div v-if="done" class="done-message visible">
               <p>All Sorted!</p>
@@ -194,16 +198,16 @@ defineExpose({ reset });
         <div class="pile-section">
           <h2 class="mb-3">{{ labels.right }}</h2>
           <div class="pile-container right-pile">
-            <div
+            <Card
               v-for="(text, i) in piles.right"
               :key="i"
-              class="pile-card animate-in"
+              class="pile-card pop-in"
             >
               <span class="pdf-exclude">{{ shortText(text) }}</span>
               <span class="pdf-only">{{ text }}</span>
-            </div>
+            </Card>
           </div>
-          <p class="right-count">{{ piles.right.length }}</p>
+          <p class="card-count right-count">{{ piles.right.length }}</p>
         </div>
       </div>
     </div>
@@ -250,12 +254,12 @@ defineExpose({ reset });
   position: relative;
   width: 8rem;
   aspect-ratio: 2 / 3;
-  border-radius: 0.5rem;
-  border: 2px dashed;
-  padding: 0.5rem;
+  border-radius: var(--radius--sm);
+  border: var(--border-width--md) dashed;
+  padding: var(--padding--sm);
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space--xs);
   overflow-y: auto;
 }
 
@@ -269,18 +273,18 @@ defineExpose({ reset });
   background: var(--soft-yellow);
 }
 
+.card-count {
+  font-size: var(--font-size--sm);
+  margin-top: var(--margin--md);
+  font-weight: 600;
+}
+
 .left-count {
   color: var(--green);
-  font-size: 0.875rem;
-  margin-top: 0.75rem;
-  font-weight: 600;
 }
 
 .right-count {
   color: var(--orange);
-  font-size: 0.875rem;
-  margin-top: 0.75rem;
-  font-weight: 600;
 }
 
 .center-section {
@@ -308,7 +312,7 @@ defineExpose({ reset });
   }
 
   .center-section {
-    font-size: clamp(14px, 1vw, 18px);
+    font-size: var(--font-size-xl);
   }
 }
 
@@ -316,25 +320,18 @@ defineExpose({ reset });
   position: relative;
   width: 18rem;
   height: 14rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--margin--lg);
 }
 
 .current-card {
   position: absolute;
   inset: 0;
-  background: var(--paper);
-  border-radius: 1rem;
-  box-shadow: 0 4px 0 var(--charcoal);
-  border: 2px solid var(--line);
-  border-top: 10px solid var(--green);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
   text-align: center;
   font-weight: 600;
-  color: var(--charcoal);
-  font-size: 1.25rem;
+  font-size: var(--font-size--lg);
   line-height: 1.6;
 }
 
@@ -345,7 +342,7 @@ defineExpose({ reset });
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--space--md);
 }
 
 .done-message.visible {
@@ -353,22 +350,21 @@ defineExpose({ reset });
 }
 
 .done-message p {
-  font-size: 1.5rem;
+  font-size: var(--font-size--xl);
   font-weight: 700;
-  color: #15803d;
+  color: var(--green);
 }
 
 .flashcard-progress {
-  font-size: 1rem;
-  color: var(--charcoal);
-  margin-bottom: 1.5rem;
+  font-size: var(--font-size--base);
+  margin-bottom: var(--margin--md);
   font-weight: 500;
 }
 
 .btn-row {
   display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1rem;
+  gap: var(--space--lg);
+  margin-bottom: var(--margin--md);
 }
 
 .btn-investigable {
@@ -376,7 +372,7 @@ defineExpose({ reset });
 }
 
 .btn-uninvestigable {
-  --color: var(--charcoal);
+  --color: var(--text);
   --background: var(--yellow);
 }
 
@@ -384,10 +380,6 @@ defineExpose({ reset });
 .btn-uninvestigable {
   --background-hover: var(--button-hover);
   --color-hover: var(--paper);
-}
-
-.hidden {
-  display: none !important;
 }
 
 .card-fly-left {
@@ -423,32 +415,13 @@ defineExpose({ reset });
   }
 }
 
-@keyframes bounce-in {
-  0% {
-    transform: scale(0);
-  }
-
-  50% {
-    transform: scale(1.2);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-.animate-in {
-  animation: bounce-in 0.4s ease-out;
-}
-
 .pile-card {
-  box-shadow: 0 4px 0 var(--charcoal);
-  background: #fff;
-  border-radius: 0.5rem;
-  padding: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--charcoal);
-  border: 2px solid var(--line);
+  box-shadow: var(--shadow--sm);
+  background: var(--surface);
+  border-radius: var(--radius--sm);
+  padding: var(--padding--sm);
+  font-size: var(--font-size--xs);
+  border: var(--border--md);
   flex-shrink: 0;
 }
 
@@ -462,7 +435,7 @@ defineExpose({ reset });
 }
 
 .pdf-export .flashcard-content {
-  padding: 8px;
+  padding: var(--padding--sm);
   align-items: flex-start;
 }
 
@@ -471,7 +444,7 @@ defineExpose({ reset });
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space--md);
   height: auto;
 }
 
