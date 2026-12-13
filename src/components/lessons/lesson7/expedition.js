@@ -30,7 +30,7 @@ export const missionConfig = [
         type: "read",
         autoComplete: true,
         prompt:
-          "Explorer, read the briefing carefully. When you’re done, press <strong>NEXT</strong>!",
+          "Read the expedition briefing. You will explore how scientists record what they see, even when a camera fails. Then press <strong>NEXT</strong>.",
       },
       {
         id: "m1-failure",
@@ -41,7 +41,7 @@ export const missionConfig = [
         tryAgainMessage: "Type your answer in the box before you press CHECK.",
         successTitle: "Answer",
         successMessage:
-          "If a remote camera breaks, scientists can still use their drawings.",
+          "If camera footage is lost, scientists can still communicate their observations using notes and scientific drawings. To change your answer, press RESET.",
       },
     ],
   },
@@ -56,11 +56,11 @@ export const missionConfig = [
         type: "damage-check",
         selectionKey: "cameraDamage",
         prompt:
-          "Watch the ROV footage and choose the damage you see. Then press <strong>CHECK</strong>.",
+          "Look closely at the camera in the ROV footage. Select every type of damage you can see, then press <strong>CHECK</strong>.",
         successTitle: "Answer",
         successMessage:
-          "The lens is cracked, the camera is covered in rust! " +
-          "Rust forms on steel when it meets oxygen and water. It makes the metal weak, so the camera stops working.",
+          "The camera lens is cracked, and its metal casing is rusty. " +
+          "Rust can form on iron or steel exposed to water and oxygen, weakening the metal.",
       },
       {
         id: "m2-rust-experiment",
@@ -68,36 +68,40 @@ export const missionConfig = [
         type: "read",
         autoComplete: true,
         prompt:
-          "Explorer, look closely at the experiment set-up. When you’re ready, press <strong>NEXT</strong> to dive deeper.",
+          "The team will investigate how liquids affect steel in a fair test. Look at the three jars, then press <strong>NEXT</strong> to represent the set-up with scientific symbols.",
       },
       {
         id: "m2-symbol-match",
         label: "Draw the experiment using scientific symbols",
         type: "item-match",
+        successMessage: "You represented the equipment with simple symbols. Next, add labels so another scientist knows what each part means.",
         prompt:
-          "Match all four parts of the experiment. When all four are done, press <strong>CHECK</strong>.",
+          "Match each of the four parts of the fair-test set-up to its scientific symbol. Then press <strong>CHECK</strong>.",
       },
       {
         id: "m2-drag-and-drop",
         label: "Label the scientific diagram",
         type: "dragdrop",
         selectionKey: "diagramLabels",
-        prompt: "Place all three labels, then press <strong>CHECK</strong>.",
+        successMessage: "Now the parts of the experiment are clear to anyone reading your diagram. Press NEXT to draw your own.",
+        prompt: "Labels help other scientists understand your diagram. Place all three labels, then press <strong>CHECK</strong>.",
       },
       {
         id: "m2-draw-rust-experiment",
         label: "Draw the rust experiment",
         type: "read",
+        successMessage: "Your diagram records the fair-test set-up. Next, compare examples to see what makes a scientific diagram easy to read.",
         prompt:
-          "When you have finished your scientific drawing, press <strong>CHECK</strong>.",
+          "Draw the fair-test set-up on your worksheet using clear lines and labels. When you finish, press <strong>CHECK</strong>.",
       },
       {
         id: "m2-choose-scientific-drawing",
         label: "Which is the correct scientific diagram?",
         type: "multiple-choice",
+        successMessage: "You have chosen a clear way to communicate the experiment. Next, examine the fair-test results and draw a conclusion.",
         selectionKey: "rustScientificDrawing",
         answer: "option-2",
-        prompt: "Pick one drawing, then press <strong>CHECK</strong>.",
+        prompt: "Which scientific diagram shows the set-up most clearly? Compare the choices with the checklist, then press <strong>CHECK</strong>.",
         tryAgainMessage:
           "Look again at the Checklist. A scientific drawing uses clear, simple lines, the main parts only, clear labels and no extra colour or decoration.",
       },
@@ -106,21 +110,19 @@ export const missionConfig = [
         label: "The results are in",
         type: "short-answer",
         selectionKey: "rustConclusion",
-        prompt: "Done? Press <strong>CHECK</strong> to see the answer.",
+        prompt: "Compare the results after 24 hours. Write your conclusion, then press <strong>CHECK</strong>.",
         tryAgainMessage: "Type your answer in the box before you press CHECK.",
         successTitle: "Conclusion",
         successMessage:
-          "Saltwater caused the most rust, so the deep sea is a rusty place for steel! " +
-          "Oil helped protect the steel wool from rusting.",
+          "In this test, the steel wool in saltwater showed the most rust. " +
+          "The steel wool in oil showed the least rust. To change your answer, press RESET.",
       },
       {
         id: "m2-camera-fixed",
         label: "Mission 2 Complete",
-        type: "read",
-        // nothing to do here: the stage is complete as soon as it opens
-        autoComplete: true,
+        type: "button-reveal",
         prompt:
-          "First, a camera test! Use the camera to view the animals in the shallow water. Then we will deep dive!",
+          "Before exploring the deep sea, test the repaired camera in shallow water. Press GO TO SHALLOW WATERS and watch the transition. NEXT unlocks when the camera is ready.",
       },
     ],
   },
@@ -139,8 +141,9 @@ export const missionConfig = [
         type: "multiple-choice",
         selectionKey: "shallowFish1",
         answer: "rudd",
+        successMessage: "You matched the fish using its visible features. Next, explore how a scientific drawing can communicate those features.",
         prompt:
-          "Pick the fish that matches the footage, then press <strong>CHECK</strong>.",
+          "Compare the fish in the video with the reference pictures. Which one has matching features? Choose it, then press <strong>CHECK</strong>.",
         tryAgainMessage:
           "Look again at the main features: body shape, fin shape and position, mouth shape and markings.",
       },
@@ -150,8 +153,9 @@ export const missionConfig = [
         type: "multiple-choice",
         selectionKey: "clownfishDiagram",
         answer: "scientific",
+        successMessage: "Clear outlines and important features make scientific drawings easier to understand. Next, practise adding labels.",
         prompt:
-          "Choose the best scientific drawing, then press <strong>CHECK</strong>.",
+          "Choose the drawing that would help another scientist recognise the clownfish. Then press <strong>CHECK</strong>.",
         tryAgainMessage:
           "A good scientific drawing has clear, simple lines. It shows the important parts you can see. It has no colour, no shading and no extra detail.",
       },
@@ -160,8 +164,9 @@ export const missionConfig = [
         label: "Label the red-lipped batfish",
         type: "dragdrop",
         selectionKey: "batfishLabels",
+        successMessage: "The labels explain the batfish’s features. Next, try labelling another unusual fish without a word bank.",
         prompt:
-          "Drag all five labels to the ends of the label lines. Then press <strong>CHECK</strong>.",
+          "Labels tell other scientists which part is which. Drag all five labels to their matching lines, then press <strong>CHECK</strong>.",
         tryAgainMessage:
           "Follow each label line back to the part it points to, then put all five labels in the right boxes.",
       },
@@ -169,8 +174,9 @@ export const missionConfig = [
         id: "m4-frogfish-labels",
         label: "Your turn: label the frogfish",
         type: "text-response",
+        successMessage: "You practised making scientific drawings useful to other people. Press NEXT to explore animals in deeper water.",
         prompt:
-          "Type a label in each box. Press <strong>ENTER</strong> or click somewhere else to save each one. Then press <strong>CHECK</strong> to compare with an example.",
+          "Use what you practised: write a label for each feature, without a word bank. Press <strong>CHECK</strong> to compare your labels with an example.",
       },
     ],
   },
@@ -189,8 +195,9 @@ export const missionConfig = [
         label: "Which animal did you see?",
         type: "multiple-choice",
         selectionKey: "species",
+        successMessage: "Your drawing helped another explorer identify the animal. Now explore the field guide to learn about more creatures scientists have recorded.",
         prompt:
-          "When your partner has picked an animal, press <strong>CHECK</strong>.",
+          "Show your scientific drawing to a partner. Ask them to choose the matching animal, then press <strong>CHECK</strong>.",
         tryAgainMessage:
           "That is not the animal in the drawing. Look at its shape again and try another option.",
       },
@@ -199,7 +206,7 @@ export const missionConfig = [
         label: "Deep-Sea Field Guide",
         type: "read",
         prompt:
-          "Meet the ocean creatures! Find out how their special features help them survive. Click a picture to read more. Click it again to hide the info.",
+          "You identified one animal. Other explorers have recorded many more! Open the species files to discover which features help these animals survive in their habitats.",
       },
     ],
   },
