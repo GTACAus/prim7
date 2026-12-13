@@ -2,6 +2,7 @@
 import Button from "@/components/ui/Button.vue";
 import LessonCard from "./LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
+import Pill from "../ui/Pill.vue";
 /*
   Lesson introduction: label, title, summary, worksheet download and an
   optional objectives / "think like a scientist" grid.
@@ -34,7 +35,9 @@ defineProps({
 <template>
   <header class="lesson-intro" :class="introClass">
     <div class="lesson-heading">
-      <span class="lesson-label">{{ label }}</span>
+      <Pill margin="md">
+        {{ label }}
+      </Pill>
 
       <!-- clicking the title five times opens the hidden teacher menu -->
       <h1 id="teacherTrigger" class="lesson-title" :title="title">
@@ -117,26 +120,6 @@ defineProps({
   position: relative;
 
   padding-top: var(--padding--2xl);
-}
-
-.lesson-label {
-  display: inline-block;
-
-  margin-bottom: var(--margin--md);
-  padding: var(--padding--sm) var(--padding--lg);
-
-  background: var(--accent);
-  color: var(--on-accent);
-
-  border: var(--border--md);
-  border-radius: var(--radius--pill);
-
-  box-shadow: var(--shadow--sm);
-
-  font-size: var(--font-size--sm);
-  font-weight: 700;
-  letter-spacing: var(--letter-spacing--sm);
-  text-transform: uppercase;
 }
 
 .lesson-summary {
