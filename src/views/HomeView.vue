@@ -7,6 +7,7 @@ import lesson1CardImg from "@/assets/homepage/lesson1.png";
 import lesson2CardImg from "@/assets/homepage/lesson2.png";
 import lesson3CardImg from "@/assets/homepage/lesson3.png";
 import lesson4CardImg from "@/assets/homepage/lesson4.png";
+import Pill from "@/components/ui/Pill.vue";
 
 const lessons = [
   {
@@ -609,10 +610,10 @@ onBeforeUnmount(() => {
         @click="showLesson(currentIndex + 1)"
       ></Button>
     </section>
-    <p :key="status" class="carousel-status" aria-live="polite">
+    <Pill :key="status" :margin="'0 auto'" aria-live="polite">
       <span>{{ status }}</span> /
       <span>{{ total }}</span>
-    </p>
+    </Pill>
   </main>
 </template>
 
@@ -932,22 +933,6 @@ onBeforeUnmount(() => {
 .carousel-control--next::before {
   margin-right: 5px;
   transform: rotate(45deg);
-}
-.carousel-status {
-  margin: 0 auto;
-  padding: clamp(4px, 1vh, 10px) 10px;
-  border-radius: 99px;
-  color: var(--paper);
-  background: var(--purple);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-align: center;
-  text-transform: uppercase;
-  border: 2px solid var(--line);
-}
-.carousel-status span:first-child {
-  animation: pop-fade-in 0.5s ease;
 }
 #hero:focus-visible {
   outline: 4px solid var(--purple);

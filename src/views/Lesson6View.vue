@@ -1,5 +1,4 @@
 <script setup>
-// Load before the components: these styles keep the cascade order of the old stylesheet.
 import { ref } from "vue";
 import Button from "@/components/ui/Button.vue";
 import { asset } from "@/utils/asset.js";
@@ -751,7 +750,7 @@ const plants = ref(null);
   .lesson6-fair-test .partb-construction-grid {
     gap: 16px;
   }
-  .lesson6-fair-test .linegraph-data-card > p,
+  /* the data card's <p>s: graphs.css (#line-graph-*) */
   .lesson6-fair-test .linegraph-axis-instruction {
     font-size: 1rem;
     line-height: 1.55;

@@ -7,9 +7,9 @@ import { createRouter, createWebHistory } from "vue-router";
 import App from "./App.vue";
 import { pageEntered, trackPageLoading } from "./composables/usePageLoading.js";
 import "./styles/themes.css";
-// Page stylesheets shared by two lessons. Loaded here (not by the lessons) so
-// they always come before the lessons' own CSS, whichever page loads first; their
-// :root:is([data-page]) wrapper keeps them winning the ties they used to win.
+// Shared styles for the lesson 3/4 tables and the lesson 5/6 graphs. In the
+// "components" layer (see base.css) and loaded here, before any component, so a
+// component's own rule of equal specificity overrides them.
 import "./styles/pages/data-tables.css";
 import "./styles/pages/graphs.css";
 // classroom language filter: start loading the word list straight away

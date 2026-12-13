@@ -1,6 +1,5 @@
 <script setup>
 import { asset } from "@/utils/asset.js";
-// Loads before the components so its rules keep the cascade order of the old stylesheet.
 import "@/styles/pages/lesson2.css";
 import { computed, ref } from "vue";
 import Page from "@/components/layout/Page.vue";

@@ -785,8 +785,8 @@ const choices = [
 
 /* The labels are <DragItem>s, which render through a Teleport (and their drag
    ghost lives on <body>), so they can't carry this component's scope. Matched
-   on the lesson 3 page instead; :where() keeps the specificity of a single
-   class, so .general-button:hover still wins. */
+   on the lesson 3 page instead. This (components layer) beats base.css's
+   .general-button, so the hover/press shadows are repeated below. */
 :global(:where([data-page="lesson3"]) .drag-label) {
   display: inline-flex;
   align-items: center;
@@ -812,6 +812,11 @@ const choices = [
 
 #yeastActivity :deep(.drag-label:hover) {
   background: var(--soft-blue);
+  box-shadow: var(--shadow--md);
+}
+
+#yeastActivity :deep(.drag-label:active) {
+  box-shadow: 0 1px 0 var(--line);
 }
 
 /* ---------- Drop zones ---------- */

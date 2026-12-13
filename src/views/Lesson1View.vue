@@ -747,8 +747,9 @@ const sections = [
     color: var(--cream);
   }
 
-  /* italic helper lines */
-  .cell-helper {
+  /* italic helper lines (PredictionTable.vue, which reuses these organiser
+     classes, styles its own; its .reason-inline one differs) */
+  .prediction-organiser-cell:not(.reason-inline) > .cell-helper {
     display: block;
     font-size: 0.88rem;
     color: var(--muted);
