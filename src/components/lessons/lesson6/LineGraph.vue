@@ -154,7 +154,7 @@ watch(placements, (now) => (previousPlacements = { ...now }));
 function onAxisIncorrect({ item }) {
   say(
     "try-again",
-    "That card does not belong there.",
+    "Try again.",
     g.axisSpecial?.[item] || g.axisWrong,
   );
 }
@@ -292,10 +292,10 @@ const connectPrompt = computed(() => {
   );
   const joinedCount = connected.value[seriesIndex.value].length;
   return {
-    title: custom?.[0] ?? "Connect the data points.",
+    title: custom?.[0] ?? "Connect the points.",
     text: joinedCount === 0
       ? (custom?.[1] ?? "Start with the leftmost point.")
-      : "Click the next unconnected point beside your line.",
+      : joinedCount === 1 ? "Click a point next to it." : "Click a point next to the line.",
   };
 });
 
@@ -357,23 +357,63 @@ function hideGuides() {
 
 const svg = ref(null);
 const wrapWidth = ref(0);
-// Use a shallower plotting canvas on desktop/laptop, not an SVG scaleY:
-// text, points and strokes retain their natural proportions. The original
-// coordinate system is still used for hit testing and all graph calculations.
+// Preserve the desktop canvas. Narrow charts need more physical room for
+// readable tick text and rotated drop slots, not a different data scale.
+const narrowPlot = computed(() => wrapWidth.value > 0 && wrapWidth.value < 420);
+const viewLeft = computed(() => narrowPlot.value ? -48 : 0);
+const viewWidth = computed(() => 760 - viewLeft.value);
+const svgPerPixel = computed(() => viewWidth.value / (wrapWidth.value || viewWidth.value));
+const tickFont = computed(() => Math.max(14, Math.min(40, 10.5 * svgPerPixel.value)));
+const axisFont = computed(() => Math.max(15, Math.min(38, 10 * svgPerPixel.value)));
 const compactPlot = computed(() => axesDone.value && wrapWidth.value >= 640);
-const plotYScale = computed(() => compactPlot.value ? 0.68 : 1);
-const displayY = (y) => compactPlot.value
-  ? 24 + (y - plot.top) * plotYScale.value
-  : y;
-const logicalY = (y) => compactPlot.value
-  ? plot.top + (y - 24) / plotYScale.value
-  : y;
+const plotYScale = computed(() => compactPlot.value ? .68 : narrowPlot.value
+  ? Math.max(1, 190 * svgPerPixel.value / (plot.bottom - plot.top)) : 1);
+const displayTop = computed(() => compactPlot.value ? 24 : plot.top);
+const displayY = (y) => displayTop.value + (y - plot.top) * plotYScale.value;
+const logicalY = (y) => plot.top + (y - displayTop.value) / plotYScale.value;
 const displayBottom = computed(() => displayY(plot.bottom));
 const displayMiddle = computed(() => (displayY(plot.top) + displayBottom.value) / 2);
-const canvasHeight = computed(() => compactPlot.value ? displayBottom.value + 73 : 460);
-const tickHitHeight = computed(() => Math.min(28,
+const canvasHeight = computed(() => compactPlot.value ? displayBottom.value + 73
+  : narrowPlot.value ? displayBottom.value + (axesDone.value ? 54 : 64) * svgPerPixel.value : 460);
+const tickHitHeight = computed(() => Math.min(narrowPlot.value ? 24 * svgPerPixel.value : 28,
   (plot.bottom - plot.top) * plotYScale.value / plot.maxY - 2));
-const yRingHeight = computed(() => Math.min(30, tickHitHeight.value + 1));
+const yRingHeight = computed(() => tickHitHeight.value + 1);
+const xTickY = computed(() => displayBottom.value + (narrowPlot.value ? 17 * svgPerPixel.value : 28));
+const xHitTop = computed(() => displayBottom.value + (narrowPlot.value ? 4 * svgPerPixel.value : 9));
+const xHitWidth = computed(() => narrowPlot.value
+  ? Math.min(34 * svgPerPixel.value, (series[0].points[1].px - series[0].points[0].px) * .86) : 64);
+const xHitHeight = computed(() => narrowPlot.value ? 22 * svgPerPixel.value : 29);
+const xAxisTitleY = computed(() => narrowPlot.value ? displayBottom.value + 38 * svgPerPixel.value
+  : axesDone.value ? displayBottom.value + 55 : 420);
+const yAxisTitleX = computed(() => narrowPlot.value ? 10 : 34);
+function tickStyle(axis, value) {
+  const highlight = guideTick(axis, value);
+  return { fontSize: (tickFont.value + (highlight ? Math.min(3, 1.1 * svgPerPixel.value) : 0)) + 'px' };
+}
+// Slots remain the same DragDrop targets. Only their physical size and
+// placement change on very narrow screens, where the old percentages gave
+// 12–16px-high targets and clipped the placed words.
+function slotStyle(name) {
+  if (!narrowPlot.value) return {
+    'x-variable': { left: '34.21%', top: '89.13%', width: '26.97%', height: '9.13%' },
+    'x-unit': { left: '63.82%', top: '89.13%', width: '9.21%', height: '9.13%' },
+    'y-variable': { left: '4.47%', top: '56.09%', width: '25%', height: '9.57%' },
+    'y-unit': { left: '4.47%', top: '20.65%', width: '11.84%', height: '9.57%' },
+  }[name];
+  const pctY = y => (y / canvasHeight.value * 100) + '%';
+  if (name.startsWith('x-')) return {
+    left: name === 'x-variable' ? '24%' : '73%',
+    width: name === 'x-variable' ? '46%' : '20%',
+    top: pctY(displayBottom.value + 27 * svgPerPixel.value), height: '30px',
+    fontSize: '10px',
+  };
+  const variable = name === 'y-variable';
+  return {
+    left: ((yAxisTitleX.value - viewLeft.value) / viewWidth.value * 100) + '%',
+    top: pctY(displayTop.value + (displayBottom.value - displayTop.value) * (variable ? .66 : .17)),
+    width: variable ? '108px' : '56px', height: '26px', fontSize: '10px',
+  };
+}
 
 function svgPoint(event) {
   const matrix = svg.value?.getScreenCTM();
@@ -427,7 +467,8 @@ const xSpacing = Math.min(...series[0].points.slice(1).map((p, i) =>
 const xTolerance = Math.min(g.tolerance, xSpacing * 0.45);
 const yTolerance = yUnitHeight * 0.5;
 
-// An optional fine adjustment for small/touch screens after a missed tap.
+// Fine adjustment for small/touch screens. On the two dense graphs it opens
+// directly after an imprecise tap; elsewhere it remains optional.
 // These are the student's chosen coordinates, never the target values.
 const retryCandidate = ref(null);
 const adjusting = ref(false);
@@ -472,25 +513,25 @@ function clearAdjustment() {
 // providing an explicit numeric clue. No additional saved state is needed.
 let crosshairMisses = 0;
 function tableRetryHint(xClose, yClose) {
-  if (xClose && !yClose)
-    return " Check the average for the y-axis.";
-  if (yClose && !xClose)
-    return " Check the first column for the x-axis.";
-  return " Use the first column for the x-axis and the average for the y-axis.";
+  const xName = g.key === "yeast" ? "temperature" : g.key === "plant" ? "day" : "distance";
+  const yName = g.key === "yeast" ? "average circumference" : g.key === "plant" ? "average height" : "average count";
+  if (xClose && !yClose) return ` Check the ${yName} on the y-axis.`;
+  if (yClose && !xClose) return ` Check the ${xName} on the x-axis.`;
+  return " Check both values in the table.";
 }
-function checkCrosshair(p, offerAdjustment = false) {
+function checkCrosshair(p, offerAdjustment = false, xSlack = xTolerance) {
   const target = context().pt;
   const dx = Math.abs(p.x - target.px);
   const dy = Math.abs(p.y - target.py);
-  const xClose = dx <= xTolerance;
+  const xClose = dx <= xSlack;
   const yClose = dy < yTolerance;
   if (!xClose || !yClose) {
     if (offerAdjustment) retryCandidate.value = candidateAt(p);
     crosshairMisses += 1;
     if (crosshairMisses <= 2) {
-      say("try-again", "Check the highlighted row.", tableRetryHint(xClose, yClose));
+      say("try-again", "Try again.", tableRetryHint(xClose, yClose));
     } else {
-      say("try-again", "Use both axes.", messages.hint(context({ dx, dy, xClose, yClose })));
+      say("try-again", "Try again.", messages.hint(context({ dx, dy, xClose, yClose })));
     }
     return;
   }
@@ -498,12 +539,39 @@ function checkCrosshair(p, offerAdjustment = false) {
 }
 function placeFromCrosshair(event) {
   const p = svgPoint(event);
-  if (!p || !insidePlot(p)) return;
+  if (!p) return;
+  const touchInput = event.pointerType === "touch" || event.pointerType === "pen" ||
+    event.sourceCapabilities?.firesTouchEvents ||
+    (!event.pointerType && typeof window.matchMedia === "function" &&
+      window.matchMedia("(any-pointer: coarse)").matches);
+  const fineInput = wrapWidth.value < 640 || touchInput;
+  // On dense graphs, a finger can cover several y-values. Do not widen the
+  // y acceptance band: adjacent numerical values must remain distinct.
+  // Give the student a little more horizontal leeway and offer precise
+  // adjustment immediately after an imprecise tap, without scoring a miss
+  // until they confirm their chosen coordinates.
+  const denseInput = fineInput && (g.key === "conniwinks" || g.key === "yeast");
+  const matrix = svg.value?.getScreenCTM();
+  const screenXScale = matrix ? Math.hypot(matrix.a, matrix.b) : 0;
+  const screenYScale = matrix ? Math.hypot(matrix.c, matrix.d) * plotYScale.value : 0;
+  const xSlack = denseInput && screenXScale > 0
+    ? Math.min(xSpacing * 0.45, Math.max(xTolerance, 24 / screenXScale))
+    : xTolerance;
+  const edgeX = denseInput && screenXScale > 0 ? Math.max(10, Math.min(xSlack, 8 / screenXScale)) : 10;
+  const edgeY = denseInput && screenYScale > 0 ? Math.max(10, 8 / screenYScale) : 10;
+  if (p.x < plot.left - edgeX || p.x > plot.right + edgeX ||
+      p.y < plot.top - edgeY || p.y > plot.bottom + edgeY) return;
   if (adjusting.value) {
     previewAdjustment(candidateAt(p));
     return;
   }
-  checkCrosshair(p, wrapWidth.value < 640 || event.pointerType === "touch" || event.pointerType === "pen");
+  const target = context().pt;
+  if (denseInput && (Math.abs(p.x - target.px) > xSlack || Math.abs(p.y - target.py) >= yTolerance)) {
+    retryCandidate.value = candidateAt(p);
+    openAdjustment();
+    return;
+  }
+  checkCrosshair(p, fineInput, xSlack);
 }
 function submitAdjustment() {
   if (!adjusting.value || phase.value !== "plot") return;
@@ -530,13 +598,13 @@ function guidedRetry(axis, c) {
   }
   guidedMisses.value += 1;
   if (axis === "intersection") {
-    say("try-again", "Find the crossing point.", guidedMisses.value >= 2 ? "Click the highlighted crossing." : "Click where the dotted lines cross.");
+    say("try-again", "Try again.", guidedMisses.value >= 2 ? "Click the highlighted crossing." : "Click where the dotted lines cross.");
   } else {
     say("try-again", "Try again.", graphTargetGuide.value
       ? `Choose the highlighted number on the ${axis}-axis.`
       : axis === "x"
-        ? "Find the distance in the highlighted row. Select it on the x-axis."
-        : `Find the average count at ${c.pt.x} m in the table. Select it on the y-axis.`);
+        ? "Check the distance in the table."
+        : `Check the average count at ${c.pt.x} m.`);
   }
 }
 
@@ -871,10 +939,10 @@ defineExpose({ complete, predictionComplete });
               </div>
             </div>
             <button v-if="plotPrompt" type="button"
-              class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View highlighted row</button>
+              class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View table row</button>
             </div>
             <div v-if="adjusting && plotPrompt" class="linegraph-fine-adjust" role="group" aria-label="Adjust the point">
-              <p>Adjust your point, then select Plot point.</p>
+              <p>Adjust the point, then select Plot point.</p>
               <div class="linegraph-adjust-controls">
                 <div class="linegraph-adjust-axis">
                   <span>x-axis</span>
@@ -933,16 +1001,18 @@ defineExpose({ complete, predictionComplete });
             <svg
               :id="g.svgId"
               ref="svg"
-              class="graph-svg linegraph-svg"
+              class="graph-svg linegraph-chart"
+              :data-phase="phase"
+              :style="{ '--linegraph-tick-size': tickFont + 'px', '--linegraph-axis-size': axisFont + 'px' }"
               :class="{ 'linegraph-worked-svg': workedGuide }"
-              :viewBox="`0 0 760 ${canvasHeight}`"
+              :viewBox="`${viewLeft} 0 ${viewWidth} ${canvasHeight}`"
               role="img"
               :aria-label="g.svgAria"
               @click="onSvgClick"
               @pointermove="onPointerMove"
               @pointerleave="onPointerLeave"
             >
-              <rect x="0" y="0" width="760" :height="canvasHeight" rx="18" fill="white" />
+              <rect :x="viewLeft" y="0" :width="viewWidth" :height="canvasHeight" rx="18" fill="white" />
 
               <g aria-hidden="true">
                 <line
@@ -961,7 +1031,7 @@ defineExpose({ complete, predictionComplete });
                 <template v-for="tick in yTicks" :key="'y' + tick.value">
                   <template v-if="tick.labelled">
                     <g
-                      v-if="g.guided"
+                      v-if="g.guided && phase === 'plot'"
                       class="partb-y-choice"
                       :class="{
                         active: activeY === tick.value,
@@ -977,6 +1047,7 @@ defineExpose({ complete, predictionComplete });
                     >
                       <rect
                         class="partb-y-hit"
+                        fill="transparent"
                         x="68"
                         :y="displayY(tick.y) - tickHitHeight / 2"
                         width="48"
@@ -987,8 +1058,10 @@ defineExpose({ complete, predictionComplete });
                         x="72" :y="displayY(tick.y) - yRingHeight / 2" width="44" :height="yRingHeight" rx="7" aria-hidden="true" />
                       <text
                         class="tick-label"
+                        :style="tickStyle('y', tick.value)"
                         x="103"
-                        :y="displayY(tick.y) + 4"
+                        :y="displayY(tick.y)"
+                        dy=".34em"
                         text-anchor="end"
                       >
                         {{ tick.value }}
@@ -997,8 +1070,10 @@ defineExpose({ complete, predictionComplete });
                     <text
                       v-else
                       class="tick-label"
+                      :style="tickStyle('y', tick.value)"
                       x="103"
-                      :y="displayY(tick.y) + 4"
+                      :y="displayY(tick.y)"
+                        dy=".34em"
                       text-anchor="end"
                     >
                       {{ tick.value }}
@@ -1011,7 +1086,7 @@ defineExpose({ complete, predictionComplete });
               <g>
                 <template v-for="(point, i) in series[0].points" :key="'x' + i">
                   <g
-                    v-if="g.guided"
+                    v-if="g.guided && phase === 'plot'"
                     class="partb-x-choice"
                     :class="{
                       active: activeX === point.x,
@@ -1028,18 +1103,20 @@ defineExpose({ complete, predictionComplete });
                   >
                     <rect
                       class="partb-x-hit"
-                      :x="point.px - 32"
-                      :y="displayBottom + 9"
-                      width="64"
-                      height="29"
+                      fill="transparent"
+                      :x="point.px - xHitWidth / 2"
+                      :y="xHitTop"
+                      :width="xHitWidth"
+                      :height="xHitHeight"
                       rx="6"
                     />
                     <rect v-if="guideTick('x', point.x)" class="linegraph-target-ring linegraph-target-x"
-                      :x="point.px - 27" :y="displayBottom + 10" width="54" height="27" rx="8" aria-hidden="true" />
+                      :x="point.px - xHitWidth / 2 + 3" :y="xHitTop + 1" :width="xHitWidth - 6" :height="xHitHeight - 2" rx="8" aria-hidden="true" />
                     <text
                       class="tick-label"
+                      :style="tickStyle('x', point.x)"
                       :x="point.px"
-                      :y="displayBottom + 28"
+                      :y="xTickY"
                       text-anchor="middle"
                     >
                       {{ point.x }}
@@ -1048,8 +1125,10 @@ defineExpose({ complete, predictionComplete });
                   <text
                     v-else
                     class="tick-label"
+                    :style="tickStyle('x', point.x)"
+                    :class="{ 'linegraph-tick-complete': g.guided && axesDone && i < plotted[0] }"
                     :x="point.px"
-                    :y="displayBottom + 28"
+                    :y="xTickY"
                     text-anchor="middle"
                   >
                     {{ point.x }}
@@ -1073,45 +1152,47 @@ defineExpose({ complete, predictionComplete });
               />
 
               <text
-                class="axis-label partb-final-axis-label"
-                :class="{ visible: axisReady('x') }"
+                v-if="axisReady('x')"
+                class="axis-label partb-final-axis-label visible"
+                :style="{fontSize: axisFont + 'px'}"
                 :x="g.xLabelX"
-                :y="axesDone ? displayBottom + 55 : 420"
+                :y="xAxisTitleY"
                 text-anchor="middle"
               >
                 {{ g.xLabel }}
               </text>
               <text
-                class="axis-label partb-final-axis-label"
-                :class="{ visible: axisReady('y') }"
-                x="34"
+                v-if="axisReady('y')"
+                class="axis-label partb-final-axis-label visible"
+                :style="{fontSize: axisFont + 'px'}"
+                :x="yAxisTitleX"
                 :y="displayMiddle"
                 text-anchor="middle"
-                :transform="`rotate(-90 34 ${displayMiddle})`"
+                :transform="`rotate(-90 ${yAxisTitleX} ${displayMiddle})`"
               >
                 {{ g.yLabel }}
               </text>
 
               <line
-                class="partb-guide"
-                :class="{ visible: guideX !== null, 'linegraph-worked-x-guide': workedGuide && sourceGuide }"
+                v-if="guideX !== null"
+                class="partb-guide visible"
+                :class="{ 'linegraph-worked-x-guide': workedGuide && sourceGuide }"
                 :x1="guideX ?? 0"
                 :x2="guideX ?? 0"
                 :y1="displayY(plot.top)"
                 :y2="displayBottom"
               />
               <line
-                class="partb-guide"
-                :class="{ visible: guideY !== null }"
+                v-if="guideY !== null"
+                class="partb-guide visible"
                 :x1="plot.left"
                 :x2="plot.right"
                 :y1="displayY(guideY ?? plot.bottom)"
                 :y2="displayY(guideY ?? plot.bottom)"
               />
               <circle
-                v-if="g.guided"
-                class="partb-intersection-point"
-                :class="{ visible: marker }"
+                v-if="g.guided && marker"
+                class="partb-intersection-point visible"
                 :cx="marker?.x ?? 0"
                 :cy="displayY(marker?.y ?? plot.bottom)"
                 r="8"
@@ -1135,6 +1216,7 @@ defineExpose({ complete, predictionComplete });
                 v-for="(s, si) in series"
                 :key="'line' + si"
                 class="linegraph-path"
+                fill="none"
                 :class="s.className"
                 :points="linePoints(si)"
               />
@@ -1179,41 +1261,45 @@ defineExpose({ complete, predictionComplete });
 
             <!-- HTML drop slots laid over the axis-label positions (see .axis-slot in lesson4.css) -->
             <DropSlot
+              v-show="!axisReady('x')"
               name="x-variable"
               :answer="g.slots.xVariable"
               class="axis-slot"
               :class="{ 'axis-complete': axisReady('x'), 'linegraph-slot-filled': placements['x-variable'] === g.slots.xVariable }"
-              style="left: 34.21%; top: 89.13%; width: 26.97%; height: 9.13%"
+              :style="slotStyle('x-variable')"
               aria-label="Drop the x-axis variable here"
             >
               x-axis label
             </DropSlot>
             <DropSlot
+              v-show="!axisReady('x')"
               name="x-unit"
               :answer="g.slots.xUnit"
               class="axis-slot"
               :class="{ 'axis-complete': axisReady('x'), 'linegraph-slot-filled': placements['x-unit'] === g.slots.xUnit }"
-              style="left: 63.82%; top: 89.13%; width: 9.21%; height: 9.13%"
+              :style="slotStyle('x-unit')"
               aria-label="Drop the x-axis unit here"
             >
               Unit
             </DropSlot>
             <DropSlot
+              v-show="!axisReady('y')"
               name="y-variable"
               :answer="g.slots.yVariable"
               class="axis-slot axis-slot-y"
               :class="{ 'axis-complete': axisReady('y'), 'linegraph-slot-filled': placements['y-variable'] === g.slots.yVariable }"
-              style="left: 4.47%; top: 56.09%; width: 25%; height: 9.57%"
+              :style="slotStyle('y-variable')"
               aria-label="Drop the y-axis variable here"
             >
               y-axis label
             </DropSlot>
             <DropSlot
+              v-show="!axisReady('y')"
               name="y-unit"
               :answer="g.slots.yUnit"
               class="axis-slot axis-slot-y"
               :class="{ 'axis-complete': axisReady('y'), 'linegraph-slot-filled': placements['y-unit'] === g.slots.yUnit }"
-              style="left: 4.47%; top: 20.65%; width: 11.84%; height: 9.57%"
+              :style="slotStyle('y-unit')"
               aria-label="Drop the y-axis unit here"
             >
               Unit
@@ -1247,6 +1333,54 @@ defineExpose({ complete, predictionComplete });
 </template>
 
 <style scoped>
+
+/* Graph paint belongs to this component, not a particular SVG ID or route.
+   The interactive areas are transparent until a student selects a value. */
+.linegraph-chart { display: block; width: 100%; height: auto; max-width: 100%; }
+.linegraph-chart text { font-family: "DM Sans", Arial, sans-serif; fill: var(--text, #30332f); }
+.linegraph-chart .graph-grid-line { stroke: rgba(48, 51, 47, .16); stroke-width: 1; }
+.linegraph-chart .graph-axis { stroke: var(--charcoal, #30332f); stroke-width: 3; stroke-linecap: round; }
+.linegraph-chart .tick-label { font-size: var(--linegraph-tick-size, 14px); font-weight: 700; }
+.linegraph-chart .axis-label { font-size: var(--linegraph-axis-size, 15px); font-weight: 700; }
+.linegraph-chart .partb-x-hit, .linegraph-chart .partb-y-hit { fill: transparent; pointer-events: all; }
+.linegraph-chart .partb-x-choice, .linegraph-chart .partb-y-choice { cursor: pointer; }
+.linegraph-chart .partb-x-choice.active .partb-x-hit,
+.linegraph-chart .partb-y-choice.active .partb-y-hit { fill: rgba(255, 205, 29, .22); }
+@media (hover: hover) {
+  .linegraph-chart .partb-x-choice:hover .partb-x-hit,
+  .linegraph-chart .partb-y-choice:hover .partb-y-hit { fill: rgba(255, 205, 29, .22); }
+}
+.linegraph-chart .partb-x-choice.active text, .linegraph-chart .partb-y-choice.active text { fill: var(--purple); font-weight: 800; }
+.linegraph-chart .partb-x-choice.complete text, .linegraph-chart .linegraph-tick-complete { fill: #00845d; font-weight: 800; }
+.linegraph-chart .partb-x-choice.try-again .partb-x-hit,
+.linegraph-chart .partb-y-choice.try-again .partb-y-hit { fill: rgba(255, 109, 58, .24); stroke: var(--orange); stroke-width: 2; }
+.linegraph-chart .partb-x-choice.try-again text, .linegraph-chart .partb-y-choice.try-again text { fill: #a34320; font-weight: 800; }
+.linegraph-chart .partb-guide { stroke: var(--purple); stroke-width: 2.5; stroke-dasharray: 8 7; opacity: .82; pointer-events: none; }
+.linegraph-chart .partb-guide.linegraph-worked-x-guide { stroke: #bd8611; }
+.linegraph-chart .partb-intersection-point { fill: var(--orange); stroke: var(--charcoal); stroke-width: 3; pointer-events: none; }
+.linegraph-chart .linegraph-path { fill: none; stroke: var(--purple); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.linegraph-chart .linegraph-point { fill: var(--orange); stroke: var(--charcoal); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: graphPointPop .35s ease-out; }
+.linegraph-chart .linegraph-point.connectable { cursor: pointer; }
+.linegraph-chart .linegraph-point.connectable:is(:hover, :focus-visible) { fill: var(--yellow); stroke: var(--purple); outline: none; }
+.linegraph-chart .linegraph-point.connected { fill: var(--green--soft); stroke: var(--green); stroke-width: 4; }
+.linegraph-chart .linegraph-point.connect-error { fill: var(--orange--soft); stroke: var(--orange); stroke-width: 4; }
+.linegraph-chart .plant-line-100 { stroke: var(--purple); }
+.linegraph-chart .plant-line-300 { stroke: var(--green); }
+.linegraph-chart .plant-point-100 { fill: var(--lavender); stroke: var(--purple); }
+.linegraph-chart .plant-point-300 { fill: var(--mint); stroke: var(--green); }
+.linegraph-chart .plant-point-100.connected { fill: var(--purple); stroke: var(--purple); }
+.linegraph-chart .plant-point-300.connected { fill: var(--green); stroke: var(--green); }
+.linegraph-chart .plant-point-100.connect-error, .linegraph-chart .plant-point-300.connect-error { fill: var(--orange--soft); stroke: var(--orange); }
+.linegraph-chart[data-phase="plot"]:not(.linegraph-worked-svg) { cursor: crosshair; touch-action: none; }
+@media (prefers-reduced-motion: reduce) { .linegraph-chart .linegraph-point { animation: none; } }
+/* Slots stay registered for saved progress. Keep text and drop targets centred
+   with the existing DragDrop transform, and keep the graph from overflowing. */
+.graph-svg-wrap { position: relative; min-width: 0; }
+.graph-svg-wrap .axis-slot { overflow-wrap: anywhere; }
+.graph-svg-wrap .axis-slot :deep([data-dd-item]) { white-space: normal; overflow-wrap: anywhere; line-height: 1.12; }
+.graph-svg-wrap .axis-slot.axis-complete { display: none; }
+.graph-svg-wrap .axis-slot-y { --translate-x: -50%; --translate-y: -50%; --rotation: -90deg; }
+
 /* Keep the table and axis bank quiet until an action actually needs feedback. */
 .linegraph-average-actions { margin-top: 14px; margin-bottom: 0; }
 .linegraph-average-done { color: #176447; font-weight: 700; font-size: 0.9rem; display: inline-block; padding: 8px 0; }
@@ -1295,7 +1429,8 @@ defineExpose({ complete, predictionComplete });
 
 /* Trial 19: compact, aligned plotting workspace. The drag bank and slots
    remain mounted; only the post-labelling canvas gets a shallower geometry. */
-.partb-construction-grid.linegraph-expanded-grid { grid-template-columns: minmax(0, 1fr); }
+.partb-construction-grid.linegraph-expanded-grid[class] { grid-template-columns: minmax(0, 1fr); }
+.partb-construction-grid.linegraph-expanded-grid > .partb-graph-card { grid-column: 1 / -1; }
 .linegraph-expanded-card { min-width: 0; padding: 14px 20px 12px; }
 .linegraph-expanded-card .graph-svg-wrap,
 .linegraph-expanded-card .graph-stage-heading,
@@ -1357,10 +1492,10 @@ defineExpose({ complete, predictionComplete });
 .linegraph-target-x { fill: #fff0b0; stroke: #bd8611; }
 .linegraph-target-y { fill: #ece1ff; stroke: #7955d1; }
 .linegraph-target-crossing { fill: #fff0b0; fill-opacity: .35; stroke: #bd8611; }
-.linegraph-worked-svg .linegraph-guided-target .tick-label { font-weight: 850; font-size: 18px; }
+.linegraph-worked-svg .linegraph-guided-target .tick-label { font-weight: 850; font-size: min(30px, calc(var(--linegraph-tick-size, 14px) + 3px)); }
 .linegraph-worked-svg .partb-y-choice.linegraph-guided-target .tick-label { fill: #4a2998; }
 .linegraph-worked-svg .partb-x-choice.linegraph-guided-target .tick-label { fill: #684600; }
-#lineGraphElephantSvg .partb-guide.linegraph-worked-x-guide { stroke: #bd8611; }
+.linegraph-chart .partb-guide.linegraph-worked-x-guide { stroke: #bd8611; }
 .linegraph-intersection-hit { fill: transparent; cursor: pointer; pointer-events: all; }
 .linegraph-intersection-hit:focus-visible { stroke: #31545f; stroke-width: 3; outline: none; }
 @keyframes linegraph-target-breathe {
@@ -1369,9 +1504,6 @@ defineExpose({ complete, predictionComplete });
 }
 @media (max-width: 700px) {
   .linegraph-local-action { min-height: 42px; font-size: .86rem; }
-  .linegraph-worked-svg .tick-label { font-size: 22px; }
-  .linegraph-worked-svg .linegraph-guided-target .tick-label { font-size: 25px; }
-  .linegraph-worked-svg .axis-label { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .linegraph-target-ring { animation: none; stroke-opacity: 1; }
@@ -1465,31 +1597,6 @@ defineExpose({ complete, predictionComplete });
   background: var(--green);
 }
 
-#lineGraphPlantsSvg .linegraph-point.plant-point-100 {
-  fill: var(--lavender);
-  stroke: var(--purple);
-}
-
-#lineGraphPlantsSvg .linegraph-point.plant-point-300 {
-  fill: var(--mint);
-  stroke: var(--green);
-}
-
-#lineGraphPlantsSvg .linegraph-point.plant-point-100.connected {
-  fill: var(--purple);
-  stroke: var(--purple);
-}
-
-#lineGraphPlantsSvg .linegraph-point.plant-point-300.connected {
-  fill: var(--green);
-  stroke: var(--green);
-}
-
-#lineGraphPlantsSvg .linegraph-point.connect-error {
-  fill: var(--orange--soft);
-  stroke: var(--orange);
-}
-
 @media (max-width: 899px) {
   .plant-tables-grid {
     grid-template-columns: 1fr;
@@ -1502,8 +1609,8 @@ defineExpose({ complete, predictionComplete });
 
 .linegraph-data-card .linegraph-table-title { text-align:center; margin:12px 0 8px; }
 .linegraph-expanded-card .graph-stage-heading { margin-top:8px; }
-/* Optional fine positioning is only offered after a missed tap on a small
-   or touch screen. Keep it visually distinct from committed data points. */
+/* Fine positioning after an imprecise tap on a small or touch screen.
+   Keep it visually distinct from committed data points. */
 .linegraph-adjust-link { margin-top: 4px; }
 .linegraph-fine-adjust {
   margin: 6px 0 10px; padding: 10px 12px; border: 1px solid #bdc9c5;

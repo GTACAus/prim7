@@ -108,8 +108,7 @@ onBeforeUnmount(() => clearTimeout(timer));
         <span v-for="n in 28" :key="n"></span>
       </div>
       <p class="im-notebook-title">
-        <u>Title</u>: The effect of different liquids and the rate of rusting of
-        steel wool
+        <u>Title</u>: How different liquids affect rusting
       </p>
       <RustDiagram
         class="im-diagram"
@@ -118,7 +117,7 @@ onBeforeUnmount(() => clearTimeout(timer));
         aria-label="Rust experiment diagram, built up as parts are matched"
       />
       <p v-if="index === 0" class="im-placeholder">
-        Pick the right symbol to start drawing the diagram.
+        Pick a symbol to start your diagram.
       </p>
     </div>
   </div>

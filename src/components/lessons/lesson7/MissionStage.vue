@@ -44,8 +44,8 @@ defineProps({
       <div class="mission-window">
         <WindowHeader :dots="dots">Expedition Log // {{ bar }}</WindowHeader>
         <div class="mission-window-body">
-          <div v-if="label || chip" class="stage-progress-row">
-            <p class="mission-label">{{ label }}</p>
+          <!-- The title bar already shows the mission, so only show stage progress. -->
+          <div v-if="chip" class="stage-progress-row">
             <span class="stage-progress-chip surface--light">{{ chip }}</span>
           </div>
 

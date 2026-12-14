@@ -27,7 +27,7 @@ const props = defineProps({
 });
 const emit = defineEmits(["find-another"]);
 
-const SONAR_SWEEP_SECONDS = 5;
+const SONAR_PING_MS = 1600;
 const SWIM_AWAY_SECONDS = 1; // --swim-away-duration in the styles below
 const TRACKING_MS = 1150;
 const CAPTURE_MS = 900;
@@ -36,11 +36,9 @@ const species = computed(
   () => mission5SpeciesPool.find((s) => s.id === props.m5.speciesId) ?? null,
 );
 
-/* ---------- sonar ---------- */
+/* ---------- sonar: send a sound pulse, then choose an echo ---------- */
 
 const CONTACTS = ["A", "B", "C", "D", "E"];
-// safe spots inside the radar, shuffled rather than fully random so the
-// dots never overlap badly or sit outside the circle
 const SAFE_POSITIONS = [
   [26, 28], [43, 20], [67, 27], [77, 43], [73, 67],
   [55, 77], [34, 74], [22, 55], [40, 42], [62, 52],
@@ -48,25 +46,38 @@ const SAFE_POSITIONS = [
 const positions = ref([
   [28, 37], [69, 26], [76, 67], [41, 76], [55, 49],
 ]);
-const sonarActive = ref(true);
+const sonarActive = ref(false);
+const sonarPinged = ref(false);
+const sonarPingInProgress = ref(false);
+let sonarPingTimer = null;
 
-// each contact lights up as the sweep (clockwise from the top) passes it
-function revealDelay([x, y]) {
-  let angle = Math.atan2(x - 50, -(y - 50)) * (180 / Math.PI);
-  if (angle < 0) angle += 360;
-  return ((angle / 360) * SONAR_SWEEP_SECONDS).toFixed(3) + "s";
+function resetSonar() {
+  clearTimeout(sonarPingTimer);
+  sonarPingTimer = null;
+  sonarActive.value = false;
+  sonarPinged.value = false;
+  sonarPingInProgress.value = false;
 }
 
-async function restartSweep() {
-  sonarActive.value = false;
+async function sendPing() {
+  if (props.m5.phase !== "sonar" || sonarPingInProgress.value) return;
+  resetSonar();
+  sonarPingInProgress.value = true;
   await nextTick();
-  requestAnimationFrame(() => (sonarActive.value = true));
+  if (props.m5.phase !== "sonar") return;
+  sonarActive.value = true;
+  sonarPingTimer = setTimeout(() => {
+    sonarActive.value = false;
+    sonarPingInProgress.value = false;
+    sonarPinged.value = true;
+    sonarPingTimer = null;
+  }, SONAR_PING_MS);
 }
 
 function randomiseContacts() {
   const shuffled = [...SAFE_POSITIONS].sort(() => Math.random() - 0.5);
   positions.value = CONTACTS.map((_, i) => shuffled[i]);
-  restartSweep();
+  resetSonar();
 }
 
 /* ---------- choosing the animal ---------- */
@@ -88,7 +99,7 @@ function chooseSpeciesOnce() {
 
 let trackingTimer = null;
 function selectContact(contactId) {
-  if (props.m5.phase !== "sonar") return;
+  if (props.m5.phase !== "sonar" || !sonarPinged.value) return;
   chooseSpeciesOnce();
   props.m5.contactId = contactId;
   props.m5.observeEnded = false;
@@ -160,6 +171,7 @@ function findAnother() {
     observeEnded: false,
     phase: "sonar",
   });
+  resetSonar();
   emit("find-another");
 }
 
@@ -181,36 +193,48 @@ function takePhoto() {
   }, CAPTURE_MS);
 }
 
+watch(
+  () => props.m5.phase,
+  (phase) => {
+    if (phase !== "sonar") resetSonar();
+  },
+);
+
 onBeforeUnmount(() => {
   clearTimers();
+  resetSonar();
   clearTimeout(trackingTimer);
   clearTimeout(captureTimer);
 });
 
-defineExpose({ clearTimers });
+defineExpose({ clearTimers, resetSonar });
 </script>
 
 <template>
-  <!-- SONAR PHASE: the CSS radar can later be swapped for artwork; the
-       contacts stay clickable buttons laid over it. -->
+  <!-- Click SEND PING first. A pulse travels out and returns before
+       the detected contacts can be selected. -->
   <div v-if="m5.phase === 'sonar'" class="m5-phase">
     <div class="m5-panel">
       <div class="m5-status-strip surface--light">
-        <span><span class="m5-status-light"></span>Sonar array online</span>
-        <span>Scan sector 05</span>
+        <span><span class="m5-status-light"></span>Sonar online</span>
+        <span>{{ sonarPinged ? 'Echoes found' : 'Ready to scan' }}</span>
       </div>
       <div class="sonar-layout">
         <div
           class="sonar-radar"
-          :class="{ 'sonar-active': sonarActive }"
-          aria-label="Sonar display with several detected contacts"
+          :class="{ 'sonar-active': sonarActive, 'sonar-echo-ready': sonarPinged }"
+          aria-label="Sonar display. Send a ping to reveal signals."
         >
           <span class="sonar-crosshair-x" aria-hidden="true"></span>
           <span class="sonar-crosshair-y" aria-hidden="true"></span>
           <span class="sonar-sweep" aria-hidden="true"></span>
           <span class="sonar-centre" aria-hidden="true"></span>
+          <template v-if="sonarPingInProgress">
+            <span class="sonar-ping-wave" aria-hidden="true"></span>
+            <span class="sonar-echo-wave" aria-hidden="true"></span>
+          </template>
           <button
-            v-for="(contact, i) in CONTACTS"
+            v-for="(contact, i) in (sonarPinged ? CONTACTS : [])"
             :key="contact"
             type="button"
             class="sonar-contact"
@@ -218,20 +242,30 @@ defineExpose({ clearTimers });
             :style="{
               '--contact-x': positions[i][0] + '%',
               '--contact-y': positions[i][1] + '%',
-              '--contact-reveal-delay': revealDelay(positions[i]),
             }"
-            :aria-label="'Investigate sonar contact ' + contact"
+            :aria-label="'Explore sonar signal ' + contact"
             @click="selectContact(contact)"
           ></button>
         </div>
         <article class="sonar-instructions surface--light">
-          <h4>Sonar signals found!</h4>
-          <p>
-            Sonar uses sound waves to detect objects in dark water, but it
-            cannot show their colours or fine details. Choose one signal and
-            investigate with the camera.
+          <h4>How does sonar work?</h4>
+          <p>Sound travels out, bounces off an object, then comes back as an <strong>echo</strong>.</p>
+          <div class="sonar-how" aria-label="Sound goes out and an echo returns">
+            <span>1. Sound out</span>
+            <span aria-hidden="true">→</span>
+            <span>2. Echo back</span>
+          </div>
+          <button
+            type="button"
+            class="expedition-button sonar-ping-button"
+            :disabled="sonarPingInProgress"
+            @click="sendPing"
+          >
+            <span>{{ sonarPingInProgress ? 'LISTENING...' : sonarPinged ? 'SEND ANOTHER PING' : 'SEND SONAR PING' }}</span>
+          </button>
+          <p class="sonar-action-hint" aria-live="polite">
+            {{ sonarPingInProgress ? 'Waiting for the echo...' : sonarPinged ? 'Echoes found! Pick a glowing dot.' : 'Send a ping to find something.' }}
           </p>
-
         </article>
       </div>
     </div>
@@ -240,8 +274,8 @@ defineExpose({ clearTimers });
   <div v-else-if="m5.phase === 'tracking'" class="m5-phase">
     <div class="m5-panel tracking-card">
       <div class="tracking-spinner" aria-hidden="true"></div>
-      <h4>Tracking selected contact...</h4>
-      <p>Matching sonar movement with the live observation feed.</p>
+      <h4>Signal found!</h4>
+      <p>Opening the camera...</p>
     </div>
   </div>
 
@@ -264,25 +298,25 @@ defineExpose({ clearTimers });
         </div>
         <article v-if="!lost" class="camera-side-card">
           <h4>Creature spotted!</h4>
-          <p>
-            Look at the creature closely. Try to take a photo for your
-            expedition log before it swims away!
-          </p>
+          <p>Take a photo before it swims away!</p>
           <button
             type="button"
             class="expedition-button capture-button"
             :disabled="m5.observeEnded"
             @click="takePhoto"
           >
-            <span>Take Photo</span>
+            <span class="capture-button-content">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h4l2-3h4l2 3h4v12H4z" />
+                <circle cx="12" cy="13" r="3.5" />
+              </svg>
+              Take photo
+            </span>
           </button>
         </article>
         <article v-else class="camera-side-card">
-          <h4>Signal lost</h4>
-          <p>
-            The creature swam away before you could take a photo. Go back to
-            the sonar to find another animal.
-          </p>
+          <h4>Too late!</h4>
+          <p>The animal swam away. Try another signal.</p>
           <button
             type="button"
             class="expedition-button capture-button"
@@ -298,39 +332,36 @@ defineExpose({ clearTimers });
   <div v-else-if="m5.phase === 'capture'" class="m5-phase">
     <div class="m5-panel tracking-card">
       <div style="font-size: 4rem" aria-hidden="true">📷</div>
-      <h4>Capturing image...</h4>
-      <p>Writing observation frame to the expedition record.</p>
+      <h4>Photo captured!</h4>
+      <p>Opening your last photo...</p>
     </div>
   </div>
 
   <div v-else-if="m5.phase === 'drawing'" class="m5-phase">
     <div class="drawing-mission-grid">
       <div class="creature-feed">
-        <span class="image-captured-badge">Last saved frame</span>
+        <span class="image-captured-badge">Photo captured</span>
         <img
           :src="species ? staticSrc(species) : null"
           alt="Static image of the deep-sea organism for scientific drawing"
         />
       </div>
       <article class="drawing-instructions-card surface--light">
-        <h4>Make your expedition record</h4>
-        <p>
-          The video feed has stopped, but the camera saved one frame. Use that
-          frame and what you observed to make a scientific drawing. Check it
-          against the rules in the <strong>Checklist</strong> panel.
-        </p>
-        <p>
-          The computer will not mark it, so check it yourself before you
-          finish.
-        </p>
-        <DrawingUpload label="Upload a Photo" />
+        <div class="record-steps" aria-label="Photo and drawing steps">
+          <span class="record-step-done">✓ Photo taken</span>
+          <span class="record-step-current">2. Draw it!</span>
+        </div>
+        <h4>Now draw the animal</h4>
+        <p>The video stopped, but you have one photo. Use it to draw the animal on your worksheet.</p>
+        <p><strong>Simple lines. Clear labels.</strong> Use the Checklist to help.</p>
+        <DrawingUpload label="Preview a photo (optional)" />
         <label class="drawing-finish-check">
           <input
             ref="drawingCheck"
             v-model="m5.drawingFinished"
             type="checkbox"
           />
-          <span>I have finished my scientific drawing.</span>
+          <span>I've finished my drawing.</span>
         </label>
       </article>
     </div>
@@ -345,6 +376,11 @@ defineExpose({ clearTimers });
 
 .m5-phase[hidden] {
   display: none !important;
+}
+
+/* Use the stage width, not the whole browser width, for narrow consoles. */
+.m5-phase {
+  container-type: inline-size;
 }
 
 .m5-panel {
@@ -730,8 +766,18 @@ defineExpose({ clearTimers });
   font-size: 1.05rem;
 }
 
-.capture-button::before {
-  content: "📷";
+.capture-button-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.capture-button-content svg {
+  display: block;
+  flex: none;
 }
 
 .drawing-mission-grid {
@@ -783,6 +829,124 @@ defineExpose({ clearTimers });
 @media (max-width: 1280px) and (min-width: 1100px) {
   .sonar-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+/* A visible outward pulse and returning echo appear when SEND SONAR PING is pressed. */
+.sonar-ping-wave,
+.sonar-echo-wave {
+  position: absolute;
+  z-index: 4;
+  inset: 16%;
+  border: 3px solid var(--exp-cyan);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sonar-ping-wave {
+  animation: sonar-ping-out 1.6s ease-out forwards;
+}
+
+.sonar-echo-wave {
+  border-color: var(--yellow--soft);
+  border-style: dashed;
+  animation: sonar-echo-in 1.6s ease-in forwards;
+}
+
+@keyframes sonar-ping-out {
+  0% { transform: scale(0.04); opacity: 0.95; }
+  65% { opacity: 0.7; }
+  100% { transform: scale(1.44); opacity: 0; }
+}
+
+@keyframes sonar-echo-in {
+  0%, 42% { transform: scale(1.4); opacity: 0; }
+  64% { opacity: 0.85; }
+  100% { transform: scale(0.05); opacity: 0; }
+}
+
+/* One full sweep follows each ping. */
+.sonar-radar.sonar-active .sonar-sweep {
+  animation: sonar-sweep 1.6s linear 1;
+}
+
+/* After the echo, show the detected contacts without another long wait. */
+.sonar-radar.sonar-echo-ready .sonar-contact::before {
+  opacity: 1;
+  animation: sonar-contact-pulse 1.7s ease-in-out infinite;
+}
+.sonar-radar.sonar-echo-ready .sonar-contact::after {
+  opacity: 1;
+  animation: sonar-ring-pulse 1.7s ease-out infinite;
+}
+
+.sonar-how {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0 14px;
+  font-size: 0.79rem;
+  font-weight: 800;
+}
+
+.sonar-how span:first-child,
+.sonar-how span:last-child {
+  padding: 7px 9px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: white;
+}
+
+.sonar-ping-button {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.83rem;
+}
+
+/* inside .sonar-instructions, so it must beat its :deep(p) margin */
+.sonar-instructions .sonar-action-hint {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.record-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.record-steps span {
+  padding: 7px 9px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+}
+
+.record-step-done { background: #def6e9; }
+.record-step-current { background: white; }
+
+@container (max-width: 700px) {
+  .sonar-layout,
+  .creature-console,
+  .drawing-mission-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sonar-radar { width: min(360px, 100%); }
+  .creature-feed { min-height: 280px; }
+  .creature-feed :deep(img) { height: 280px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sonar-ping-wave,
+  .sonar-echo-wave,
+  .sonar-radar.sonar-echo-ready .sonar-contact::before,
+  .sonar-radar.sonar-echo-ready .sonar-contact::after {
+    animation: none;
   }
 }
 </style>

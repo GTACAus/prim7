@@ -15,9 +15,9 @@ const emit = defineEmits(["update:confirm", "accept"]);
   >
     <template v-if="!confirm">
       <div class="survey-data-copy">
-        <strong>Still having trouble finding the snails?</strong>
+        <strong>Still having trouble?</strong>
         <small
-          >Keep searching, or use the recorded data to move on to graphing.</small
+          >Keep searching or use the recorded data.</small
         >
       </div>
       <button
@@ -32,7 +32,7 @@ const emit = defineEmits(["update:confirm", "accept"]);
       <div class="survey-data-copy">
         <strong>Use the recorded survey data?</strong>
         <small
-          >This fills in the counts for your chosen snail. You still need to visit any empty quadrat and make the line graph yourself.</small
+          >This fills in the recorded counts. You still need to check any empty quadrat and draw the graph.</small
         >
       </div>
       <div class="survey-data-actions">
