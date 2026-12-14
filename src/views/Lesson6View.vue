@@ -10,11 +10,13 @@ import LessonIntro from "@/components/content/LessonIntro.vue";
 import NumberLine from "@/components/lessons/lesson6/NumberLine.vue";
 import LineGraph from "@/components/lessons/lesson6/LineGraph.vue";
 import Media from "@/components/ui/Media.vue";
+import PlantSetup from "@/components/lessons/lesson6/PlantSetup.vue";
 import {
   ELEPHANT,
   CONNIWINKS,
   YEAST,
-  PLANTS,
+  PLANT_TIME,
+  PLANT_COMPARISON,
 } from "@/components/lessons/lesson6/lineGraphs.js";
 import ContentBox from "@/components/ui/ContentBox.vue";
 import Grid from "@/components/layout/Grid.vue";
@@ -36,8 +38,9 @@ const glossary = {
     "The vertical axis. It often shows the dependent variable — what was measured.",
   "Line graph":
     "A graph that uses points and lines to show how a measured value changes across ordered or continuous values.",
+  "Graph key": "A guide that shows what each colour or symbol on a graph represents.",
   "Continuous variable": "A variable that can take any value within a range, such as distance, time or temperature.",
-  "Discrete variable": "A variable that has separate possible values, such as the number of snails in a quadrat.",
+  "Discrete variable": "A variable with separate possible values, such as the number of snails in a quadrat.",
   Quadrat: "A frame used to study plants or animals in a set area. Here it is 1 m by 1 m.",
   "Bar graph":
     "A graph that uses separate bars to compare amounts across different categories.",
@@ -55,7 +58,7 @@ const criteria = [
 // The three steps in the intro's "When do scientists use a line graph?" card
 const graphSteps = [
   { title: "On the horizontal x-axis:", points: ["The variable you change or study, such as distance or temperature. Use time to show changes over time."] },
-  { title: "On the vertical y-axis:", points: ["The dependent variable — what you measure or count. Average repeated measurements made under the same conditions."] },
+  { title: "On the vertical y-axis:", points: ["The dependent variable — what you measure or count. Use the average for repeated measurements under the same conditions."] },
   { title: "Plot and connect the data points", points: ["Plot each pair of values. Connect the points in order to show the pattern."] },
   { title: "Give the graph a title", points: ["Tell the reader what the graph shows."] },
 ];
@@ -67,7 +70,8 @@ const sections = [
   { id: "line-graph-elephant", title: "Marine Biology Fair Test 1" },
   { id: "line-graph-conniwinks", title: "Marine Biology Fair Test 2" },
   { id: "line-graph-yeast", title: "Fair Test: Effect of Temperature on Yeast Growth" },
-  { id: "line-graph-plants", title: "Fair Test: Water and Plant Growth Over Time" },
+  { id: "line-graph-plant-time", title: "Plant Height Over Time" },
+  { id: "line-graph-plant-comparison", title: "Fair Test: Water and Plant Growth Over Time" },
 ];
 
 // Testable question and reasoned prediction above each line graph
@@ -86,7 +90,7 @@ const questions = {
     question:
       "How does the distance from the low tide mark affect the number of striped conniwinks on the rock platform?",
     prediction:
-      "As the distance from the low tide mark increases, the number of striped conniwinks decreases.",
+      "Overall, the number of striped conniwinks decreases as distance from the low tide mark increases.",
     reason:
       "This is because striped conniwinks can dry out, so they may be more common near the water.",
   },
@@ -101,7 +105,7 @@ const questions = {
     aria: "Stevia plant fair test question and prediction",
     question: "How does changing the amount of water affect the height of Stevia plants over time?",
     prediction:
-      "Increasing the amount of water increases the height of the plant.",
+      "Plants given 300 mL of water will grow taller than plants given 100 mL.",
     reason: "This is because plants need water to grow.",
   },
 };
@@ -113,6 +117,7 @@ const showTideAnimation = ref(typeof window === "undefined" || !window.matchMedi
 const elephantSection = ref(null);
 const conniwinksSection = ref(null);
 const yeastSection = ref(null);
+const plantTimeSection = ref(null);
 const plantsSection = ref(null);
 const plants = ref(null);
 </script>
@@ -188,6 +193,15 @@ const plants = ref(null);
           <strong>You are a marine biologist.</strong> Explore how the number of each type of snail changes from the low tide mark to the high tide mark.
         </p>
         <div class="lesson6-tide-presentation">
+          <div class="lesson6-tide-toolbar">
+            <h3>Tides on the rock platform</h3>
+            <Button class="lesson6-tide-switch" :class="{ 'is-play': !showTideAnimation }" aria-controls="lesson6-tide-media" @click="showTideAnimation = !showTideAnimation">
+              <svg v-if="!showTideAnimation" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor" /></svg>
+              <svg v-else viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="6" r="1.3" fill="currentColor"/><path d="M2 12l4-4 3 3 2-2 3 3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              {{ showTideAnimation ? 'View still images' : 'Play tide animation' }}
+            </Button>
+          </div>
+          <div id="lesson6-tide-media">
           <figure v-if="showTideAnimation" class="lesson6-tide-animation">
             <div class="lesson6-tide-scene">
               <img :src="tideAnimationGif" alt="Animation showing the sea covering and uncovering the rock platform as the tide changes" />
@@ -202,7 +216,8 @@ const plants = ref(null);
             <figure><img :src="lowTideImg" alt="Rock platform exposed at low tide" /><figcaption><strong>Low tide</strong> · The water is lower, exposing more rock.</figcaption></figure>
             <figure><img :src="highTideImg" alt="Water covering more of the rock platform at high tide" /><figcaption><strong>High tide</strong> · The water is higher, covering more rock.</figcaption></figure>
           </div>
-          <Button class="lesson6-tide-switch" @click="showTideAnimation = !showTideAnimation">{{ showTideAnimation ? 'View still images' : 'Watch the tide change' }}</Button>
+          </div>
+          <p class="lesson6-tide-note">Both high and low tides can occur by day or night.</p>
         </div>
         <div class="lesson6-concept lesson6-survey-method">
           <div class="lesson6-quadrat-sequence" role="img" aria-label="The marine biologist carries the quadrat, places it on the rock platform, and counts snails inside its one metre by one metre square.">
@@ -236,7 +251,7 @@ const plants = ref(null);
            LINE GRAPH: TURN A DATA TABLE INTO A GRAPH
            ================================================== -->
       <Section ref="elephantSection" name="line-graph-elephant" class="lesson6-fair-test">
-        <p class="lesson6-prose">Three students each planned a fair test to count elephant snails on the rock platform. They developed a testable question and made a reasoned prediction.</p>
+        <p class="lesson6-prose">Three students planned a fair test to count elephant snails on the rock platform. They developed a testable question and made a reasoned prediction.</p>
         <Grid
           :cols="2"
           gap="sm"
@@ -267,7 +282,7 @@ const plants = ref(null);
            YOUR TURN - STRIPED CONNIWINKS
            ================================================== -->
       <Section ref="conniwinksSection" name="line-graph-conniwinks" class="lesson6-fair-test">
-        <p class="lesson6-prose">Three students each planned a similar fair test to count striped conniwinks. They developed a testable question and made a reasoned prediction.</p>
+        <p class="lesson6-prose">Three students planned a similar fair test to count striped conniwinks. They developed a testable question and made a reasoned prediction.</p>
         <Grid
           :cols="2"
           gap="sm"
@@ -315,7 +330,7 @@ const plants = ref(null);
           </div>
         </Grid>
 
-        <p class="lesson6-prose">When yeast uses sugar, it releases <strong>carbon dioxide gas</strong>. The amount of gas is a clue to yeast activity and helps us study growth. Each balloon traps the gas.</p>
+        <p class="lesson6-prose">When yeast uses sugar, it releases <strong>carbon dioxide gas</strong>. The amount of gas gives us a clue to yeast activity, not a direct measure of growth. Each balloon traps the gas.</p>
 
         <Media
           class="lesson6-illustration"
@@ -328,51 +343,35 @@ const plants = ref(null);
         <LineGraph :graph="YEAST" @reset="yeastSection?.reset()" />
       </Section>
 
-      <!-- ==================================================
-           SPECIAL CASE - TIME ON THE X-AXIS
-           ================================================== -->
-      <Section
-        ref="plantsSection"
-        name="line-graph-plants"
-        class="lesson6-fair-test"
-        :class="{ 'plant-graph-complete': plants?.complete }"
-      >
-        <p class="lesson6-prose">The students planned a fair test to see how water affects Stevia plant height. They developed a testable question and made a reasoned prediction.</p>
+      <!-- First teach time on the x-axis with one line. -->
+      <Section ref="plantTimeSection" name="line-graph-plant-time" class="lesson6-fair-test">
+        <p class="lesson6-prose">A group of students measured how the height of three Stevia plants changed over time. They watered each plant twice a week and measured its height every 10 days for 60 days.</p>
+        <PlantSetup :groups="[1]" />
+        <p class="lesson6-prose">Table 4 shows the results for the three plants. As time is <strong>continuous data</strong>, draw a line graph to show how plant height changes over time.</p>
+        <LineGraph :graph="PLANT_TIME" @reset="plantTimeSection?.reset()" />
+      </Section>
 
+      <!-- Compare a second group on a copy of the first graph. -->
+      <Section ref="plantsSection" name="line-graph-plant-comparison" class="lesson6-fair-test">
+        <p class="lesson6-prose">The teacher asked the groups to compare their results. Two groups noticed that their plants grew differently. When they compared their setups, they found that they had used different amounts of water.</p>
+        <PlantSetup :groups="[1, 2]" />
+        <p class="lesson6-prose">They came up with a new fair test question.</p>
         <Grid :cols="2" gap="sm" class="project-question-grid" :aria-label="questions.plants.aria">
           <div class="project-question-card">
             <h4>Testable question</h4>
-            <p>
-              <strong>{{ questions.plants.question }}</strong>
-            </p>
+            <p><strong>{{ questions.plants.question }}</strong></p>
           </div>
           <div class="project-question-card">
             <h4>Reasoned prediction</h4>
-            <p>
-              <strong>{{ questions.plants.prediction }}</strong>
-              {{ questions.plants.reason }}
-            </p>
+            <p><strong>{{ questions.plants.prediction }}</strong> {{ questions.plants.reason }}</p>
           </div>
         </Grid>
-
-        <p class="lesson6-prose">The students grew two groups of three Stevia plants. Twice a week, each plant received either 100 mL or 300 mL of water. They measured plant height every 10 days for 60 days. Tables 4 and 5 show their results.</p>
-
+        <p class="lesson6-prose">Group 2 measured plant height at the same times as Group 1. Use Table 5 to add a second line to your graph.</p>
         <aside class="lesson6-concept">
-          <h3>Why is time on the x-axis?</h3>
-          <p>
-            Amount of water is the <strong>independent variable</strong> (what changed).
-            Plant height is the <strong>dependent variable</strong> (what was measured).
-          </p>
-          <p>
-            Time is <strong>continuous data</strong>. Put <strong>time on the x-axis</strong> to show how height changes, even though time is not the independent variable. Draw <strong>two lines</strong>, one for each amount of water.
-          </p>
+          <h3>Comparing two lines</h3>
+          <p>The amount of water is the <strong>independent variable</strong>. Plant height is the <strong>dependent variable</strong>. Time stays on the x-axis so we can compare growth over time. A <strong>key</strong> identifies each line.</p>
         </aside>
-
-        <LineGraph
-          ref="plants"
-          :graph="PLANTS"
-          @reset="plantsSection?.reset()"
-        />
+        <LineGraph ref="plants" :graph="PLANT_COMPARISON" @reset="plantsSection?.reset()" />
 
         <LessonEndCard
           v-if="plants?.predictionComplete"
@@ -380,6 +379,7 @@ const plants = ref(null);
           :practiced="[
             'Plotting and joining points on a line graph',
             'Describing trends as a variable changes over time',
+            'Comparing two lines using a graph key',
           ]"
         />
       </Section>
@@ -395,7 +395,8 @@ const plants = ref(null);
       #line-graph-elephant,
       #line-graph-conniwinks,
       #line-graph-yeast,
-      #line-graph-plants
+      #line-graph-plant-time,
+      #line-graph-plant-comparison
     )
     .linegraph-data-table {
     width: min(820px, 100%);
@@ -409,7 +410,8 @@ const plants = ref(null);
       #line-graph-elephant,
       #line-graph-conniwinks,
       #line-graph-yeast,
-      #line-graph-plants
+      #line-graph-plant-time,
+      #line-graph-plant-comparison
     )
     .linegraph-data-table
     th:first-child,
@@ -417,7 +419,8 @@ const plants = ref(null);
       #line-graph-elephant,
       #line-graph-conniwinks,
       #line-graph-yeast,
-      #line-graph-plants
+      #line-graph-plant-time,
+      #line-graph-plant-comparison
     )
     .linegraph-data-table
     td:first-child {
@@ -576,13 +579,28 @@ const plants = ref(null);
 }
 .lesson6-tide-captions p { margin: 0; }
 .lesson6-tide-captions strong { color: var(--text); }
+.lesson6-tide-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px 16px; margin-bottom: 10px;
+}
+.lesson6-tide-note { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+.lesson6-tide-toolbar h3 { margin: 0; font-size: 1rem; line-height: 1.35; color: var(--text); }
 .lesson6-tide-switch {
-  --padding: 8px 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  --padding: 9px 14px;
   --background: var(--soft-blue);
   --color: var(--text);
   --background-hover: var(--mint);
   --font-size: .9rem;
-  margin-top: 6px;
+  min-height: 42px; max-width: 100%; margin: 0; font-weight: 700;
+}
+.lesson6-tide-switch.is-play {
+  --background: #176447; --color: white; --background-hover: var(--purple);
+  --background-active: #176447; --color-active: white;
+}
+@media (max-width: 480px) {
+  .lesson6-tide-toolbar { align-items: flex-start; }
+  .lesson6-tide-switch { width: 100%; }
 }
 .lesson6-tide-switch:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
 .lesson6-fair-test .lesson6-illustration {

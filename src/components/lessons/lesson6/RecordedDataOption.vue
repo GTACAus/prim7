@@ -16,9 +16,7 @@ const emit = defineEmits(["update:confirm", "accept"]);
     <template v-if="!confirm">
       <div class="survey-data-copy">
         <strong>Still having trouble?</strong>
-        <small
-          >Keep searching or use the recorded data.</small
-        >
+        <small>Use the counts to continue to graphing.</small>
       </div>
       <button
         type="button"
@@ -32,7 +30,7 @@ const emit = defineEmits(["update:confirm", "accept"]);
       <div class="survey-data-copy">
         <strong>Use the recorded survey data?</strong>
         <small
-          >This fills in the recorded counts. You still need to check any empty quadrat and draw the graph.</small
+          >This fills in the counts. You still need to check any empty quadrat and draw the graph.</small
         >
       </div>
       <div class="survey-data-actions">

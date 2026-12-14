@@ -157,7 +157,7 @@ function overlayStyle(spot) {
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-1 .8-1 2-1 2H9s0-1.2-1-2Z" />
               </svg>
-              {{ cluesUsed > 0 ? "Another clue?" : "Need a clue?" }}
+              {{ cluesUsed > 0 ? "Show another clue" : "Show clue" }}
             </button>
             <span class="quadrat-count" :class="{ 'is-complete': progress.found === progress.total }" role="status" :aria-label="`${progress.found} of ${progress.total} found`">
               <strong :key="progress.found" class="species-progress-count">{{ progress.found }}</strong> / {{ progress.total }} found
@@ -461,7 +461,7 @@ function overlayStyle(spot) {
 }
 
 .animal-stage.has-load-error::before {
-  content: "Survey image could not be loaded.";
+  content: "Photo could not load. Close it and try again.";
   background: var(--soft-orange);
   color: var(--text);
 }

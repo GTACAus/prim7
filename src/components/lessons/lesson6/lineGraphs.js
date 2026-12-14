@@ -293,18 +293,16 @@ export const CONNIWINKS = {
     plotText: (c) =>
       c.i === 0
         ? "Plot distance on the x-axis. Plot the average count on the y-axis."
-        : c.i === 1
-          ? "Plot the next point."
-          : "Plot the next point.",
+        : "Plot the next point.",
     hint: crosshairHint("", "", "x-position", "y-value"),
     aria: (c) => `${c.pt.x} metres, ${formatNumber(c.pt.y)} striped conniwinks`,
     completeHint: "The line shows how the average conniwink count changes from the low tide mark towards the high tide mark.",
   },
   prediction: {
-    text: "As the distance from the low tide mark increases, the number of striped conniwinks decreases. This is because striped conniwinks can dry out, so they may be more common near the water.",
+    text: "Overall, the number of striped conniwinks decreases as distance from the low tide mark increases. This is because striped conniwinks can dry out, so they may be more common near the water.",
     answer: "not-supported",
     correctTitle: "Not supported.",
-    correctText: " The average number of striped conniwinks rises from 2 per m² at 0 m to 16 at 15 m, then falls to 6 at 20 m.",
+    correctText: " The average rises from 2 per m² at 0 m to 16 at 15 m, then falls to 6 at 20 m. It increases overall.",
     incorrectTitle: "Look at the whole graph.",
     incorrectText:
       " How does the average count change from 0 m to 20 m?",
@@ -373,7 +371,7 @@ export const YEAST = {
     " Temperature is on the x-axis and balloon circumference is on the y-axis. Now plot the points.",
   messages: {
     plotText: (c) => `Plot the average balloon circumference at ${c.pt.x} °C.`,
-    connectPrompt: () => ["Connect the points.", "Start at 10 °C."],
+    connectPrompt: () => ["Connect the points.", "Click the point at 10 °C."],
     hint: crosshairHint(" °C", " cm", "x-position", "y-value"),
     aria: (c) =>
       `${c.pt.x} degrees Celsius, ${formatNumber(c.pt.y)} centimetres average balloon circumference`,
@@ -539,17 +537,70 @@ export const PLANTS = {
     ],
     connectPrompt: (c) => [
       `Connect the ${c.series.shortLabel} points.`,
-      `Start with the leftmost ${c.series.shortLabel} point.`,
+      `Click the leftmost ${c.series.shortLabel} point.`,
     ],
     completeHint: "The two lines show how average plant height changes over time.",
   },
   prediction: {
-    text: "Increasing the amount of water increases the height of the plant. This is because plants need water to grow.",
+    text: "Plants given more water will grow taller. This is because plants need water to grow.",
     answer: "supported",
     correctTitle: "Supported.",
     correctText: " On day 60, the average height was 28 cm with 300 mL of water and 15 cm with 100 mL. Plants given 300 mL were taller on average from day 20.",
     incorrectTitle: "Compare the two lines again.",
     incorrectText:
       " From day 20, which group has the greater average height?",
+  },
+};
+
+
+// Final plant activity: first learn to plot time, then compare a second
+// group on a copy of the completed graph. Both use the original data/scale.
+const plantGroupTable = (table, group) => ({
+  ...table,
+  heading: `Table ${group === 1 ? 4 : 5} · Plant height over time (Group ${group})`,
+  description: "",
+  series: {
+    ...table.series,
+    label: `Group ${group} · ${table.series.shortLabel}`,
+    shortLabel: `Group ${group}`,
+  },
+});
+const plantGroupTables = PLANTS.tables.map((table, i) => plantGroupTable(table, i + 1));
+
+export const PLANT_TIME = {
+  ...PLANTS,
+  svgId: "lineGraphPlantTimeSvg",
+  tables: [plantGroupTables[0]],
+  svgAria: "Interactive graph of average Stevia plant height over time for Group 1",
+  axisIntro: "Drag each label and unit to the correct axis. Time goes on the x-axis.",
+  axisSpecial: { water: "Time goes on the x-axis. Plant height goes on the y-axis." },
+  messages: {
+    ...PLANTS.messages,
+    plotText: (c) => c.i === 0 ? "Plot the first point from Table 4." : "Plot the next point.",
+    connectPrompt: () => ["Connect the points.", "Click the leftmost point."],
+    completeHint: "Average plant height increased from 0 cm on day 10 to 15 cm on day 60.",
+  },
+  prediction: null,
+};
+
+export const PLANT_COMPARISON = {
+  ...PLANTS,
+  svgId: "lineGraphPlantComparisonSvg",
+  tables: plantGroupTables,
+  axesProvided: true,
+  carriedSeriesCount: 1,
+  graphTitle: "Effect of water amount on average Stevia plant height over time",
+  svgAria: "Interactive graph comparing average Stevia plant height over time for Group 1 (100 mL) and Group 2 (300 mL)",
+  messages: {
+    ...PLANTS.messages,
+    plotText: (c) => c.i === 0 ? "Add Group 2's first point from Table 5." : "Plot the next point for Group 2.",
+    connectPrompt: () => ["Connect Group 2's points.", "Click Group 2's leftmost point."],
+    completeHint: "The two lines show average plant height over time. The key tells you which group each line represents.",
+  },
+  prediction: {
+    ...PLANTS.prediction,
+    text: "Plants given 300 mL of water will grow taller than plants given 100 mL. This is because plants need water to grow.",
+    correctText: "On day 60, the average height was 28 cm in the 300 mL group and 15 cm in the 100 mL group. The 300 mL group was taller on average from day 20.",
+    incorrectText: "From day 20, which group has the greater average height?",
   },
 };

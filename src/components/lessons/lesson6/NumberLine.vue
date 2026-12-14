@@ -699,7 +699,7 @@ watch(connected, () => (connectHint.value = ""));
 
 const trendText = computed(() => {
   if (selectedSpecies.value === "Elephant Snail") return "Elephant snail numbers decrease from the low tide mark towards the high tide mark.";
-  if (selectedSpecies.value === "Smooth Limpet") return "Smooth limpet numbers rise towards the middle, then fall towards the high tide mark.";
+  if (selectedSpecies.value === "Smooth Limpet") return "Smooth limpet numbers rise to 10 m, then fall towards the high tide mark.";
   return "Striped conniwink numbers rise from the low tide mark to 15 m, then fall towards the high tide mark.";
 });
 const buildInstruction = computed(() => {
@@ -1501,7 +1501,8 @@ onBeforeUnmount(() => {
       aria-label="Interactive 0 to 20 metre number line"
     >
       <p v-if="!allFound" class="activity-instruction">
-        Choose one type of snail. Count those snails in a 1 m² quadrat every 5 m, from the low tide mark towards the high tide mark.
+        <template v-if="!selectedSpecies">Start at 0 m. Choose one type of snail to count.</template>
+        <template v-else>Count your chosen snails in a 1 m² quadrat every 5 m, from the low tide mark towards the high tide mark.</template>
       </p>
       <div class="line-frame">
         <div ref="panelBox" class="line-panel-box" :class="{ 'is-survey-overview': allFound && panelDistance === null }">
@@ -1678,7 +1679,7 @@ onBeforeUnmount(() => {
                   v-if="isIntro && distance === 0"
                   class="line-start-coach"
                   aria-hidden="true"
-                  >Click 0 m to start!</span
+                  >Start at 0 m!</span
                 >
               </button>
             </div>
@@ -1854,6 +1855,7 @@ onBeforeUnmount(() => {
                   <Button
                     v-if="isGraphMode && graphComplete"
                     class="hide-counters-button"
+                    :aria-label="isCountersHidden ? 'Show counters' : 'Remove counters'"
                     :class="{ 'is-active': isCountersHidden }"
                     @click="toggleCounters"
                   >
@@ -1868,7 +1870,7 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="instruction-card-actions">
-        <Button v-if="graphComplete" @click="reset">Reset to try another snail</Button>
+        <Button v-if="graphComplete && lineReviewed" @click="reset">Try another snail</Button>
         <Button v-else :is-reset="true" @click="reset" />
       </div>
     </ContentBox>

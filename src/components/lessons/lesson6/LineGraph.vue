@@ -49,6 +49,13 @@ const g = props.graph;
 const plot = g.plot;
 const messages = { ...DEFAULT_MESSAGES, ...g.messages };
 const multi = g.tables.length > 1;
+// A comparison can begin with an already constructed line and labelled axes.
+// The completed line is a copy of the first activity's deterministic data,
+// not an editable series. Only the new table and new line are student tasks.
+const prelabelled = Boolean(g.axesProvided);
+const carriedCount = g.carriedSeriesCount ?? 0;
+const visibleTables = g.tables.map((table, index) => ({ table, index }))
+  .slice(carriedCount);
 
 const yOf = (value) =>
   plot.bottom - (value / plot.maxY) * (plot.bottom - plot.top);
@@ -75,9 +82,13 @@ const cardText = (name) => g.cards.find((c) => c.name === name)?.text ?? name;
 
 /* ---------- saved state ---------- */
 
-const calculated = ref(g.tables.map(() => false));
-const plotted = ref(series.map(() => 0)); // points plotted per line
-const connected = ref(series.map(() => [])); // joined point indexes per line, in line order
+const initialCalculated = () => g.tables.map((_, i) => i < carriedCount);
+const initialPlotted = () => series.map((s, i) => i < carriedCount ? s.points.length : 0);
+const initialConnected = () => series.map((s, i) => i < carriedCount
+  ? s.points.map((_, index) => index) : []);
+const calculated = ref(initialCalculated());
+const plotted = ref(initialPlotted()); // points plotted per line
+const connected = ref(initialConnected()); // joined point indexes per line, in line order
 const state = { calculated, plotted, connected };
 
 /* ---------- step 1: averages ---------- */
@@ -140,10 +151,10 @@ function revealTableAndGraph() {
 /* ---------- step 2: axes ---------- */
 
 const axes = ref(null);
-const axesDone = computed(() => axes.value?.done ?? false);
-const placements = computed(() => axes.value?.getPlacements() ?? {});
+const axesDone = computed(() => prelabelled || (axes.value?.done ?? false));
+const placements = computed(() => prelabelled ? {} : (axes.value?.getPlacements() ?? {}));
 const axisReady = (axis) =>
-  Boolean(
+  prelabelled || Boolean(
     placements.value[axis + "-variable"] && placements.value[axis + "-unit"],
   );
 
@@ -200,7 +211,7 @@ const plotIndex = computed(() => plotted.value[seriesIndex.value] ?? 0);
 
 // waiting (axes not labelled) -> plot -> connect -> complete
 const phase = computed(() => {
-  if (!axesDone.value) return "waiting";
+  if (!allCalculated.value || !axesDone.value) return "waiting";
   if (complete.value) return "complete";
   return plotIndex.value < current.value.points.length ? "plot" : "connect";
 });
@@ -290,13 +301,15 @@ const connectPrompt = computed(() => {
   const custom = messages.connectPrompt?.(
     context({ i: current.value.points.length - 1 }),
   );
-  const joinedCount = connected.value[seriesIndex.value].length;
-  return {
-    title: custom?.[0] ?? "Connect the points.",
-    text: joinedCount === 0
-      ? (custom?.[1] ?? "Start with the leftmost point.")
-      : joinedCount === 1 ? "Click a point next to it." : "Click a point next to the line.",
-  };
+  const order = connected.value[seriesIndex.value];
+  const joinedCount = order.length;
+  let text;
+  if (!joinedCount) text = custom?.[1] ?? "Click the leftmost point.";
+  else if (order[0] === 0) text = "Click the next point to the right.";
+  else if (order[order.length - 1] === current.value.points.length - 1) text = "Click the next point to the left.";
+  else if (joinedCount === 1) text = "Click a point next to it.";
+  else text = "Click a point next to either end of the line.";
+  return { title: joinedCount === 0 ? (custom?.[0] ?? "Connect the points.") : "", text };
 });
 
 function rowClass(si, row) {
@@ -489,9 +502,11 @@ function previewAdjustment(candidate) {
   guideY.value = yOf(adjustment.value.y);
 }
 function openAdjustment() {
-  if (!retryCandidate.value || phase.value !== "plot" || g.guided) return;
+  if (phase.value !== "plot" || g.guided) return;
   adjusting.value = true;
-  previewAdjustment(retryCandidate.value);
+  // Start at the student's last tap, or the first x tick and zero. Never
+  // initialise from the answer to the highlighted row.
+  previewAdjustment(retryCandidate.value ?? { xIndex: 0, y: 0 });
 }
 function nudgeAdjustment(axis, direction) {
   if (!adjusting.value) return;
@@ -692,7 +707,7 @@ function join(si, index) {
   if (!prepend && !append) {
     errorPoint.value = { si, index };
     setTimeout(() => (errorPoint.value = null), 550);
-    sayMessage("try-again", messages.connectBad(c));
+    say("try-again", "Try again.", connectPrompt.value.text);
     return;
   }
 
@@ -720,8 +735,8 @@ function resetPlot() {
   if (workedGuide) clearFlash();
   crosshairMisses = 0;
   guidedMisses.value = 0;
-  plotted.value = series.map(() => 0);
-  connected.value = series.map(() => []);
+  plotted.value = initialPlotted();
+  connected.value = initialConnected();
   guidedStep.value = "x";
   hideGuides();
 }
@@ -736,7 +751,7 @@ watch(axesDone, (done, before) => {
 /* ---------- reset ---------- */
 
 function reset() {
-  calculated.value = g.tables.map(() => false);
+  calculated.value = initialCalculated();
   resetPlot();
   message.value = null;
   previousPlacements = {};
@@ -772,7 +787,7 @@ function onKey(event, handler) {
 // the last step: lets the page show the end-of-lesson card
 const predictionCheck = ref(null);
 const predictionComplete = computed(
-  () => complete.value && (predictionCheck.value?.isComplete ?? false),
+  () => complete.value && (g.prediction ? (predictionCheck.value?.isComplete ?? false) : true),
 );
 
 defineExpose({ complete, predictionComplete });
@@ -786,12 +801,12 @@ defineExpose({ complete, predictionComplete });
     @reset="reset"
   >
     <!-- ---------- step 1: the tables ---------- -->
-    <div ref="tablesArea" :class="multi ? 'plant-tables-grid spaced-block' : null">
+    <div ref="tablesArea" :class="visibleTables.length > 1 ? 'plant-tables-grid spaced-block' : null">
       <div
-        v-for="(table, ti) in g.tables"
+        v-for="{ table, index: ti } in visibleTables"
         :key="table.heading"
         class="partb-data-card linegraph-data-card"
-        :class="[g.cardClass, { 'plant-condition-card': multi }]"
+        :class="[g.cardClass, { 'plant-condition-card': visibleTables.length > 1 }]"
       >
         <p v-if="table.description" v-html="table.description"></p>
         <p v-if="!calculated[ti] && table.calculateInstruction" class="linegraph-calculate-instruction">{{ table.calculateInstruction }}</p>
@@ -854,18 +869,18 @@ defineExpose({ complete, predictionComplete });
 
     <!-- ---------- steps 2-4: label, plot and join ---------- -->
     <div v-if="allCalculated" ref="stage" class="partb-construction-stage">
-      <DragDrop
+      <component
+        :is="prelabelled ? 'div' : DragDrop"
         ref="axes"
-        :name="g.key + '-axes'"
+        v-bind="prelabelled ? {} : { name: g.key + '-axes', strict: true }"
         class="partb-construction-grid"
         :class="{ 'linegraph-expanded-grid': axesDone }"
-        strict
         @incorrect="onAxisIncorrect"
         @change="onAxisChange"
       >
         <!-- Keep the drag bank mounted for saved axis state, but remove its
              layout column once both axes are labelled. -->
-        <div v-show="!axesDone" class="graph-control-card partb-control-panel">
+        <div v-if="!prelabelled" v-show="!axesDone" class="graph-control-card partb-control-panel">
           <div v-show="!axesDone">
             <p class="linegraph-axis-instruction" v-html="g.axisIntro"></p>
             <div
@@ -921,11 +936,9 @@ defineExpose({ complete, predictionComplete });
                 <template v-if="correction">
                   <strong>{{ correction.title }}</strong>
                   <span>{{ correction.text.trim() }}</span>
-                  <button v-if="plotPrompt && retryCandidate && !adjusting" type="button"
-                    class="linegraph-source-link linegraph-adjust-link" @click="openAdjustment">Adjust point</button>
                 </template>
                 <template v-else>
-                  <strong v-if="connectPrompt">{{ connectPrompt.title }}</strong>
+                  <strong v-if="connectPrompt?.title">{{ connectPrompt.title }}</strong>
                   <span>{{ actionPrompt.text }}</span>
                 </template>
                 <div v-if="plotPrompt?.values.length" class="linegraph-coordinate-pair" aria-label="Values to plot">
@@ -938,11 +951,13 @@ defineExpose({ complete, predictionComplete });
                 </div>
               </div>
             </div>
-            <button v-if="plotPrompt" type="button"
-              class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View table row</button>
+            <div v-if="plotPrompt" class="linegraph-task-links">
+              <button type="button" class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View table row</button>
+              <button v-if="!g.guided && !adjusting" type="button" class="linegraph-source-link linegraph-adjust-link" @click="openAdjustment">{{ retryCandidate ? 'Adjust point' : 'Point controls' }}</button>
+            </div>
             </div>
             <div v-if="adjusting && plotPrompt" class="linegraph-fine-adjust" role="group" aria-label="Adjust the point">
-              <p>Adjust the point, then select Plot point.</p>
+              <p>Use + or − to move the point. Select Plot point.</p>
               <div class="linegraph-adjust-controls">
                 <div class="linegraph-adjust-axis">
                   <span>x-axis</span>
@@ -978,6 +993,7 @@ defineExpose({ complete, predictionComplete });
             class="partd-legend"
             aria-label="Watering condition key"
           >
+            <strong v-if="carriedCount" class="linegraph-key-label">Key</strong>
             <span
               v-for="s in series"
               :key="s.key"
@@ -1011,6 +1027,7 @@ defineExpose({ complete, predictionComplete });
               @click="onSvgClick"
               @pointermove="onPointerMove"
               @pointerleave="onPointerLeave"
+              @pointercancel="onPointerLeave"
             >
               <rect :x="viewLeft" y="0" :width="viewWidth" :height="canvasHeight" rx="18" fill="white" />
 
@@ -1260,6 +1277,7 @@ defineExpose({ complete, predictionComplete });
             </svg>
 
             <!-- HTML drop slots laid over the axis-label positions (see .axis-slot in lesson4.css) -->
+            <template v-if="!prelabelled">
             <DropSlot
               v-show="!axisReady('x')"
               name="x-variable"
@@ -1304,6 +1322,7 @@ defineExpose({ complete, predictionComplete });
             >
               Unit
             </DropSlot>
+            </template>
           </div>
           <div v-if="axesDone" class="linegraph-graph-footer">
             <div v-if="complete" class="challenge-complete linegraph-finished-note" role="status">
@@ -1314,12 +1333,12 @@ defineExpose({ complete, predictionComplete });
             </div>
           </div>
         </div>
-      </DragDrop>
+      </component>
     </div>
 
     <!-- ---------- step 5: interpret ---------- -->
     <PredictionCheck
-      v-if="complete"
+      v-if="complete && g.prediction"
       ref="predictionCheck"
       :name="g.key + '-prediction'"
       :prediction="g.prediction.text"
@@ -1371,7 +1390,7 @@ defineExpose({ complete, predictionComplete });
 .linegraph-chart .plant-point-100.connected { fill: var(--purple); stroke: var(--purple); }
 .linegraph-chart .plant-point-300.connected { fill: var(--green); stroke: var(--green); }
 .linegraph-chart .plant-point-100.connect-error, .linegraph-chart .plant-point-300.connect-error { fill: var(--soft-orange); stroke: var(--orange); }
-.linegraph-chart[data-phase="plot"]:not(.linegraph-worked-svg) { cursor: crosshair; touch-action: none; }
+.linegraph-chart[data-phase="plot"]:not(.linegraph-worked-svg) { cursor: crosshair; touch-action: pan-y pinch-zoom; }
 @media (prefers-reduced-motion: reduce) { .linegraph-chart .linegraph-point { animation: none; } }
 /* Slots stay registered for saved progress. Keep text and drop targets centred
    with the existing DragDrop transform, and keep the graph from overflowing. */
@@ -1444,6 +1463,7 @@ defineExpose({ complete, predictionComplete });
 .linegraph-expanded-card .graph-stage-heading h3 { font-size: clamp(.95rem, 1.6vw, 1.12rem); line-height: 1.35; }
 .linegraph-expanded-card .graph-stage-heading .graph-badge { position: static; align-self: center; }
 .linegraph-expanded-card .partd-legend { justify-content: center; margin-block: 0 6px; }
+.linegraph-key-label { font-size: .9rem; color: var(--text); align-self: center; }
 .linegraph-instruction-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 2px; }
 .linegraph-instruction-row .linegraph-local-action { flex: 1; min-width: 0; }
 .linegraph-instruction-row .linegraph-source-link { align-self: center; flex: 0 0 auto; margin: 0; padding: 7px 2px; white-space: nowrap; }
@@ -1609,8 +1629,16 @@ defineExpose({ complete, predictionComplete });
 
 .linegraph-data-card .linegraph-table-title { text-align:center; margin:12px 0 8px; }
 .linegraph-expanded-card .graph-stage-heading { margin-top:8px; }
-/* Fine positioning after an imprecise tap on a small or touch screen.
-   Keep it visually distinct from committed data points. */
+/* Optional point controls and source navigation, kept secondary to the task.
+   Touch users can pan the page over the graph; a stationary tap still plots. */
+.linegraph-task-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; flex: 0 0 auto; gap: 4px 12px; }
+.linegraph-task-links .linegraph-source-link { min-height: 36px; padding: 7px 4px; align-self: flex-end; }
+.linegraph-average-actions .linegraph-source-link { min-height: 36px; padding: 7px 4px; }
+@media (max-width: 600px) {
+  .linegraph-task-links { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
+  .linegraph-task-links .linegraph-source-link { min-height: 40px; }
+}
+/* Keep the temporary marker visually distinct from committed data points. */
 .linegraph-adjust-link { margin-top: 4px; }
 .linegraph-fine-adjust {
   margin: 6px 0 10px; padding: 10px 12px; border: 1px solid #bdc9c5;
