@@ -295,7 +295,7 @@ const connectPrompt = computed(() => {
     title: custom?.[0] ?? "Connect the data points.",
     text: joinedCount === 0
       ? (custom?.[1] ?? "Start with the leftmost point.")
-      : "Click the next unconnected point beside your line.",
+      : joinedCount === 1 ? "Click a point next to it." : "Join the next point to the line.",
   };
 });
 
@@ -427,7 +427,8 @@ const xSpacing = Math.min(...series[0].points.slice(1).map((p, i) =>
 const xTolerance = Math.min(g.tolerance, xSpacing * 0.45);
 const yTolerance = yUnitHeight * 0.5;
 
-// An optional fine adjustment for small/touch screens after a missed tap.
+// Fine adjustment for small/touch screens. On the two dense graphs it opens
+// directly after an imprecise tap; elsewhere it remains optional.
 // These are the student's chosen coordinates, never the target values.
 const retryCandidate = ref(null);
 const adjusting = ref(false);
@@ -472,23 +473,23 @@ function clearAdjustment() {
 // providing an explicit numeric clue. No additional saved state is needed.
 let crosshairMisses = 0;
 function tableRetryHint(xClose, yClose) {
-  if (xClose && !yClose)
-    return " Check the average for the y-axis.";
-  if (yClose && !xClose)
-    return " Check the first column for the x-axis.";
-  return " Use the first column for the x-axis and the average for the y-axis.";
+  const xName = g.key === "yeast" ? "temperature" : g.key === "plant" ? "day" : "distance";
+  const yName = g.key === "yeast" ? "average circumference" : g.key === "plant" ? "average height" : "average count";
+  if (xClose && !yClose) return ` Check the ${yName} on the y-axis.`;
+  if (yClose && !xClose) return ` Check the ${xName} on the x-axis.`;
+  return " Check both values in the table.";
 }
-function checkCrosshair(p, offerAdjustment = false) {
+function checkCrosshair(p, offerAdjustment = false, xSlack = xTolerance) {
   const target = context().pt;
   const dx = Math.abs(p.x - target.px);
   const dy = Math.abs(p.y - target.py);
-  const xClose = dx <= xTolerance;
+  const xClose = dx <= xSlack;
   const yClose = dy < yTolerance;
   if (!xClose || !yClose) {
     if (offerAdjustment) retryCandidate.value = candidateAt(p);
     crosshairMisses += 1;
     if (crosshairMisses <= 2) {
-      say("try-again", "Check the highlighted row.", tableRetryHint(xClose, yClose));
+      say("try-again", "Try again.", tableRetryHint(xClose, yClose));
     } else {
       say("try-again", "Use both axes.", messages.hint(context({ dx, dy, xClose, yClose })));
     }
@@ -498,12 +499,39 @@ function checkCrosshair(p, offerAdjustment = false) {
 }
 function placeFromCrosshair(event) {
   const p = svgPoint(event);
-  if (!p || !insidePlot(p)) return;
+  if (!p) return;
+  const touchInput = event.pointerType === "touch" || event.pointerType === "pen" ||
+    event.sourceCapabilities?.firesTouchEvents ||
+    (!event.pointerType && typeof window.matchMedia === "function" &&
+      window.matchMedia("(any-pointer: coarse)").matches);
+  const fineInput = wrapWidth.value < 640 || touchInput;
+  // On dense graphs, a finger can cover several y-values. Do not widen the
+  // y acceptance band: adjacent numerical values must remain distinct.
+  // Give the student a little more horizontal leeway and offer precise
+  // adjustment immediately after an imprecise tap, without scoring a miss
+  // until they confirm their chosen coordinates.
+  const denseInput = fineInput && (g.key === "conniwinks" || g.key === "yeast");
+  const matrix = svg.value?.getScreenCTM();
+  const screenXScale = matrix ? Math.hypot(matrix.a, matrix.b) : 0;
+  const screenYScale = matrix ? Math.hypot(matrix.c, matrix.d) * plotYScale.value : 0;
+  const xSlack = denseInput && screenXScale > 0
+    ? Math.min(xSpacing * 0.45, Math.max(xTolerance, 24 / screenXScale))
+    : xTolerance;
+  const edgeX = denseInput && screenXScale > 0 ? Math.max(10, Math.min(xSlack, 8 / screenXScale)) : 10;
+  const edgeY = denseInput && screenYScale > 0 ? Math.max(10, 8 / screenYScale) : 10;
+  if (p.x < plot.left - edgeX || p.x > plot.right + edgeX ||
+      p.y < plot.top - edgeY || p.y > plot.bottom + edgeY) return;
   if (adjusting.value) {
     previewAdjustment(candidateAt(p));
     return;
   }
-  checkCrosshair(p, wrapWidth.value < 640 || event.pointerType === "touch" || event.pointerType === "pen");
+  const target = context().pt;
+  if (denseInput && (Math.abs(p.x - target.px) > xSlack || Math.abs(p.y - target.py) >= yTolerance)) {
+    retryCandidate.value = candidateAt(p);
+    openAdjustment();
+    return;
+  }
+  checkCrosshair(p, fineInput, xSlack);
 }
 function submitAdjustment() {
   if (!adjusting.value || phase.value !== "plot") return;
@@ -535,8 +563,8 @@ function guidedRetry(axis, c) {
     say("try-again", "Try again.", graphTargetGuide.value
       ? `Choose the highlighted number on the ${axis}-axis.`
       : axis === "x"
-        ? "Find the distance in the highlighted row. Select it on the x-axis."
-        : `Find the average count at ${c.pt.x} m in the table. Select it on the y-axis.`);
+        ? "Check the distance in the table."
+        : `Check the average count at ${c.pt.x} m.`);
   }
 }
 
@@ -871,7 +899,7 @@ defineExpose({ complete, predictionComplete });
               </div>
             </div>
             <button v-if="plotPrompt" type="button"
-              class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View highlighted row</button>
+              class="linegraph-source-link" @click="scrollToSource('source-row')">↑ View table row</button>
             </div>
             <div v-if="adjusting && plotPrompt" class="linegraph-fine-adjust" role="group" aria-label="Adjust the point">
               <p>Adjust your point, then select Plot point.</p>
@@ -1502,8 +1530,8 @@ defineExpose({ complete, predictionComplete });
 
 .linegraph-data-card .linegraph-table-title { text-align:center; margin:12px 0 8px; }
 .linegraph-expanded-card .graph-stage-heading { margin-top:8px; }
-/* Optional fine positioning is only offered after a missed tap on a small
-   or touch screen. Keep it visually distinct from committed data points. */
+/* Fine positioning after an imprecise tap on a small or touch screen.
+   Keep it visually distinct from committed data points. */
 .linegraph-adjust-link { margin-top: 4px; }
 .linegraph-fine-adjust {
   margin: 6px 0 10px; padding: 10px 12px; border: 1px solid #bdc9c5;

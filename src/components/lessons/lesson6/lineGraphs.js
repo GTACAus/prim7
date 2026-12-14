@@ -32,7 +32,7 @@ export const DEFAULT_MESSAGES = {
   plotTitle: (c) =>
     (c.multi ? c.series.shortLabel + " · " : "") +
     `Point ${c.i + 1} of ${c.n}: plot (${c.pt.x}, ${formatNumber(c.pt.y)}).`,
-  plotText: () => "Use the highlighted row in the table to plot the point.",
+  plotText: () => "Plot the point from the table.",
   hint: (c) => {
     const x = c.pt.x;
     const y = formatNumber(c.pt.y);
@@ -45,27 +45,27 @@ export const DEFAULT_MESSAGES = {
   aria: (c) => `${c.pt.x}, ${formatNumber(c.pt.y)}`,
   pointPlotted: () => [
     "Correct point.",
-    " It snapped to the measured coordinate. Now plot the next highlighted row.",
+    " Plot the next point.",
   ],
   connectBegin: (c) => [
     `All ${c.word} data points are plotted.`,
     " Start with the leftmost point.",
   ],
   connectBad: () => [
-    "Connect neighbouring points.",
-    " Click the next unconnected point next to your line.",
+    "Try again.",
+    " Join points next to each other.",
   ],
   connectOk: (c) => [
     "Point connected.",
-    " Click the next unconnected point beside your line.",
+    " Join the next point to the line.",
   ],
   /* guided style only */
   xWrong: (c) => [
-    "Check the highlighted table row.",
-    ` The x-value for this point is ${c.pt.x}.`,
+    "Check the x-axis.",
+    ` Select ${c.pt.x}.`,
   ],
   yWrong: (c) => [
-    "Check the average in the highlighted row.",
+    "Check the average in the table.",
     ` The y-value for this point is ${formatNumber(c.pt.y)}.`,
   ],
   xRight: () => [
@@ -82,7 +82,7 @@ export const DEFAULT_MESSAGES = {
   ],
   pointDone: (c) => [
     `Point ${c.i + 1} of ${c.n} plotted.`,
-    " Move to the next highlighted row and start again with its x-value.",
+    " Plot the next point.",
   ],
   /* optional */
   seriesDone: null, // [title, text] after a line that is not the last
@@ -129,7 +129,7 @@ const LABEL_FIRST = {
   text: " Use the table headings to decide which variable and unit belong on each axis.",
 };
 
-const LINES = ["Line 1", "Line 2", "Line 3"];
+const LINES = ["Student 1", "Student 2", "Student 3"];
 const TRIALS = ["Trial 1", "Trial 2", "Trial 3"];
 
 const PLOT = { left: 120, right: 700, top: 40, bottom: 370 };
@@ -171,7 +171,7 @@ export const ELEPHANT = {
     },
   ],
   averageMessage: singleAverages("construct"),
-  axisIntro: "Drag each label and unit to the correct axis, or tap a card and then its place on the graph.",
+  axisIntro: "Distance is <strong>continuous data</strong>. A line graph helps us see how the counts change with distance. Drag each label and unit to the correct axis.",
   cards: [
     { name: "distance", text: "Distance from low tide mark" },
     { name: "snails", text: "Number of elephant snails" },
@@ -206,15 +206,15 @@ export const ELEPHANT = {
       return "Click where the dotted lines cross.";
     },
     xWrong: (c) => [
-      "Check the highlighted table row.",
-      ` The x-value for this point is ${c.pt.x} metres.`,
+      "Check the x-axis.",
+      ` Select ${c.pt.x} m.`,
     ],
     aria: (c) =>
       `Point at ${c.pt.x} metres and ${formatNumber(c.pt.y)} elephant snails per square metre`,
     completeHint: "The line shows how the average number of elephant snails changes as you move from the low tide mark towards the high tide mark.",
   },
   prediction: {
-    text: "As the distance from the low tide mark increases, the number of elephant snails decreases.",
+    text: "As the distance from the low tide mark increases, the number of elephant snails decreases. This is because elephant snails can dry out, so they may be more common near the water.",
     answer: "supported",
     correctTitle: "Supported.",
     correctText: " The average number of elephant snails decreases as distance from the low tide mark increases, from 10 per m² at 0 m to 0 at 20 m.",
@@ -260,7 +260,7 @@ export const CONNIWINKS = {
     },
   ],
   averageMessage: singleAverages("construct"),
-  axisIntro: "Drag each label and unit to the correct axis, or tap a card and then its place on the graph.",
+  axisIntro: "Distance is <strong>continuous data</strong>. A line graph helps us see how the counts change with distance. Drag each label and unit to the correct axis.",
   cards: [
     { name: "distance", text: "Distance from low tide mark" },
     { name: "conniwinks", text: "Number of striped conniwinks" },
@@ -292,16 +292,16 @@ export const CONNIWINKS = {
     // First independent graph: explain the relationship, not the answer.
     plotText: (c) =>
       c.i === 0
-        ? "Use the highlighted row: distance on the x-axis, average count on the y-axis. Click where the dotted lines cross."
+        ? "Plot distance on the x-axis and average count on the y-axis."
         : c.i === 1
-          ? "Use the distance and average count in the highlighted row."
-          : "Plot the point for the highlighted row.",
+          ? "Plot the next pair of values."
+          : "Plot the next point.",
     hint: crosshairHint("", "", "x-position", "y-value"),
     aria: (c) => `${c.pt.x} metres, ${formatNumber(c.pt.y)} striped conniwinks`,
     completeHint: "The line shows how the average number of striped conniwinks changes as you move from the low tide mark towards the high tide mark.",
   },
   prediction: {
-    text: "As the distance from the low tide mark increases, the number of striped conniwinks decreases.",
+    text: "As the distance from the low tide mark increases, the number of striped conniwinks decreases. This is because striped conniwinks can dry out, so they may be more common near the water.",
     answer: "not-supported",
     correctTitle: "Not supported.",
     correctText: " The average number of striped conniwinks rises from 2 per m² at 0 m to 16 at 15 m, then falls to 6 at 20 m.",
@@ -323,11 +323,11 @@ export const YEAST = {
   xPos: evenlySpaced([170, 290, 410, 530, 650]),
   tables: [
     {
-      heading: "Table 3 · Circumference of the balloon",
+      heading: "Table 3 · Effect of temperature on yeast growth",
       calculateInstruction: "Calculate the average balloon circumference at each temperature.",
       aria: "Balloon circumference at five temperatures across three trials",
       xHeader: "Temperature (°C)",
-      groupHeader: "Circumference of the balloon (cm)",
+      groupHeader: "Yeast growth indicator: balloon circumference (cm)",
       trials: TRIALS,
       rows: [
         [10, 7, 7, 4],
@@ -345,7 +345,7 @@ export const YEAST = {
   cardClass: "spaced-block",
   averageMessage: singleAverages("build"),
   axisIntro:
-    "Drag each label and unit to the correct axis, or tap a card and then its place on the graph.",
+    "Temperature is <strong>continuous data</strong>. A line graph helps us see how the results change with temperature. Drag each label and unit to the correct axis.",
   cards: [
     { name: "temperature", text: "Temperature" },
     { name: "circumference", text: "Balloon circumference" },
@@ -361,8 +361,8 @@ export const YEAST = {
     yUnit: "cm",
   },
   xLabel: "Temperature (°C)",
-  yLabel: "Balloon circumference (cm)",
-  graphTitle: "Average balloon circumference by temperature",
+  yLabel: "Average balloon circumference (cm)",
+  graphTitle: "Effect of temperature on yeast activity",
   svgAria:
     "Interactive line graph of average balloon circumference by temperature",
   startFeedback: LABEL_FIRST,
@@ -372,19 +372,21 @@ export const YEAST = {
   axisDone:
     " Temperature is on the x-axis and balloon circumference is on the y-axis. Now plot the points.",
   messages: {
+    plotText: (c) => `Plot the average balloon circumference at ${c.pt.x} °C.`,
+    connectPrompt: () => ["Connect the data points.", "Start at 10 °C."],
     hint: crosshairHint(" °C", " cm", "x-position", "y-value"),
     aria: (c) =>
       `${c.pt.x} degrees Celsius, ${formatNumber(c.pt.y)} centimetres average balloon circumference`,
-    completeHint: "The line shows how the average balloon circumference changes with temperature.",
+    completeHint: "The average balloon circumference increases from 10 °C to 30 °C, then decreases from 30 °C to 50 °C. This suggests yeast activity increases, then decreases.",
   },
   prediction: {
-    text: "As the temperature increases, the growth of yeast increases. Warmth can help yeast grow.",
+    text: "As the temperature increases, the growth of yeast increases. This is because yeast is a living thing, and warmth can help it grow faster.",
     answer: "partly-supported",
     correctTitle: "Partly supported.",
-    correctText: " The average balloon circumference rises from 6 cm at 10 °C to 24 cm at 30 °C, then falls to 8 cm at 50 °C. Using balloon size as a clue, the results match the prediction for only part of the temperature range.",
+    correctText: " From 10 °C to 30 °C, the average balloon circumference increases from 6 cm to 24 cm. From 30 °C to 50 °C, it decreases to 8 cm. The prediction is supported for only part of the temperature range.",
     incorrectTitle: "Look at the whole trend again.",
     incorrectText:
-      " Look at the balloon sizes from 10 °C to 50 °C. Do they keep getting larger, or do they get smaller again at higher temperatures?",
+      " The prediction fits the results from 10 °C to 30 °C, but not from 30 °C to 50 °C. Does it match all, some or none of the results?",
   },
 };
 
@@ -473,7 +475,7 @@ export const PLANTS = {
           ` Now calculate the ${table.other} condition so both lines can use the same graph.`,
         ],
   axisIntro:
-    "Drag each label and unit to the correct axis, or tap a card and then its place on the graph. Remember: time goes on the x-axis. Each amount of water has its own line.",
+    "Drag each label and unit to the correct axis. Remember: time goes on the x-axis. Each amount of water has its own line.",
   cards: [
     { name: "time", text: "Time" },
     { name: "height", text: "Plant height" },
@@ -510,26 +512,26 @@ export const PLANTS = {
   messages: {
     plotText: (c) =>
       c.i === 0
-        ? `Plot the highlighted row in Table ${c.series.key === "water100" ? 4 : 5}.`
-        : "Plot the point for the highlighted row.",
+        ? `Plot the first point from Table ${c.series.key === "water100" ? 4 : 5}.`
+        : "Plot the next point.",
     hint: crosshairHint(" days", " cm", "time", "plant height"),
     aria: (c) =>
       `${c.series.label}, day ${c.pt.x}, ${formatNumber(c.pt.y)} centimetres average plant height`,
     pointPlotted: (c) => [
       "Correct point.",
-      ` It snapped to the measured coordinate. Now plot the next highlighted row for ${c.series.label}.`,
+      ` Plot the next point for ${c.series.label}.`,
     ],
     connectBegin: (c) => [
       `${c.series.shortLabel} points are plotted.`,
       " Start with the leftmost point for this condition.",
     ],
     connectBad: () => [
-      "Connect neighbouring points.",
-      " Choose a point next to your line for the same amount of water.",
+      "Try again.",
+      " Join points next to each other on the same line.",
     ],
     connectOk: (c) => [
       "Point connected.",
-      " Click the next unconnected point beside your line.",
+      " Join the next point to the line.",
     ],
     seriesDone: () => [
       "100 mL line complete.",
@@ -542,7 +544,7 @@ export const PLANTS = {
     completeHint: "The two lines show how average plant height changes over time.",
   },
   prediction: {
-    text: "Increasing the amount of water increases the height of the plant. Plants need water to grow.",
+    text: "Increasing the amount of water increases the height of the plant. This is because plants need water to grow.",
     answer: "supported",
     correctTitle: "Supported.",
     correctText: " At day 60, the average height was 28 cm with 300 mL of water and 15 cm with 100 mL. The plants given 300 mL were taller on average from day 20 onwards, as predicted.",
