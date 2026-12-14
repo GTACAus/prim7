@@ -15,6 +15,7 @@ import Media from "@/components/ui/Media.vue";
 import { openPDF } from "@/composables/useModal.js";
 import ContentBox from "@/components/ui/ContentBox.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import Pill from "@/components/ui/Pill.vue";
 import Grid from "@/components/layout/Grid.vue";
 import LessonCard from "@/components/content/LessonCard.vue";
 
@@ -431,7 +432,14 @@ const partD = ref(null);
                 </ul>
               </div>
             </div>
-            <span class="project-site-one-badge">Site 1</span>
+            <Pill
+              class="project-site-one-badge"
+              :background="{ color: 'bg--highlight--alt' }"
+              :text="{ color: 'text', weight: 'extrabold' }"
+              :shadow="{ size: 'none' }"
+              padding="sm md"
+              >Site 1</Pill
+            >
           </div>
 
           <SpotlightSurvey ref="survey" name="spotlight-survey" />

@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button.vue";
 import LessonCard from "./LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
 import Pill from "../ui/Pill.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 /*
   Lesson introduction: label, title, summary, worksheet download and an
   optional objectives / "think like a scientist" grid.
@@ -81,7 +82,12 @@ defineProps({
 
           <p class="success-heading">Success criteria</p>
           <ol class="objective-list">
-            <li v-for="(item, i) in criteria" :key="i" v-html="item"></li>
+            <li v-for="(item, i) in criteria" :key="i">
+              <NumberBadge size="sm" class="objective-number">{{
+                i + 1
+              }}</NumberBadge>
+              <div v-html="item"></div>
+            </li>
           </ol>
         </template>
       </LessonCard>
@@ -138,8 +144,6 @@ defineProps({
   padding: 0;
 
   list-style: none;
-
-  counter-reset: objective;
 }
 
 :deep(.objective-list > li) {
@@ -157,8 +161,6 @@ defineProps({
 
   color: var(--text);
   line-height: 1.45;
-
-  counter-increment: objective;
 }
 
 :deep(.objective-list > li ul) {
@@ -195,25 +197,12 @@ defineProps({
   margin-bottom: 0;
 }
 
-:deep(.objective-list > li::before) {
-  content: counter(objective);
-
+/* The NumberBadge at the start of each criterion (also used by Lesson 4's own
+   list in the #mission slot). */
+:deep(.objective-list .objective-number) {
   position: absolute;
+  top: 30px;
   left: 10px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 30px;
-  height: 30px;
-
-  background: var(--bg--highlight--strong);
-  border: var(--border--md);
-  border-radius: var(--radius--round);
-
-  color: var(--text--on-highlight);
-  font-weight: 700;
 }
 
 :deep(.learning-objective-text) {

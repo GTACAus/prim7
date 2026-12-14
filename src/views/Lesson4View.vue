@@ -99,7 +99,12 @@ const predictionActivity = ref(null);
 
               <p class="success-heading">Success criteria</p>
               <ol class="objective-list">
-                <li v-for="item in criteria" :key="item">{{ item }}</li>
+                <li v-for="(item, i) in criteria" :key="item">
+                  <NumberBadge size="sm" class="objective-number">{{
+                    i + 1
+                  }}</NumberBadge>
+                  {{ item }}
+                </li>
               </ol>
             </template>
           </LessonCard>
@@ -593,9 +598,9 @@ const predictionActivity = ref(null);
       padding-bottom: 8px;
     }
 
-    /* the number circle, centred in its row */
-    .objective-list > li::before {
-      top: calc(50% - 15px);
+    /* the number badge, centred in its row */
+    .objective-list .objective-number {
+      top: calc(50% - 16px);
     }
 
     .learning-objective-text {

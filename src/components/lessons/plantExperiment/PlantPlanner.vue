@@ -23,6 +23,7 @@
 import { computed, nextTick, ref, watch } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Grid from "@/components/layout/Grid.vue";
 import PlantScene from "./PlantScene.vue";
 import { openImage } from "@/composables/useModal.js";
@@ -269,7 +270,13 @@ defineExpose({ reset, isComplete });
         :aria-current="step === s.key ? 'step' : undefined"
         @click="step = s.key"
       >
-        <span class="pk-step-number">{{ s.number }}</span>
+        <NumberBadge
+          class="pk-step-number"
+          :background="{ color: 'bg--surface' }"
+          :border="{ radius: 'sm' }"
+          :text="{ weight: 'extrabold' }"
+          >{{ s.number }}</NumberBadge
+        >
         <span
           ><strong>{{ s.title }}</strong
           ><small>{{ s.subtitle }}</small></span
@@ -694,17 +701,6 @@ defineExpose({ reset, isComplete });
 .pk-step--control {
   border-top-color: var(--green);
   --background-active: var(--green--soft);
-}
-.pk-step-number {
-  display: grid;
-  place-items: center;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 11px;
-  font-weight: 800;
 }
 .pk-step strong,
 .pk-step small {
@@ -1294,12 +1290,9 @@ defineExpose({ reset, isComplete });
     padding: 11px 6px 12px;
     border-radius: 13px;
   }
-  .pk-step-number {
-    flex-basis: 26px;
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    font-size: 0.83rem;
+  .pk-step .pk-step-number {
+    --number-badge-size: 26px;
+    --ui-font-size: var(--font-size--sm);
   }
   .pk-step strong {
     font-size: 0.73rem;
