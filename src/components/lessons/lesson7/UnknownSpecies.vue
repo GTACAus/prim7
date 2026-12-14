@@ -195,7 +195,7 @@ defineExpose({ clearTimers });
        contacts stay clickable buttons laid over it. -->
   <div v-if="m5.phase === 'sonar'" class="m5-phase">
     <div class="m5-panel">
-      <div class="m5-status-strip">
+      <div class="m5-status-strip surface--light">
         <span><span class="m5-status-light"></span>Sonar array online</span>
         <span>Scan sector 05</span>
       </div>
@@ -224,7 +224,7 @@ defineExpose({ clearTimers });
             @click="selectContact(contact)"
           ></button>
         </div>
-        <article class="sonar-instructions">
+        <article class="sonar-instructions surface--light">
           <h4>Sonar signals found!</h4>
           <p>
             Sonar uses sound waves to detect objects in dark water, but it
@@ -247,7 +247,7 @@ defineExpose({ clearTimers });
 
   <div v-else-if="m5.phase === 'observe'" class="m5-phase">
     <div class="m5-panel">
-      <div class="m5-status-strip">
+      <div class="m5-status-strip surface--light">
         <span><span class="m5-status-light"></span>Live observation feed</span>
         <span>{{
           m5.contactId ? `Contact ${m5.contactId} acquired` : "Contact acquired"
@@ -312,7 +312,7 @@ defineExpose({ clearTimers });
           alt="Static image of the deep-sea organism for scientific drawing"
         />
       </div>
-      <article class="drawing-instructions-card">
+      <article class="drawing-instructions-card surface--light">
         <h4>Make your expedition record</h4>
         <p>
           The video feed has stopped, but the camera saved one frame. Use that
@@ -363,10 +363,10 @@ defineExpose({ clearTimers });
   gap: 12px;
   margin-bottom: 14px;
   padding: 10px 12px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 12px;
-  background: var(--soft-blue);
-  color: var(--charcoal);
+  background: var(--blue--soft);
+  color: var(--text);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -501,7 +501,7 @@ defineExpose({ clearTimers });
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   box-shadow:
     0 0 8px var(--yellow),
     0 0 18px rgba(255, 205, 29, 0.85);
@@ -530,10 +530,10 @@ defineExpose({ clearTimers });
   flex-direction: column;
   justify-content: center;
   padding: 18px;
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 18px;
-  background: var(--soft-blue);
-  color: var(--charcoal);
+  background: var(--blue--soft);
+  color: var(--text);
 }
 
 .sonar-instructions :deep(h4) {
@@ -543,7 +543,7 @@ defineExpose({ clearTimers });
 
 .sonar-instructions :deep(p) {
   margin: 0 0 12px;
-  color: var(--charcoal);
+  color: var(--text);
   line-height: 1.55;
 }
 
@@ -553,7 +553,7 @@ defineExpose({ clearTimers });
   margin-top: 8px;
   padding-top: 12px;
   border-top: 2px dashed rgba(48, 51, 47, 0.26);
-  color: var(--charcoal);
+  color: var(--text);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -743,10 +743,10 @@ defineExpose({ clearTimers });
 
 .drawing-instructions-card {
   padding: 20px;
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 18px;
-  background: var(--soft-yellow);
-  color: var(--charcoal);
+  background: var(--yellow--soft);
+  color: var(--text);
 }
 
 .drawing-instructions-card :deep(h4) {
@@ -756,7 +756,7 @@ defineExpose({ clearTimers });
 
 .drawing-instructions-card :deep(p) {
   margin: 0 0 12px;
-  color: var(--charcoal);
+  color: var(--text);
   line-height: 1.55;
 }
 

@@ -580,7 +580,7 @@ defineExpose({ reset, complete, results });
 }
 
 .rtt-table tbody th {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
 }
 
 .rtt-table td {
@@ -590,7 +590,7 @@ defineExpose({ reset, complete, results });
 }
 
 .rtt-table td.rtt-average {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
 }
 
 /* ---------- Condition banner ---------- */
@@ -599,7 +599,7 @@ defineExpose({ reset, complete, results });
   margin: 0 0 14px;
   padding: 10px;
 
-  background: var(--soft-purple);
+  background: var(--purple--soft);
   border: 2px solid var(--purple);
   border-radius: 12px;
 
@@ -794,7 +794,7 @@ defineExpose({ reset, complete, results });
     0 7px 9px rgba(0, 0, 0, 0.28),
     inset 0 2px 2px #fff,
     inset 0 -2px 3px rgba(0, 0, 0, 0.1);
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 30px;
   font-weight: 300;

@@ -508,23 +508,23 @@ defineExpose({ reset, setContext, isComplete });
 }
 
 .row-variables {
-  background: var(--soft-blue);
+  background: var(--blue--soft);
 }
 
 .row-relationship {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
 }
 
 .row-prediction {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .row-reason {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
 }
 
 .row-full {
-  background: var(--card);
+  background: var(--bg--card);
 }
 
 .cell-label {
@@ -548,7 +548,7 @@ defineExpose({ reset, setContext, isComplete });
 
 .cell-helper {
   display: block;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.88rem;
   font-style: italic;
   line-height: 1.5;
@@ -584,7 +584,7 @@ defineExpose({ reset, setContext, isComplete });
   min-height: 44px;
   padding: 9px 11px;
   box-sizing: border-box;
-  background: var(--soft-green);
+  background: var(--green--soft);
   color: var(--text);
   border: 2px solid var(--line);
   border-radius: 10px;
@@ -627,7 +627,7 @@ defineExpose({ reset, setContext, isComplete });
 }
 
 .relationship-option:hover {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
   cursor: pointer;
 }
 
@@ -661,7 +661,7 @@ defineExpose({ reset, setContext, isComplete });
 }
 
 .generated-text.placeholder {
-  color: var(--muted);
+  color: var(--text--muted);
   font-weight: 500;
 }
 
@@ -703,7 +703,7 @@ defineExpose({ reset, setContext, isComplete });
 }
 
 .final-prediction {
-  background: var(--soft-green);
+  background: var(--green--soft);
   font-size: inherit;
 }
 

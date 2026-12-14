@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
   padding: 18px;
 
   background: var(--cream);
-  color: var(--charcoal);
+  color: var(--text);
 
   font-family: "DM Sans", Arial, sans-serif;
 }
@@ -273,10 +273,10 @@ onBeforeUnmount(() => {
   background: var(--purple);
   color: white;
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 999px;
 
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
 
   font-size: 0.72rem;
   font-weight: 700;
@@ -287,7 +287,7 @@ onBeforeUnmount(() => {
 .detective-header h1 {
   margin: 5px 0 5px;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: clamp(1.7rem, 4vw, 2.4rem);
   font-weight: 700;
@@ -300,10 +300,10 @@ onBeforeUnmount(() => {
   padding: 6px 11px;
 
   background: var(--mint);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 999px;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 0.8rem;
   font-weight: 700;
@@ -331,18 +331,18 @@ onBeforeUnmount(() => {
   padding: 10px 15px;
 
   background: var(--yellow);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 14px;
 
   text-align: center;
 
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
 }
 
 .detective-question {
   margin: 0;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 1.1rem;
   font-weight: 700;
@@ -352,7 +352,7 @@ onBeforeUnmount(() => {
   min-height: 1.3rem;
   margin: 4px 0 0;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 0.86rem;
   font-weight: 500;
@@ -377,10 +377,10 @@ onBeforeUnmount(() => {
   overflow: hidden;
 
   background: var(--paper);
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 20px;
 
-  box-shadow: 0 5px 0 var(--charcoal);
+  box-shadow: 0 5px 0 var(--line);
 }
 
 .plant-detective-page .left-frame {
@@ -432,10 +432,10 @@ onBeforeUnmount(() => {
   padding: 4px 8px;
 
   background: var(--paper);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 999px;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 0.67rem;
   font-weight: 700;
@@ -459,12 +459,12 @@ onBeforeUnmount(() => {
   height: 48px;
 
   background: var(--orange);
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 50%;
 
   color: white;
 
-  box-shadow: 0 4px 0 var(--charcoal);
+  box-shadow: 0 4px 0 var(--line);
 }
 
 .plant-detective-page .arrow-separator::before {
@@ -494,10 +494,10 @@ onBeforeUnmount(() => {
   padding: 11px;
 
   background: var(--paper);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 16px;
 
-  box-shadow: 0 4px 0 var(--charcoal);
+  box-shadow: 0 4px 0 var(--line);
 }
 
 .water-control {
@@ -517,7 +517,7 @@ onBeforeUnmount(() => {
 }
 
 .control-label {
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 0.92rem;
   font-weight: 700;
@@ -532,17 +532,17 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 10px;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-family: inherit;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
 
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
 
   transition:
     transform 0.12s ease,
@@ -564,12 +564,12 @@ onBeforeUnmount(() => {
   color: white;
 
   transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--charcoal);
+  box-shadow: 0 5px 0 var(--line);
 }
 
 .control-btn:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--charcoal);
+  box-shadow: 0 1px 0 var(--line);
 }
 
 .control-btn:focus-visible {
@@ -587,15 +587,15 @@ onBeforeUnmount(() => {
   padding: 7px 13px;
 
   background: var(--mint);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 999px;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 0.95rem;
   font-weight: 700;
 
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
 }
 
 .detective-complete-screen {
@@ -604,13 +604,13 @@ onBeforeUnmount(() => {
   padding: 30px;
 
   background: var(--yellow);
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 24px;
 
-  color: var(--charcoal);
+  color: var(--text);
   text-align: center;
 
-  box-shadow: 0 7px 0 var(--charcoal);
+  box-shadow: 0 7px 0 var(--line);
 }
 
 .detective-complete-icon {
@@ -621,7 +621,7 @@ onBeforeUnmount(() => {
 .detective-complete-screen h2 {
   margin: 12px 0 8px;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 1.7rem;
   font-weight: 700;
@@ -630,7 +630,7 @@ onBeforeUnmount(() => {
 .detective-final-score {
   margin: 0 0 18px;
 
-  color: var(--charcoal);
+  color: var(--text);
 
   font-size: 1.05rem;
   font-weight: 600;
@@ -642,10 +642,10 @@ onBeforeUnmount(() => {
   background: var(--orange);
   color: white;
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 12px;
 
-  box-shadow: 0 4px 0 var(--charcoal);
+  box-shadow: 0 4px 0 var(--line);
 
   font-family: inherit;
   font-size: 1rem;

@@ -167,7 +167,7 @@ defineExpose({ reset, solved });
 }
 
 .ball-bounce-variable-label span {
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.9rem;
 }
 
@@ -179,7 +179,7 @@ defineExpose({ reset, solved });
   background: var(--paper);
   color: var(--text);
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 10px;
 
   font: inherit;
@@ -202,7 +202,7 @@ defineExpose({ reset, solved });
 
   padding: 10px 12px;
 
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
 
   border: 2px solid var(--line);
   border-radius: 10px;
@@ -217,7 +217,7 @@ defineExpose({ reset, solved });
   border: 2px solid var(--line);
   border-radius: 14px;
 
-  background: var(--soft-blue);
+  background: var(--blue--soft);
 }
 
 .reset-button-container {

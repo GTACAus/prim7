@@ -608,7 +608,7 @@ const plants = ref(null);
 
   .linegraph-svg .linegraph-point {
     fill: var(--orange);
-    stroke: var(--charcoal);
+    stroke: var(--line);
     stroke-width: 3;
     transform-box: fill-box;
     transform-origin: center;
@@ -627,13 +627,13 @@ const plants = ref(null);
   }
 
   .linegraph-svg .linegraph-point.connected {
-    fill: var(--soft-green);
+    fill: var(--green--soft);
     stroke: var(--green);
     stroke-width: 4;
   }
 
   .linegraph-svg .linegraph-point.connect-error {
-    fill: var(--soft-orange);
+    fill: var(--orange--soft);
     stroke: var(--orange);
     stroke-width: 4;
   }
@@ -667,7 +667,7 @@ const plants = ref(null);
     margin: -20px -20px 16px;
     font-size: 1rem;
     line-height: 1.55;
-    color: var(--muted);
+    color: var(--text--muted);
   }
   .lesson6-fair-test .linegraph-data-card,
   .lesson6-fair-test .partb-control-panel,
@@ -712,7 +712,7 @@ const plants = ref(null);
     margin: 0 0 16px;
   }
   .lesson6-fair-test .project-question-card {
-    color: var(--muted);
+    color: var(--text--muted);
   }
   .lesson6-fair-test .project-question-card h4 {
     color: var(--text);
@@ -765,7 +765,7 @@ const plants = ref(null);
 .lesson6-tides figcaption {
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--text--muted);
   text-align: left;
 }
 .lesson6-overview {
@@ -803,7 +803,7 @@ const plants = ref(null);
   border: var(--border--md);
   border-radius: 14px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--bg--surface);
 }
 .lesson6-tides img {
   display: block;
@@ -821,10 +821,10 @@ const plants = ref(null);
 }
 .lesson6-tide-animation {
   margin: 0 auto 6px;
-  border: var(--border-medium);
+  border: var(--border--md);
   border-radius: 14px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--bg--surface);
 }
 .lesson6-tide-scene {
   position: relative;
@@ -857,7 +857,7 @@ const plants = ref(null);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding: 10px 14px;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -906,8 +906,8 @@ const plants = ref(null);
 .lesson6-concept {
   margin: 0 0 16px;
   padding: 14px 16px;
-  background: color-mix(in srgb, var(--soft-blue) 48%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--line) 40%, var(--surface));
+  background: color-mix(in srgb, var(--blue--soft) 48%, var(--bg--surface));
+  border: 1px solid color-mix(in srgb, var(--line) 40%, var(--bg--surface));
   border-left: 4px solid var(--blue);
   border-radius: var(--border--sm);
 }

@@ -82,8 +82,8 @@ defineProps({
   color: var(--text);
   text-align: center;
 
-  --banner-bg: var(--soft-green);
-  --pill-bg: var(--soft-purple);
+  --banner-bg: var(--green--soft);
+  --pill-bg: var(--purple--soft);
   --pill-border: var(--purple);
   --heading-color: var(--text);
 
@@ -92,9 +92,9 @@ defineProps({
 
 /* dark theme: the soft pastels would clash with white text */
 :root[data-theme="dark"] .lesson-completion-card {
-  --banner-bg: var(--accent);
-  --pill-bg: var(--surface);
-  --heading-color: var(--accent-text);
+  --banner-bg: var(--bg--accent--strong);
+  --pill-bg: var(--bg--surface);
+  --heading-color: var(--text--accent);
 }
 
 .lesson-completion-banner {
@@ -118,7 +118,7 @@ defineProps({
   display: block;
   margin: 0;
 
-  color: var(--accent-text);
+  color: var(--text--accent);
   font-size: 1.15rem;
   text-transform: uppercase;
   font-weight: 700;
@@ -175,11 +175,11 @@ defineProps({
   width: 1.7rem;
   height: 1.7rem;
 
-  background: var(--soft-yellow);
-  border: 2px solid var(--marker);
+  background: var(--yellow--soft);
+  border: 2px solid var(--bg--highlight--strong);
   border-radius: 50%;
 
-  color: var(--on-marker, var(--charcoal));
+  color: var(--text--on-highlight, var(--text));
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -219,17 +219,17 @@ defineProps({
 }
 
 .lesson-completion-actions :deep(.home-button) {
-  --background: var(--card);
+  --background: var(--bg--card);
   --color: var(--text);
 }
 
 /* Same look as the header's buttons (PageHeader.vue). Kept light (no
    .lesson-completion-actions) so the colour theme's header-button rules still win. */
 :deep(.home-button) {
-  --background-hover: var(--soft-yellow);
+  --background-hover: var(--yellow--soft);
   --background-active: var(--yellow);
 
-  border-top: 5px solid var(--marker);
+  border-top: 5px solid var(--bg--highlight--strong);
 }
 
 :deep(.save-work-button) {

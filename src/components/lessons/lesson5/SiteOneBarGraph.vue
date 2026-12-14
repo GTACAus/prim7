@@ -842,8 +842,8 @@ defineExpose({ buildActive: calculated, reset });
 /* Persistent plotting instructions: the live prompt underneath changes with each click. */
 .partb-builder-instructions {
   padding: 12px 14px;
-  background: var(--soft-yellow);
-  border: 2px solid var(--charcoal);
+  background: var(--yellow--soft);
+  border: 2px solid var(--line);
   border-radius: 14px;
   line-height: 1.45;
 }
@@ -897,8 +897,8 @@ defineExpose({ buildActive: calculated, reset });
 .partb-unit-check {
   margin-top: 16px;
   padding: 14px;
-  background: var(--soft-yellow);
-  border: 2px solid var(--charcoal);
+  background: var(--yellow--soft);
+  border: 2px solid var(--line);
   border-radius: 14px;
 }
 
@@ -924,7 +924,7 @@ defineExpose({ buildActive: calculated, reset });
 
 .partb-bar-outline {
   fill: none;
-  stroke: var(--charcoal);
+  stroke: var(--line);
   stroke-width: 3;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -970,7 +970,7 @@ defineExpose({ buildActive: calculated, reset });
   margin-top: 18px;
   padding: 18px;
   background: white;
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow--sm);
 }
@@ -983,7 +983,7 @@ defineExpose({ buildActive: calculated, reset });
 .partb-graph-check > :deep(p),
 .partb-analysis-panel > :deep(p) {
   margin: 0;
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.5;
 }
 
@@ -1000,8 +1000,8 @@ defineExpose({ buildActive: calculated, reset });
   gap: 10px;
   align-items: start;
   padding: 11px 12px;
-  background: var(--soft-green);
-  border: 2px solid var(--charcoal);
+  background: var(--green--soft);
+  border: 2px solid var(--line);
   border-radius: 13px;
   line-height: 1.35;
   cursor: pointer;
@@ -1023,8 +1023,8 @@ defineExpose({ buildActive: calculated, reset });
 .partb-baseline-summary {
   margin-top: 16px;
   padding: 18px;
-  background: linear-gradient(to bottom, var(--soft-green), var(--paper) 185%);
-  border: 3px solid var(--charcoal);
+  background: linear-gradient(to bottom, var(--green--soft), var(--paper) 185%);
+  border: 3px solid var(--line);
   border-radius: 18px;
 }
 
@@ -1042,7 +1042,7 @@ defineExpose({ buildActive: calculated, reset });
 .partb-baseline-fact {
   padding: 12px;
   background: white;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 13px;
   text-align: center;
 }
@@ -1056,8 +1056,8 @@ defineExpose({ buildActive: calculated, reset });
 .partb-story-hook {
   margin: 14px 0 0;
   padding: 14px 16px;
-  background: var(--soft-yellow);
-  border: 2px solid var(--charcoal);
+  background: var(--yellow--soft);
+  border: 2px solid var(--line);
   border-left: 8px solid var(--yellow);
   border-radius: 14px;
   line-height: 1.5;

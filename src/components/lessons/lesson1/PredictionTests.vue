@@ -184,7 +184,7 @@ defineExpose({ reset, isComplete });
 
   padding: 18px 20px;
 
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border-bottom: 3px solid var(--line);
 }
 
@@ -234,11 +234,11 @@ defineExpose({ reset, isComplete });
 }
 
 .prediction-statement:first-child {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
 }
 
 .prediction-statement:last-child {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
 }
 
 .prediction-statement-label {
@@ -276,7 +276,7 @@ defineExpose({ reset, isComplete });
   margin-bottom: 20px;
   padding: 18px;
 
-  background: var(--soft-green);
+  background: var(--green--soft);
 
   border: 2px dashed var(--green);
   border-radius: 18px;
@@ -334,7 +334,7 @@ defineExpose({ reset, isComplete });
 
 .prediction-choice-button.correct {
   --background: var(--mint) !important;
-  --color: var(--charcoal);
+  --color: var(--text);
 }
 
 .prediction-choice-button.incorrect {
@@ -379,7 +379,7 @@ defineExpose({ reset, isComplete });
 }
 
 .feedback-correct {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .feedback-correct::before {
@@ -388,7 +388,7 @@ defineExpose({ reset, isComplete });
 }
 
 .feedback-incorrect {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
 }
 
 .feedback-incorrect::before {

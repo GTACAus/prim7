@@ -323,7 +323,7 @@ defineExpose({ open: show, close });
   max-height: calc(100dvh - 48px);
   overflow: hidden;
 
-  background: var(--card);
+  background: var(--bg--card);
   border: 3px solid var(--line);
   border-radius: 24px;
   box-shadow: 0 8px 0 var(--line);
@@ -361,7 +361,7 @@ defineExpose({ open: show, close });
   --height: var(--radius);
 
   --border-radius: 50%;
-  --background: var(--soft-orange);
+  --background: var(--orange--soft);
   --border: var(--border--md);
   --box-shadow: none;
   --color: var(--text);
@@ -374,7 +374,7 @@ defineExpose({ open: show, close });
 
 .modal-label {
   margin: 0 0 5px;
-  color: var(--accent-text);
+  color: var(--text--accent);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -390,10 +390,10 @@ defineExpose({ open: show, close });
 .vocab-card,
 .teacher-section-list :deep(button) {
   padding: 16px;
-  background: var(--surface);
+  background: var(--bg--surface);
   border: 2px solid var(--line);
   border-radius: 14px;
-  box-shadow: 0 3px 0 var(--soft);
+  box-shadow: 0 3px 0 var(--line--soft);
 }
 
 .vocab-card :deep(h3) {
@@ -404,7 +404,7 @@ defineExpose({ open: show, close });
 
 .vocab-card :deep(p) {
   margin: 0;
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.5;
 }
 
@@ -434,7 +434,7 @@ defineExpose({ open: show, close });
   --box-shadow-hover: none;
 }
 .teacher-section-list :deep(button:hover) {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   transform: translateX(3px);
 }
 
@@ -446,18 +446,18 @@ defineExpose({ open: show, close });
 }
 .teacher-secondary-button {
   padding: 11px 14px;
-  background: var(--soft-purple);
+  background: var(--purple--soft);
   color: var(--text);
   border: 2px solid var(--line);
   border-radius: 12px;
   font-weight: 600;
 
-  --background-hover: var(--soft-green);
+  --background-hover: var(--green--soft);
 }
 
 .teacher-note {
   margin: 16px 0 0;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.85rem;
   line-height: 1.5;
 }

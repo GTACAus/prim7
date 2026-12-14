@@ -318,7 +318,7 @@ defineExpose({ reset, isComplete, text });
 
 .question-builder-step > :deep(p) {
   margin: 0;
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.5;
 }
 
@@ -331,7 +331,7 @@ defineExpose({ reset, isComplete, text });
 }
 
 .question-review {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .question-review > :deep(p) {
@@ -352,9 +352,9 @@ defineExpose({ reset, isComplete, text });
   font: inherit;
   font-weight: 700;
 
-  --background-hover: var(--soft-blue);
+  --background-hover: var(--blue--soft);
   --color-hover: inherit;
-  --background-active: var(--soft-yellow);
+  --background-active: var(--yellow--soft);
   --color-active: inherit;
 }
 
@@ -371,17 +371,17 @@ defineExpose({ reset, isComplete, text });
 
 .question-structure-card.question-structure-how {
   border-top: 4px solid var(--blue);
-  --background-active: var(--soft-blue);
+  --background-active: var(--blue--soft);
 }
 
 .question-structure-card.question-structure-does {
   border-top: 4px solid var(--green);
-  --background-active: var(--soft-green);
+  --background-active: var(--green--soft);
 }
 
 .question-structure-card.question-structure-if {
   border-top: 4px solid var(--purple);
-  --background-active: var(--soft-purple);
+  --background-active: var(--purple--soft);
 }
 
 .investigation-question-builder {
@@ -397,12 +397,12 @@ defineExpose({ reset, isComplete, text });
 
 .investigation-question-builder.builder-active {
   border-style: solid;
-  background: var(--soft-blue);
+  background: var(--blue--soft);
 }
 
 .question-builder-placeholder {
   margin: 0;
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.6;
   text-align: center;
 }
@@ -502,7 +502,7 @@ defineExpose({ reset, isComplete, text });
   margin: 20px 0 0;
   padding: 16px 18px;
 
-  background: var(--soft-green);
+  background: var(--green--soft);
   border: 2px solid var(--line);
   border-radius: 16px;
 

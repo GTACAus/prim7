@@ -174,7 +174,7 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
   padding: 22px;
 
   background: white;
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-top: 8px solid var(--purple);
   border-radius: 18px;
   box-shadow: var(--shadow--sm);
@@ -209,7 +209,7 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 }
 
 .prediction-check :deep(p) {
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.5;
 }
 
@@ -217,7 +217,7 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
   margin-bottom: 8px;
   padding: 14px 16px;
 
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   border: 2px solid var(--line);
   border-radius: 14px;
 }
@@ -251,8 +251,8 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
   min-width: 150px;
   padding: 12px 20px;
 
-  background: var(--soft-green);
-  color: var(--charcoal);
+  background: var(--green--soft);
+  color: var(--text);
   border: var(--border--md);
   border-radius: var(--border--sm);
   box-shadow: var(--shadow--sm);
@@ -276,14 +276,14 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 .prediction-check :deep(.prediction-button.selected-answer),
 .prediction-check :deep(.prediction-button.correct-answer) {
   color: var(--paper);
-  background: var(--button-hover);
+  background: var(--button--hover);
   box-shadow: none;
   transform: translateY(3px);
   cursor: default;
 }
 
 .prediction-check :deep(.prediction-button.incorrect-answer) {
-  color: var(--charcoal);
+  color: var(--text);
   background: var(--orange);
   box-shadow: none;
   transform: translateY(3px);
@@ -294,8 +294,8 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
   margin-top: 4px;
   padding: 12px 14px;
 
-  background: var(--soft-blue);
-  border: 2px solid var(--charcoal);
+  background: var(--blue--soft);
+  border: 2px solid var(--line);
   border-left: 8px solid var(--blue);
   border-radius: 13px;
 
@@ -309,12 +309,12 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 }
 
 .challenge-feedback.success {
-  background: var(--soft-green);
+  background: var(--green--soft);
   border-left-color: var(--green);
 }
 
 .challenge-feedback.try-again {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   border-left-color: var(--orange);
 }
 

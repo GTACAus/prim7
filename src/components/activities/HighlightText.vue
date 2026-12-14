@@ -146,7 +146,7 @@ defineExpose({ reset, complete });
 
 .highlight-phrase:hover,
 .highlight-phrase:focus-visible {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   outline: none;
 }
 
@@ -157,7 +157,7 @@ defineExpose({ reset, complete });
 /* the worked example: highlighted, but not the student's to change */
 .highlight-phrase.is-example {
   cursor: default;
-  background: var(--soft-green);
+  background: var(--green--soft);
   box-shadow: inset 0 -2px 0 var(--green);
 }
 
@@ -166,7 +166,7 @@ defineExpose({ reset, complete });
   margin: 12px 0 0;
   padding: 8px 12px;
 
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border: 2px solid var(--line);
   border-radius: var(--border--sm);
 

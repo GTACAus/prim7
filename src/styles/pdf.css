@@ -82,17 +82,17 @@
       vertical-align: middle;
 
       background: var(--paper);
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 4px;
 
-      color: var(--charcoal);
+      color: var(--text);
       font-size: 14px;
       font-weight: bold;
       line-height: 1;
     }
 
     .pdf-checkbox[data-checked] {
-      background: var(--soft-green);
+      background: var(--green--soft);
     }
 
     /* Website controls */

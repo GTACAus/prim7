@@ -360,7 +360,7 @@ defineExpose({ reset, isComplete });
 
   border: 2px solid var(--line);
   border-radius: 999px;
-  box-shadow: 0 2px 0 var(--charcoal);
+  box-shadow: 0 2px 0 var(--line);
 
   font: inherit;
   font-weight: 700;
@@ -373,7 +373,7 @@ defineExpose({ reset, isComplete });
 
 .variable-mode-button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 6px 0 var(--charcoal);
+  box-shadow: 0 6px 0 var(--line);
 }
 
 .variable-mode-button:active {
@@ -501,12 +501,12 @@ defineExpose({ reset, isComplete });
 
 .variable-feedback.feedback-success {
   animation: pop-fade-in 0.5s ease-out;
-  background: var(--soft-green);
+  background: var(--green--soft);
   border-style: solid;
 }
 
 .variable-feedback.feedback-try-again {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   border-style: solid;
 }
 
@@ -514,31 +514,31 @@ defineExpose({ reset, isComplete });
 
 .independent-mode-button.mode-active,
 .independent-mode-button.mode-complete {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
 }
 
 .dependent-mode-button.mode-active,
 .dependent-mode-button.mode-complete {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
 }
 
 .controlled-mode-button.mode-active,
 .controlled-mode-button.mode-complete {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .variable-tile.is-independent {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   border-top: 6px solid var(--yellow);
 }
 
 .variable-tile.is-dependent {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
   border-top: 6px solid var(--purple);
 }
 
 .variable-tile.is-controlled {
-  background: var(--soft-green);
+  background: var(--green--soft);
   border-top: 6px solid var(--green);
 }
 

@@ -844,7 +844,7 @@ onBeforeUnmount(() => {
   margin: auto 0 0;
 }
 .carousel-track.is-grid .lesson-card:hover {
-  background: color-mix(in srgb, var(--accent) 20%, white 80%);
+  background: color-mix(in srgb, var(--bg--accent--strong) 20%, white 80%);
 }
 
 /* ---------- 3D ring ----------
@@ -878,7 +878,7 @@ onBeforeUnmount(() => {
 .carousel .carousel-track.is-ring .lesson-card.is-next:hover {
   --ring-pop: 40px;
   opacity: 1;
-  background: color-mix(in srgb, var(--accent) 12%, white 88%);
+  background: color-mix(in srgb, var(--bg--accent--strong) 12%, white 88%);
   box-shadow: 0 24px 54px rgb(0 0 0 / 40%);
 }
 /* Locked cards stay solid (so the back of the ring doesn't show through)

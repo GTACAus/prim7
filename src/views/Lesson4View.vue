@@ -89,7 +89,7 @@ const predictionActivity = ref(null);
         Practice what you have learned by doing a ball bounce experiment
 
         <template #mission>
-          <LessonCard class="objectives-card">
+          <LessonCard :accent="{ color: 'orange' }">
             <template #eyebrow>
               <p>Learning intention</p>
             </template>
@@ -104,7 +104,7 @@ const predictionActivity = ref(null);
           </LessonCard>
 
           <Grid :cols="2" gap="lg">
-            <LessonCard class="observation-card">
+            <LessonCard :accent="{ color: 'orange' }">
               <template #eyebrow>
                 <p>Think like a scientist</p>
               </template>
@@ -141,7 +141,7 @@ const predictionActivity = ref(null);
               </template>
             </LessonCard>
 
-            <LessonCard class="observation-card">
+            <LessonCard :accent="{ color: 'purple' }">
               <template #eyebrow>
                 <p>Think like a scientist</p>
               </template>
@@ -387,12 +387,12 @@ const predictionActivity = ref(null);
     padding: 9px 18px;
 
     background: var(--yellow);
-    color: var(--charcoal);
+    color: var(--text);
 
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 12px;
 
-    box-shadow: 0 3px 0 var(--charcoal);
+    box-shadow: 0 3px 0 var(--line);
 
     font-size: 0.84rem;
     font-weight: 700;
@@ -407,7 +407,7 @@ const predictionActivity = ref(null);
     padding: 24px;
 
     background: var(--paper);
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 20px;
     box-shadow: var(--shadow--sm);
   }
@@ -455,7 +455,7 @@ const predictionActivity = ref(null);
     box-sizing: border-box;
 
     background: var(--blue);
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 999px;
 
     font-weight: 700;
@@ -466,7 +466,7 @@ const predictionActivity = ref(null);
   }
 
   .step-heading.observation-heading > span {
-    background: var(--soft-green);
+    background: var(--green--soft);
   }
 
   .step-heading h3 {
@@ -477,7 +477,7 @@ const predictionActivity = ref(null);
 
   .step-instruction {
     margin: 0 0 18px 50px;
-    color: var(--muted);
+    color: var(--text--muted);
     line-height: 1.5;
   }
 
@@ -490,8 +490,8 @@ const predictionActivity = ref(null);
     align-items: center;
     justify-content: center;
 
-    background: var(--soft-blue);
-    border: 2px dashed var(--charcoal);
+    background: var(--blue--soft);
+    border: 2px dashed var(--line);
     border-radius: 16px;
   }
 
@@ -516,7 +516,7 @@ const predictionActivity = ref(null);
     padding: 22px;
 
     background: white;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 18px;
     box-shadow: var(--shadow--sm);
   }
@@ -553,7 +553,7 @@ const predictionActivity = ref(null);
     display: block;
     width: 100%;
     margin: 18px auto 0;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 14px;
   }
 

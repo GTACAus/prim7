@@ -283,7 +283,7 @@ function choiceClass(stageId, value) {
   if (state.selections[s.selectionKey] !== value) return null;
   const mark =
     marks[stageId] ?? (state.completedStages[stageId] ? "correct" : null);
-  return ["selected", mark];
+  return ["selected", mark, "surface--light"];
 }
 
 const fishPreview = computed(() =>
@@ -850,10 +850,16 @@ const controls = computed(() => {
     const ready = Boolean(state.completedStages[s.id]);
     return {
       check: { hidden: true },
-      reset: { label: "Reset", disabled: !state.selections.shallowWatersPressed },
+      reset: {
+        label: "Reset",
+        disabled: !state.selections.shallowWatersPressed,
+      },
       next: { disabled: !ready },
       status: ready
-        ? ["Shallow-water camera ready!", " Press NEXT to begin the camera trials."]
+        ? [
+            "Shallow-water camera ready!",
+            " Press NEXT to begin the camera trials.",
+          ]
         : ["Camera test.", " Press GO TO SHALLOW WATERS to continue."],
     };
   }
@@ -862,10 +868,16 @@ const controls = computed(() => {
     const ready = Boolean(state.completedStages[s.id]);
     return {
       check: { hidden: true },
-      reset: { label: "Reset", disabled: !state.selections.shallowWatersPressed },
+      reset: {
+        label: "Reset",
+        disabled: !state.selections.shallowWatersPressed,
+      },
       next: { disabled: !ready },
       status: ready
-        ? ["Shallow-water camera ready!", " Press NEXT to begin the camera trials."]
+        ? [
+            "Shallow-water camera ready!",
+            " Press NEXT to begin the camera trials.",
+          ]
         : ["Camera test.", " Press GO TO SHALLOW WATERS to continue."],
     };
   }
@@ -874,10 +886,16 @@ const controls = computed(() => {
     const ready = Boolean(state.completedStages[s.id]);
     return {
       check: { hidden: true },
-      reset: { label: "Reset", disabled: !state.selections.shallowWatersPressed },
+      reset: {
+        label: "Reset",
+        disabled: !state.selections.shallowWatersPressed,
+      },
       next: { disabled: !ready },
       status: ready
-        ? ["Shallow-water camera ready!", " Press NEXT to begin the camera trials."]
+        ? [
+            "Shallow-water camera ready!",
+            " Press NEXT to begin the camera trials.",
+          ]
         : ["Camera test.", " Press GO TO SHALLOW WATERS to continue."],
     };
   }
@@ -1384,7 +1402,7 @@ onBeforeUnmount(() => {
             ×
           </button>
         </div>
-        <div class="frogfish-image-stage frogfish-example-stage">
+        <div class="frogfish-image-stage frogfish-example-stage surface--light">
           <img
             :src="IMG + 'mission4/frogfish-diagram.png'"
             alt="Example frogfish scientific drawing with labels"
@@ -1537,7 +1555,7 @@ onBeforeUnmount(() => {
                       String(si + 1).padStart(2, "0")
                     }}</template>
                   </div>
-                  <span class="stage-progress-chip">
+                  <span class="stage-progress-chip surface--light">
                     Stage {{ si + 1 }} of {{ mission.stages.length }}
                   </span>
                   <strong>{{ s.label }}</strong>
@@ -1672,8 +1690,8 @@ onBeforeUnmount(() => {
                     <p>
                       Deep-sea cameras are built tough. They sit inside a strong
                       metal case, such as steel. A glass window lets the lens
-                      see out.                     Water pressure is extremely high in the deep sea. It
-                      pushes on equipment from every direction. Water leaking
+                      see out. Water pressure is extremely high in the deep sea.
+                      It pushes on equipment from every direction. Water leaking
                       through a damaged seal can cause a camera to fail.
                     </p>
                     <p>
@@ -1688,7 +1706,7 @@ onBeforeUnmount(() => {
                       Why do scientists need a back-up way to record what they
                       see?
                     </p>
-                    <label class="terminal-input">
+                    <label class="terminal-input surface--light">
                       <span class="visually-hidden">Your answer</span>
                       <textarea
                         v-model="state.selections.backupAnswer"
@@ -1716,9 +1734,9 @@ onBeforeUnmount(() => {
                   <h3>Inspect the camera</h3>
                   <p class="mission-subtitle">
                     Your team has sent down a Remotely Operated Vehicle (ROV) to
-                    check on the camera. Open the ROV footage and look for
-                    every type of visible damage. You can replay the video
-                    before answering.
+                    check on the camera. Open the ROV footage and look for every
+                    type of visible damage. You can replay the video before
+                    answering.
                   </p>
                   <div class="rov-layout">
                     <div class="rov-video">
@@ -1760,7 +1778,7 @@ onBeforeUnmount(() => {
                         :items="DAMAGE_OPTIONS"
                         type="button"
                         list-class="damage-options"
-                        item-class="damage-option"
+                        item-class="damage-option surface--light"
                         @change="onDamageChange"
                       >
                         <template #item="{ item, selected }">
@@ -1788,9 +1806,9 @@ onBeforeUnmount(() => {
                   <p class="mission-subtitle">
                     We found rust on the camera. But how does the liquid around
                     steel affect rusting? Our team is planning a
-                    <strong>fair test</strong> using steel wool to represent
-                    the camera's metal casing. We'll compare three liquids
-                    while keeping the rest of the set-up the same.
+                    <strong>fair test</strong> using steel wool to represent the
+                    camera's metal casing. We'll compare three liquids while
+                    keeping the rest of the set-up the same.
                   </p>
                   <Media
                     class="media-card"
@@ -1815,8 +1833,8 @@ onBeforeUnmount(() => {
                     Before running a fair test, scientists can draw a clear
                     diagram of the equipment so others understand the set-up.
                     Instead of detailed pictures, they use simple
-                    <strong>scientific symbols</strong>. Match each photo to
-                    the correct symbol.
+                    <strong>scientific symbols</strong>. Match each photo to the
+                    correct symbol.
                   </p>
                   <RustSymbolMatch
                     v-model:index="symbolIndex"
@@ -1837,8 +1855,8 @@ onBeforeUnmount(() => {
                   <p class="mission-subtitle">
                     You have built the experiment diagram using scientific
                     symbols. Now give each part a <strong>label</strong> so
-                    another scientist can understand what the shapes mean.
-                    Drag the labels to their matching lines.
+                    another scientist can understand what the shapes mean. Drag
+                    the labels to their matching lines.
                   </p>
                   <DragDrop
                     :ref="(el) => (diagramLabels = el)"
@@ -1847,7 +1865,7 @@ onBeforeUnmount(() => {
                   >
                     <div
                       :ref="(el) => (labelBoard = el)"
-                      class="diagram-label-board"
+                      class="diagram-label-board surface--light"
                     >
                       <!-- the diagram built in the previous stage -->
                       <RustDiagram
@@ -1970,10 +1988,9 @@ onBeforeUnmount(() => {
                 >
                   <h3>Which is the correct scientific diagram?</h3>
                   <p class="mission-subtitle">
-                    You've made your own diagram. Before the team runs the
-                    fair test, compare these examples. Which diagram uses
-                    simple lines and labels to communicate the set-up most
-                    clearly?
+                    You've made your own diagram. Before the team runs the fair
+                    test, compare these examples. Which diagram uses simple
+                    lines and labels to communicate the set-up most clearly?
                   </p>
                   <div class="mission-image-container">
                     <img
@@ -2035,11 +2052,13 @@ onBeforeUnmount(() => {
                       Which liquid caused the most rust? Which appears to
                       protect the steel wool?
                     </p>
-                    <label class="terminal-input">
+                    <label class="terminal-input surface--light">
                       <span class="visually-hidden">Your conclusion</span>
                       <textarea
                         v-model="state.selections.rustConclusion"
-                        :disabled="Boolean(state.completedStages['m2-rust-results'])"
+                        :disabled="
+                          Boolean(state.completedStages['m2-rust-results'])
+                        "
                         rows="2"
                         maxlength="300"
                         placeholder="Type your answer here..."
@@ -2056,7 +2075,13 @@ onBeforeUnmount(() => {
                   :active="isActive('m2-camera-fixed')"
                   :feedback="feedback['m2-camera-fixed']"
                 >
-                  <h3>{{ state.completedStages['m2-camera-fixed'] ? 'Mission 2 Complete' : 'Test the repaired camera' }}</h3>
+                  <h3>
+                    {{
+                      state.completedStages["m2-camera-fixed"]
+                        ? "Mission 2 Complete"
+                        : "Test the repaired camera"
+                    }}
+                  </h3>
                   <div class="story-copy">
                     <h4>The camera is working again!</h4>
                     <p>
@@ -2066,7 +2091,7 @@ onBeforeUnmount(() => {
                     </p>
                   </div>
                   <p
-                    class="activity-prompt"
+                    class="activity-prompt surface--light"
                     v-html="promptOf('m2-camera-fixed')"
                   ></p>
                   <div
@@ -2119,13 +2144,13 @@ onBeforeUnmount(() => {
                   :feedback="feedback['m4-identify']"
                 >
                   <h3>Camera's back on! Time to test</h3>
-                  <div class="m4-preamble">
+                  <div class="m4-preamble surface--light">
                     <strong>System update:</strong>
-                    We have arrived in shallow water, where the camera is
-                    ready to be tested. Scientists identify animals by
-                    comparing their visible features, and
-                    scientific drawings help communicate what they see. Start
-                    by watching the footage and comparing the fish's
+                    We have arrived in shallow water, where the camera is ready
+                    to be tested. Scientists identify animals by comparing their
+                    visible features, and scientific drawings help communicate
+                    what they see. Start by watching the footage and comparing
+                    the fish's
                     <strong>main features</strong> with the reference pictures.
                   </div>
                   <div class="m4-feature-cues" aria-label="Features to compare">
@@ -2260,10 +2285,10 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Label the red-lipped batfish</h3>
                   <p class="mission-subtitle">
-                    Some sea creatures look very unusual! Scientists add
-                    labels to their drawings so other people can recognise
-                    specific body parts. This red-lipped batfish already has
-                    label lines. Match each label to the part it describes.
+                    Some sea creatures look very unusual! Scientists add labels
+                    to their drawings so other people can recognise specific
+                    body parts. This red-lipped batfish already has label lines.
+                    Match each label to the part it describes.
                   </p>
                   <DragDrop
                     :ref="(el) => (batfishLabels = el)"
@@ -2271,7 +2296,7 @@ onBeforeUnmount(() => {
                     @change="onPlacements('m4-batfish-labels', $event)"
                   >
                     <div class="dd-board">
-                      <div class="dd-target m4-batfish-target">
+                      <div class="dd-target m4-batfish-target surface--light">
                         <span class="dd-caption">Scientific drawing</span>
                         <img
                           class="m4-batfish-diagram"
@@ -2361,14 +2386,14 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Your turn: label the frogfish</h3>
                   <p class="mission-subtitle">
-                    You practised adding labels to the batfish drawing.
-                    Now try it more independently with a frogfish!
-                    There is no word bank, but one example label has been
-                    provided. Follow each line, name the part and press
+                    You practised adding labels to the batfish drawing. Now try
+                    it more independently with a frogfish! There is no word
+                    bank, but one example label has been provided. Follow each
+                    line, name the part and press
                     <strong>CHECK</strong> when you have filled the boxes.
                   </p>
                   <div class="frogfish-labelling-grid">
-                    <div class="frogfish-image-stage">
+                    <div class="frogfish-image-stage surface--light">
                       <img
                         class="m4-frogfish-diagram"
                         :src="IMG + 'mission4/frogfish-diagram.png'"
@@ -2462,7 +2487,7 @@ onBeforeUnmount(() => {
                   </div>
                   <div
                     v-if="state.completedStages['m5-identify']"
-                    class="m5-complete-card pop-in"
+                    class="m5-complete-card pop-in surface--light"
                   >
                     <template
                       v-for="species in mission5SpeciesPool.filter(
@@ -2500,12 +2525,12 @@ onBeforeUnmount(() => {
                   <h3>Deep-Sea Field Guide</h3>
                   <p class="mission-subtitle">
                     Your partner used a scientific drawing to identify an
-                    animal. What other creatures have scientists recorded in
-                    the ocean? Explore their features and discover how they
-                    survive at different depths.
+                    animal. What other creatures have scientists recorded in the
+                    ocean? Explore their features and discover how they survive
+                    at different depths.
                   </p>
                   <p
-                    class="activity-prompt"
+                    class="activity-prompt surface--light"
                     v-html="promptOf('m5-field-guide')"
                   ></p>
 
@@ -2733,7 +2758,7 @@ onBeforeUnmount(() => {
     padding: 14px;
     border: 3px solid var(--dd-ink);
     border-radius: 18px;
-    background: var(--soft-blue, #dff3ff);
+    background: var(--blue--soft, #dff3ff);
     box-shadow: 0 4px 0 rgba(48, 51, 47, 0.2);
   }
 
@@ -3296,7 +3321,7 @@ onBeforeUnmount(() => {
 
   .start-card .start-eyebrow {
     margin: 0 0 12px;
-    color: var(--soft-yellow);
+    color: var(--yellow--soft);
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -3497,7 +3522,7 @@ onBeforeUnmount(() => {
   .choice-card.selected,
   .choice-card.correct,
   .choice-card.incorrect {
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   .choice-card.selected h4,
@@ -3506,22 +3531,22 @@ onBeforeUnmount(() => {
   .choice-card.selected p,
   .choice-card.correct p,
   .choice-card.incorrect p {
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   .choice-card.selected {
-    background: var(--soft-yellow);
+    background: var(--yellow--soft);
     border-color: var(--purple);
     box-shadow: 0 5px 0 var(--purple);
   }
 
   .choice-card.correct {
-    background: var(--soft-green);
+    background: var(--green--soft);
     border-color: var(--green);
   }
 
   .choice-card.incorrect {
-    background: var(--soft-orange);
+    background: var(--orange--soft);
     border-color: var(--orange);
   }
 
@@ -3641,18 +3666,18 @@ onBeforeUnmount(() => {
     align-items: center;
     padding: 22px;
     margin-top: 15px;
-    border: 3px solid var(--charcoal);
+    border: 3px solid var(--line);
     border-radius: 20px;
-    background: linear-gradient(145deg, var(--soft-green), var(--soft-blue));
-    color: var(--charcoal);
-    box-shadow: 0 5px 0 var(--charcoal);
+    background: linear-gradient(145deg, var(--green--soft), var(--blue--soft));
+    color: var(--text);
+    box-shadow: 0 5px 0 var(--line);
   }
 
   .m5-complete-card img {
     width: 100%;
     max-height: 300px;
     object-fit: contain;
-    border: 3px solid var(--charcoal);
+    border: 3px solid var(--line);
     border-radius: 16px;
     background: #031827;
   }
@@ -3664,7 +3689,7 @@ onBeforeUnmount(() => {
 
   .m5-complete-card p {
     margin: 0 0 10px;
-    color: var(--charcoal);
+    color: var(--text);
     line-height: 1.55;
   }
 
@@ -3677,10 +3702,10 @@ onBeforeUnmount(() => {
     display: inline-block;
     margin: 4px 0 10px;
     padding: 7px 11px;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 999px;
     background: var(--yellow);
-    color: var(--charcoal);
+    color: var(--text);
     font-weight: 900;
   }
 
@@ -3705,10 +3730,10 @@ onBeforeUnmount(() => {
   .stage-progress-chip {
     display: inline-block;
     padding: 4px 10px;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 999px;
     background: var(--mint);
-    color: var(--charcoal);
+    color: var(--text);
     font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -3834,7 +3859,7 @@ onBeforeUnmount(() => {
     border: 3px solid var(--mission-border);
     border-radius: 18px;
     background: var(--exp-panel);
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   .damage-question legend {
@@ -3866,7 +3891,7 @@ onBeforeUnmount(() => {
     border: 2px solid var(--mission-border);
     border-radius: 12px;
     background: white;
-    color: var(--charcoal);
+    color: var(--text);
     font: inherit;
     font-weight: 700;
     text-align: left;
@@ -3881,7 +3906,7 @@ onBeforeUnmount(() => {
   }
 
   .damage-option.selected {
-    background: var(--soft-yellow);
+    background: var(--yellow--soft);
     border-color: var(--purple);
     box-shadow: inset 6px 0 0 var(--purple);
   }
@@ -3892,7 +3917,7 @@ onBeforeUnmount(() => {
     flex: 0 0 auto;
     width: 16px;
     height: 16px;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 4px;
     background: white;
   }
@@ -3915,13 +3940,13 @@ onBeforeUnmount(() => {
   }
 
   .damage-option:has(.is-right) {
-    background: var(--soft-green);
+    background: var(--green--soft);
     border-color: var(--green);
     box-shadow: inset 6px 0 0 var(--green);
   }
 
   .damage-option:has(.is-wrong) {
-    background: var(--soft-orange);
+    background: var(--orange--soft);
     border-color: var(--orange);
     box-shadow: inset 6px 0 0 var(--orange);
   }
@@ -3958,7 +3983,7 @@ onBeforeUnmount(() => {
     border: 3px solid #d8f7ff;
     border-radius: 4px;
     background: white;
-    color: var(--charcoal);
+    color: var(--text);
     font-family: "Share Tech Mono", "Courier New", monospace;
     font-size: 1.05rem;
     animation: terminal-pulse 1.1s ease-in-out infinite alternate;
@@ -4295,11 +4320,11 @@ onBeforeUnmount(() => {
   .m4-preamble {
     margin: 0 0 16px;
     padding: 14px 16px;
-    border: 3px solid var(--charcoal);
+    border: 3px solid var(--line);
     border-left: 10px solid var(--blue);
     border-radius: 14px;
-    background: var(--soft-blue);
-    color: var(--charcoal);
+    background: var(--blue--soft);
+    color: var(--text);
     line-height: 1.55;
   }
 
@@ -4473,7 +4498,7 @@ onBeforeUnmount(() => {
        diagram shrinks slightly with the board so the lines stay long enough */
     width: calc(100% - clamp(110px, 26cqw, 220px));
     height: 100%;
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   .diagram-label-lines {
@@ -4486,7 +4511,7 @@ onBeforeUnmount(() => {
   }
 
   .diagram-label-lines line {
-    stroke: var(--charcoal);
+    stroke: var(--line);
     stroke-width: 0.5;
     opacity: 0.5;
   }
@@ -4628,7 +4653,7 @@ onBeforeUnmount(() => {
     background: none !important;
     box-shadow: none !important;
     text-shadow: none;
-    color: var(--charcoal);
+    color: var(--text);
     animation: none !important;
   }
 
@@ -4684,7 +4709,7 @@ onBeforeUnmount(() => {
     border: 2px dashed rgba(10, 174, 217, 0.72);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.96);
-    color: var(--charcoal);
+    color: var(--text);
     box-shadow: 0 2px 0 rgba(48, 51, 47, 0.12);
     font: inherit;
     font-size: clamp(0.66rem, 1.15vw, 0.88rem);
@@ -4717,7 +4742,7 @@ onBeforeUnmount(() => {
     border: 2px solid var(--blue);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.98);
-    color: var(--charcoal);
+    color: var(--text);
     box-shadow: 0 2px 0 rgba(48, 51, 47, 0.12);
     font-size: clamp(0.66rem, 1.15vw, 0.88rem);
     font-weight: 800;
@@ -4732,30 +4757,30 @@ onBeforeUnmount(() => {
     width: 27px;
     height: 27px;
     translate: 0 -50%;
-    border: 2px solid var(--charcoal);
-    color: var(--charcoal);
+    border: 2px solid var(--line);
+    color: var(--text);
   }
 
   /* the lure label is given; it looks like a saved label without the X */
   .frogfish-label-entry .frogfish-given-label {
     padding-right: 11px;
     border-color: var(--green);
-    background: var(--soft-green);
+    background: var(--green--soft);
   }
 
   /* the example: plain labels at the ends of the same lines */
   .frogfish-example-stage {
     margin: 0 auto;
-    border-color: var(--charcoal);
+    border-color: var(--line);
   }
 
   .frogfish-example-label {
     box-sizing: border-box;
     padding: 8px 10px;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 12px;
     background: white;
-    color: var(--charcoal);
+    color: var(--text);
     font-size: clamp(0.7rem, 1.4vw, 1rem);
     font-weight: 800;
     text-align: center;
@@ -4832,7 +4857,7 @@ onBeforeUnmount(() => {
     width: 100%;
     max-height: 62vh;
     object-fit: contain;
-    border: 3px solid var(--charcoal);
+    border: 3px solid var(--line);
     border-radius: 16px;
     background: white;
   }
@@ -4894,18 +4919,23 @@ onBeforeUnmount(() => {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .shallow-waters-start .choice-card { animation: none; }
+    .shallow-waters-start .choice-card {
+      animation: none;
+    }
   }
 
   /* END OF POKEDEX ELEMENTS */
 }
 
 @keyframes shallow-water-invite {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 4px 0 var(--mission-shadow);
   }
   50% {
-    box-shadow: 0 0 0 7px rgba(57, 211, 255, 0.18), 0 4px 0 var(--mission-shadow);
+    box-shadow:
+      0 0 0 7px rgba(57, 211, 255, 0.18),
+      0 4px 0 var(--mission-shadow);
   }
 }
 

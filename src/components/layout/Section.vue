@@ -142,7 +142,7 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   padding: var(--padding--sm) var(--padding--lg);
 
   background: var(--yellow);
-  color: var(--charcoal);
+  color: var(--text);
 
   border: var(--border--md);
   border-radius: var(--radius--sm);
@@ -162,7 +162,7 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   --background-hover: var(--purple);
 
   --background-active: var(--purple);
-  --border-color-active: var(--charcoal);
+  --border-color-active: var(--line);
 
   margin-top: var(--margin--xl);
   width: fit-content;
@@ -187,7 +187,7 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   width: fit-content;
   padding: var(--padding--sm) var(--padding--md);
 
-  background: var(--soft-green);
+  background: var(--green--soft);
   border: var(--border--md);
   border-radius: var(--radius--sm);
 

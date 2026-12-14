@@ -44,7 +44,7 @@ onBeforeUnmount(() => {
     >
       <span>📷 {{ preview ? "Change photo" : label }}</span>
     </button>
-    <figure v-if="preview" class="drawing-upload-preview pop-in">
+    <figure v-if="preview" class="drawing-upload-preview pop-in surface--light">
       <img :src="preview" alt="Photo of your scientific drawing" />
       <figcaption>{{ fileName }}</figcaption>
     </figure>
@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
   margin: 0;
   width: 100%;
   padding: 8px;
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 14px;
   background: white;
 }
@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
 
 .drawing-upload-preview figcaption {
   margin-top: 6px;
-  color: var(--charcoal);
+  color: var(--text);
   font-size: 0.8rem;
   text-align: center;
   overflow-wrap: anywhere;

@@ -56,9 +56,9 @@ defineProps({
 }
 
 .home-button {
-  border-top: 5px solid var(--marker);
+  border-top: 5px solid var(--bg--highlight--strong);
   pointer-events: auto;
-  --background-hover: var(--soft-yellow);
+  --background-hover: var(--yellow--soft);
   --background-active: var(--yellow);
 }
 
@@ -66,8 +66,8 @@ defineProps({
   pointer-events: auto;
   justify-self: end;
 
-  border-top: 5px solid var(--accent-text);
-  --background-hover: var(--soft-purple);
+  border-top: 5px solid var(--text--accent);
+  --background-hover: var(--purple--soft);
   --background-active: var(--purple);
   --color-active: var(--paper);
 }
@@ -101,7 +101,7 @@ defineProps({
 
 .home-button,
 .glossary-button {
-  --background: var(--card);
+  --background: var(--bg--card);
   --color: var(--text);
 }
 

@@ -66,9 +66,9 @@ const emit = defineEmits(["update:confirm", "accept"]);
   box-sizing: border-box;
   margin: 20px auto 4px;
   padding: 10px 12px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 12px;
-  background: var(--soft-green);
+  background: var(--green--soft);
   color: var(--text);
 }
 .survey-data-copy {
@@ -82,7 +82,7 @@ const emit = defineEmits(["update:confirm", "accept"]);
   line-height: 1.3;
 }
 .survey-data-copy small {
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.8rem;
   line-height: 1.35;
 }
@@ -94,11 +94,11 @@ const emit = defineEmits(["update:confirm", "accept"]);
 }
 .survey-data-cancel {
   padding: 8px 11px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 10px;
   background: white;
   color: var(--text);
-  box-shadow: 0 2px 0 var(--charcoal);
+  box-shadow: 0 2px 0 var(--line);
   font: inherit;
   font-size: 0.86rem;
   font-weight: 700;
@@ -106,18 +106,18 @@ const emit = defineEmits(["update:confirm", "accept"]);
 }
 .survey-data-cancel:hover,
 .survey-data-cancel:focus-visible {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   outline: 2px solid var(--purple);
   outline-offset: 1px;
 }
 .survey-data-button {
   flex: 0 1 auto;
   padding: 8px 11px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 10px;
   background: var(--green);
   color: white;
-  box-shadow: 0 2px 0 var(--charcoal);
+  box-shadow: 0 2px 0 var(--line);
   font: inherit;
   font-size: 0.86rem;
   font-weight: 700;
@@ -145,7 +145,7 @@ const emit = defineEmits(["update:confirm", "accept"]);
 }
 .survey-data-option.is-in-photo .survey-data-button:hover,
 .survey-data-option.is-in-photo .survey-data-button:focus-visible {
-  background: var(--soft-yellow, #fff0a8);
+  background: var(--yellow--soft, #fff0a8);
 }
 @media (max-width: 900px) {
   .survey-data-option.is-in-photo { width: 100%; }

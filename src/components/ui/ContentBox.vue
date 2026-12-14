@@ -16,7 +16,7 @@ defineProps({
 <style scoped>
 :where(.content-box) {
   border-radius: var(--radius--lg);
-  color: var(--muted);
+  color: var(--text--muted);
   display: block;
   padding: 20px;
   margin-bottom: 20px;
@@ -29,7 +29,7 @@ defineProps({
 .intro-eyebrow {
   margin: 0 0 7px;
 
-  color: var(--accent-text);
+  color: var(--text--accent);
 
   font-size: 0.76rem;
   font-weight: 700;

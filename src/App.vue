@@ -82,7 +82,7 @@ const isDev = import.meta.env.DEV;
   display: grid;
   place-items: center;
 
-  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  background: color-mix(in srgb, var(--bg--surface) 55%, transparent);
   pointer-events: none;
 }
 

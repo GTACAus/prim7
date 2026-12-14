@@ -70,7 +70,7 @@ onBeforeUnmount(() => clearInterval(timer));
   width: var(--spinner-size);
   height: var(--spinner-size);
 
-  background: var(--surface);
+  background: var(--bg--surface);
   border: var(--border--md);
   border-radius: 50%;
   box-shadow: var(--shadow--sm);
@@ -82,7 +82,7 @@ onBeforeUnmount(() => clearInterval(timer));
   height: 72%;
 
   border: var(--ring-width) solid;
-  border-color: var(--marker) var(--orange) var(--accent) var(--marker-2);
+  border-color: var(--bg--highlight--strong) var(--orange) var(--bg--accent--strong) var(--bg--highlight--alt);
   border-radius: 50%;
 
   animation: load-spinner-turn 0.9s cubic-bezier(0.55, 0.15, 0.45, 0.85)
@@ -92,7 +92,7 @@ onBeforeUnmount(() => clearInterval(timer));
 .load-spinner-label {
   margin: 0;
 
-  color: var(--accent-text);
+  color: var(--text--accent);
 
   font-size: 0.8rem;
   font-weight: 700;

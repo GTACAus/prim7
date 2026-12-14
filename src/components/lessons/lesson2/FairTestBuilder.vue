@@ -552,15 +552,15 @@ h2 {
 }
 .bk3-progress-step {
   padding: 12px 16px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 14px;
   background: #fff;
-  color: var(--charcoal);
+  color: var(--text);
   font: inherit;
   font-weight: 700;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 4px 0 var(--charcoal);
+  box-shadow: 0 4px 0 var(--line);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease,
@@ -568,7 +568,7 @@ h2 {
 }
 .bk3-progress-step:not(.active):hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 var(--charcoal);
+  box-shadow: 0 6px 0 var(--line);
 }
 .bk3-progress-step.active {
   color: #fff;
@@ -587,14 +587,14 @@ h2 {
   border-top: 6px solid var(--green);
 }
 .bk3-progress-step.active.stage-change {
-  background: var(--soft-yellow);
-  border-color: var(--charcoal);
-  color: var(--charcoal);
+  background: var(--yellow--soft);
+  border-color: var(--line);
+  color: var(--text);
 }
 .bk3-progress-step.active.stage-control {
-  background: var(--soft-green);
-  border-color: var(--charcoal);
-  color: var(--charcoal);
+  background: var(--green--soft);
+  border-color: var(--line);
+  color: var(--text);
 }
 
 /* ---------- choices ---------- */
@@ -603,9 +603,9 @@ h2 {
   margin-bottom: 14px;
   padding: 18px;
   background: var(--paper);
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 18px;
-  box-shadow: 0 5px 0 var(--charcoal);
+  box-shadow: 0 5px 0 var(--line);
 }
 .control-instruction {
   margin: 0 0 10px;
@@ -619,12 +619,12 @@ h2 {
 .choice-button {
   --padding: 8px 13px;
   --background: #fff;
-  --color: var(--charcoal);
+  --color: var(--text);
   --border-radius: 11px;
   --font-weight: 700;
 
-  --background-hover: var(--soft-purple);
-  --color-hover: var(--charcoal);
+  --background-hover: var(--purple--soft);
+  --color-hover: var(--text);
   --translate-amount-hover: -2px;
 
   --background-active: var(--purple);
@@ -641,8 +641,8 @@ h2 {
   gap: 10px;
   margin-top: 16px;
   padding: 15px 17px;
-  background: var(--soft-blue);
-  border: 2px solid var(--charcoal);
+  background: var(--blue--soft);
+  border: 2px solid var(--line);
   border-radius: 16px;
 }
 .bk3-panel-heading {
@@ -668,12 +668,12 @@ h2 {
   gap: 3px;
   padding: 10px 14px;
   background: white;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 12px;
   text-align: center;
 }
 .bk3-comparison-condition small {
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.77rem;
   font-weight: 600;
 }
@@ -689,7 +689,7 @@ h2 {
 .bk3-hint,
 .control-editor-empty {
   margin-top: 12px;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -698,10 +698,10 @@ h2 {
 
 .bk3-main-card,
 .bk3-blueprint {
-  background: linear-gradient(to bottom, white, var(--soft-blue));
-  border: 3px solid var(--charcoal);
+  background: linear-gradient(to bottom, white, var(--blue--soft));
+  border: 3px solid var(--line);
   border-radius: 20px;
-  box-shadow: 0 5px 0 var(--charcoal);
+  box-shadow: 0 5px 0 var(--line);
 }
 .bk3-main-card {
   padding: 16px;
@@ -711,7 +711,7 @@ h2 {
   position: relative;
   min-height: 480px;
   overflow: hidden;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 18px;
   background: linear-gradient(to bottom, #fffdf4 0 88%, #eee7d6 88% 100%);
 }
@@ -724,7 +724,7 @@ h2 {
   width: 78px;
   height: 70%;
   background: #fff8c9;
-  border: 4px solid var(--charcoal);
+  border: 4px solid var(--line);
   border-radius: 10px;
 }
 .ruler::before,
@@ -752,7 +752,7 @@ h2 {
   position: absolute;
   top: -27px;
   left: -8px;
-  color: var(--charcoal);
+  color: var(--text);
   font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
@@ -764,7 +764,7 @@ h2 {
   transform: translateX(-50%);
   padding: 6px 12px;
   background: #fff;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 999px;
   font-weight: 700;
 }
@@ -794,7 +794,7 @@ h2 {
   width: var(--size);
   height: var(--size);
   transform: translate(-50%, -50%);
-  border: 4px solid var(--charcoal);
+  border: 4px solid var(--line);
   border-radius: 50%;
   box-shadow: 0 8px 0 rgba(48, 51, 47, 0.14);
   transition:
@@ -864,7 +864,7 @@ h2 {
   place-items: center;
   width: 28%;
   height: 58px;
-  border: 4px solid var(--charcoal);
+  border: 4px solid var(--line);
   border-radius: 10px 10px 4px 4px;
   font-weight: 700;
   transition: background 0.25s;
@@ -904,7 +904,7 @@ h2 {
   background: #fff;
   border: 2px solid var(--line);
   border-radius: 14px;
-  box-shadow: 0 4px 0 var(--charcoal);
+  box-shadow: 0 4px 0 var(--line);
 }
 .blueprint-card strong {
   display: block;
@@ -923,11 +923,11 @@ h2 {
 .blueprint-message {
   position: relative;
   margin-top: 20px;
-  color: var(--charcoal);
+  color: var(--text);
   font-weight: 800;
 }
 .blueprint-warning {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   border-top: 4px solid var(--orange);
 }
 .blueprint-warning::before {

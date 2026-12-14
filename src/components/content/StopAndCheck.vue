@@ -60,7 +60,7 @@ defineExpose({ pressed });
   grid-column: 1 / -1;
   margin: 20px 0 0;
   padding: 15px 15px 10px;
-  background-color: var(--soft-green);
+  background-color: var(--bg--success);
   font-weight: 500;
 }
 

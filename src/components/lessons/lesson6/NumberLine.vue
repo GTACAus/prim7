@@ -2034,7 +2034,7 @@ onBeforeUnmount(() => {
   gap: 18px;
   align-items: center;
   margin-bottom: 28px;
-  background: var(--soft-blue);
+  background: var(--blue--soft);
 }
 
 .instruction-card h2 {
@@ -2066,9 +2066,9 @@ onBeforeUnmount(() => {
   height: 52px;
   padding: 0;
   background: var(--green);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 50%;
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -2089,19 +2089,19 @@ onBeforeUnmount(() => {
 
 .line-arrow:hover:not(:disabled),
 .line-arrow:focus-visible:not(:disabled) {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   outline: none;
 }
 
 .line-arrow:active:not(:disabled) {
-  box-shadow: 0 1px 0 var(--charcoal);
+  box-shadow: 0 1px 0 var(--line);
   transform: translateY(2px);
 }
 
 .line-arrow:disabled {
   cursor: not-allowed;
   opacity: 0.38;
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
   transform: none;
 }
 
@@ -2119,7 +2119,7 @@ onBeforeUnmount(() => {
   aspect-ratio: 2172 / 724; /* matches Rockplatform.png exactly */
   padding: 0 30px;
   overflow: visible;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 16px;
   grid-row: 2;
   grid-column: 2;
@@ -2188,14 +2188,14 @@ onBeforeUnmount(() => {
   outline: none;
   transform: translate(-50%, -50%) scale(1.18);
   text-shadow:
-    -2px -2px 0 var(--charcoal),
-    2px -2px 0 var(--charcoal),
-    -2px 2px 0 var(--charcoal),
-    2px 2px 0 var(--charcoal),
-    -2px 0px 0 var(--charcoal),
-    2px 0px 0 var(--charcoal),
-    0px -2px 0 var(--charcoal),
-    0px 2px 0 var(--charcoal);
+    -2px -2px 0 var(--line),
+    2px -2px 0 var(--line),
+    -2px 2px 0 var(--line),
+    2px 2px 0 var(--line),
+    -2px 0px 0 var(--line),
+    2px 0px 0 var(--line),
+    0px -2px 0 var(--line),
+    0px 2px 0 var(--line);
 }
 
 /* The original distance buttons are the only survey navigation. Their
@@ -2232,9 +2232,9 @@ onBeforeUnmount(() => {
   width: max-content;
   color: white;
   text-shadow:
-    -1px -1px 1px var(--charcoal),
-    1px 1px 1px var(--charcoal),
-    0 0 3px var(--charcoal);
+    -1px -1px 1px var(--line),
+    1px 1px 1px var(--line),
+    0 0 3px var(--line);
   font-size: 0.88rem;
   font-weight: 700;
   transform: translateX(-50%);
@@ -2268,8 +2268,8 @@ onBeforeUnmount(() => {
 .activity-note {
   margin: 22px 0 20px;
   padding: 14px 16px;
-  background: var(--soft-yellow);
-  border: 2px solid var(--charcoal);
+  background: var(--yellow--soft);
+  border: 2px solid var(--line);
   border-radius: 14px;
   line-height: 1.5;
   text-align: center;
@@ -2278,8 +2278,8 @@ onBeforeUnmount(() => {
   /* display: block; */
   margin: 10px 0 20px;
   padding: 14px 16px;
-  background: var(--soft-green);
-  border: 3px solid var(--charcoal);
+  background: var(--green--soft);
+  border: 3px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow--sm);
   color: var(--text);
@@ -2392,7 +2392,7 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
   width: 15px;
   height: 15px;
-  border: 1.5px solid var(--muted);
+  border: 1.5px solid var(--text--muted);
   border-radius: 50%;
   background: var(--paper);
   color: var(--text);
@@ -2402,11 +2402,11 @@ onBeforeUnmount(() => {
 }
 .species-mini-checkpoint.is-partial {
   border-color: var(--purple);
-  background: var(--soft-blue);
+  background: var(--blue--soft);
 }
 .species-mini-checkpoint.is-complete {
   border-color: var(--green);
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .species-select-button {
@@ -2415,9 +2415,9 @@ onBeforeUnmount(() => {
   padding: clamp(6px, 1.2vw, 10px);
   overflow: hidden;
   background: var(--paper);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 50%;
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
   cursor: pointer;
   font-family: inherit;
   transition:
@@ -2435,24 +2435,24 @@ onBeforeUnmount(() => {
 
 .species-select-button:hover:not(:disabled),
 .species-select-button:focus-visible {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   outline: none;
 }
 
 .species-select-button:active {
-  box-shadow: 0 1px 0 var(--charcoal);
+  box-shadow: 0 1px 0 var(--line);
   transform: translateY(2px);
 }
 
 .species-select-button:disabled {
   cursor: not-allowed;
   opacity: 0.38;
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
   transform: none;
 }
 
 .species-select-button.is-active {
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border-color: var(--purple);
   box-shadow: none;
   transform: translateY(3px);
@@ -2510,7 +2510,7 @@ onBeforeUnmount(() => {
 .bar-stack-row .stack-placeholder {
   margin: 0;
   padding: 40px 0;
-  color: var(--muted);
+  color: var(--text--muted);
   text-align: center;
 }
 
@@ -2582,7 +2582,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.72rem;
   font-weight: 700;
   transition: bottom 0.7s ease;
@@ -2616,7 +2616,7 @@ onBeforeUnmount(() => {
 }
 
 .x-axis-tick-mark {
-  stroke: var(--charcoal);
+  stroke: var(--line);
   stroke-width: 3;
 }
 
@@ -2719,9 +2719,9 @@ onBeforeUnmount(() => {
 .hide-counters-button {
   padding: 10px 16px;
   background: white;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 14px;
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
   --color: var(--text);
   font-family: inherit;
   font-size: 0.92rem;
@@ -2738,13 +2738,13 @@ onBeforeUnmount(() => {
 .graph-toggle-button:focus-visible:not(:disabled),
 .hide-counters-button:hover:not(:disabled),
 .hide-counters-button:focus-visible:not(:disabled) {
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   outline: none;
 }
 
 .graph-toggle-button:active:not(:disabled),
 .hide-counters-button:active:not(:disabled) {
-  box-shadow: 0 1px 0 var(--charcoal);
+  box-shadow: 0 1px 0 var(--line);
   transform: translateY(2px);
 }
 
@@ -2755,7 +2755,7 @@ onBeforeUnmount(() => {
 }
 
 .hide-counters-button.is-active {
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border-color: var(--purple);
   box-shadow: 0 3px 0 var(--purple);
 }
@@ -2787,7 +2787,7 @@ onBeforeUnmount(() => {
   );
 
   box-sizing: border-box;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 3px;
   transform: translate(-50%, -50%);
 }
@@ -2803,7 +2803,7 @@ onBeforeUnmount(() => {
 .bar-stack-label span {
   display: block;
   margin-top: 2px;
-  color: var(--muted);
+  color: var(--text--muted);
   font-weight: 500;
   font-size: 0.76rem;
 }
@@ -2922,7 +2922,7 @@ onBeforeUnmount(() => {
 
 .number-line-results-heading p {
   margin: 0;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.88rem;
   line-height: 1.35;
   text-align: right;
@@ -3043,8 +3043,8 @@ onBeforeUnmount(() => {
   width: min(680px, 100%);
   margin: 20px auto 4px;
   padding: 14px 16px;
-  background: var(--soft-blue);
-  border: 2px solid var(--charcoal);
+  background: var(--blue--soft);
+  border: 2px solid var(--line);
   border-radius: 16px;
   text-align: center;
 }
@@ -3073,8 +3073,8 @@ onBeforeUnmount(() => {
   width: min(680px, 100%);
   margin: 20px auto 4px;
   padding: 14px 16px;
-  background: var(--soft-yellow);
-  border: 2px solid var(--charcoal);
+  background: var(--yellow--soft);
+  border: 2px solid var(--line);
   border-radius: 16px;
   text-align: center;
 }
@@ -3110,7 +3110,7 @@ onBeforeUnmount(() => {
 /* Make the next point visually obvious during the connect-the-points
    step. The JS also rejects out-of-order clicks with a short shake. */
 .number-line-workspace .line-graph-point.is-next:not(.is-connected) {
-  fill: var(--soft-yellow);
+  fill: var(--yellow--soft);
   stroke-width: 5;
   filter: drop-shadow(0 0 3px var(--yellow));
 }
@@ -3145,7 +3145,7 @@ onBeforeUnmount(() => {
   content: "";
   position: absolute;
   inset: -9px;
-  border: 3px solid var(--soft-yellow, #fff0a8);
+  border: 3px solid var(--yellow--soft, #fff0a8);
   border-radius: 50%;
   pointer-events: none;
   animation: line-start-pulse 2.2s ease-in-out infinite;
@@ -3159,7 +3159,7 @@ onBeforeUnmount(() => {
   width: max-content;
   max-width: 160px;
   padding: 9px 12px;
-  background: var(--soft-yellow, #fff0a8);
+  background: var(--yellow--soft, #fff0a8);
   border: 2px solid var(--charcoal, #30332f);
   border-radius: 12px;
   box-shadow: 0 2px 0 var(--charcoal, #30332f);
@@ -3241,7 +3241,7 @@ onBeforeUnmount(() => {
   border: 2px solid var(--charcoal, #30332f) !important;
   border-radius: 12px;
   box-shadow: 0 2px 0 var(--charcoal, #30332f);
-  background: var(--soft-yellow, #fff0a8);
+  background: var(--yellow--soft, #fff0a8);
   color: var(--text, #30332f);
   font-size: 0.87rem;
   font-weight: 700;
@@ -3271,24 +3271,24 @@ onBeforeUnmount(() => {
    outside the button, never intercepts clicks and does not change layout. */
 .number-line-animal-buttons.is-choice-coached
   .species-select-button:not(:disabled) {
-  outline: 3px solid var(--soft-yellow, #fff0a8);
+  outline: 3px solid var(--yellow--soft, #fff0a8);
   outline-offset: 2px;
   box-shadow:
-    0 3px 0 var(--charcoal),
-    0 0 0 5px var(--soft-yellow, #fff0a8);
+    0 3px 0 var(--line),
+    0 0 0 5px var(--yellow--soft, #fff0a8);
   animation: animal-choice-pulse 2.4s ease-in-out infinite;
 }
 @keyframes animal-choice-pulse {
   0%,
   100% {
     box-shadow:
-      0 3px 0 var(--charcoal),
-      0 0 0 4px var(--soft-yellow, #fff0a8);
+      0 3px 0 var(--line),
+      0 0 0 4px var(--yellow--soft, #fff0a8);
   }
   50% {
     box-shadow:
-      0 3px 0 var(--charcoal),
-      0 0 0 9px var(--soft-yellow, #fff0a8);
+      0 3px 0 var(--line),
+      0 0 0 9px var(--yellow--soft, #fff0a8);
   }
 }
 .number-line-animal-buttons.is-choice-coached
@@ -3377,7 +3377,7 @@ onBeforeUnmount(() => {
   50% {
     box-shadow:
       inset 0 0 0 4px var(--yellow, #ffcc25),
-      0 0 0 3px var(--soft-yellow, #fff0a8);
+      0 0 0 3px var(--yellow--soft, #fff0a8);
   }
 }
 .number-line-workspace .bar-stack-label span {
@@ -3431,7 +3431,7 @@ onBeforeUnmount(() => {
 /* The alternate distances have a quiet, non-interactive ring during the
    first tally review. No ongoing prompt or animation once searching resumes. */
 .line-point.is-distance-coached:not(:disabled) {
-  box-shadow: 0 0 0 3px var(--soft-yellow, #fff0a8);
+  box-shadow: 0 0 0 3px var(--yellow--soft, #fff0a8);
 }
 .line-point.is-distance-coached:focus-visible {
   outline: 3px solid var(--purple, #754bff);
@@ -3467,7 +3467,7 @@ onBeforeUnmount(() => {
   padding: 7px 12px;
   border: 2px solid var(--charcoal, #30332f);
   border-radius: 9px;
-  background: var(--soft-yellow, #fff0a8);
+  background: var(--yellow--soft, #fff0a8);
   color: var(--text, #30332f);
   box-shadow: 0 2px 0 var(--charcoal, #30332f);
   font: inherit;
@@ -3530,10 +3530,10 @@ onBeforeUnmount(() => {
 @keyframes new-distance-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 3px var(--soft-yellow, #fff0a8);
+    box-shadow: 0 0 0 3px var(--yellow--soft, #fff0a8);
   }
   50% {
-    box-shadow: 0 0 0 7px var(--soft-yellow, #fff0a8);
+    box-shadow: 0 0 0 7px var(--yellow--soft, #fff0a8);
   }
 }
 @media (max-width: 520px) {
@@ -3634,7 +3634,7 @@ onBeforeUnmount(() => {
   background: #fffdfa;
 }
 .first-count-next .first-count-distance-button:hover {
-  background: var(--soft-yellow, #fff0a8);
+  background: var(--yellow--soft, #fff0a8);
 }
 .first-count-next.is-choice-attention {
   border-color: #e7b81f;
@@ -3821,7 +3821,7 @@ onBeforeUnmount(() => {
 .number-line-workspace .y-axis-tick.is-minor::after {
   width: 5px;
   height: 1px;
-  background: var(--muted, #68736a);
+  background: var(--text--muted, #68736a);
 }
 /* The eight-unit elephant stack has 10px between labels. Keep them
    distinct while the counters are present; the line-only view is larger. */
@@ -3858,7 +3858,7 @@ onBeforeUnmount(() => {
 .number-line-workspace .survey-y-title {
   position: absolute; top: 0; left: -86px; width: 42px;
   height: var(--row-height); display: flex; align-items: center; justify-content: center;
-  pointer-events: none; color: var(--charcoal); font-size: .79rem; font-weight: 700; line-height: 1.1;
+  pointer-events: none; color: var(--text); font-size: .79rem; font-weight: 700; line-height: 1.1;
 }
 .number-line-workspace .survey-y-title span {
   writing-mode: vertical-rl; transform: rotate(180deg);

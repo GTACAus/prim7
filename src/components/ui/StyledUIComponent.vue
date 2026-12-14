@@ -18,7 +18,7 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
       :background="{ color: 'soft-yellow' }"
       :border="{ color: 'orange', width: 'small', style: 'dashed', radius: 'md' }"
       :shadow="{ size: 'sm', color: 'orange' }"
-      :accent="{ color: 'purple', top: 'lg' }"
+      :accent="{ color: 'purple', top: 'xl' }"
       padding="md lg"
       margin="0 0 lg"
     />
@@ -29,7 +29,7 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
   shadow:     { size, color }              size -> --shadow--size--*; size "none" removes it
   accent:     { color, top, right, bottom, left }
               Thickens and colours chosen sides. A side takes a size ("lg" ->
-              --border-width--lg--bold), true (the bold version of this
+              --border-width--xl--bold), true (the bold version of this
               component's border width) or raw CSS ("8px").
   padding / margin: CSS shorthand, each part a --space--* size or raw CSS
               ("md", "sm lg", "0 0 lg", "auto").
@@ -39,7 +39,7 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
     variables on your own class - never the real properties:
 
       <StyledUIComponent class="pill"><slot /></StyledUIComponent>
-      .pill { --ui-radius: var(--radius--pill); --ui-bg: var(--accent); }
+      .pill { --ui-radius: var(--radius--pill); --ui-bg: var(--bg--accent--strong); }
 
     The base's defaults sit inside :where(), so your class always wins over
     them whatever order the CSS loads in, and the props (inline styles) always
@@ -188,7 +188,7 @@ const uiStyle = computed(() => {
   --ui-shadow: none;
   --ui-padding: 0;
   --ui-margin: 0;
-  --ui-animation: var(--animation-pop-in);
+  --ui-animation: var(--animation--pop-in);
 
   /* Per side, so accent can thicken and colour individual sides. */
   --ui-border-top-width: var(--ui-border-width);

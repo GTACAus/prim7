@@ -119,7 +119,7 @@ defineProps({
 .lesson-intro {
   position: relative;
 
-  padding-top: var(--padding--2xl);
+  padding-top: var(--padding--xl);
 }
 
 .lesson-summary {
@@ -127,7 +127,7 @@ defineProps({
   margin: 0 auto;
   margin-bottom: var(--margin--md);
 
-  color: var(--color--muted);
+  color: var(--text--muted);
 
   font-size: var(--font-size--base);
   line-height: 1.7;
@@ -149,11 +149,11 @@ defineProps({
   margin-bottom: var(--margin--md);
   padding: 30px 12px 30px 50px;
 
-  background: var(--surface);
+  background: var(--bg--surface);
   border: 2px solid var(--line);
   border-radius: 14px;
 
-  box-shadow: 0 3px 0 var(--soft);
+  box-shadow: 0 3px 0 var(--line--soft);
 
   color: var(--text);
   line-height: 1.45;
@@ -180,11 +180,11 @@ defineProps({
   height: 0.5rem;
   border: var(--border--md);
   border-radius: var(--radius--round);
-  background: var(--marker);
+  background: var(--bg--highlight--strong);
 }
 
 :deep(.objective-list > li li:nth-child(2n)::before) {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
 }
 
 :deep(.objective-list > li li:nth-child(3n)::before) {
@@ -208,11 +208,11 @@ defineProps({
   width: 30px;
   height: 30px;
 
-  background: var(--marker);
+  background: var(--bg--highlight--strong);
   border: var(--border--md);
   border-radius: var(--radius--round);
 
-  color: var(--on-marker);
+  color: var(--text--on-highlight);
   font-weight: 700;
 }
 
@@ -220,7 +220,7 @@ defineProps({
   margin: var(--margin--md) 0 var(--margin--lg);
   padding: var(--padding--md) var(--padding--lg);
 
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   border: var(--border--md);
   border-radius: var(--radius--sm);
 
@@ -255,7 +255,7 @@ defineProps({
 
   padding: var(--padding--md);
 
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   border: var(--border--md);
   border-radius: var(--radius--md);
 }
@@ -265,24 +265,24 @@ defineProps({
 }
 
 :deep(.stw-explanation span) {
-  color: var(--muted);
+  color: var(--text--muted);
 }
 
 :deep(.stw-explanation div:nth-child(2)) {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 :deep(.stw-explanation div:nth-child(3)) {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
 }
 
 .worksheet-button {
   display: inline-block;
-  --background: var(--marker);
-  --color: var(--on-marker);
+  --background: var(--bg--highlight--strong);
+  --color: var(--text--on-highlight);
   --padding: var(--padding--sm);
-  --background-hover: var(--marker-2);
-  --color-hover: var(--on-marker);
+  --background-hover: var(--bg--highlight--alt);
+  --color-hover: var(--text--on-highlight);
 
   z-index: inherit;
 }

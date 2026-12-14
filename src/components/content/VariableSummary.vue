@@ -48,7 +48,7 @@ import ContentBox from "../ui/ContentBox.vue";
 
 .variable-type-card p {
   margin: 0;
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.55;
 }
 

@@ -24,7 +24,7 @@
       padding: 26px 30px;
 
       background: var(--yellow);
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 26px;
 
       box-shadow: var(--shadow--md);
@@ -37,7 +37,7 @@
       overflow: hidden;
 
       background: var(--paper);
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 20px;
 
       box-shadow: 0 4px 0 rgba(48, 51, 47, 0.28);
@@ -201,7 +201,7 @@
     }
 
     .detective-embed-box {
-      background: var(--soft-blue);
+      background: var(--blue--soft);
       border: 3px solid var(--line);
       border-radius: 22px;
       padding: 12px;
@@ -272,7 +272,7 @@
       border-radius: var(--item-border-radius);
       padding: 10px;
       background: white;
-      border: 1px solid var(--charcoal);
+      border: 1px solid var(--line);
     }
 
     .plant-labels-activity [data-dd-item],
@@ -341,12 +341,12 @@
     .video-box,
     .writing-box {
       border-radius: 20px;
-      color: var(--muted);
+      color: var(--text--muted);
     }
 
     /* radius: PlantGame.vue */
     .plant-canvas {
-      color: var(--muted);
+      color: var(--text--muted);
     }
 
     .thinglink-box {

@@ -91,13 +91,13 @@ const difference = computed(() => {
 }
 
 .partd-difference-badge {
-  fill: var(--soft-orange);
+  fill: var(--orange--soft);
   stroke: var(--orange);
   stroke-width: 2.5;
 }
 
 .partd-difference-text {
-  fill: var(--charcoal);
+  fill: var(--text);
   font-size: 16px;
   font-weight: 800;
   text-anchor: middle;

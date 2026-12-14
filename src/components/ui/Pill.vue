@@ -23,10 +23,10 @@ import StyledUIComponent from "./StyledUIComponent.vue";
 <style scoped>
 .pill {
   /* Pill defaults (see StyledUIComponent for the full list). */
-  --ui-color: var(--on-accent);
+  --ui-color: var(--text--on-accent);
   --ui-font-size: var(--font-size--sm);
   --ui-font-weight: 700;
-  --ui-bg: var(--accent);
+  --ui-bg: var(--bg--accent--strong);
   --ui-radius: var(--radius--pill);
   --ui-shadow: var(--shadow--sm);
   --ui-padding: var(--space--sm) var(--space--lg);

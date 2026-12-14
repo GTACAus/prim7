@@ -1252,25 +1252,25 @@ defineExpose({ complete, predictionComplete });
 .linegraph-average-done { color: #176447; font-weight: 700; font-size: 0.9rem; display: inline-block; padding: 8px 0; }
 .linegraph-action-prompt { margin-bottom: 12px; }
 .linegraph-transition-note { margin: 0 0 10px; font-size: 0.88rem; line-height: 1.45; color: var(--text); padding-bottom: 8px; border-bottom: 1px solid rgba(48,51,47,.2); }
-.linegraph-correction { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--orange); background: var(--soft-orange); border-radius: 6px; font-size: 0.9rem; line-height: 1.45; }
+.linegraph-correction { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--orange); background: var(--orange--soft); border-radius: 6px; font-size: 0.9rem; line-height: 1.45; }
 .linegraph-correction strong { display: block; margin-bottom: 2px; }
 /* Correct placements get local visual feedback; keep the spoken confirmation
    for assistive technology without adding another instruction on screen. */
 .linegraph-axis-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .axis-slot.linegraph-slot-filled:not(.axis-complete) {
-  background: var(--soft-green);
+  background: var(--green--soft);
   border-color: var(--green);
   border-style: solid;
   animation: linegraph-slot-confirm 0.55s ease-out;
 }
 .partb-final-axis-label.visible { animation: linegraph-axis-confirm 0.65s ease-out; }
 @keyframes linegraph-slot-confirm { 0%, 25% { box-shadow: 0 0 0 4px rgba(0,185,130,.28); } 100% { box-shadow: 0 0 0 0 rgba(0,185,130,0); } }
-@keyframes linegraph-axis-confirm { 0%, 30% { fill: #00845d; } 100% { fill: var(--charcoal); } }
-.linegraph-action-prompt .linegraph-point-step { color: var(--muted); font-size: .85rem; letter-spacing: .015em; margin: 0 0 8px; }
+@keyframes linegraph-axis-confirm { 0%, 30% { fill: #00845d; } 100% { fill: var(--text); } }
+.linegraph-action-prompt .linegraph-point-step { color: var(--text--muted); font-size: .85rem; letter-spacing: .015em; margin: 0 0 8px; }
 .linegraph-coordinate-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
 .linegraph-coordinate-value { min-width: 0; border: 1px solid rgba(48,51,47,.22); background: rgba(255,255,255,.7); border-radius: 8px; text-align: center; padding: 7px 5px; }
-.linegraph-coordinate-value span { display: block; font-size: .76rem; color: var(--muted); }
-.linegraph-coordinate-value strong { display: block; color: var(--charcoal); font-size: 1.3rem; line-height: 1.25; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.linegraph-coordinate-value span { display: block; font-size: .76rem; color: var(--text--muted); }
+.linegraph-coordinate-value strong { display: block; color: var(--text); font-size: 1.3rem; line-height: 1.25; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
 /* Distance and Average stay colour-linked to the graph cues. The text
    prompt names the source column; no extra letters beside the numbers. */
 .linegraph-coordinate-x, .linegraph-source-x { --source-fill: #ffe8a0; --source-active-fill: #ffdf7b; --source-edge: #bd8611; --source-ink: #684600; }
@@ -1287,7 +1287,7 @@ defineExpose({ complete, predictionComplete });
   0%, 100% { box-shadow: inset 0 0 0 3px var(--source-edge); }
   45% { box-shadow: inset 0 0 0 4px var(--source-edge); }
 }
-.linegraph-action-prompt .linegraph-current-action { display: block; font-weight: 700; color: var(--charcoal); line-height: 1.45; }
+.linegraph-action-prompt .linegraph-current-action { display: block; font-weight: 700; color: var(--text); line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) {
   .axis-slot.linegraph-slot-filled:not(.axis-complete), .partb-final-axis-label.visible { animation: none; }
 }
@@ -1386,8 +1386,8 @@ defineExpose({ complete, predictionComplete });
 .graph-badge {
   flex: 0 0 auto;
   padding: 6px 10px;
-  background: var(--soft-yellow);
-  border: 2px solid var(--charcoal);
+  background: var(--yellow--soft);
+  border: 2px solid var(--line);
   border-radius: 999px;
   font-size: 0.76rem;
   font-weight: 700;
@@ -1397,21 +1397,21 @@ defineExpose({ complete, predictionComplete });
 .challenge-complete {
   margin-top: 14px;
   padding: 14px 16px;
-  background: var(--soft-green);
-  border: 2px solid var(--charcoal);
+  background: var(--green--soft);
+  border: 2px solid var(--line);
   border-radius: 14px;
   font-weight: 700;
   line-height: 1.45;
 }
 
 .partc-data-table :deep(tr.partc-current-row td) {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   font-weight: 800;
 }
 /* The calculated average has its own green rule in graphs.css. The active
    row takes precedence, including that cell, throughout all four activities. */
 .linegraph-data-table tr.partc-current-row > td.partb-average-cell.calculated {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   animation: none;
 }
 /* The whole current row stays yellow. During the table scaffold, soften
@@ -1486,7 +1486,7 @@ defineExpose({ complete, predictionComplete });
 }
 
 #lineGraphPlantsSvg .linegraph-point.connect-error {
-  fill: var(--soft-orange);
+  fill: var(--orange--soft);
   stroke: var(--orange);
 }
 

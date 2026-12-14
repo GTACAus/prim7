@@ -30,6 +30,7 @@ function vueStyleLayers() {
       const [file, query = ""] = id.split("?");
       if (!file.endsWith(".vue") || !/(^|&)type=style(&|$)/.test(query)) return;
       if (!/\.css$/.test(query)) return; // lang="scss" etc. aren't used here
+      if (/\/node_modules\//.test(file.replace(/\\/g, "/"))) return; // only our own SFCs, not dev tools'
       const layer = /\/src\/views\//.test(file.replace(/\\/g, "/"))
         ? "pages"
         : "components";

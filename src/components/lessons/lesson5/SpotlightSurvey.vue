@@ -448,7 +448,7 @@ defineExpose({ countsCorrect, reset });
   text-align: center;
   border-radius: 10px;
   overflow: hidden;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
 }
 .stage {
   position: relative;
@@ -739,7 +739,7 @@ defineExpose({ countsCorrect, reset });
   width: 165px;
   padding: 16px 14px;
   background: white;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 16px;
   box-shadow: 0 3px 0 rgba(48, 51, 47, 0.2);
   transition:
@@ -765,7 +765,7 @@ defineExpose({ countsCorrect, reset });
   height: 112px;
   padding: 8px;
   background: var(--paper);
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 50%;
   overflow: hidden;
 }
@@ -785,7 +785,7 @@ defineExpose({ countsCorrect, reset });
   width: 18px;
   height: 18px;
   background: var(--orange);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 50%;
   animation: graphPointPop 0.3s ease-out;
 }
@@ -797,7 +797,7 @@ defineExpose({ countsCorrect, reset });
 }
 
 .animal-counter.counter-correct {
-  background: var(--soft-green);
+  background: var(--green--soft);
   border-color: var(--green);
 }
 
@@ -806,7 +806,7 @@ defineExpose({ countsCorrect, reset });
 }
 
 .animal-counter.counter-incorrect {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   border-color: var(--orange);
   animation: choice-buzz 0.28s ease;
 }
@@ -841,7 +841,7 @@ defineExpose({ countsCorrect, reset });
 
 .stack-toggle-button {
   flex: 1 1 180px;
-  background: var(--soft-purple);
+  background: var(--purple--soft);
   --color: var(--text);
 
   --color-hover: var(--paper);
@@ -853,7 +853,7 @@ defineExpose({ countsCorrect, reset });
   margin-top: 18px;
   padding: 20px 16px 16px;
   background: white;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow--sm);
 }
@@ -874,7 +874,7 @@ defineExpose({ countsCorrect, reset });
   gap: 28px;
   min-height: 220px;
   padding: 0 10px;
-  border-bottom: 3px solid var(--charcoal);
+  border-bottom: 3px solid var(--line);
   transition:
     flex-direction 0s 0.2s,
     border 0.4s ease,
@@ -956,8 +956,8 @@ defineExpose({ countsCorrect, reset });
 
   box-sizing: border-box;
 
-  border-top: 2px solid var(--charcoal);
-  border-bottom: 2px solid var(--charcoal);
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
 
   transform-style: preserve-3d;
   backface-visibility: visible;
@@ -977,7 +977,7 @@ defineExpose({ countsCorrect, reset });
 
   box-sizing: border-box;
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 50%;
 
   /*
@@ -1041,7 +1041,7 @@ defineExpose({ countsCorrect, reset });
 .bar-stack-label :deep(span) {
   display: block;
   margin-top: 2px;
-  color: var(--muted);
+  color: var(--text--muted);
   font-weight: 500;
   font-size: 0.76rem;
 }

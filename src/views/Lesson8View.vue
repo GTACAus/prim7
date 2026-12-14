@@ -668,7 +668,7 @@ const posterCheck = ref(null);
     margin: 0 0 12px;
     padding: 10px 14px;
 
-    background: var(--soft-yellow);
+    background: var(--yellow--soft);
     border: 2px solid var(--line);
     border-radius: 12px;
   }
@@ -677,7 +677,7 @@ const posterCheck = ref(null);
     margin: 0 0 18px;
     padding: 14px 18px;
 
-    background: var(--soft-green);
+    background: var(--green--soft);
     border: 2px solid var(--line);
     border-radius: 14px;
     box-shadow: var(--shadow--sm);
@@ -686,7 +686,7 @@ const posterCheck = ref(null);
   }
 
   .l8-eyebrow {
-    color: var(--accent-text);
+    color: var(--text--accent);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -702,7 +702,7 @@ const posterCheck = ref(null);
     margin-bottom: 18px;
     padding: 32px 20px;
 
-    background: var(--soft-blue);
+    background: var(--blue--soft);
     border: 3px dashed var(--line);
     border-radius: 20px;
 
@@ -719,7 +719,7 @@ const posterCheck = ref(null);
   }
 
   .l8-placeholder small {
-    color: var(--muted);
+    color: var(--text--muted);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -738,7 +738,7 @@ const posterCheck = ref(null);
 
   .l8-bubble h3 {
     margin: 0 0 8px;
-    color: var(--accent-text);
+    color: var(--text--accent);
   }
 
   /* ---------- Observations ---------- */
@@ -765,7 +765,7 @@ const posterCheck = ref(null);
     width: 22px;
     height: 22px;
 
-    background: var(--soft-green);
+    background: var(--green--soft);
     border: 2px solid var(--line);
     border-radius: 6px;
 
@@ -926,9 +926,9 @@ const posterCheck = ref(null);
 
   .l8-template-button {
     display: inline-block;
-    --background: var(--marker);
-    --color: var(--on-marker);
-    --background-hover: var(--marker-2);
+    --background: var(--bg--highlight--strong);
+    --color: var(--text--on-highlight);
+    --background-hover: var(--bg--highlight--alt);
   }
 
   .l8-checklist {

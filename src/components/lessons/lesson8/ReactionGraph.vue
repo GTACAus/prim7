@@ -765,7 +765,7 @@ defineExpose({ reset, complete });
                   <path
                     :d="`M${L} ${T}V${T + PH}H${W - R}`"
                     fill="none"
-                    stroke="var(--charcoal)"
+                    stroke="var(--line)"
                     stroke-width="3"
                   />
 
@@ -781,7 +781,7 @@ defineExpose({ reset, complete });
                         rx="3"
                         :fill="rows[bar.k].fill"
                         :stroke="
-                          bar.k === active ? 'var(--charcoal)' : '#8a8a8a'
+                          bar.k === active ? 'var(--line)' : '#8a8a8a'
                         "
                         :stroke-width="bar.k === active ? 2.5 : 1.2"
                       />
@@ -952,7 +952,7 @@ defineExpose({ reset, complete });
   border: 3px solid;
   border-radius: 50%;
 
-  --background-hover: var(--soft-green);
+  --background-hover: var(--green--soft);
   --translate-amount-hover: -5px;
 }
 
@@ -989,7 +989,7 @@ defineExpose({ reset, complete });
   display: inline-block;
   padding: 5px 12px;
 
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border: 1px solid var(--line);
   border-radius: 99px;
 
@@ -1258,7 +1258,7 @@ defineExpose({ reset, complete });
 }
 
 .gb-chart text {
-  fill: var(--charcoal);
+  fill: var(--text);
   font-weight: 700;
 }
 

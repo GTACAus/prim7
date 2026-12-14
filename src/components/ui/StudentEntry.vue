@@ -265,7 +265,7 @@ defineExpose({ reset, focus: () => inputEl.value?.focus() });
   max-width: var(--entry-max-width, min(100%, 80vw));
   padding: var(--padding, 10px);
   border: var(--border, var(--border--md));
-  border-radius: var(--border-radius, var(--border--sm));
+  border-radius: var(--border-radius, var(--radius--sm));
   background: var(--background, white);
   font-size: var(--entry-font-size, clamp(12px, 1.6vw, 18px));
   font-weight: 700;
@@ -273,7 +273,7 @@ defineExpose({ reset, focus: () => inputEl.value?.focus() });
 }
 
 :where(.student-entry-single) {
-  --background: var(--soft-green);
+  --background: var(--green--soft);
 
   display: inline-flex;
   align-items: center;

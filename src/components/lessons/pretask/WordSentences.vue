@@ -259,7 +259,7 @@ import DragItem from "@/components/activities/DragItem.vue";
   padding: var(--padding);
   background: var(--background);
   border: var(--border);
-  color: var(--charcoal);
+  color: var(--text);
   border-radius: var(--border-radius);
   font-weight: 500;
   transition: transform 0.15s, opacity 0.15s, background 0.15s;
@@ -270,7 +270,7 @@ import DragItem from "@/components/activities/DragItem.vue";
 }
 
 .word-sentences-activity :deep([data-dd-item]:not(.dd-placed):hover) {
-  background: var(--soft-green);
+  background: var(--green--soft);
   transform: scale(1.05);
 }
 
@@ -286,7 +286,7 @@ import DragItem from "@/components/activities/DragItem.vue";
 /* The drag ghost is a copy of the item on <body>, outside this component, so
    it can't be scoped to it: it is matched on the pre-task page instead. */
 :global([data-page="pretask"] .word-chip.dd-ghost) {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 @keyframes bounce-once {

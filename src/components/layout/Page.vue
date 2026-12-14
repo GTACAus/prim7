@@ -343,9 +343,9 @@ defineExpose({
   display: contents;
 }
 .page {
-  width: min(var(--page-base), 94%);
+  width: min(var(--page--base), 94%);
   margin: 0 auto;
-  padding: var(--padding--2xl) 0 var(--padding--2xl);
+  padding: var(--padding--xl) 0 var(--padding--xl);
 }
 .page :deep(.section:nth-child(2n) .section-title) {
   background: var(--green);
@@ -370,6 +370,6 @@ defineExpose({
   text-align: center;
   --color: var(--text);
   --background: var(--paper);
-  --background-hover: var(--soft-green);
+  --background-hover: var(--green--soft);
 }
 </style>

@@ -144,11 +144,11 @@ const classes = {
 }
 
 .ball-pair-card.correct-selection {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .ball-pair-card.incorrect-selection {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
 }
 
 .ball-pair-images {
@@ -196,11 +196,11 @@ const classes = {
 }
 
 .ball-pair-card-feedback.feedback-success {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .ball-pair-card-feedback.feedback-try-again {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
 }
 
 .ball-pair-feedback-title {

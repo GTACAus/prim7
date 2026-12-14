@@ -251,9 +251,9 @@ function overlayStyle(spot) {
 .survey-panel-heading .quadrat-location {
   margin: 0;
   padding: 4px 10px;
-  border: 1px solid var(--charcoal);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--soft-blue, #d8eef3);
+  background: var(--blue--soft, #d8eef3);
   color: var(--text);
   font-size: 0.85rem;
   font-weight: 700;
@@ -262,7 +262,7 @@ function overlayStyle(spot) {
 .survey-panel-heading p {
   margin: 0;
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--text--muted);
 }
 .survey-progress-row {
   display: flex;
@@ -284,11 +284,11 @@ function overlayStyle(spot) {
 }
 .survey-clue-button {
   padding: 6px 11px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 10px;
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   color: var(--text);
-  box-shadow: 0 2px 0 var(--charcoal);
+  box-shadow: 0 2px 0 var(--line);
   font: inherit;
   font-size: 0.86rem;
   font-weight: 700;
@@ -301,7 +301,7 @@ function overlayStyle(spot) {
   outline-offset: 1px;
 }
 .survey-clue-note {
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.78rem;
 }
 
@@ -323,13 +323,13 @@ function overlayStyle(spot) {
   gap: 5px;
   min-height: 30px;
   padding: 4px 9px;
-  color: var(--muted);
+  color: var(--text--muted);
   cursor: pointer;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.25;
-  border: 1px solid var(--charcoal);
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--paper);
   transition: color 0.2s ease, background 0.2s ease;
@@ -340,7 +340,7 @@ function overlayStyle(spot) {
 }
 .panel-close:hover {
   color: var(--text);
-  background: var(--soft-orange);
+  background: var(--orange--soft);
 }
 .panel-close:focus-visible {
   outline: 2px solid var(--purple);
@@ -374,7 +374,7 @@ function overlayStyle(spot) {
   width: 96%;
   margin: 8px auto 0;
   background: black;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
   justify-self: center;
@@ -396,19 +396,19 @@ function overlayStyle(spot) {
   font-weight: 600;
 }
 .survey-panel-heading .quadrat-search-instruction.is-coaching {
-  background: var(--soft-yellow, #fff0a8);
+  background: var(--yellow--soft, #fff0a8);
   border-color: var(--charcoal, #30332f);
   color: var(--text, #30332f);
   box-shadow: 0 2px 0 var(--charcoal, #30332f);
 }
 .animal-stage-wrap.is-search-coached {
   border-color: var(--yellow, #ffcc25);
-  box-shadow: 0 0 0 4px var(--soft-yellow, #fff0a8);
+  box-shadow: 0 0 0 4px var(--yellow--soft, #fff0a8);
   animation: quadrat-coach-pulse 2.6s ease-in-out infinite .65s;
 }
 @keyframes quadrat-coach-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px var(--soft-yellow, #fff0a8); }
-  50% { box-shadow: 0 0 0 8px var(--soft-yellow, #fff0a8); }
+  0%, 100% { box-shadow: 0 0 0 4px var(--yellow--soft, #fff0a8); }
+  50% { box-shadow: 0 0 0 8px var(--yellow--soft, #fff0a8); }
 }
 @media (prefers-reduced-motion: reduce) {
   .animal-stage-wrap.is-search-coached { animation: none; }
@@ -455,14 +455,14 @@ function overlayStyle(spot) {
   display: grid;
   place-items: center;
   background: var(--paper);
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.9rem;
   font-weight: 700;
 }
 
 .animal-stage.has-load-error::before {
   content: "Survey image could not be loaded.";
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   color: var(--text);
 }
 
@@ -589,7 +589,7 @@ function overlayStyle(spot) {
 }
 .quadrat-task-copy { flex: 1 1 220px; min-width: 0; }
 .quadrat-task-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 9px; max-width: 100%; }
-.survey-panel-heading .survey-clue-note { margin-top: 4px; font-size: 0.78rem; color: var(--muted); }
+.survey-panel-heading .survey-clue-note { margin-top: 4px; font-size: 0.78rem; color: var(--text--muted); }
 .quadrat-task-tools .survey-clue-button {
   display: inline-flex;
   align-items: center;
@@ -597,7 +597,7 @@ function overlayStyle(spot) {
   gap: 5px;
   min-height: 32px;
   padding: 5px 9px;
-  background: var(--soft-blue, #d8eef3);
+  background: var(--blue--soft, #d8eef3);
   white-space: nowrap;
 }
 .quadrat-task-tools .survey-clue-button:hover,
@@ -618,7 +618,7 @@ function overlayStyle(spot) {
   white-space: nowrap;
 }
 .quadrat-count strong { font-size: 1rem; }
-.quadrat-count.is-complete { background: var(--soft-green, #d9f4ea); }
+.quadrat-count.is-complete { background: var(--green--soft, #d9f4ea); }
 .stage-panel { scroll-margin-top: 16px; }
 .stage-panel:focus { outline: none; }
 .stage-panel:focus-visible { outline: 2px solid var(--purple, #754bff); outline-offset: 3px; }
@@ -640,7 +640,7 @@ function overlayStyle(spot) {
   inset: -3px -5px;
   z-index: -1;
   border-radius: 5px;
-  background: var(--soft-yellow, #fff0a8);
+  background: var(--yellow--soft, #fff0a8);
   opacity: .5;
   pointer-events: none;
   animation: quadrat-task-breathe 2.6s ease-in-out infinite .45s;
@@ -709,11 +709,11 @@ function overlayStyle(spot) {
 
 .quadrat-measured-photo { position:relative; width:96%; margin:0 auto; padding-right:18px; box-sizing:border-box; }
 .quadrat-measured-photo .animal-stage-wrap { width:100%; margin-top:0; }
-.quadrat-dimension-top { width:100%; margin:5px auto 4px; display:flex; align-items:center; gap:6px; color:var(--charcoal); font-size:.78rem; font-weight:700; }
+.quadrat-dimension-top { width:100%; margin:5px auto 4px; display:flex; align-items:center; gap:6px; color:var(--text); font-size:.78rem; font-weight:700; }
 .quadrat-dimension-top::before,.quadrat-dimension-top::after { content:""; height:6px; border-top:1px solid currentColor; flex:1; }
 .quadrat-dimension-top::before { border-left:1px solid currentColor; }.quadrat-dimension-top::after { border-right:1px solid currentColor; }
 .animal-stage-wrap { position:relative; }
-.quadrat-dimension-side { position:absolute; right:0; top:22px; bottom:0; display:flex; align-items:center; justify-content:center; gap:5px; writing-mode:vertical-rl; font-size:.78rem; font-weight:700; color:var(--charcoal); pointer-events:none; white-space:nowrap; }
+.quadrat-dimension-side { position:absolute; right:0; top:22px; bottom:0; display:flex; align-items:center; justify-content:center; gap:5px; writing-mode:vertical-rl; font-size:.78rem; font-weight:700; color:var(--text); pointer-events:none; white-space:nowrap; }
 .quadrat-dimension-side::before,.quadrat-dimension-side::after { content:""; flex:1; width:5px; border-right:1px solid currentColor; }
 .quadrat-dimension-side::before {border-top:1px solid currentColor;} .quadrat-dimension-side::after {border-bottom:1px solid currentColor;}
 @media(max-width:900px){.quadrat-measured-photo{width:100%;}}
@@ -738,7 +738,7 @@ function overlayStyle(spot) {
 }
 .zero-observation .zero-record-button {
   border-color: #2c6b56;
-  background: var(--soft-green, #d4f2e7);
+  background: var(--green--soft, #d4f2e7);
   min-height: 38px;
   padding: 7px 16px;
   font-size: .9rem;

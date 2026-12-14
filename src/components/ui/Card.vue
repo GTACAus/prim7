@@ -11,8 +11,8 @@ import { resolveToken } from "@/utils/cssTokens.js";
 
     <Card
       :eyebrow="{ content: 'Change', color: 'purple', size: 'sm' }"
-      :background="{ color: 'soft-yellow' }"
-      :accent="{ color: 'purple', top: 'lg' }"
+      :background="{ color: 'yellow--soft' }"
+      :accent="{ color: 'purple', top: 'xl' }"
     >
       ...
     </Card>
@@ -50,13 +50,13 @@ const eyebrowStyle = computed(() => {
 .card {
   /* Card defaults (see StyledUIComponent for the full list). */
   --ui-font-size: var(--font-size--base);
-  --ui-bg: white;
+  --ui-bg: var(--bg--card);
   --ui-radius: var(--radius--lg);
   --ui-shadow: var(--shadow--md);
   --ui-padding: 20px;
   --ui-margin: 0 0 20px;
 
-  --eyebrow-color: var(--accent-text);
+  --eyebrow-color: var(--text--accent);
   --eyebrow-size: var(--font-size--sm);
 
   display: block;

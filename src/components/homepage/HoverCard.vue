@@ -62,7 +62,7 @@ function onClick(event, navigate) {
       :aria-hidden="isHidden"
       :aria-current="!grid && offset === 0 ? 'true' : undefined"
       :aria-disabled="locked"
-      :style="{ '--accent': accent }"
+      :style="{ '--bg--accent--strong': accent }"
       :data-stage="stage"
       @click="onClick($event, navigate)"
     >
@@ -110,7 +110,7 @@ function onClick(event, navigate) {
   overflow: hidden;
   padding: clamp(18px, 2.2vw, 36px);
   border: 2px solid var(--line);
-  border-top: 8px solid var(--accent);
+  border-top: 8px solid var(--bg--accent--strong);
   border-radius: 28px;
   background: white;
   box-shadow:
@@ -140,7 +140,7 @@ function onClick(event, navigate) {
   right: 14px;
   z-index: 1;
   padding: 4px 12px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 99px;
   font-size: 0.9rem;
   font-weight: 700;
@@ -151,7 +151,7 @@ function onClick(event, navigate) {
     box-shadow 0.2s ease;
 }
 .lesson-card .lesson-complete {
-  background: var(--soft-green);
+  background: var(--green--soft);
   color: var(--text);
 }
 .lesson-card .lesson-locked {
@@ -182,7 +182,7 @@ function onClick(event, navigate) {
     var(--tilt-shadow, 0 0 0 transparent);
 }
 .lesson-card.is-current:not(.unavailable):hover {
-  background: color-mix(in srgb, var(--accent) 20%, white 80%);
+  background: color-mix(in srgb, var(--bg--accent--strong) 20%, white 80%);
 }
 .lesson-card.is-current:not(.unavailable):hover .lesson-complete {
   transform: scale(1.1) translateY(-5px);
@@ -205,7 +205,7 @@ function onClick(event, navigate) {
   margin: auto 0 0;
   padding: clamp(12px, 1.5vw, 20px);
   background: transparent;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: clamp(12px, 1.7vw, 20px);
   box-shadow: var(--shadow--md);
   text-align: center;
@@ -249,7 +249,7 @@ function onClick(event, navigate) {
   line-height: 1.3;
   font-size: clamp(0.85rem, 1.1vw, 1rem);
   background: var(--green);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 16px;
   box-shadow: 0 5px 5px rgb(0 0 0 / 25%);
   color: var(--paper);

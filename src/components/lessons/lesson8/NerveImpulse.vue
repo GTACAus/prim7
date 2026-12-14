@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
   --nerve-accent: var(--blue);
   --nerve-chip: var(--paper);
   --nerve-line: var(--line);
-  --text-color: var(--color--muted);
+  --text-color: var(--text--muted);
 
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
 .nerve-lede {
   max-width: 46ch;
   margin: 0 0 20px;
-  color: var(--color--muted);
+  color: var(--text--muted);
 }
 
 .nerve-fig {
