@@ -1,6 +1,5 @@
 <script setup>
 import { computed, onMounted, onBeforeUnmount, ref } from "vue";
-import Card from "@/components/homepage/HoverCard.vue";
 import Button from "@/components/ui/Button.vue";
 import { useHomeStore } from "@/stores/home.js";
 import lesson1CardImg from "@/assets/homepage/lesson1.png";
@@ -14,7 +13,7 @@ const lessons = [
   {
     to: "/lesson1",
     img: lesson1CardImg,
-    accent: "var(--purple)",
+    accent: "purple",
     subtitle: "Asking Scientific Questions & Making Predictions",
     description:
       "Use what you know about the world to ask questions and make predictions.",
@@ -23,7 +22,7 @@ const lessons = [
   {
     to: "/lesson2",
     img: lesson2CardImg,
-    accent: "var(--orange)",
+    accent: "orange",
     subtitle: "Planning a Fair Test",
     description: "Learn how to plan a fair test and represent it as a diagram.",
     experiment: "Ball Bounce Test",
@@ -31,7 +30,7 @@ const lessons = [
   {
     to: "/lesson3",
     img: lesson3CardImg,
-    accent: "var(--green)",
+    accent: "green",
     subtitle: "Organising Fair Test Data into a Table",
     description:
       "Collect data from a fair test and learn how to organize it into a table.",
@@ -40,7 +39,7 @@ const lessons = [
   {
     to: "/lesson4",
     img: lesson3CardImg,
-    accent: "var(--purple)",
+    accent: "purple",
     subtitle: "Science Inquiry Lab - Skills Check!",
     description: "Apply what you have learned in lessons 1,2 and 3.",
     experiment: "Ball Bounce Test Continued",
@@ -48,7 +47,7 @@ const lessons = [
   {
     to: "/lesson5",
     img: lesson4CardImg,
-    accent: "var(--blue)",
+    accent: "blue",
     subtitle: "Using Bar Graphs to Visualise Data",
     description:
       "Learn how to convert data into a bar graph to help analyse results.",
@@ -57,7 +56,7 @@ const lessons = [
   {
     to: "/lesson6",
     img: lesson4CardImg,
-    accent: "var(--blue)",
+    accent: "blue",
     subtitle: "Using Line Graphs to Visualise Data",
     description:
       "Learn how to convert data into a line graph to help analyse results.",
@@ -66,7 +65,7 @@ const lessons = [
   {
     to: "/lesson7",
     img: lesson4CardImg,
-    accent: "var(--green)",
+    accent: "green",
     subtitle: "Drawing Scientifically",
     description:
       "Learn how to represent experiments as a diagram and observations as scientific drawings.",
@@ -75,7 +74,7 @@ const lessons = [
   {
     to: "/lesson8",
     img: lesson4CardImg,
-    accent: "var(--green)",
+    accent: "green",
     subtitle: "Communicating Science",
     description:
       "Learn how to report on a fair test using a scientific poster or scientific report.",
@@ -825,8 +824,8 @@ onBeforeUnmount(() => {
   min-height: 380px;
   /* Content determines height in the teacher's all-lessons grid. */
   aspect-ratio: auto;
-  padding: clamp(16px, 2vw, 28px);
-  box-shadow: none;
+  --ui-padding: var(--space--xl);
+  --ui-shadow: none;
 
   transform: none;
 
@@ -845,7 +844,11 @@ onBeforeUnmount(() => {
   margin: auto 0 0;
 }
 .carousel-track.is-grid .lesson-card:hover {
-  background: color-mix(in srgb, var(--bg--accent--strong) 20%, white 80%);
+  --ui-bg: color-mix(
+    in srgb,
+    var(--ui-border-top-color) 20%,
+    var(--bg--surface)
+  );
 }
 
 /* ---------- 3D ring ----------
@@ -879,8 +882,12 @@ onBeforeUnmount(() => {
 .carousel .carousel-track.is-ring .lesson-card.is-next:hover {
   --ring-pop: 40px;
   opacity: 1;
-  background: color-mix(in srgb, var(--bg--accent--strong) 12%, white 88%);
-  box-shadow: 0 24px 54px rgb(0 0 0 / 40%);
+  --ui-bg: color-mix(
+    in srgb,
+    var(--ui-border-top-color) 12%,
+    var(--bg--surface)
+  );
+  --ui-shadow: 0 24px 54px rgb(0 0 0 / 40%);
 }
 /* Locked cards stay solid (so the back of the ring doesn't show through)
    and look washed out instead. */
