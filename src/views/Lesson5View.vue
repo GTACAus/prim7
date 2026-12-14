@@ -14,6 +14,7 @@ import CompareSites from "@/components/lessons/lesson5/CompareSites.vue";
 import Media from "@/components/ui/Media.vue";
 import { openPDF } from "@/composables/useModal.js";
 import ContentBox from "@/components/ui/ContentBox.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Grid from "@/components/layout/Grid.vue";
 import LessonCard from "@/components/content/LessonCard.vue";
 
@@ -166,7 +167,9 @@ const partD = ref(null);
               :key="step.title"
               class="formula-step"
             >
-              <div class="formula-step-number">{{ i + 1 }}</div>
+              <NumberBadge :background="{ color: 'bg--highlight--alt' }">{{
+                i + 1
+              }}</NumberBadge>
               <div>
                 <strong>{{ step.title }}</strong>
                 <ul>
@@ -191,7 +194,9 @@ const partD = ref(null);
         <div class="project-possum-flow">
           <article class="project-step-card">
             <div class="project-step-heading">
-              <span class="project-step-number">1</span>
+              <NumberBadge size="lg" :text="{ weight: 'extrabold' }"
+                >1</NumberBadge
+              >
               <div>
                 <h3>Project Possum</h3>
               </div>
@@ -255,7 +260,12 @@ const partD = ref(null);
 
           <article class="project-step-card">
             <div class="project-step-heading">
-              <span class="project-step-number">2</span>
+              <NumberBadge
+                size="lg"
+                :text="{ weight: 'extrabold' }"
+                :background="{ color: 'bg--accent' }"
+                >2</NumberBadge
+              >
               <div>
                 <h3>Compare Site 1 with Site 2</h3>
                 <p>List any differences you can see</p>
@@ -312,7 +322,12 @@ const partD = ref(null);
 
           <article class="project-step-card">
             <div class="project-step-heading">
-              <span class="project-step-number">3</span>
+              <NumberBadge
+                size="lg"
+                :text="{ weight: 'extrabold' }"
+                :background="{ color: 'bg--info--strong' }"
+                >3</NumberBadge
+              >
               <h3>The fair test plan</h3>
             </div>
 
@@ -392,7 +407,12 @@ const partD = ref(null);
 
         <div>
           <div class="project-spotlight-intro">
-            <span class="project-step-number">4</span>
+            <NumberBadge
+              size="lg"
+              :text="{ weight: 'extrabold' }"
+              :background="{ color: 'bg--highlight--alt' }"
+              >4</NumberBadge
+            >
             <div>
               <h3>
                 Spotlighting activity - Count the number of animals at site 1

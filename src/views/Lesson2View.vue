@@ -101,6 +101,8 @@ function resetQuestionAndPrediction() {
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import Button from "@/components/ui/Button.vue";
 import ContentBox from "@/components/ui/ContentBox.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
+import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
 import l2StwImg from "@/assets/lesson2/l2-stw.png";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
@@ -204,7 +206,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
 
           <div class="fair-test-formula">
             <div class="formula-step change">
-              <div class="formula-step-number">1</div>
+              <NumberBadge>1</NumberBadge>
               <div>
                 <strong>Change one factor</strong>
                 <span>Choose the independent variable.</span>
@@ -212,7 +214,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
             </div>
 
             <div class="formula-step measure">
-              <div class="formula-step-number">2</div>
+              <NumberBadge :background="{ color: 'lavender' }">2</NumberBadge>
               <div>
                 <strong>Measure the effect this causes</strong>
                 <span>Measure the dependent variable.</span>
@@ -220,7 +222,9 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
             </div>
 
             <div class="formula-step control">
-              <div class="formula-step-number">3</div>
+              <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                >3</NumberBadge
+              >
               <div>
                 <strong>Keep everything else the same</strong>
                 <span>Control all other variables.</span>
@@ -283,10 +287,15 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
           </p>
         </ContentBox>
         <VariableSummary />
-        <div class="fair-test-rule">
+        <Callout
+          class="fair-test-rule"
+          :accent="{ color: 'line--highlight', left: 'lg' }"
+          padding="lg"
+          margin="xl 0 0"
+        >
           We write a testable question to show what is changed and what is
           measured in a <strong>fair test</strong>.
-        </div>
+        </Callout>
         <StopAndCheck>
           <template #content>
             In a <strong>fair test</strong>, why is it important to only change

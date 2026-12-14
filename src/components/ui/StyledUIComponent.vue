@@ -178,8 +178,10 @@ const uiStyle = computed(() => {
    nested component never inherits its parent's values. */
 :where(.ui-component) {
   --ui-color: var(--text);
-  --ui-font-size: inherit;
-  --ui-font-weight: inherit;
+  /* initial = unset, so the var() fallback below applies. ("inherit" here
+     would copy the parent component's --ui-* value, not its font size.) */
+  --ui-font-size: initial;
+  --ui-font-weight: initial;
   --ui-bg: transparent;
   --ui-border-color: var(--line);
   --ui-border-width: var(--border-width--md);
@@ -201,8 +203,8 @@ const uiStyle = computed(() => {
   --ui-border-left-color: var(--ui-border-color);
 
   color: var(--ui-color);
-  font-size: var(--ui-font-size);
-  font-weight: var(--ui-font-weight);
+  font-size: var(--ui-font-size, inherit);
+  font-weight: var(--ui-font-weight, inherit);
   background: var(--ui-bg);
   border-style: var(--ui-border-style);
   border-width: var(--ui-border-top-width) var(--ui-border-right-width)

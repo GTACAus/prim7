@@ -7,6 +7,7 @@ import LessonIntro from "@/components/content/LessonIntro.vue";
 import LessonCard from "@/components/content/LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
 import ContentBox from "@/components/ui/ContentBox.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 import StopAndCheck from "@/components/content/StopAndCheck.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
 import PredictionTable from "@/components/activities/PredictionTable.vue";
@@ -117,21 +118,27 @@ const predictionActivity = ref(null);
                 </p>
                 <div class="formula-card">
                   <div class="formula-step">
-                    <div class="formula-step-number">1</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >1</NumberBadge
+                    >
                     <div>
                       <strong>Change one factor</strong>
                       <span>Choose the independent variable.</span>
                     </div>
                   </div>
                   <div class="formula-step">
-                    <div class="formula-step-number">2</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >2</NumberBadge
+                    >
                     <div>
                       <strong>Measure the effect this causes</strong>
                       <span>Measure the dependent variable.</span>
                     </div>
                   </div>
                   <div class="formula-step">
-                    <div class="formula-step-number">3</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >3</NumberBadge
+                    >
                     <div>
                       <strong>Keep everything else the same</strong>
                       <span>Control all other variables.</span>
@@ -155,7 +162,9 @@ const predictionActivity = ref(null);
                 </p>
                 <div class="formula-card">
                   <div class="formula-step">
-                    <div class="formula-step-number">1</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >1</NumberBadge
+                    >
                     <div>
                       <strong
                         >The independent variable and how you will change
@@ -167,7 +176,9 @@ const predictionActivity = ref(null);
                     </div>
                   </div>
                   <div class="formula-step">
-                    <div class="formula-step-number">2</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >2</NumberBadge
+                    >
                     <div>
                       <strong
                         >The dependent variable and the measurements you
@@ -177,7 +188,9 @@ const predictionActivity = ref(null);
                     </div>
                   </div>
                   <div class="formula-step">
-                    <div class="formula-step-number">3</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >3</NumberBadge
+                    >
                     <div>
                       <strong>Repeat each test three times</strong>
                       <span>

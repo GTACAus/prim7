@@ -637,19 +637,6 @@
     box-shadow: 0 3px 0 var(--line--soft);
   }
 
-  .formula-step-number {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border: 2px solid var(--line);
-    border-radius: 50%;
-    font-weight: 700;
-    background: var(--bg--highlight--alt);
-    color: var(--text--on-highlight);
-  }
-
   .formula-step strong {
     display: block;
     margin-bottom: 3px;

@@ -17,6 +17,7 @@ import {
   PLANTS,
 } from "@/components/lessons/lesson6/lineGraphs.js";
 import ContentBox from "@/components/ui/ContentBox.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Grid from "@/components/layout/Grid.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 import tideAnimationGif from "@/assets/lesson6/tide-animation-slow.gif";
@@ -156,7 +157,9 @@ const plants = ref(null);
               :key="step.title"
               class="formula-step"
             >
-              <div class="formula-step-number">{{ i + 1 }}</div>
+              <NumberBadge :background="{ color: 'bg--highlight--alt' }">{{
+                i + 1
+              }}</NumberBadge>
               <div>
                 <strong>{{ step.title }}</strong>
                 <ul>

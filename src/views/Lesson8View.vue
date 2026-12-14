@@ -10,6 +10,7 @@ import LessonEndCard from "@/components/content/LessonEndCard.vue";
 import ContentBox from "@/components/ui/ContentBox.vue";
 import Button from "@/components/ui/Button.vue";
 import Media from "@/components/ui/Media.vue";
+import Callout from "@/components/ui/Callout.vue";
 import HighlightText from "@/components/activities/HighlightText.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
 import PredictionTable from "@/components/activities/PredictionTable.vue";
@@ -428,10 +429,14 @@ const posterCheck = ref(null);
            5. THE REACTION TIME TEST
            ================================================== -->
       <Section name="reaction-test">
-        <p class="l8-callout">
+        <Callout
+          tag="p"
+          class="l8-callout"
+          :background="{ color: 'bg--success' }"
+        >
           Now it's time to put your own <strong>reaction time</strong> to the
           test! Make sure you are in an area without distractions.
-        </p>
+        </Callout>
         <ReactionTimeTest
           name="reaction-time-test"
           @change="results = $event"
@@ -674,14 +679,6 @@ const posterCheck = ref(null);
   }
 
   .l8-callout {
-    margin: 0 0 18px;
-    padding: 14px 18px;
-
-    background: var(--green--soft);
-    border: 2px solid var(--line);
-    border-radius: 14px;
-    box-shadow: var(--shadow--sm);
-
     font-weight: 600;
   }
 

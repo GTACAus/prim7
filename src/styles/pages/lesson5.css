@@ -115,27 +115,6 @@
       margin-bottom: 14px;
     }
 
-    .project-step-number {
-      display: grid;
-      place-items: center;
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
-      border: 2px solid var(--line);
-      border-radius: 50%;
-      background: var(--yellow);
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .project-step-card:nth-child(2) .project-step-number {
-      background: var(--purple--soft);
-    }
-
-    .project-step-card:nth-child(3) .project-step-number {
-      background: var(--blue);
-    }
-
     .project-step-heading h3,
     .project-spotlight-intro h3 {
       margin: 0 0 4px;
@@ -352,10 +331,6 @@
       margin: 2px 0 14px;
       padding: 16px 18px;
       background: var(--blue--soft);
-    }
-
-    .project-spotlight-intro .project-step-number {
-      background: var(--mint);
     }
 
     .project-site-one-badge {

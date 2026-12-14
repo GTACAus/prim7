@@ -12,6 +12,8 @@ import YeastCards from "@/components/lessons/lesson3/YeastCards.vue";
 import YeastResultsTable from "@/components/lessons/lesson3/YeastResultsTable.vue";
 import { openPDF, openVideo } from "@/composables/useModal.js";
 import ContentBox from "@/components/ui/ContentBox.vue";
+import Callout from "@/components/ui/Callout.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 import FloatingTitleBox from "@/components/ui/FloatingTitleBox.vue";
 import balloonExperimentImg from "@/assets/lesson3/balloon-experiment.png";
 
@@ -148,9 +150,7 @@ const labelsSection = ref(null);
 
           <div class="formula-card">
             <div class="formula-step">
-              <div id="formula-step-independent" class="formula-step-number">
-                1
-              </div>
+              <NumberBadge id="formula-step-independent">1</NumberBadge>
               <div>
                 <strong
                   >The independent variable and how you will change it</strong
@@ -163,9 +163,12 @@ const labelsSection = ref(null);
             </div>
 
             <div class="formula-step">
-              <div id="formula-step-dependent" class="formula-step-number">
+              <NumberBadge
+                id="formula-step-dependent"
+                :background="{ color: 'bg--accent' }"
+              >
                 2
-              </div>
+              </NumberBadge>
               <div>
                 <strong
                   >The dependent variable and the measurements you make for
@@ -179,7 +182,11 @@ const labelsSection = ref(null);
             </div>
 
             <div class="formula-step">
-              <div id="formula-step-units" class="formula-step-number">3</div>
+              <NumberBadge
+                id="formula-step-units"
+                :background="{ color: 'bg--info--strong' }"
+                >3</NumberBadge
+              >
               <div>
                 <strong>Repeat each test three times</strong>
                 <span>
@@ -325,23 +332,37 @@ const labelsSection = ref(null);
           </div>
 
           <div class="reference-callout-row" aria-hidden="true">
-            <div class="data-table-callout reference-callout-independent">
-              <span class="callout-number">1</span>
+            <Callout
+              class="reference-callout-independent"
+              :background="{ color: 'bg--surface' }"
+              padding="md lg"
+              margin="0"
+              :number="1"
+            >
               <p>
                 Put the <strong>independent variable and its units</strong>
                 at the top of the first column. List each condition that you
                 change in the cells below this.
               </p>
-            </div>
+            </Callout>
 
-            <div class="data-table-callout reference-callout-dependent">
-              <span class="callout-number">2</span>
+            <Callout
+              class="reference-callout-dependent"
+              :background="{ color: 'bg--surface' }"
+              padding="md lg"
+              margin="0"
+            >
+              <template #badge>
+                <NumberBadge size="sm" :background="{ color: 'lavender' }"
+                  >2</NumberBadge
+                >
+              </template>
               <p>
                 Put the <strong>dependent variable and its units</strong> across
                 the top of the <strong>table</strong>. Put test 1, test 2, and
                 test 3 below this.
               </p>
-            </div>
+            </Callout>
           </div>
 
           <div class="experiment-table-scroll">
