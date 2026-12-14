@@ -698,15 +698,15 @@ function connect(distance) {
 watch(connected, () => (connectHint.value = ""));
 
 const trendText = computed(() => {
-  if (selectedSpecies.value === "Elephant Snail") return "The number of elephant snails decreases as you move from the low tide mark towards the high tide mark.";
-  if (selectedSpecies.value === "Smooth Limpet") return "The number of smooth limpets increases towards the middle of the rock platform, then decreases towards the high tide mark.";
-  return "The number of striped conniwinks increases from the low tide mark to 15 m, then decreases towards the high tide mark.";
+  if (selectedSpecies.value === "Elephant Snail") return "Elephant snail numbers decrease from the low tide mark towards the high tide mark.";
+  if (selectedSpecies.value === "Smooth Limpet") return "Smooth limpet numbers rise towards the middle, then fall towards the high tide mark.";
+  return "Striped conniwink numbers rise from the low tide mark to 15 m, then fall towards the high tide mark.";
 });
 const buildInstruction = computed(() => {
   if (!isGraphMode.value) return "";
   if (graphComplete.value) return isCountersHidden.value ? trendText.value : "Remove counters to see the line graph.";
   return connectHint.value || (connected.value.length === 0
-    ? "Start at 0 m. Connect the points to draw a line graph."
+    ? "Connect the points, starting at 0 m."
     : `Next, click the point at ${nextDistance.value} m.`);
 });
 
@@ -1501,13 +1501,13 @@ onBeforeUnmount(() => {
       aria-label="Interactive 0 to 20 metre number line"
     >
       <p v-if="!allFound" class="activity-instruction">
-        Explore the rock platform. Choose one snail and count it in a 1 m² quadrat every 5 m, from the low tide mark towards the high tide mark.
+        Choose one type of snail. Count those snails in a 1 m² quadrat every 5 m, from the low tide mark towards the high tide mark.
       </p>
       <div class="line-frame">
         <div ref="panelBox" class="line-panel-box" :class="{ 'is-survey-overview': allFound && panelDistance === null }">
           <div
             id="number-line-animal-buttons"
-            class="number-line-animal-buttons species-select-row"
+            class="species-select-row"
             :class="{ 'is-choice-coached': showAnimalCoach }"
             role="group"
             aria-label="Choose which animal to search for and graph"
@@ -1523,7 +1523,7 @@ onBeforeUnmount(() => {
                 :class="{ 'is-reminder': !showAnimalCoach }"
               >
                 <template v-if="selectedSpecies">Your chosen snail</template>
-                <template v-else>Choose one snail to count!</template>
+                <template v-else>Choose a type of snail!</template>
               </span>
             </div>
             <div
@@ -1611,7 +1611,7 @@ onBeforeUnmount(() => {
                 <span class="completion-coach-success">✓ All found at 0 m!</span>
                 <span>Next, count at 5 m.</span>
               </template>
-              <template v-else>Pick another distance on the yellow line.</template>
+              <template v-else>Choose another distance.</template>
             </div>
             <div class="survey-tide-labels" aria-hidden="true"><span>Low tide mark</span><span>High tide mark</span></div>
             <img
@@ -1750,8 +1750,7 @@ onBeforeUnmount(() => {
 
                 <div class="bar-stack-row">
                   <p v-if="!selectedSpecies" class="stack-placeholder">
-                    Select a distance, then choose an animal on the left. Its
-                    counts will appear here.
+                    Choose a distance and a snail to count.
                   </p>
 
                   <template v-else>
@@ -1843,7 +1842,7 @@ onBeforeUnmount(() => {
               />
 
               <div v-if="allFound" class="graph-build-prompt">
-                <p v-if="buildInstruction" class="graph-build-instruction" :class="{ 'is-correction': connectHint }" role="status"><template v-if="isGraphMode && !graphComplete && connected.length === 0 && !connectHint">Distance is <strong>continuous data</strong>. A line graph shows how counts change with distance. </template>{{ buildInstruction }}</p>
+                <p v-if="buildInstruction" class="graph-build-instruction" :class="{ 'is-correction': connectHint }" role="status"><template v-if="isGraphMode && !graphComplete && connected.length === 0 && !connectHint">Distance is <strong>continuous data</strong>, so a line graph can show how counts change. </template>{{ buildInstruction }}</p>
                 <div class="graph-toggle-row">
                   <Button
                     v-if="!isGraphMode"
@@ -2208,7 +2207,7 @@ onBeforeUnmount(() => {
   align-items: center;
 }
 
-.number-line-animal-buttons {
+#number-line-animal-buttons {
   grid-row: 1 / 3;
   grid-column: 1;
   flex-direction: column;
@@ -2705,25 +2704,25 @@ onBeforeUnmount(() => {
 }
 
 /* The same three buttons control both searching and graphing. */
-.number-line-workspace .number-line-animal-buttons {
+.number-line-workspace #number-line-animal-buttons {
   grid-column: 1;
   grid-row: 1 / 4;
   align-self: start;
   padding-top: 2px;
 }
 
-.number-line-workspace .number-line-animal-buttons .species-select-button {
+.number-line-workspace #number-line-animal-buttons .species-select-button {
   width: clamp(68px, 7vw, 84px);
   height: clamp(68px, 7vw, 84px);
   padding: 6px;
 }
 
-.number-line-workspace .number-line-animal-buttons .species-select-button-wrap {
+.number-line-workspace #number-line-animal-buttons .species-select-button-wrap {
   gap: 6px;
 }
 
 .number-line-workspace
-  .number-line-animal-buttons
+  #number-line-animal-buttons
   .species-select-button-wrap
   > .species-select-label {
   max-width: 135px;
@@ -2836,7 +2835,7 @@ onBeforeUnmount(() => {
     gap: 12px;
   }
 
-  .number-line-workspace .number-line-animal-buttons {
+  .number-line-workspace #number-line-animal-buttons {
     grid-column: 1;
     grid-row: 1;
     flex-direction: row;
@@ -2969,7 +2968,7 @@ onBeforeUnmount(() => {
 @media (min-width: 901px) {
   .number-line-workspace
     .line-panel-box:has(.stage-panel)
-    .number-line-animal-buttons {
+    #number-line-animal-buttons {
     grid-row: 1;
     align-self: center;
   }
@@ -2977,7 +2976,7 @@ onBeforeUnmount(() => {
      panel's row (and the number line under it) follows the panel smoothly. */
   .number-line-workspace
     .line-panel-box.is-panel-resizing
-    .number-line-animal-buttons {
+    #number-line-animal-buttons {
     grid-row: 1 / 4;
     align-self: start;
   }
@@ -3118,7 +3117,7 @@ onBeforeUnmount(() => {
 }
 /* Give all three choices exactly the same visual emphasis. The ring is
    outside the button, never intercepts clicks and does not change layout. */
-.number-line-animal-buttons.is-choice-coached
+#number-line-animal-buttons.is-choice-coached
   .species-select-button:not(:disabled) {
   outline: 3px solid var(--soft-yellow, #fff0a8);
   outline-offset: 2px;
@@ -3140,12 +3139,12 @@ onBeforeUnmount(() => {
       0 0 0 9px var(--soft-yellow, #fff0a8);
   }
 }
-.number-line-animal-buttons.is-choice-coached
+#number-line-animal-buttons.is-choice-coached
   .species-select-button:focus-visible {
   outline-color: var(--purple);
 }
 @media (prefers-reduced-motion: reduce) {
-  .number-line-animal-buttons.is-choice-coached
+  #number-line-animal-buttons.is-choice-coached
     .species-select-button:not(:disabled) {
     animation: none;
   }

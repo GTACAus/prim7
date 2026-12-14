@@ -1,4 +1,5 @@
 <script setup>
+// Load before the components: these styles keep the cascade order of the old stylesheet.
 import { ref } from "vue";
 import Button from "@/components/ui/Button.vue";
 import { asset } from "@/utils/asset.js";
@@ -28,16 +29,16 @@ import yeastExperimentImg from "@/assets/lesson6/yeast-experiment.png";
 // Terms shown in the vocabulary modal: { word: description }
 const glossary = {
   Graph:
-    "A visual way of showing data so patterns, comparisons and relationships are easier to see.",
+    "A visual way to show patterns and relationships in data.",
   "X-axis":
-    "The horizontal axis. In a fair test line graph, this often shows the independent variable — what was changed.",
+    "The horizontal axis. It often shows the independent variable — what was changed.",
   "Y-axis":
-    "The vertical axis. In a fair test graph, this often shows the dependent variable — what was measured.",
+    "The vertical axis. It often shows the dependent variable — what was measured.",
   "Line graph":
     "A graph that uses points and lines to show how a measured value changes across ordered or continuous values.",
   "Continuous variable": "A variable that can take any value within a range, such as distance, time or temperature.",
   "Discrete variable": "A variable that has separate possible values, such as the number of snails in a quadrat.",
-  Quadrat: "A square used to study plants or animals in a particular area. In this lesson it measures 1 m by 1 m.",
+  Quadrat: "A frame used to study plants or animals in a set area. Here it is 1 m by 1 m.",
   "Bar graph":
     "A graph that uses separate bars to compare amounts across different categories.",
 };
@@ -53,10 +54,10 @@ const criteria = [
 
 // The three steps in the intro's "When do scientists use a line graph?" card
 const graphSteps = [
-  { title: "On the horizontal x-axis:", points: ["The variable you change or investigate, such as distance or temperature. For changes over time, use time."] },
-  { title: "On the vertical y-axis:", points: ["The dependent variable — what you measure or count. Use the average to combine repeated measurements under the same conditions."] },
-  { title: "Plot and connect the data points", points: ["Plot each pair of values, then connect neighbouring points with a line to show the pattern."] },
-  { title: "Give your graph a title", points: ["The title tells us what the graph shows."] },
+  { title: "On the horizontal x-axis:", points: ["The variable you change or study, such as distance or temperature. Use time to show changes over time."] },
+  { title: "On the vertical y-axis:", points: ["The dependent variable — what you measure or count. Average repeated measurements made under the same conditions."] },
+  { title: "Plot and connect the data points", points: ["Plot each pair of values. Connect the points in order to show the pattern."] },
+  { title: "Give the graph a title", points: ["Tell the reader what the graph shows."] },
 ];
 
 // Sections of the page. Order defines the unlock chain.
@@ -173,7 +174,7 @@ const plants = ref(null);
       <ContentBox tag="section" class="lesson6-overview" aria-label="Lesson fair tests">
         <p>In this lesson, you will construct and interpret line graphs for three fair tests:</p>
         <ol>
-          <li>How does the number of marine snails differ from low tide to high tide?</li>
+          <li>How does the number of marine snails change from the low tide mark to the high tide mark?</li>
           <li>How does changing the temperature affect the growth of yeast?</li>
           <li>How does changing the amount of water affect the height of plants over time?</li>
         </ol>
@@ -184,7 +185,7 @@ const plants = ref(null);
            ================================================== -->
       <Section name="marine-snail-context">
         <p class="lesson6-prose">
-          <strong>You are a marine biologist.</strong> Your task is to explore how the number of each type of snail changes from low tide to high tide.
+          <strong>You are a marine biologist.</strong> Explore how the number of each type of snail changes from the low tide mark to the high tide mark.
         </p>
         <div class="lesson6-tide-presentation">
           <figure v-if="showTideAnimation" class="lesson6-tide-animation">
@@ -193,13 +194,13 @@ const plants = ref(null);
               <div class="lesson6-tide-marks" aria-hidden="true"><span>Low tide mark</span><span>High tide mark</span></div>
             </div>
             <figcaption class="lesson6-tide-captions">
-              <p><strong>Low tide</strong> · The water level is low and more of the rock platform is exposed.</p>
-              <p><strong>High tide</strong> · The water level is high and more of the rock platform is covered.</p>
+              <p><strong>Low tide</strong> · The water is lower, exposing more rock.</p>
+              <p><strong>High tide</strong> · The water is higher, covering more rock.</p>
             </figcaption>
           </figure>
           <div v-else class="lesson6-tides">
-            <figure><img :src="lowTideImg" alt="Rock platform exposed at low tide" /><figcaption><strong>Low tide</strong> · The water level is low and more of the rock platform is exposed.</figcaption></figure>
-            <figure><img :src="highTideImg" alt="Water covering more of the rock platform at high tide" /><figcaption><strong>High tide</strong> · The water level is high and more of the rock platform is covered.</figcaption></figure>
+            <figure><img :src="lowTideImg" alt="Rock platform exposed at low tide" /><figcaption><strong>Low tide</strong> · The water is lower, exposing more rock.</figcaption></figure>
+            <figure><img :src="highTideImg" alt="Water covering more of the rock platform at high tide" /><figcaption><strong>High tide</strong> · The water is higher, covering more rock.</figcaption></figure>
           </div>
           <Button class="lesson6-tide-switch" @click="showTideAnimation = !showTideAnimation">{{ showTideAnimation ? 'View still images' : 'Watch the tide change' }}</Button>
         </div>
@@ -219,7 +220,7 @@ const plants = ref(null);
           </div>
           <div class="lesson6-concept-copy">
             <h3>Count in a 1 m² quadrat</h3>
-            <p>Move from low tide towards high tide. Every 5 m, count the snails within a 1 m × 1 m square, called a quadrat.</p>
+            <p>Every 5 m, count the snails in a 1 m × 1 m square (quadrat), from the low tide mark towards the high tide mark.</p>
           </div>
         </div>
       </Section>
@@ -235,7 +236,7 @@ const plants = ref(null);
            LINE GRAPH: TURN A DATA TABLE INTO A GRAPH
            ================================================== -->
       <Section ref="elephantSection" name="line-graph-elephant" class="lesson6-fair-test">
-        <p class="lesson6-prose">Three students each planned a fair test to count elephant snails from low tide to high tide on the rock platform. They developed a testable question and made a reasoned prediction.</p>
+        <p class="lesson6-prose">Three students each planned a fair test to count elephant snails on the rock platform. They developed a testable question and made a reasoned prediction.</p>
         <Grid
           :cols="2"
           gap="sm"
@@ -257,7 +258,7 @@ const plants = ref(null);
           </div>
         </Grid>
 
-        <p class="lesson6-prose">Each student counted elephant snails in 1 m² quadrats every 5 m along their own line from the low tide mark towards high tide. They recorded their results in Table 1.</p>
+        <p class="lesson6-prose">Each student counted elephant snails in 1 m² quadrats every 5 m along a separate line, from the low tide mark towards the high tide mark. Table 1 shows their results.</p>
 
         <LineGraph :graph="ELEPHANT" @reset="elephantSection?.reset()" />
       </Section>
@@ -266,7 +267,7 @@ const plants = ref(null);
            YOUR TURN - STRIPED CONNIWINKS
            ================================================== -->
       <Section ref="conniwinksSection" name="line-graph-conniwinks" class="lesson6-fair-test">
-        <p class="lesson6-prose">Three students each planned a similar fair test to count striped conniwinks from low tide to high tide on the rock platform. They developed a testable question and made a reasoned prediction.</p>
+        <p class="lesson6-prose">Three students each planned a similar fair test to count striped conniwinks. They developed a testable question and made a reasoned prediction.</p>
         <Grid
           :cols="2"
           gap="sm"
@@ -288,7 +289,7 @@ const plants = ref(null);
           </div>
         </Grid>
 
-        <p class="lesson6-prose">Each student counted striped conniwinks in 1 m² quadrats along their own line at the same five distances. They recorded their results in Table 2. Follow the same procedure to draw your line graph.</p>
+        <p class="lesson6-prose">Each student counted striped conniwinks in 1 m² quadrats every 5 m along a separate line. Table 2 shows their results. Follow the same steps to draw a line graph.</p>
 
         <LineGraph :graph="CONNIWINKS" @reset="conniwinksSection?.reset()" />
       </Section>
@@ -297,7 +298,7 @@ const plants = ref(null);
            PRACTISE - YEAST
            ================================================== -->
       <Section ref="yeastSection" name="line-graph-yeast" class="lesson6-fair-test">
-        <p class="lesson6-prose">The students planned a fair test to explore the growth of yeast at different temperatures. They developed a testable question and made a reasoned prediction.</p>
+        <p class="lesson6-prose">The students planned a fair test to explore yeast growth at different temperatures. They developed a testable question and made a reasoned prediction.</p>
         <Grid :cols="2" gap="sm" class="project-question-grid" :aria-label="questions.yeast.aria">
           <div class="project-question-card">
             <h4>Testable question</h4>
@@ -314,7 +315,7 @@ const plants = ref(null);
           </div>
         </Grid>
 
-        <p class="lesson6-prose">When yeast uses sugar, it releases <strong>carbon dioxide gas</strong>. The amount of gas gives us a clue about yeast activity and can help us investigate its growth. In the image, each flask has a balloon attached to trap the gas.</p>
+        <p class="lesson6-prose">When yeast uses sugar, it releases <strong>carbon dioxide gas</strong>. The amount of gas is a clue to yeast activity and helps us study growth. Each balloon traps the gas.</p>
 
         <Media
           class="lesson6-illustration"
@@ -322,7 +323,7 @@ const plants = ref(null);
           alt="Fair test setup for the effect of temperature on yeast activity: five flasks with attached balloons"
         />
 
-        <p class="lesson6-prose">The students tested yeast at five temperatures. They used equal amounts of yeast, sugar and water in each flask, and attached the same type of balloon to each one. After one hour, they measured the circumference of each balloon (the distance around it) to compare how much gas was produced. They repeated the test three times and recorded their results in Table 3.</p>
+        <p class="lesson6-prose">The students tested five temperatures. Each flask had equal amounts of yeast, sugar and water and the same type of balloon. After one hour, they measured each balloon’s circumference (distance around it) to compare gas production. Table 3 shows the results of three trials.</p>
 
         <LineGraph :graph="YEAST" @reset="yeastSection?.reset()" />
       </Section>
@@ -336,7 +337,7 @@ const plants = ref(null);
         class="lesson6-fair-test"
         :class="{ 'plant-graph-complete': plants?.complete }"
       >
-        <p class="lesson6-prose">The students planned a fair test to explore how the amount of water affects Stevia plant height. They developed a testable question and made a reasoned prediction.</p>
+        <p class="lesson6-prose">The students planned a fair test to see how water affects Stevia plant height. They developed a testable question and made a reasoned prediction.</p>
 
         <Grid :cols="2" gap="sm" class="project-question-grid" :aria-label="questions.plants.aria">
           <div class="project-question-card">
@@ -354,17 +355,16 @@ const plants = ref(null);
           </div>
         </Grid>
 
-        <p class="lesson6-prose">The students grew six Stevia plants in two groups. One group received 100 mL of water twice per week and the other received 300 mL twice per week. They measured plant height every 10 days for a total of 60 days and recorded their results in Tables 4 and 5.</p>
+        <p class="lesson6-prose">The students grew two groups of three Stevia plants. Twice a week, each plant received either 100 mL or 300 mL of water. They measured plant height every 10 days for 60 days. Tables 4 and 5 show their results.</p>
 
         <aside class="lesson6-concept">
           <h3>Why is time on the x-axis?</h3>
           <p>
-            In this fair test, the amount of water is the <strong>independent variable</strong> — what the students changed.
-            Plant height is the <strong>dependent variable</strong> — what they measured.
+            Amount of water is the <strong>independent variable</strong> (what changed).
+            Plant height is the <strong>dependent variable</strong> (what was measured).
           </p>
           <p>
-            Time is <strong>continuous data</strong>. Because plant height was measured over time, put <strong>time on the x-axis</strong>, even though it is not the independent variable.
-            Draw <strong>two lines on the same graph</strong>, one for each watering condition.
+            Time is <strong>continuous data</strong>. Put <strong>time on the x-axis</strong> to show how height changes, even though time is not the independent variable. Draw <strong>two lines</strong>, one for each amount of water.
           </p>
         </aside>
 
@@ -390,14 +390,14 @@ const plants = ref(null);
 <style>
 
 [data-page="lesson6"] {
-  /* Slightly larger numbers on the x- and y-axes */
-  .linegraph-svg .tick-label {
-    font-size: 14px;
-    font-weight: 700;
-  }
-
   /* Keep all line-graph data tables compact and easy to scan. */
-  .lesson6-fair-test .linegraph-data-table {
+  :is(
+      #line-graph-elephant,
+      #line-graph-conniwinks,
+      #line-graph-yeast,
+      #line-graph-plants
+    )
+    .linegraph-data-table {
     width: min(820px, 100%);
     margin: 0 auto;
     table-layout: fixed;
@@ -405,65 +405,25 @@ const plants = ref(null);
 
   /* First column gets a little more room, but stays centred.
      The remaining four columns share the rest evenly. */
-  .lesson6-fair-test .linegraph-data-table th:first-child,
-  .lesson6-fair-test .linegraph-data-table td:first-child {
+  :is(
+      #line-graph-elephant,
+      #line-graph-conniwinks,
+      #line-graph-yeast,
+      #line-graph-plants
+    )
+    .linegraph-data-table
+    th:first-child,
+  :is(
+      #line-graph-elephant,
+      #line-graph-conniwinks,
+      #line-graph-yeast,
+      #line-graph-plants
+    )
+    .linegraph-data-table
+    td:first-child {
     width: 28%;
     text-align: center;
     vertical-align: middle;
-  }
-
-  .linegraph-svg .linegraph-path {
-    fill: none;
-    stroke: var(--purple);
-    stroke-width: 5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    pointer-events: none;
-  }
-
-  .linegraph-svg .linegraph-point {
-    fill: var(--orange);
-    stroke: var(--charcoal);
-    stroke-width: 3;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: graphPointPop 0.35s ease-out;
-  }
-
-  .linegraph-svg .linegraph-point.connectable {
-    cursor: pointer;
-  }
-
-  .linegraph-svg .linegraph-point.connectable:hover,
-  .linegraph-svg .linegraph-point.connectable:focus {
-    fill: var(--yellow);
-    stroke: var(--purple);
-    outline: none;
-  }
-
-  .linegraph-svg .linegraph-point.connected {
-    fill: var(--soft-green);
-    stroke: var(--green);
-    stroke-width: 4;
-  }
-
-  .linegraph-svg .linegraph-point.connect-error {
-    fill: var(--soft-orange);
-    stroke: var(--orange);
-    stroke-width: 4;
-  }
-
-  :is(#lineGraphConniwinksSvg, #lineGraphYeastSvg, #lineGraphPlantsSvg) {
-    cursor: crosshair;
-    touch-action: none;
-  }
-
-  #lineGraphPlantsSvg .plant-line-100 {
-    stroke: var(--purple);
-  }
-
-  #lineGraphPlantsSvg .plant-line-300 {
-    stroke: var(--green);
   }
 
   /* The survey is one integrated workspace, already inside a Section. Remove its

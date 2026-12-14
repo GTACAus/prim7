@@ -137,7 +137,7 @@ function overlayStyle(spot) {
     <div class="panel-body">
       <div class="survey-panel-heading">
         <div class="quadrat-toolbar">
-          <h3 class="quadrat-location">Distance from low tide: {{ distance }} m</h3>
+          <h3 class="quadrat-location">Distance from low tide mark: {{ distance }} m</h3>
           <button
             class="panel-close"
             type="button"
@@ -147,7 +147,7 @@ function overlayStyle(spot) {
         </div>
         <div v-if="species" class="quadrat-task-row">
           <div class="quadrat-task-copy">
-            <p v-if="progress.total === 0" class="quadrat-task-text">{{ zeroRecorded ? '✓ Recorded 0 in this quadrat.' : `Look carefully for ${species.toLowerCase()}s in the 1 m² quadrat. If you find none, record 0 below the photo.` }}</p>
+            <p v-if="progress.total === 0" class="quadrat-task-text">{{ zeroRecorded ? '✓ Recorded 0 in this quadrat.' : `Look for ${species.toLowerCase()}s in the 1 m² quadrat. If you find none, record 0 below.` }}</p>
             <p v-else-if="progress.found === progress.total" class="quadrat-task-text is-complete">✓ All found!</p>
             <p v-else :key="species" class="quadrat-task-text quadrat-task-arrival" :class="{ 'is-task-coached': searchCoach, 'is-task-quiet': searchCoachQuiet }">Click each {{ species.toLowerCase() }} within the 1 m² quadrat.</p>
             <p v-if="hasGlowingAnimal && progress.found < progress.total" class="survey-clue-note">Look for the glowing animal.</p>
