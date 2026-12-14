@@ -48,11 +48,14 @@ defineProps({
   --ui-padding: var(--padding--md) var(--padding--lg);
   --ui-margin: 0 0 var(--margin--lg);
   --ui-animation: none;
+}
 
+/* Real properties sit in :where() so a caller's class always overrides them. */
+:where(.callout) {
   display: block;
 }
 
-.callout--badged {
+:where(.callout--badged) {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;

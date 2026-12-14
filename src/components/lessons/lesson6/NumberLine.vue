@@ -33,7 +33,7 @@ import {
 } from "vue";
 import Activity from "../../activities/Activity.vue";
 import Button from "../../ui/Button.vue";
-import ContentBox from "../../ui/ContentBox.vue";
+import Card from "../../ui/Card.vue";
 import NumberLinePanel from "./NumberLinePanel.vue";
 import RecordedDataOption from "./RecordedDataOption.vue";
 import {
@@ -1496,7 +1496,7 @@ onBeforeUnmount(() => {
 
 <template>
   <Activity :complete="complete" :state="state" @reset="reset" @restore="restoreSurvey">
-    <ContentBox
+    <Card
       class="number-line-workspace"
       aria-label="Interactive 0 to 20 metre number line"
     >
@@ -1871,7 +1871,7 @@ onBeforeUnmount(() => {
         <Button v-if="graphComplete" @click="reset">Reset to try another snail</Button>
         <Button v-else :is-reset="true" @click="reset" />
       </div>
-    </ContentBox>
+    </Card>
   </Activity>
 </template>
 

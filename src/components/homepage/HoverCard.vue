@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from "vue";
 import { useTilt } from "@/composables/useTilt.js";
+import Card from "../ui/Card.vue";
 
 const props = defineProps({
   // position relative to the selected lesson: 0 = current, -1 = previous, 1 = next
@@ -14,7 +15,6 @@ const props = defineProps({
   // Legacy illustration path; kept for compatibility, but no longer displayed.
   img: { type: String, required: true },
   stage: { type: Number, required: true },
-  accent: { type: String, default: "var(--purple)" },
   // overview under the title: what the lesson is about and its experiment
   description: { type: String, default: "" },
   experiment: { type: String, default: "" },
@@ -47,8 +47,10 @@ function onClick(event, navigate) {
 
 <template>
   <RouterLink :to="to" custom v-slot="{ href, navigate }">
-    <a
+    <Card
       ref="card"
+      tag="a"
+      :background="{ color: 'bg--surface' }"
       class="lesson-card"
       :class="{
         'is-current': !grid && offset === 0,
@@ -85,7 +87,7 @@ function onClick(event, navigate) {
           <p class="experiment-content">{{ experiment }}</p>
         </div>
       </div>
-    </a>
+    </Card>
   </RouterLink>
 </template>
 
@@ -109,12 +111,8 @@ function onClick(event, navigate) {
   gap: clamp(10px, 1.3vh, 18px);
   overflow: hidden;
   padding: clamp(18px, 2.2vw, 36px);
-  border: 2px solid var(--line);
-  border-top: 8px solid var(--bg--accent--strong);
-  border-radius: 28px;
-  background: white;
   box-shadow:
-    0 16px 36px rgb(0 0 0 / 40%),
+    0 var(--space--lg) var(--space--2xl) rgb(0 0 0 / var(--opacity--medium)),
     var(--tilt-shadow, 0 0 0 transparent);
 
   color: var(--text);
@@ -182,7 +180,7 @@ function onClick(event, navigate) {
     var(--tilt-shadow, 0 0 0 transparent);
 }
 .lesson-card.is-current:not(.unavailable):hover {
-  background: color-mix(in srgb, var(--bg--accent--strong) 20%, white 80%);
+  background: color-mix(in srgb, var(--ui-bg) 20%, white 80%);
 }
 .lesson-card.is-current:not(.unavailable):hover .lesson-complete {
   transform: scale(1.1) translateY(-5px);

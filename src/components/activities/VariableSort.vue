@@ -31,7 +31,6 @@
 import { computed, nextTick, ref } from "vue";
 import Activity from "./Activity.vue";
 import Button from "@/components/ui/Button.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
 import FloatingTitleBox from "@/components/ui/FloatingTitleBox.vue";
 
 const DEFAULT_PROMPTS = {
@@ -241,7 +240,7 @@ defineExpose({ reset, isComplete });
     <FloatingTitleBox
       v-if="$slots.autofillTestableQuestion"
       title="Testable Question"
-      border-color="var(--blue)"
+      color="info"
     >
       <slot name="autofillTestableQuestion" />
     </FloatingTitleBox>

@@ -16,7 +16,7 @@
 import { asset } from "@/utils/asset.js";
 import { computed, nextTick, onMounted, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
 import Button from "@/components/ui/Button.vue";
 
 const IMG = asset("images/lesson5/");
@@ -164,7 +164,7 @@ async function checkCount() {
     night.value = false;
     stackMode.value = "bar";
     await nextTick();
-    intro.value?.scrollIntoView({ behavior: "smooth", block: "center" });
+    intro.value?.$el?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 }
 
@@ -358,7 +358,7 @@ defineExpose({ countsCorrect, reset });
     </div>
 
     <template v-if="countsCorrect">
-      <ContentBox ref="intro">
+      <Card ref="intro">
         <span class="challenge-step-label">Visualise your data</span>
         <p>
           Look at the counters that show how many of each animal you found. Now
@@ -369,7 +369,7 @@ defineExpose({ countsCorrect, reset });
           <li>Click <strong>Show counters stacked up</strong>.</li>
           <li>Click <strong>Show counters laid flat in lines</strong>.</li>
         </ul>
-      </ContentBox>
+      </Card>
 
       <div class="stack-buttons-row">
         <Button

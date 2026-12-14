@@ -4,6 +4,8 @@ import LessonCard from "./LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
 import Pill from "../ui/Pill.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 /*
   Lesson introduction: label, title, summary, worksheet download and an
   optional objectives / "think like a scientist" grid.
@@ -78,16 +80,31 @@ defineProps({
           <p>Learning objective</p>
         </template>
         <template #content>
-          <p class="learning-objective-text" v-html="objective"></p>
+          <Callout
+            tag="p"
+            class="learning-objective-text"
+            :shadow="{ size: 'sm' }"
+            margin="md 0 lg"
+          >
+            <span v-html="objective"></span>
+          </Callout>
 
           <p class="success-heading">Success criteria</p>
           <ol class="objective-list">
-            <li v-for="(item, i) in criteria" :key="i">
+            <Card
+              v-for="(item, i) in criteria"
+              :key="i"
+              tag="li"
+              class="objective-item"
+              :border="{ radius: 'sm' }"
+              :shadow="{ size: 'soft', color: 'line--soft' }"
+              margin="0 0 md"
+            >
               <NumberBadge size="sm" class="objective-number">{{
                 i + 1
               }}</NumberBadge>
               <div v-html="item"></div>
-            </li>
+            </Card>
           </ol>
         </template>
       </LessonCard>
@@ -150,16 +167,9 @@ defineProps({
   position: relative;
   display: block;
   min-height: 42px;
-  margin-bottom: var(--margin--md);
-  padding: 30px 12px 30px 50px;
+  /* the left padding leaves room for the NumberBadge */
+  padding: var(--padding--xl) var(--padding--md) var(--padding--xl) 50px;
 
-  background: var(--bg--surface);
-  border: 2px solid var(--line);
-  border-radius: 14px;
-
-  box-shadow: 0 3px 0 var(--line--soft);
-
-  color: var(--text);
   line-height: 1.45;
 }
 
@@ -186,11 +196,11 @@ defineProps({
 }
 
 :deep(.objective-list > li li:nth-child(2n)::before) {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
 }
 
 :deep(.objective-list > li li:nth-child(3n)::before) {
-  background: var(--mint);
+  background: var(--bg--highlight--alt);
 }
 
 :deep(.objective-list > li:last-child) {
@@ -201,22 +211,12 @@ defineProps({
    list in the #mission slot). */
 :deep(.objective-list .objective-number) {
   position: absolute;
-  top: 30px;
-  left: 10px;
+  top: var(--padding--xl);
+  left: var(--space--md);
 }
 
 :deep(.learning-objective-text) {
-  margin: var(--margin--md) 0 var(--margin--lg);
-  padding: var(--padding--md) var(--padding--lg);
-
-  background: var(--yellow--soft);
-  border: var(--border--md);
-  border-radius: var(--radius--sm);
-
-  box-shadow: var(--shadow--sm);
-
-  color: var(--text);
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   line-height: 1.55;
 }
 
@@ -226,7 +226,7 @@ defineProps({
   color: var(--text);
 
   font-size: var(--font-size--base);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 :deep(.stw-explanation) {
@@ -244,7 +244,7 @@ defineProps({
 
   padding: var(--padding--md);
 
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
   border: var(--border--md);
   border-radius: var(--radius--md);
 }
@@ -258,11 +258,11 @@ defineProps({
 }
 
 :deep(.stw-explanation div:nth-child(2)) {
-  background: var(--green--soft);
+  background: var(--bg--success);
 }
 
 :deep(.stw-explanation div:nth-child(3)) {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
 }
 
 .worksheet-button {

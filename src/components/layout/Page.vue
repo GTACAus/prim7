@@ -348,13 +348,13 @@ defineExpose({
   padding: var(--padding--xl) 0 var(--padding--xl);
 }
 .page :deep(.section:nth-child(2n) .section-title) {
-  background: var(--green);
+  background: var(--bg--success--strong);
 }
 .page :deep(.section:nth-child(3n) .section-title) {
-  background: var(--blue);
+  background: var(--bg--info--strong);
 }
 .page :deep(.section:nth-child(4n) .section-title) {
-  background: var(--orange);
+  background: var(--bg--danger--strong);
 }
 .page :deep(.section:nth-child(5n) .section-title) {
   background: var(--lavender);

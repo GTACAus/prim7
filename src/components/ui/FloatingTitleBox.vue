@@ -1,65 +1,69 @@
 <script setup>
-import ContentBox from "./ContentBox.vue";
+import { computed } from "vue";
+import Card from "./Card.vue";
+import Pill from "./Pill.vue";
 
+/*
+  FloatingTitleBox: a Card with a coloured top edge and a Pill title sitting
+  on its top border ("STOP AND THINK", "Testable Question"...).
+
+    <FloatingTitleBox title="Answer" color="success" title-color="paper">
+      ...
+    </FloatingTitleBox>
+
+  color: a role (info, success, accent, highlight, danger) - the top edge uses
+         --line--{color}, the title --bg--{color}--strong.
+  titleColor: the title's text colour (token name or CSS).
+*/
 const props = defineProps({
   title: { type: String, default: "" },
-  borderColor: { type: String, default: "var(--green)" },
-  titleColor: { type: String, default: "var(--text)" },
+  color: { type: String, default: "success" },
+  titleColor: { type: String, default: "text" },
   tag: { type: String, default: "div" },
 });
+
+const accent = computed(() => ({ color: `line--${props.color}`, top: "md" }));
+const titleBg = computed(() => ({ color: `bg--${props.color}--strong` }));
 </script>
 
 <template>
-  <ContentBox :tag="tag" class="box" :style="{ '--box-color': borderColor }">
-    <span
+  <Card
+    :tag="tag"
+    class="box"
+    :background="{ color: 'bg--card' }"
+    :border="{ radius: 'sm' }"
+    :accent="accent"
+    padding="xl xl lg"
+    margin="md 0 lg"
+  >
+    <Pill
       v-if="title"
       class="title"
-      :style="{ background: borderColor, color: titleColor }"
-      >{{ title }}</span
+      :background="titleBg"
+      :text="{ color: titleColor, size: 'xs' }"
+      :shadow="{ size: 'none' }"
+      padding="xs md"
+      >{{ title }}</Pill
     >
     <slot />
-  </ContentBox>
+  </Card>
 </template>
 
 <style scoped>
 .pdf-export .box {
   margin-top: 22px;
 }
-:where(.box) {
+
+.box {
   position: relative;
-  margin: 10px 0 18px;
-  padding: 28px 20px 16px;
 
-  background: var(--paper);
-
-  border: 2px solid var(--line);
-  border-top: 4px solid var(--box-color, var(--blue));
-  border-radius: 16px;
-
-  color: var(--text);
-
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   line-height: 1.55;
 }
 
 .title {
   position: absolute;
   top: -16px;
-  left: 16px;
-
-  text-transform: uppercase;
-
-  padding: 4px 12px;
-
-  background: var(--blue);
-
-  border: 2px solid var(--line);
-  border-radius: 999px;
-
-  color: var(--text);
-
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  left: var(--space--lg);
 }
 </style>

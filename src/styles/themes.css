@@ -171,11 +171,6 @@
     box-shadow: none;
   }
 
-  /* Content box */
-  :root[data-theme="dark"] .content-box {
-    background: var(--exp-navy);
-  }
-
   /* modals */
   :root[data-theme="dark"] .modal-content {
     box-shadow: var(--exp-shadow);

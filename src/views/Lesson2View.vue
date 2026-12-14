@@ -100,7 +100,7 @@ function resetQuestionAndPrediction() {
 }
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import Button from "@/components/ui/Button.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
@@ -246,7 +246,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
           image-alt="Bouncing ball investigation showing possible variables"
         >
           <template #intro>
-            <ContentBox>
+            <Card>
               <p class="activity-instruction">
                 The image below shows a mind map for planning a ball bounce
                 <strong>fair test</strong>. The <strong>variables</strong> have
@@ -261,16 +261,16 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
                 Use the boxes to type in how each varies or can be different.
                 Drop height has been done for you
               </p>
-            </ContentBox>
+            </Card>
           </template>
           <template #between>
-            <ContentBox>
+            <Card>
               <p class="activity-instruction">
                 Now record the <strong>variables</strong> for the ball bounce
                 <strong>fair test</strong> in a table. Use the mind map above to
                 help you do this.
               </p>
-            </ContentBox>
+            </Card>
           </template>
         </DiscoverVariables>
       </Section>
@@ -278,14 +278,14 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
           3. VARIABLE TYPES
           ================================================== -->
       <Section name="variable-types">
-        <ContentBox>
+        <Card>
           <p>
             In a <strong>fair test</strong>, you change one
             <strong>variable</strong> and measure the effect this causes on
             another <strong>variable</strong>. You keep all other
             <strong>variables</strong> the same.
           </p>
-        </ContentBox>
+        </Card>
         <VariableSummary />
         <Callout
           class="fair-test-rule"

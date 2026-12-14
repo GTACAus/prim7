@@ -25,12 +25,15 @@ import StyledUIComponent from "./StyledUIComponent.vue";
   /* Pill defaults (see StyledUIComponent for the full list). */
   --ui-color: var(--text--on-accent);
   --ui-font-size: var(--font-size--sm);
-  --ui-font-weight: 700;
+  --ui-font-weight: var(--font-weight--bold);
   --ui-bg: var(--bg--accent--strong);
   --ui-radius: var(--radius--pill);
   --ui-shadow: var(--shadow--sm);
   --ui-padding: var(--space--sm) var(--space--lg);
+}
 
+/* Real properties sit in :where() so a caller's class always overrides them. */
+:where(.pill) {
   display: inline-block;
 
   letter-spacing: var(--letter-spacing--sm);

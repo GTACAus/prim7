@@ -16,7 +16,7 @@ import {
   YEAST,
   PLANTS,
 } from "@/components/lessons/lesson6/lineGraphs.js";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Grid from "@/components/layout/Grid.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
@@ -174,14 +174,14 @@ const plants = ref(null);
 
     <template #sections>
       <!-- Lesson overview: a standalone card, outside the intro and unlock chain. -->
-      <ContentBox tag="section" class="lesson6-overview" aria-label="Lesson fair tests">
+      <Card tag="section" class="lesson6-overview" aria-label="Lesson fair tests" :background="{ color: 'bg--surface' }">
         <p>In this lesson, you will construct and interpret line graphs for three fair tests:</p>
         <ol>
           <li>How does the number of marine snails change from the low tide mark to the high tide mark?</li>
           <li>How does changing the temperature affect the growth of yeast?</li>
           <li>How does changing the amount of water affect the height of plants over time?</li>
         </ol>
-      </ContentBox>
+      </Card>
 
       <!-- ==================================================
            MARINE-SNAIL CONTEXT
@@ -502,7 +502,7 @@ const plants = ref(null);
 
 <style scoped>
 /* Lesson 6 visual hierarchy. Main section and intro cards are the shared PRIM7
-   ContentBoxes. Narrative is not another card. Concept callouts, illustrations,
+   Cards. Narrative is not another card. Concept callouts, illustrations,
    and workspaces are lighter inset surfaces. Keep the existing interactive
    graph geometry, cue colours, and controls. */
 .lesson6-variables-resource {

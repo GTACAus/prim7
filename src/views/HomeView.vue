@@ -8,6 +8,7 @@ import lesson2CardImg from "@/assets/homepage/lesson2.png";
 import lesson3CardImg from "@/assets/homepage/lesson3.png";
 import lesson4CardImg from "@/assets/homepage/lesson4.png";
 import Pill from "@/components/ui/Pill.vue";
+import HoverCard from "@/components/homepage/HoverCard.vue";
 
 const lessons = [
   {
@@ -582,7 +583,7 @@ onBeforeUnmount(() => {
         @pointerdown="onCarouselTrackPointerDown"
         @pointercancel="onCarouselTrackPointerCancel"
       >
-        <Card
+        <HoverCard
           v-for="[number, lesson] of lessons.entries()"
           :key="number + 1"
           :to="lesson.to"
@@ -593,7 +594,7 @@ onBeforeUnmount(() => {
           :grid="showAll"
           :style="cardStyle(number)"
           :class="{ 'is-back': isFacingAway(number) }"
-          :accent="lesson.accent"
+          :accent="{ color: lesson.accent, top: 'xl' }"
           :description="lesson.description"
           :experiment="lesson.experiment"
           :lesson-complete="isLessonComplete(number + 1)"
@@ -601,7 +602,7 @@ onBeforeUnmount(() => {
         >
           <template #number>Lesson {{ number + 1 }}</template>
           <template #subtitle>{{ lesson.subtitle }}</template>
-        </Card>
+        </HoverCard>
       </div>
       <Button
         v-show="currentIndex !== lastIndex"

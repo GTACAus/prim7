@@ -18,7 +18,7 @@ import { computed, reactive, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
 
 const variableConfig = {
   size: {
@@ -503,14 +503,14 @@ defineExpose({ reset, isComplete, checked });
           </article>
         </div>
 
-        <ContentBox
+        <Card
           v-if="!isComplete && checked"
           class="blueprint-message blueprint-warning"
         >
           <ul>
             <li v-for="item in missing" :key="item">{{ item }}</li>
           </ul>
-        </ContentBox>
+        </Card>
 
         <div class="bk3-actions">
           <Button is-reset @click="reset" />

@@ -11,7 +11,7 @@ import VariableSort from "@/components/activities/VariableSort.vue";
 import YeastCards from "@/components/lessons/lesson3/YeastCards.vue";
 import YeastResultsTable from "@/components/lessons/lesson3/YeastResultsTable.vue";
 import { openPDF, openVideo } from "@/composables/useModal.js";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
 import Callout from "@/components/ui/Callout.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
 import FloatingTitleBox from "@/components/ui/FloatingTitleBox.vue";
@@ -205,10 +205,10 @@ const labelsSection = ref(null);
            1. IS YEAST ALIVE?
            ================================================== -->
       <Section name="yeast-image-investigation">
-        <ContentBox>
+        <Card>
           Hover over each image to learn if yeast is alive, and how it is used
           to produce bread.
-        </ContentBox>
+        </Card>
         <YeastCards />
       </Section>
 
@@ -216,29 +216,21 @@ const labelsSection = ref(null);
            2. YEAST FAIR TEST - IDENTIFY VARIABLES
            ================================================== -->
       <Section name="yeast-variables">
-        <ContentBox>
+        <Card>
           <p>
             A student set up a fair test as seen in the image below. They wrote
             a testable question.
           </p>
-          <FloatingTitleBox
-            tag="p"
-            title="Testable Question"
-            border-color="var(--blue)"
-          >
+          <FloatingTitleBox tag="p" title="Testable Question" color="info">
             How does changing temperature affect the amount of gas made by
             yeast?
           </FloatingTitleBox>
           <p>Then the student came up with a reasoned prediction:</p>
-          <FloatingTitleBox
-            tag="p"
-            title="Reasoned Prediction"
-            border-color="var(--green)"
-          >
+          <FloatingTitleBox tag="p" title="Reasoned Prediction" color="success">
             As temperature increases, the amount of gas made by yeast increases.
             This is because living things need to be warm to survive.
           </FloatingTitleBox>
-        </ContentBox>
+        </Card>
 
         <div class="yeast-balloon-image-box">
           <img

@@ -13,7 +13,7 @@ import SiteTwoBarGraph from "@/components/lessons/lesson5/SiteTwoBarGraph.vue";
 import CompareSites from "@/components/lessons/lesson5/CompareSites.vue";
 import Media from "@/components/ui/Media.vue";
 import { openPDF } from "@/composables/useModal.js";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Pill from "@/components/ui/Pill.vue";
 import Grid from "@/components/layout/Grid.vue";
@@ -338,19 +338,19 @@ const partD = ref(null);
               class="variable-type-grid"
               aria-label="Variables in the Site 1 and Site 2 fair test"
             >
-              <ContentBox class="variable-type-card independent">
+              <Card class="variable-type-card independent">
                 <template #eyebrow>Change</template>
                 <h3>Independent variable</h3>
                 <p>Compare forest Site 1 and Site 2.</p>
-              </ContentBox>
+              </Card>
 
-              <ContentBox class="variable-type-card dependent">
+              <Card class="variable-type-card dependent">
                 <template #eyebrow>Measure</template>
                 <h3>Dependent variable</h3>
                 <p>Count the number of each animal.</p>
-              </ContentBox>
+              </Card>
 
-              <ContentBox class="variable-type-card controlled">
+              <Card class="variable-type-card controlled">
                 <template #eyebrow>Keep the same</template>
                 <h3>Controlled variables</h3>
                 <ul>
@@ -372,15 +372,15 @@ const partD = ref(null);
                     count at each site.
                   </li>
                 </ul>
-              </ContentBox>
+              </Card>
             </Grid>
 
-            <ContentBox>
+            <Card>
               <p>
                 You start by training your team to recognise these 5 animals at
                 night:
               </p>
-            </ContentBox>
+            </Card>
 
             <div
               class="project-animal-grid"

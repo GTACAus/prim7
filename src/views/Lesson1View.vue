@@ -11,7 +11,6 @@ import LessonCard from "@/components/content/LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
 import ThinkBox from "@/components/activities/ThinkBox.vue";
 import Media from "@/components/ui/Media.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
 
 import { openVideo } from "@/composables/useModal.js";
 import Button from "@/components/ui/Button.vue";
@@ -457,7 +456,7 @@ const sections = [
         <QuestionWheel next-button-id="testableQuestionsNextButton" />
       </Section>
       <Section name="reasoned-prediction">
-        <ContentBox>
+        <Card>
           <p>
             You have a <strong>testable question</strong>. Next you make a
             <strong>reasoned prediction</strong>. State what you think the
@@ -473,7 +472,7 @@ const sections = [
             You can use a graphic organiser to help you write a
             <strong>reasoned prediction</strong>.
           </p>
-        </ContentBox>
+        </Card>
         <!-- <div class="diagram-box diagram-activity"> -->
         <div class="prediction-organiser">
           <div class="prediction-organiser-row row-header">
@@ -578,7 +577,7 @@ const sections = [
       </Section>
       <!-- ---------- Reasoned Prediction Builder ---------- -->
       <Section name="reasoned-builder">
-        <ContentBox>
+        <Card>
           <Grid cols="1fr minmax(140px, 20%)" align="center" gap="lg">
             <div class="prediction-video-instructions">
               <p class="activity-instruction">
@@ -613,7 +612,7 @@ const sections = [
               </span>
             </Button>
           </Grid>
-        </ContentBox>
+        </Card>
         <PredictionTable
           :change-options="changeOptions"
           :measure-options="measureOptions"
@@ -622,7 +621,7 @@ const sections = [
       </Section>
       <!-- ---------- Testing Reasoned Predictions ---------- -->
       <Section name="testing-predictions">
-        <ContentBox>
+        <Card>
           <p>
             To test a <strong>reasoned prediction</strong>, you do an
             <strong>experiment</strong>. Look at the results of these four
@@ -637,7 +636,7 @@ const sections = [
             Unsupported results still teach you something. That is what science
             is about!
           </p>
-        </ContentBox>
+        </Card>
         <PredictionTests :tests="predictionTests" />
       </Section>
     </template>

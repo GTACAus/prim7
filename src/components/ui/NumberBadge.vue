@@ -39,7 +39,10 @@ defineProps({
   --ui-animation: none;
 
   --number-badge-size: 38px;
+}
 
+/* Real properties sit in :where() so a caller's class always overrides them. */
+:where(.number-badge) {
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;

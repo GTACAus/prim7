@@ -6,8 +6,9 @@ import Section from "@/components/layout/Section.vue";
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import LessonCard from "@/components/content/LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import Callout from "@/components/ui/Callout.vue";
 import StopAndCheck from "@/components/content/StopAndCheck.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
 import PredictionTable from "@/components/activities/PredictionTable.vue";
@@ -95,16 +96,30 @@ const predictionActivity = ref(null);
               <p>Learning intention</p>
             </template>
             <template #content>
-              <p class="learning-objective-text">{{ objective }}</p>
+              <Callout
+                tag="p"
+                class="learning-objective-text"
+                :shadow="{ size: 'sm' }"
+                margin="md 0 lg"
+                >{{ objective }}</Callout
+              >
 
               <p class="success-heading">Success criteria</p>
               <ol class="objective-list">
-                <li v-for="(item, i) in criteria" :key="item">
+                <Card
+                  v-for="(item, i) in criteria"
+                  :key="item"
+                  tag="li"
+                  class="objective-item"
+                  :border="{ radius: 'sm' }"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  margin="0 0 md"
+                >
                   <NumberBadge size="sm" class="objective-number">{{
                     i + 1
                   }}</NumberBadge>
                   {{ item }}
-                </li>
+                </Card>
               </ol>
             </template>
           </LessonCard>
@@ -213,7 +228,10 @@ const predictionActivity = ref(null);
     </template>
 
     <template #sections>
-      <ContentBox class="step-sections pdf-page-break">
+      <Card
+        class="step-sections pdf-page-break"
+        :background="{ color: 'bg--surface' }"
+      >
         <h2 class="step-heading-title">Practice planning a fair test</h2>
         <!-- ==================================================
              1. SETUP AND VARIABLES
@@ -372,7 +390,7 @@ const predictionActivity = ref(null);
             </p>
           </BallBounceTable>
         </Section>
-      </ContentBox>
+      </Card>
     </template>
   </Page>
 </template>
@@ -390,7 +408,9 @@ const predictionActivity = ref(null);
 
     animation: pop-fade-in 0.5s ease;
   }
+  /* the sections inside keep the card colour, not the nested-card surface */
   .step-sections > * {
+    background: var(--bg--card);
     border: none;
     box-shadow: none;
     margin: 0;
