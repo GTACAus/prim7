@@ -38,6 +38,8 @@ import { computed, ref, watch } from "vue";
 import Activity from "./Activity.vue";
 import StudentEntry from "@/components/ui/StudentEntry.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
 
 const DEFAULT_TEMPLATES = {
@@ -220,9 +222,13 @@ defineExpose({ reset, isComplete, text });
           either one first.
         </p>
       </template>
-      <div
+      <Card
         class="investigation-question-builder"
         :class="{ 'builder-active': template }"
+        :background="{ color: 'bg--card' }"
+        :border="{ style: 'dashed', radius: 'md' }"
+        :shadow="{ size: 'none' }"
+        margin="lg 0 xl"
         aria-live="polite"
       >
         <p v-if="!template" class="question-builder-placeholder">
@@ -283,11 +289,18 @@ defineExpose({ reset, isComplete, text });
             {{ template.parts[2] }}
           </div>
 
-          <div v-if="text && !steps" class="completed-investigation-question">
+          <Callout
+            v-if="text && !steps"
+            class="completed-investigation-question"
+            :background="{ color: 'bg--success' }"
+            :border="{ radius: 'md' }"
+            padding="lg"
+            margin="xl 0 0"
+          >
             {{ text }}
-          </div>
+          </Callout>
         </template>
-      </div>
+      </Card>
     </div>
 
     <div v-if="steps && text" class="question-builder-step question-review">
@@ -302,18 +315,18 @@ defineExpose({ reset, isComplete, text });
 <style scoped>
 /* ---------- steps layout (lesson 2) ---------- */
 .question-builder-step {
-  margin-bottom: 16px;
-  padding: 20px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 18px;
+  margin-bottom: var(--margin--lg);
+  padding: var(--padding--xl);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
   animation: pop-fade-in 0.4s ease;
 }
 
 .question-builder-step :deep(h3) {
-  margin: 0 0 6px;
-  color: var(--purple);
-  font-size: 1.15rem;
+  margin: 0 0 var(--margin--sm);
+  color: var(--text--accent);
+  font-size: var(--font-size--lg);
 }
 
 .question-builder-step > :deep(p) {
@@ -323,38 +336,38 @@ defineExpose({ reset, isComplete, text });
 }
 
 .question-builder-step .question-structure-grid {
-  margin-top: 14px;
+  margin-top: var(--margin--lg);
 }
 
 .question-builder-steps .investigation-question-builder {
-  margin: 14px 0 0;
+  margin: var(--margin--lg) 0 0;
 }
 
 .question-review {
-  background: var(--green--soft);
+  background: var(--bg--success);
 }
 
 .question-review > :deep(p) {
-  margin-top: 10px;
+  margin-top: var(--margin--md);
   color: var(--text);
-  font-size: 1.08rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
   line-height: 1.55;
 }
 
 .question-structure-card {
   margin-bottom: 0;
-  padding: 18px;
+  padding: var(--padding--lg);
   min-height: 110px;
 
-  background: var(--paper);
+  background: var(--bg--card);
   color: var(--text);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 
-  --background-hover: var(--blue--soft);
+  --background-hover: var(--bg--info);
   --color-hover: inherit;
-  --background-active: var(--yellow--soft);
+  --background-active: var(--bg--highlight);
   --color-active: inherit;
 }
 
@@ -366,38 +379,27 @@ defineExpose({ reset, isComplete, text });
 }
 
 .question-structure-card.question-structure-what {
-  border-top: 4px solid var(--yellow);
+  border-top: var(--border-width--xl) solid var(--line--highlight);
 }
 
 .question-structure-card.question-structure-how {
-  border-top: 4px solid var(--blue);
-  --background-active: var(--blue--soft);
+  border-top: var(--border-width--xl) solid var(--line--info);
+  --background-active: var(--bg--info);
 }
 
 .question-structure-card.question-structure-does {
-  border-top: 4px solid var(--green);
-  --background-active: var(--green--soft);
+  border-top: var(--border-width--xl) solid var(--line--success);
+  --background-active: var(--bg--success);
 }
 
 .question-structure-card.question-structure-if {
-  border-top: 4px solid var(--purple);
-  --background-active: var(--purple--soft);
-}
-
-.investigation-question-builder {
-  margin: 18px 0 24px;
-  padding: 24px;
-
-  background: var(--paper);
-  border: 2px dashed var(--line);
-  border-radius: 18px;
-
-  color: var(--text);
+  border-top: var(--border-width--xl) solid var(--line--accent);
+  --background-active: var(--bg--accent);
 }
 
 .investigation-question-builder.builder-active {
   border-style: solid;
-  background: var(--blue--soft);
+  background: var(--bg--info);
 }
 
 .question-builder-placeholder {
@@ -412,13 +414,13 @@ defineExpose({ reset, isComplete, text });
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: var(--space--sm);
 
   margin: 0;
 
   color: var(--text);
-  font-size: 1.08rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
   line-height: 1.8;
 }
 
@@ -439,21 +441,21 @@ defineExpose({ reset, isComplete, text });
   width: auto;
   min-width: 225px;
   min-height: 44px;
-  padding: 9px 12px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  background: white;
+  background: var(--bg--surface);
   color: var(--text);
 
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
 }
 
 .question-blank-input:focus {
-  border: 3px solid rgba(78, 50, 232, 0.18);
-  border-color: var(--purple);
+  border: var(--border-width--lg) solid rgba(78, 50, 232, 0.18);
+  border-color: var(--line--accent);
 }
 
 .question-blank-input-row :deep(select) {
@@ -474,18 +476,18 @@ defineExpose({ reset, isComplete, text });
   display: none;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space--md);
 
   width: 100%;
   min-height: 44px;
-  padding: 9px 11px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   color: var(--text);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   overflow-wrap: anywhere;
 }
 
@@ -499,15 +501,7 @@ defineExpose({ reset, isComplete, text });
 }
 
 .completed-investigation-question {
-  margin: 20px 0 0;
-  padding: 16px 18px;
-
-  background: var(--green--soft);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-
-  color: var(--text);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   line-height: 1.55;
   text-align: center;
 }

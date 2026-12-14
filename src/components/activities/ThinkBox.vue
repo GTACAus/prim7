@@ -40,7 +40,7 @@ defineProps({
 <style scoped>
 .think-box {
   min-height: 500px;
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
   border: var(--border--md);
   border-radius: var(--radius--md);
   padding: 0;
@@ -62,7 +62,7 @@ defineProps({
   margin: 0 0 var(--margin--sm);
   color: var(--text--accent);
   font-size: var(--font-size--base);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   text-transform: uppercase;
 }
 

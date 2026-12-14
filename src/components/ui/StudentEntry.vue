@@ -283,7 +283,7 @@ defineExpose({ reset, focus: () => inputEl.value?.focus() });
   max-width: var(--entry-max-width, min(100%, 80vw));
   padding: 5px 10px;
   border: var(--border--md);
-  border-radius: var(--border--sm);
+  border-radius: var(--radius--sm);
   background: var(--background);
   font-size: var(--entry-font-size, clamp(12px, 1.6vw, 18px));
   font-weight: 700;

@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch } from "vue";
 import Activity from "./Activity.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
 
 const props = defineProps({
   tag: { type: String, default: "div" },
@@ -217,9 +218,13 @@ defineExpose({ reset, setContext, isComplete });
     <slot name="before" />
 
     <div class="reasoned-builder">
-      <div
+      <Card
         class="prediction-organiser"
         aria-label="Reasoned prediction graphic organiser"
+        :background="{ color: 'transparent' }"
+        :border="{ width: 'lg', radius: 'md' }"
+        padding="0"
+        margin="0"
       >
         <div class="prediction-organiser-row row-header">
           <div class="prediction-organiser-cell">
@@ -438,7 +443,7 @@ defineExpose({ reset, setContext, isComplete });
             </div>
           </div>
         </div>
-      </div>
+      </Card>
 
       <div v-if="showReset" class="reset-button-container">
         <Button :is-reset="true" @click="reset">Reset</Button>
@@ -465,15 +470,12 @@ defineExpose({ reset, setContext, isComplete });
 
 .prediction-organiser {
   overflow: hidden;
-  border: 3px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 5px 0 var(--line);
 }
 
 .prediction-organiser-row {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr);
-  border-bottom: 2px solid var(--line);
+  border-bottom: var(--border--md);
 }
 
 .prediction-organiser-row:last-child {
@@ -482,9 +484,9 @@ defineExpose({ reset, setContext, isComplete });
 
 .prediction-organiser-cell {
   min-width: 0;
-  padding: 14px 18px;
-  border-right: 2px solid var(--line);
-  font-size: 0.95rem;
+  padding: var(--padding--lg);
+  border-right: var(--border--md);
+  font-size: var(--font-size--base);
   line-height: 1.55;
 }
 
@@ -498,29 +500,29 @@ defineExpose({ reset, setContext, isComplete });
 }
 
 .row-header {
-  background: var(--purple);
+  background: var(--bg--accent--strong);
 }
 
 .row-header .prediction-organiser-cell {
-  color: var(--paper);
-  font-size: 1rem;
-  font-weight: 700;
+  color: var(--text--on-accent);
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
 }
 
 .row-variables {
-  background: var(--blue--soft);
+  background: var(--bg--info);
 }
 
 .row-relationship {
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
 }
 
 .row-prediction {
-  background: var(--green--soft);
+  background: var(--bg--success);
 }
 
 .row-reason {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
 }
 
 .row-full {
@@ -529,27 +531,27 @@ defineExpose({ reset, setContext, isComplete });
 
 .cell-label {
   background: rgba(0, 0, 0, 0.04);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .cell-sublabel {
   display: block;
-  margin-bottom: 5px;
-  color: var(--purple);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  margin-bottom: var(--space--xs);
+  color: var(--text--accent);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .row-header .cell-sublabel {
-  color: var(--cream);
+  color: var(--text--on-accent);
 }
 
 .cell-helper {
   display: block;
   color: var(--text--muted);
-  font-size: 0.88rem;
+  font-size: var(--font-size--sm);
   font-style: italic;
   line-height: 1.5;
 }
@@ -559,12 +561,12 @@ defineExpose({ reset, setContext, isComplete });
 .condition-input {
   width: 100%;
   min-height: 44px;
-  padding: 9px 11px;
+  padding: var(--padding--sm) var(--padding--md);
   box-sizing: border-box;
-  background: white;
+  background: var(--bg--surface);
   color: var(--text);
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   font: inherit;
 }
 
@@ -572,23 +574,23 @@ defineExpose({ reset, setContext, isComplete });
 .prediction-select:focus,
 .condition-input:focus {
   outline: 3px solid rgba(78, 50, 232, 0.18);
-  border-color: var(--purple);
+  border-color: var(--line--accent);
 }
 
 .submitted-answer {
   display: none;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space--md);
   width: 100%;
   min-height: 44px;
-  padding: 9px 11px;
+  padding: var(--padding--sm) var(--padding--md);
   box-sizing: border-box;
-  background: var(--green--soft);
+  background: var(--bg--success);
   color: var(--text);
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  font-weight: 700;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 .submitted-answer.visible {
@@ -601,13 +603,13 @@ defineExpose({ reset, setContext, isComplete });
 
 .relationship-area {
   display: grid;
-  gap: 10px;
+  gap: var(--space--md);
 }
 
 .relationship-buttons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space--sm);
 }
 
 .relationship-buttons.three-options {
@@ -616,18 +618,18 @@ defineExpose({ reset, setContext, isComplete });
 
 .relationship-option {
   min-height: 42px;
-  padding: 8px 10px;
-  background: white;
+  padding: var(--padding--sm) var(--padding--md);
+  background: var(--bg--surface);
   color: var(--text);
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   cursor: pointer;
 }
 
 .relationship-option:hover {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
   cursor: pointer;
 }
 
@@ -636,14 +638,14 @@ defineExpose({ reset, setContext, isComplete });
 }
 
 .relationship-option.selected {
-  background: var(--purple);
-  color: white;
+  background: var(--bg--accent--strong);
+  color: var(--text--on-accent);
 }
 
 .condition-comparison-inputs {
   display: none;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: var(--space--sm);
 }
 
 .condition-comparison-inputs.visible {
@@ -652,17 +654,17 @@ defineExpose({ reset, setContext, isComplete });
 
 .generated-text {
   min-height: 48px;
-  padding: 10px 12px;
+  padding: var(--padding--md);
   background: rgba(255, 255, 255, 0.55);
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  font-weight: 700;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  font-weight: var(--font-weight--bold);
   line-height: 1.5;
 }
 
 .generated-text.placeholder {
   color: var(--text--muted);
-  font-weight: 500;
+  font-weight: var(--font-weight--medium);
 }
 
 .reason-inline {
@@ -676,11 +678,11 @@ defineExpose({ reset, setContext, isComplete });
   margin: 0;
   white-space: nowrap;
 
-  color: var(--purple);
-  font-size: 0.82rem;
-  font-weight: 700;
+  color: var(--text--accent);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
   font-style: normal;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -703,14 +705,14 @@ defineExpose({ reset, setContext, isComplete });
 }
 
 .final-prediction {
-  background: var(--green--soft);
+  background: var(--bg--success);
   font-size: inherit;
 }
 
 .reset-button-container {
   display: flex;
   justify-content: center;
-  margin-top: 18px;
+  margin-top: var(--margin--lg);
 }
 
 @media (max-width: 1050px) {
@@ -719,12 +721,12 @@ defineExpose({ reset, setContext, isComplete });
   }
 
   .prediction-organiser-cell {
-    padding: 12px 14px;
-    font-size: 0.9rem;
+    padding: var(--padding--md) var(--padding--lg);
+    font-size: var(--font-size--sm);
   }
 
   .cell-sublabel {
-    font-size: 0.76rem;
+    font-size: var(--font-size--xs);
   }
 }
 
@@ -738,19 +740,19 @@ defineExpose({ reset, setContext, isComplete });
   }
 
   .prediction-organiser-cell {
-    padding: 9px 10px;
-    font-size: 0.78rem;
+    padding: var(--padding--sm) var(--padding--md);
+    font-size: var(--font-size--xs);
     line-height: 1.35;
   }
 
   .cell-sublabel {
-    margin-bottom: 4px;
-    font-size: 0.67rem;
-    letter-spacing: 0.025em;
+    margin-bottom: var(--space--xs);
+    font-size: var(--font-size--2xs);
+    letter-spacing: var(--letter-spacing--sm);
   }
 
   .cell-helper {
-    font-size: 0.72rem;
+    font-size: var(--font-size--xs);
     line-height: 1.35;
   }
 
@@ -758,43 +760,43 @@ defineExpose({ reset, setContext, isComplete });
   .prediction-select,
   .condition-input {
     min-height: 38px;
-    padding: 7px 8px;
-    font-size: 0.78rem;
+    padding: var(--padding--sm);
+    font-size: var(--font-size--xs);
   }
 
   .relationship-option {
     min-height: 38px;
-    padding: 6px 5px;
-    font-size: 0.76rem;
+    padding: var(--padding--sm) var(--space--xs);
+    font-size: var(--font-size--xs);
   }
 
   .generated-text {
     min-height: 42px;
-    padding: 8px 9px;
-    font-size: 0.76rem;
+    padding: var(--padding--sm);
+    font-size: var(--font-size--xs);
     line-height: 1.35;
   }
 
   .reason-inline {
-    gap: 8px;
+    gap: var(--space--sm);
   }
 
   .reason-inline .cell-helper {
-    font-size: 0.66rem;
+    font-size: var(--font-size--2xs);
     white-space: nowrap;
   }
 
   .final-prediction {
-    font-size: 0.8rem;
+    font-size: var(--font-size--sm);
   }
 
   .reset-button-container {
-    margin-top: 14px;
+    margin-top: var(--margin--lg);
   }
 
   :deep(.reset-btn) {
-    padding: 9px 16px;
-    font-size: 0.8rem;
+    padding: var(--padding--sm) var(--padding--lg);
+    font-size: var(--font-size--sm);
   }
 }
 
@@ -804,55 +806,55 @@ defineExpose({ reset, setContext, isComplete });
   }
 
   .prediction-organiser-cell {
-    padding: 7px 6px;
-    font-size: 0.67rem;
+    padding: var(--padding--sm);
+    font-size: var(--font-size--2xs);
   }
 
   .cell-sublabel {
-    font-size: 0.58rem;
+    font-size: var(--font-size--2xs);
   }
 
   .cell-helper {
-    font-size: 0.62rem;
+    font-size: var(--font-size--2xs);
   }
 
   .prediction-input,
   .prediction-select,
   .condition-input {
     min-height: 34px;
-    padding: 5px 6px;
-    font-size: 0.68rem;
+    padding: var(--space--xs) var(--padding--sm);
+    font-size: var(--font-size--xs);
   }
 
   .relationship-buttons,
   .relationship-buttons.three-options,
   .condition-comparison-inputs {
-    gap: 4px;
+    gap: var(--space--xs);
     grid-template-columns: 1fr;
   }
 
   .relationship-option {
     min-height: 34px;
-    padding: 4px 3px;
-    font-size: 0.64rem;
+    padding: var(--space--xs);
+    font-size: var(--font-size--2xs);
   }
 
   .generated-text {
     min-height: 36px;
-    padding: 6px;
-    font-size: 0.65rem;
+    padding: var(--padding--sm);
+    font-size: var(--font-size--2xs);
   }
 
   .reason-inline {
-    gap: 5px;
+    gap: var(--space--xs);
   }
 
   .reason-inline .cell-helper {
-    font-size: 0.56rem;
+    font-size: var(--font-size--2xs);
   }
 
   .final-prediction {
-    font-size: 0.68rem;
+    font-size: var(--font-size--xs);
   }
 }
 </style>

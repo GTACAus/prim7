@@ -110,7 +110,7 @@ defineProps({
 
   text-transform: capitalize;
   color: var(--heading-color);
-  font-size: 2rem;
+  font-size: var(--font-size--xl);
 }
 
 .lesson-completion-banner h3 {

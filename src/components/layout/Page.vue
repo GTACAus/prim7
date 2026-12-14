@@ -357,7 +357,7 @@ defineExpose({
   background: var(--bg--danger--strong);
 }
 .page :deep(.section:nth-child(5n) .section-title) {
-  background: var(--lavender);
+  background: var(--bg--accent--alt);
 }
 .return-to-top {
   display: grid;

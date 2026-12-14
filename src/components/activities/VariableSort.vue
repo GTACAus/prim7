@@ -307,10 +307,14 @@ defineExpose({ reset, isComplete });
    built in the template as `${m.id}-mode-button`. */
 
 .variable-activity {
-  padding: 28px;
-  border: 3px solid var(--line);
-  border-radius: 22px;
-  background: linear-gradient(to bottom, white, rgba(117, 221, 232, 0.18));
+  padding: var(--padding--xl);
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
+  background: linear-gradient(
+    to bottom,
+    var(--bg--surface),
+    rgba(117, 221, 232, 0.18)
+  );
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.9),
     var(--shadow--sm);
@@ -319,23 +323,23 @@ defineExpose({ reset, isComplete });
 /* ---------- Testable question ---------- */
 
 .variable-question {
-  margin: 10px 0 18px;
-  padding: 28px 20px 16px;
+  margin: var(--margin--md) 0 var(--margin--lg);
+  padding: var(--padding--xl) var(--padding--xl) var(--padding--lg);
 
-  background: var(--paper);
+  background: var(--bg--card);
 
-  border: 2px solid var(--line);
-  border-top: 4px solid var(--blue);
-  border-radius: 16px;
+  border: var(--border--md);
+  border-top: var(--border-width--xl) solid var(--line--info);
+  border-radius: var(--radius--md);
 
   color: var(--text);
 
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   line-height: 1.55;
 }
 
 .variable-question::before {
-  background: var(--blue);
+  background: var(--bg--info--strong);
 }
 
 /* ---------- Variable type buttons ---------- */
@@ -345,24 +349,24 @@ defineExpose({ reset, isComplete });
   flex-wrap: wrap;
   justify-content: center;
 
-  gap: 10px;
+  gap: var(--space--md);
 
-  margin-top: 12px;
-  margin-bottom: 14px;
+  margin-top: var(--margin--md);
+  margin-bottom: var(--margin--lg);
 }
 
 .variable-mode-button {
-  padding: 10px 14px;
+  padding: var(--padding--md) var(--padding--lg);
 
-  background: white;
+  background: var(--bg--surface);
   color: var(--text);
 
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  box-shadow: 0 2px 0 var(--line);
+  border: var(--border--md);
+  border-radius: var(--radius--pill);
+  box-shadow: var(--shadow--sm);
 
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 
   cursor: pointer;
   transition:
@@ -372,7 +376,7 @@ defineExpose({ reset, isComplete });
 
 .variable-mode-button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 6px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 .variable-mode-button:active {
@@ -407,20 +411,20 @@ defineExpose({ reset, isComplete });
 .variable-mode-subtitle {
   margin-top: 2px;
 
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--semibold);
 }
 
 .independent-mode-button {
-  border-top: 6px solid var(--yellow);
+  border-top: var(--border-width--lg--bold) solid var(--variable--independent);
 }
 
 .dependent-mode-button {
-  border-top: 6px solid var(--purple);
+  border-top: var(--border-width--lg--bold) solid var(--variable--dependent);
 }
 
 .controlled-mode-button {
-  border-top: 6px solid var(--green);
+  border-top: var(--border-width--lg--bold) solid var(--variable--controlled);
 }
 
 /* ---------- Variable choices ---------- */
@@ -429,23 +433,23 @@ defineExpose({ reset, isComplete });
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space--md);
 }
 
 .variable-tile {
   flex: 0 1 calc(25% - 9px);
 
   min-height: 82px;
-  padding: 14px;
+  padding: var(--padding--lg);
 
-  background: white;
+  background: var(--bg--surface);
   color: var(--text);
 
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  border: var(--border--md);
+  border-radius: var(--radius--md);
 
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   text-align: center;
 
   cursor: pointer;
@@ -474,38 +478,38 @@ defineExpose({ reset, isComplete });
 
 .variable-tile-type {
   display: block;
-  margin-top: 5px;
+  margin-top: var(--space--xs);
 
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--semibold);
   line-height: 1.25;
 }
 
 /* ---------- Feedback ---------- */
 
 .variable-feedback {
-  margin-top: 18px;
-  padding: 14px 16px;
+  margin-top: var(--margin--lg);
+  padding: var(--padding--lg);
 
   background: rgba(255, 255, 255, 0.72);
 
-  border: 2px dashed var(--line);
-  border-radius: 16px;
+  border: var(--border-width--md) dashed var(--line);
+  border-radius: var(--radius--md);
 
   color: var(--text);
 
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   text-align: center;
 }
 
 .variable-feedback.feedback-success {
   animation: pop-fade-in 0.5s ease-out;
-  background: var(--green--soft);
+  background: var(--bg--success);
   border-style: solid;
 }
 
 .variable-feedback.feedback-try-again {
-  background: var(--orange--soft);
+  background: var(--bg--danger);
   border-style: solid;
 }
 
@@ -513,32 +517,32 @@ defineExpose({ reset, isComplete });
 
 .independent-mode-button.mode-active,
 .independent-mode-button.mode-complete {
-  background: var(--yellow--soft);
+  background: var(--variable--independent--soft);
 }
 
 .dependent-mode-button.mode-active,
 .dependent-mode-button.mode-complete {
-  background: var(--purple--soft);
+  background: var(--variable--dependent--soft);
 }
 
 .controlled-mode-button.mode-active,
 .controlled-mode-button.mode-complete {
-  background: var(--green--soft);
+  background: var(--variable--controlled--soft);
 }
 
 .variable-tile.is-independent {
-  background: var(--yellow--soft);
-  border-top: 6px solid var(--yellow);
+  background: var(--variable--independent--soft);
+  border-top: var(--border-width--lg--bold) solid var(--variable--independent);
 }
 
 .variable-tile.is-dependent {
-  background: var(--purple--soft);
-  border-top: 6px solid var(--purple);
+  background: var(--variable--dependent--soft);
+  border-top: var(--border-width--lg--bold) solid var(--variable--dependent);
 }
 
 .variable-tile.is-controlled {
-  background: var(--green--soft);
-  border-top: 6px solid var(--green);
+  background: var(--variable--controlled--soft);
+  border-top: var(--border-width--lg--bold) solid var(--variable--controlled);
 }
 
 /* ---------- Incorrect answer animation ---------- */

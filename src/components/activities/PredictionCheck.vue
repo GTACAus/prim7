@@ -47,6 +47,7 @@ import { computed, ref } from "vue";
 import MultipleChoice from "./MultipleChoice.vue";
 import McQuestion from "./McQuestion.vue";
 import McChoice from "./McChoice.vue";
+import Callout from "@/components/ui/Callout.vue";
 
 const FINAL = "support";
 
@@ -113,12 +114,17 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
   >
     <p class="prediction-label">{{ label }}</p>
 
-    <div v-if="prediction || $slots.prediction" class="prediction-reminder">
+    <Callout
+      v-if="prediction || $slots.prediction"
+      class="prediction-reminder"
+      padding="lg"
+      margin="0 0 sm"
+    >
       <h3 class="prediction-reminder-label">Reasoned prediction</h3>
       <p>
         <slot name="prediction"><span v-html="prediction"></span></slot>
       </p>
-    </div>
+    </Callout>
 
     <slot :solved="solved" :reset="reset" />
 
@@ -167,16 +173,16 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 .prediction-check {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space--md);
 
   width: min(700px, 100%);
-  margin: 24px auto 0;
-  padding: 22px;
+  margin: var(--margin--xl) auto 0;
+  padding: var(--padding--xl);
 
-  background: white;
-  border: 3px solid var(--line);
-  border-top: 8px solid var(--purple);
-  border-radius: 18px;
+  background: var(--bg--surface);
+  border: var(--border--lg);
+  border-top: var(--border-width--xl--bold) solid var(--line--accent);
+  border-radius: var(--radius--md);
   box-shadow: var(--shadow--sm);
 
   text-align: center;
@@ -190,22 +196,22 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 }
 
 .prediction-check > :deep(p:not(.prediction-label)) {
-  margin: 0 0 18px;
+  margin: 0 0 var(--margin--lg);
 }
 
 .prediction-label {
-  margin: 0 0 6px;
+  margin: 0 0 var(--margin--sm);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .prediction-check :deep(h3) {
-  margin: 0 0 8px;
+  margin: 0 0 var(--margin--sm);
 }
 
 .prediction-check :deep(p) {
@@ -213,52 +219,43 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
   line-height: 1.5;
 }
 
-.prediction-reminder {
-  margin-bottom: 8px;
-  padding: 14px 16px;
-
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-radius: 14px;
-}
-
 .prediction-reminder p {
   margin: 0;
   color: var(--text);
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
 }
 
 .prediction-reminder-label {
-  color: var(--purple);
-  font-size: 0.85rem;
+  color: var(--text--accent);
+  font-size: var(--font-size--sm);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing--sm);
 }
 
 .prediction-final {
-  margin-top: 8px;
+  margin-top: var(--margin--sm);
 }
 
 .prediction-check :deep(.prediction-buttons) {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--space--md);
+  margin-bottom: var(--margin--md);
 }
 
 .prediction-check :deep(.prediction-button) {
   min-width: 150px;
-  padding: 12px 20px;
+  padding: var(--padding--md) var(--padding--xl);
 
-  background: var(--green--soft);
+  background: var(--bg--success);
   color: var(--text);
   border: var(--border--md);
-  border-radius: var(--border--sm);
+  border-radius: var(--radius--sm);
   box-shadow: var(--shadow--sm);
 
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   cursor: pointer;
 
   transition:
@@ -268,14 +265,14 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 }
 
 .prediction-check :deep(.prediction-button:hover) {
-  background: var(--green);
+  background: var(--bg--success--strong);
   transform: translateY(-2px);
   box-shadow: var(--shadow--md);
 }
 
 .prediction-check :deep(.prediction-button.selected-answer),
 .prediction-check :deep(.prediction-button.correct-answer) {
-  color: var(--paper);
+  color: var(--text--on-accent);
   background: var(--button--hover);
   box-shadow: none;
   transform: translateY(3px);
@@ -284,20 +281,20 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 
 .prediction-check :deep(.prediction-button.incorrect-answer) {
   color: var(--text);
-  background: var(--orange);
+  background: var(--bg--danger--strong);
   box-shadow: none;
   transform: translateY(3px);
   animation: prediction-buzz 0.2s ease;
 }
 
 .challenge-feedback {
-  margin-top: 4px;
-  padding: 12px 14px;
+  margin-top: var(--space--xs);
+  padding: var(--padding--md) var(--padding--lg);
 
-  background: var(--blue--soft);
-  border: 2px solid var(--line);
-  border-left: 8px solid var(--blue);
-  border-radius: 13px;
+  background: var(--bg--info);
+  border: var(--border--md);
+  border-left: var(--border-width--xl--bold) solid var(--line--info);
+  border-radius: var(--radius--sm);
 
   text-align: left;
   line-height: 1.45;
@@ -305,17 +302,17 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 
 .challenge-feedback strong {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: var(--space--xs);
 }
 
 .challenge-feedback.success {
-  background: var(--green--soft);
-  border-left-color: var(--green);
+  background: var(--bg--success);
+  border-left-color: var(--line--success);
 }
 
 .challenge-feedback.try-again {
-  background: var(--orange--soft);
-  border-left-color: var(--orange);
+  background: var(--bg--danger);
+  border-left-color: var(--line--danger);
 }
 
 @keyframes prediction-buzz {

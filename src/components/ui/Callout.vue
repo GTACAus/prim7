@@ -12,7 +12,7 @@ import NumberBadge from "./NumberBadge.vue";
     <Callout>Make sure you are in an area without distractions.</Callout>
     <Callout :number="1">Put the independent variable in the first column.</Callout>
     <Callout :background="{ color: 'bg--surface' }" :accent="{ color: 'yellow', top: 'xl' }">
-      <template #badge><NumberBadge size="sm" :background="{ color: 'lavender' }">2</NumberBadge></template>
+      <template #badge><NumberBadge size="sm" :background="{ color: 'bg--accent--alt' }">2</NumberBadge></template>
       ...
     </Callout>
 

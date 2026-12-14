@@ -519,7 +519,7 @@ defineExpose({ ...api, reset, done });
 :where(.dd-tray-heading) {
   flex-basis: 100%; /* own row when the tray is a wrapping flex row */
   margin: 0;
-  font-weight: 800;
+  font-weight: var(--font-weight--extrabold);
   text-align: center;
 }
 

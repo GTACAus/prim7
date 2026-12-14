@@ -79,7 +79,9 @@
     /* accent: labels, eyebrows, small headings */
     --bg--accent: var(--purple--soft);
     --bg--accent--strong: var(--purple);
+    --bg--accent--alt: var(--lavender);
     --line--accent: var(--purple);
+    --line--accent--alt: var(--lavender);
     --text--accent: var(--purple);
     --text--on-accent: white;
 
@@ -112,6 +114,9 @@
     --variable--independent: var(--yellow);
     --variable--dependent: var(--blue);
     --variable--controlled: var(--green);
+    --variable--independent--soft: var(--yellow--soft);
+    --variable--dependent--soft: var(--blue--soft);
+    --variable--controlled--soft: var(--green--soft);
 
     --radius--sm: 12px;
     --radius--md: 20px;
@@ -150,6 +155,7 @@
     --opacity--strong: 0.8;
 
     /*----- Font Styling -----*/
+    --font-size--2xs: 0.625rem; /* small screens only: dense tables */
     --font-size--xs: 0.75rem;
     --font-size--sm: 0.85rem;
     --font-size--base: 1rem;
