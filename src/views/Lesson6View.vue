@@ -1,5 +1,4 @@
 <script setup>
-// Load before the components: these styles keep the cascade order of the old stylesheet.
 import { ref } from "vue";
 import Button from "@/components/ui/Button.vue";
 import { asset } from "@/utils/asset.js";
@@ -392,25 +391,13 @@ const plants = ref(null);
 
 [data-page="lesson6"] {
   /* Slightly larger numbers on the x- and y-axes */
-  :is(
-      #lineGraphElephantSvg,
-      #lineGraphConniwinksSvg,
-      #lineGraphYeastSvg,
-      #lineGraphPlantsSvg
-    )
-    .tick-label {
+  .linegraph-svg .tick-label {
     font-size: 14px;
     font-weight: 700;
   }
 
   /* Keep all line-graph data tables compact and easy to scan. */
-  :is(
-      #line-graph-elephant,
-      #line-graph-conniwinks,
-      #line-graph-yeast,
-      #line-graph-plants
-    )
-    .linegraph-data-table {
+  .lesson6-fair-test .linegraph-data-table {
     width: min(820px, 100%);
     margin: 0 auto;
     table-layout: fixed;
@@ -418,34 +405,14 @@ const plants = ref(null);
 
   /* First column gets a little more room, but stays centred.
      The remaining four columns share the rest evenly. */
-  :is(
-      #line-graph-elephant,
-      #line-graph-conniwinks,
-      #line-graph-yeast,
-      #line-graph-plants
-    )
-    .linegraph-data-table
-    th:first-child,
-  :is(
-      #line-graph-elephant,
-      #line-graph-conniwinks,
-      #line-graph-yeast,
-      #line-graph-plants
-    )
-    .linegraph-data-table
-    td:first-child {
+  .lesson6-fair-test .linegraph-data-table th:first-child,
+  .lesson6-fair-test .linegraph-data-table td:first-child {
     width: 28%;
     text-align: center;
     vertical-align: middle;
   }
 
-  :is(
-      #lineGraphElephantSvg,
-      #lineGraphConniwinksSvg,
-      #lineGraphYeastSvg,
-      #lineGraphPlantsSvg
-    )
-    .linegraph-path {
+  .linegraph-svg .linegraph-path {
     fill: none;
     stroke: var(--purple);
     stroke-width: 5;
@@ -454,13 +421,7 @@ const plants = ref(null);
     pointer-events: none;
   }
 
-  :is(
-      #lineGraphElephantSvg,
-      #lineGraphConniwinksSvg,
-      #lineGraphYeastSvg,
-      #lineGraphPlantsSvg
-    )
-    .linegraph-point {
+  .linegraph-svg .linegraph-point {
     fill: var(--orange);
     stroke: var(--charcoal);
     stroke-width: 3;
@@ -469,54 +430,24 @@ const plants = ref(null);
     animation: graphPointPop 0.35s ease-out;
   }
 
-  :is(
-      #lineGraphElephantSvg,
-      #lineGraphConniwinksSvg,
-      #lineGraphYeastSvg,
-      #lineGraphPlantsSvg
-    )
-    .linegraph-point.connectable {
+  .linegraph-svg .linegraph-point.connectable {
     cursor: pointer;
   }
 
-  :is(
-      #lineGraphElephantSvg,
-      #lineGraphConniwinksSvg,
-      #lineGraphYeastSvg,
-      #lineGraphPlantsSvg
-    )
-    .linegraph-point.connectable:hover,
-  :is(
-      #lineGraphElephantSvg,
-      #lineGraphConniwinksSvg,
-      #lineGraphYeastSvg,
-      #lineGraphPlantsSvg
-    )
-    .linegraph-point.connectable:focus {
+  .linegraph-svg .linegraph-point.connectable:hover,
+  .linegraph-svg .linegraph-point.connectable:focus {
     fill: var(--yellow);
     stroke: var(--purple);
     outline: none;
   }
 
-  :is(
-      #lineGraphElephantSvg,
-      #lineGraphConniwinksSvg,
-      #lineGraphYeastSvg,
-      #lineGraphPlantsSvg
-    )
-    .linegraph-point.connected {
+  .linegraph-svg .linegraph-point.connected {
     fill: var(--soft-green);
     stroke: var(--green);
     stroke-width: 4;
   }
 
-  :is(
-      #lineGraphElephantSvg,
-      #lineGraphConniwinksSvg,
-      #lineGraphYeastSvg,
-      #lineGraphPlantsSvg
-    )
-    .linegraph-point.connect-error {
+  .linegraph-svg .linegraph-point.connect-error {
     fill: var(--soft-orange);
     stroke: var(--orange);
     stroke-width: 4;

@@ -255,7 +255,7 @@ defineExpose({ countsCorrect, reset });
         <div
           id="stage"
           ref="stage"
-          class="stage"
+          class="survey-stage stage"
           :class="{ 'is-night': night }"
           :style="{ '--x': spot.x + '%', '--y': spot.y + '%', '--r': '140px' }"
           @mousemove="moveTorch($event.clientX, $event.clientY)"
@@ -264,11 +264,13 @@ defineExpose({ countsCorrect, reset });
         >
           <img
             id="photoDay"
+            class="survey-photo-day"
             :src="IMG + 'habitat_day.png'"
             alt="Day Time Habitat"
           />
           <img
             id="photo"
+            class="survey-photo"
             :src="IMG + 'habitat_night.png'"
             alt="Night Time Habitat"
           />
@@ -297,6 +299,7 @@ defineExpose({ countsCorrect, reset });
           <div v-if="!countsCorrect" id="nightPrompt" class="night-prompt">
             <Button
               id="waitForNightButton"
+              class="wait-for-night-button"
               :disabled="night"
               symbol="🌙"
               @click="night = true"
@@ -491,12 +494,12 @@ defineExpose({ countsCorrect, reset });
 }
 
 /* Day image: visible by default, no torch mask needed */
-#photoDay {
+.survey-photo-day {
   opacity: 1;
 }
 
 /* Night image: hidden by default, torch-masked once night starts */
-#photo {
+.survey-photo {
   opacity: 0;
 
   -webkit-mask-image: var(--torch-mask), var(--moon-mask);
@@ -507,17 +510,17 @@ defineExpose({ countsCorrect, reset });
   mask-composite: add;
 }
 
-.stage.is-night #photoDay {
+.stage.is-night .survey-photo-day {
   opacity: 0;
 }
-.stage.is-night #photo {
+.stage.is-night .survey-photo {
   opacity: 1;
 }
 
 /* ---------- Hidden animals layered on the forest photo ---------- */
 /* Same reveal mask as the photo, applied to the whole layer so every
    animal in it is only visible where the torch is shining. Add more
-   .animal-hotspot buttons inside #animalLayer for more animals. */
+   .animal-hotspot buttons inside .animal-layer for more animals. */
 /* Animal layer: only visible (and clickable) once night has fallen */
 .animal-layer {
   position: absolute;
@@ -548,16 +551,16 @@ defineExpose({ countsCorrect, reset });
   cursor: default;
   transition: opacity 0.5s ease;
 }
-#waitForNightButton {
+.wait-for-night-button {
   background: rgb(0, 0, 90);
   border: 2px solid var(--paper);
   box-shadow: 0 3px 0 var(--paper);
 }
-#waitForNightButton:hover {
+.wait-for-night-button:hover {
   background: rgb(0, 0, 119);
   box-shadow: 0 5px var(--paper);
 }
-#waitForNightButton:active {
+.wait-for-night-button:active {
   box-shadow: 0 1px var(--paper);
 }
 .stage.is-night .night-prompt {
@@ -576,20 +579,20 @@ defineExpose({ countsCorrect, reset });
 }
 
 /* At night, unfound animals periodically appear/disappear */
-#stage.is-night .animal-hotspot:not(.found) {
+.survey-stage.is-night .animal-hotspot:not(.found) {
   animation: animal-peek 6s ease-in-out infinite;
 }
 
 /* Stagger the animations so animals don't all fade together */
-#stage.is-night .animal-hotspot:nth-child(2n):not(.found) {
+.survey-stage.is-night .animal-hotspot:nth-child(2n):not(.found) {
   animation-delay: -2s;
 }
 
-#stage.is-night .animal-hotspot:nth-child(3n):not(.found) {
+.survey-stage.is-night .animal-hotspot:nth-child(3n):not(.found) {
   animation-delay: -4s;
 }
 
-#stage.is-night .animal-hotspot:nth-child(5n):not(.found) {
+.survey-stage.is-night .animal-hotspot:nth-child(5n):not(.found) {
   animation-delay: -1s;
 }
 

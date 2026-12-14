@@ -17,237 +17,239 @@
    Nothing is cut in two by a page edge (useSaveLessonPDF.js moves it).
    ================================================== */
 
-/* on screen */
-.pdf-only {
-  display: none !important;
-}
-
-.pdf-export {
+@layer utilities {
+  /* on screen */
   .pdf-only {
-    display: revert !important;
-  }
-
-  .pdf-exclude {
     display: none !important;
   }
 
-  &,
-  body {
-    width: auto !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: visible !important;
-    background: white !important;
-    color: black !important;
-  }
+  .pdf-export {
+    .pdf-only {
+      display: revert !important;
+    }
 
-  .page {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: white !important;
-  }
+    .pdf-exclude {
+      display: none !important;
+    }
 
-  /* Buttons are left out, except ones that show a student's answer: the
-     choice they selected (aria-pressed="true" or class "selected"), labels
-     they placed (dd-placed), sorted
-     variable tiles and choice cards. Unselected choices are left out.
-     Add pdf-include to keep any other button. */
+    &,
+    body {
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      background: white !important;
+      color: black !important;
+    }
 
-  :is(button, .ui-button, input[type="button"], input[type="submit"], input[type="reset"]):not(
-      .pdf-include,
-      [aria-pressed="true"],
-      .selected,
-      .dd-placed,
-      .variable-tile,
-      .choice-card
-    ) {
-    display: none !important;
-  }
+    .page {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: white !important;
+    }
 
-  /* Checkboxes (swapped for these spans in useSaveLessonPDF.js), drawn like
-     the site's own: green with a black tick when checked */
+    /* Buttons are left out, except ones that show a student's answer: the
+       choice they selected (aria-pressed="true" or class "selected"), labels
+       they placed (dd-placed), sorted
+       variable tiles and choice cards. Unselected choices are left out.
+       Add pdf-include to keep any other button. */
 
-  .pdf-checkbox {
-    display: inline-grid;
-    place-content: center;
-    flex: none;
-    box-sizing: border-box;
-    width: 20px;
-    height: 20px;
-    margin: 0;
-    vertical-align: middle;
+    :is(button, .ui-button, input[type="button"], input[type="submit"], input[type="reset"]):not(
+        .pdf-include,
+        [aria-pressed="true"],
+        .selected,
+        .dd-placed,
+        .variable-tile,
+        .choice-card
+      ) {
+      display: none !important;
+    }
 
-    background: var(--paper);
-    border: 2px solid var(--charcoal);
-    border-radius: 4px;
+    /* Checkboxes (swapped for these spans in useSaveLessonPDF.js), drawn like
+       the site's own: green with a black tick when checked */
 
-    color: var(--charcoal);
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1;
-  }
+    .pdf-checkbox {
+      display: inline-grid;
+      place-content: center;
+      flex: none;
+      box-sizing: border-box;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      vertical-align: middle;
 
-  .pdf-checkbox[data-checked] {
-    background: var(--soft-green);
-  }
+      background: var(--paper);
+      border: 2px solid var(--charcoal);
+      border-radius: 4px;
 
-  /* Website controls */
+      color: var(--charcoal);
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1;
+    }
 
-  .glossary-button,
-  .worksheet-button,
-  .save-work-button,
-  .home-button,
-  .next-button,
-  .reset-btn,
-  .delete-answer,
-  .teacher-modal,
-  .modal,
-  .teacher-actions,
-  .tab-button-container,
-  .option-button-container,
-  .completed-note,
-  .return-to-top,
-  .lesson-completion-actions {
-    display: none !important;
-  }
+    .pdf-checkbox[data-checked] {
+      background: var(--soft-green);
+    }
 
-  .reset-button-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-  }
+    /* Website controls */
 
-  /* Every lesson section, including ones not reached yet */
+    .glossary-button,
+    .worksheet-button,
+    .save-work-button,
+    .home-button,
+    .next-button,
+    .reset-btn,
+    .delete-answer,
+    .teacher-modal,
+    .modal,
+    .teacher-actions,
+    .tab-button-container,
+    .option-button-container,
+    .completed-note,
+    .return-to-top,
+    .lesson-completion-actions {
+      display: none !important;
+    }
 
-  .locked {
-    display: block !important;
-  }
+    .reset-button-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
 
-  /* Each major activity starts on a new page */
+    /* Every lesson section, including ones not reached yet */
 
-  #watch,
-  #build,
-  #brainstorm,
-  #diagram,
-  #detective,
-  #final-brainstorm {
-    break-before: page;
-  }
+    .locked {
+      display: block !important;
+    }
 
-  /* Large sections may run onto the next page */
+    /* Each major activity starts on a new page */
 
-  .section {
-    display: block !important;
-    margin: 0 0 4mm !important;
-    padding: 4mm !important;
-    background: white !important;
-    box-shadow: none !important;
-  }
+    #watch,
+    #build,
+    #brainstorm,
+    #diagram,
+    #detective,
+    #final-brainstorm {
+      break-before: page;
+    }
 
-  /* Compact introduction */
+    /* Large sections may run onto the next page */
 
-  .lesson-intro {
-    padding-top: 0 !important;
-    margin-bottom: 0 !important;
-  }
+    .section {
+      display: block !important;
+      margin: 0 0 4mm !important;
+      padding: 4mm !important;
+      background: white !important;
+      box-shadow: none !important;
+    }
 
-  .lesson-heading {
-    margin-bottom: 5mm !important;
-  }
+    /* Compact introduction */
 
-  .lesson-heading h1 {
-    font-size: 24pt !important;
-  }
+    .lesson-intro {
+      padding-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
 
-  .lesson-summary {
-    font-size: 10pt !important;
-    line-height: 1.4 !important;
-  }
+    .lesson-heading {
+      margin-bottom: 5mm !important;
+    }
 
-  .botanist-mission {
-    margin-bottom: 5mm !important;
-    padding: 5mm !important;
-  }
+    .lesson-heading h1 {
+      font-size: 24pt !important;
+    }
 
-  .mission-icon {
-    width: 28mm !important;
-    height: 24mm !important;
-  }
+    .lesson-summary {
+      font-size: 10pt !important;
+      line-height: 1.4 !important;
+    }
 
-  .grid--gap-lg {
-    gap: 5mm !important;
-  }
+    .botanist-mission {
+      margin-bottom: 5mm !important;
+      padding: 5mm !important;
+    }
 
-  .intro-card {
-    padding: 5mm !important;
-  }
+    .mission-icon {
+      width: 28mm !important;
+      height: 24mm !important;
+    }
 
-  /* Embedded videos and interactives can't go in a PDF */
+    .grid--gap-lg {
+      gap: 5mm !important;
+    }
 
-  iframe,
-  video,
-  audio,
-  .video-box,
-  .thinglink-box,
-  .detective-embed-box {
-    display: none !important;
-  }
+    .intro-card {
+      padding: 5mm !important;
+    }
 
-  /* Empty answer boxes */
+    /* Embedded videos and interactives can't go in a PDF */
 
-  .stw-input-row,
-  .final-input-row,
-  .postit-answer input {
-    display: none !important;
-  }
+    iframe,
+    video,
+    audio,
+    .video-box,
+    .thinglink-box,
+    .detective-embed-box {
+      display: none !important;
+    }
 
-  /* Students' submitted answers */
+    /* Empty answer boxes */
 
-  .brainstorm-answer.visible {
-    display: flex !important;
-  }
+    .stw-input-row,
+    .final-input-row,
+    .postit-answer input {
+      display: none !important;
+    }
 
-  .stw-list,
-  .final-answer-list {
-    display: block !important;
-  }
+    /* Students' submitted answers */
 
-  .stw-list li,
-  .final-answer-list li,
-  .brainstorm-answer {
-    overflow-wrap: anywhere;
-  }
+    .brainstorm-answer.visible {
+      display: flex !important;
+    }
 
-  /* No screen shadows or animations */
+    .stw-list,
+    .final-answer-list {
+      display: block !important;
+    }
 
-  .lesson-intro,
-  .intro-card,
-  .botanist-mission,
-  .diagram-box,
-  .think-box,
-  .media--framed,
-  .postit-brainstorm,
-  .final-branch,
-  .final-brainstorm-box {
-    box-shadow: none !important;
-  }
+    .stw-list li,
+    .final-answer-list li,
+    .brainstorm-answer {
+      overflow-wrap: anywhere;
+    }
 
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+    /* No screen shadows or animations */
 
-  img {
-    max-width: 100% !important;
-  }
+    .lesson-intro,
+    .intro-card,
+    .botanist-mission,
+    .diagram-box,
+    .think-box,
+    .media--framed,
+    .postit-brainstorm,
+    .final-branch,
+    .final-brainstorm-box {
+      box-shadow: none !important;
+    }
 
-  a {
-    color: inherit !important;
-    text-decoration: none !important;
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    img {
+      max-width: 100% !important;
+    }
+
+    a {
+      color: inherit !important;
+      text-decoration: none !important;
+    }
   }
 }

@@ -46,7 +46,7 @@ function switchGame(game) {
           <DragDrop
             id="plantPartsActivity"
             ref="plantParts"
-            class="plant-activity"
+            class="plant-parts-activity plant-activity"
             strict
             v-slot="{ done, trayEmpty, reset }"
           >
@@ -72,7 +72,7 @@ function switchGame(game) {
               <DropSlot class="slot slot-roots" name="roots" answer="roots" />
             </div>
 
-            <div id="success-1" v-if="done">
+            <div id="success-1" class="success-1" v-if="done">
               <p class="success-text">Beautiful! Your plant is complete!</p>
               <span class="success-icon">🌻</span>
             </div>
@@ -125,7 +125,7 @@ function switchGame(game) {
         <main v-show="plantGame === 'labels'">
           <DragDrop
             id="plantLabelsActivity"
-            class="plant-activity"
+            class="plant-labels-activity plant-activity"
             strict
             v-slot="{ done, trayEmpty, reset }"
           >
@@ -160,7 +160,7 @@ function switchGame(game) {
               />
             </div>
 
-            <div id="success-2" class="success-message" v-if="done">
+            <div id="success-2" class="success-2 success-message" v-if="done">
               <p class="success-text">Well done! All labels are correct! 🎉</p>
               <span class="success-icon">🌻</span>
             </div>
@@ -217,8 +217,8 @@ function switchGame(game) {
   border-radius: 20px;
 }
 
-#plantPartsActivity,
-#plantLabelsActivity {
+.plant-parts-activity,
+.plant-labels-activity {
   --dd-accent: var(--yellow);
   --dd-slot-hover-bg: var(--soft-yellow);
   --dd-reject: var(--orange);
@@ -324,8 +324,8 @@ function switchGame(game) {
   gap: 10px;
 }
 
-#success-1,
-#success-2 {
+.success-1,
+.success-2 {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -334,8 +334,8 @@ function switchGame(game) {
 
 /* The display rules above and on .parts-tray would otherwise override the
    hidden attribute. */
-#success-1[hidden],
-#success-2[hidden],
+.success-1[hidden],
+.success-2[hidden],
 .parts-tray[hidden] {
   display: none;
 }

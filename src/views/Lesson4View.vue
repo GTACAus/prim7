@@ -1,6 +1,5 @@
 <script setup>
 import { asset } from "@/utils/asset.js";
-// Load before the components: these styles keep the cascade order of the old stylesheet.
 import { computed, ref } from "vue";
 import Page from "@/components/layout/Page.vue";
 import Section from "@/components/layout/Section.vue";

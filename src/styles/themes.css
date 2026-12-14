@@ -14,277 +14,279 @@
    because pages still use it for their own cards.
    ================================================== */
 
-/* ---------- Expedition (lesson 7): dark deep-sea theme ---------- */
+@layer components {
+  /* ---------- Expedition (lesson 7): dark deep-sea theme ---------- */
 
-:root[data-theme="dark"] {
-  /* theme palette */
-  --exp-navy: #06182e;
-  --exp-navy-2: #0a2747;
-  --exp-navy-dark: rgba(3, 16, 30, 0.95);
-  --exp-panel: #0d3157;
-  --exp-cyan: #39d3ff;
-  --exp-cyan-soft: #d8f7ff;
-  --exp-sea: #0aaed9;
-  --exp-white: #f8fdff;
-  --exp-muted: #aac6d8;
-  --exp-line: #75dde8;
-  --exp-shadow: 0 8px 0 rgba(0, 0, 0, 0.32);
-  --exp-teal: rgba(57, 211, 255, 0.12);
+  :root[data-theme="dark"] {
+    /* theme palette */
+    --exp-navy: #06182e;
+    --exp-navy-2: #0a2747;
+    --exp-navy-dark: rgba(3, 16, 30, 0.95);
+    --exp-panel: #0d3157;
+    --exp-cyan: #39d3ff;
+    --exp-cyan-soft: #d8f7ff;
+    --exp-sea: #0aaed9;
+    --exp-white: #f8fdff;
+    --exp-muted: #aac6d8;
+    --exp-line: #75dde8;
+    --exp-shadow: 0 8px 0 rgba(0, 0, 0, 0.32);
+    --exp-teal: rgba(57, 211, 255, 0.12);
 
-  /* mission window dark theme */
-  --mission-bg: #0a1f38;
-  --mission-bg-alt: #091a2c;
-  --mission-border: #6ee2ff;
-  --mission-text: #f8fdff;
-  --mission-muted: #aac6d8;
-  --mission-shadow: rgba(255, 255, 255, 0.16);
+    /* mission window dark theme */
+    --mission-bg: #0a1f38;
+    --mission-bg-alt: #091a2c;
+    --mission-border: #6ee2ff;
+    --mission-text: #f8fdff;
+    --mission-muted: #aac6d8;
+    --mission-shadow: rgba(255, 255, 255, 0.16);
 
-  /* shared theme tokens */
-  --text: var(--exp-white);
-  --muted: var(--exp-muted);
-  --line: var(--exp-cyan);
-  --paper: var(--exp-navy-dark);
-  --card: var(--exp-navy);
-  --surface: rgba(255, 255, 255, 0.05);
-  --soft: rgba(0, 0, 0, 0.3);
-  --accent: var(--exp-panel);
-  --on-accent: var(--exp-cyan-soft);
-  --accent-text: var(--exp-cyan);
-  --marker: var(--exp-cyan);
-  --on-marker: var(--exp-navy);
-  --marker-2: var(--exp-cyan);
+    /* shared theme tokens */
+    --text: var(--exp-white);
+    --muted: var(--exp-muted);
+    --line: var(--exp-cyan);
+    --paper: var(--exp-navy-dark);
+    --card: var(--exp-navy);
+    --surface: rgba(255, 255, 255, 0.05);
+    --soft: rgba(0, 0, 0, 0.3);
+    --accent: var(--exp-panel);
+    --on-accent: var(--exp-cyan-soft);
+    --accent-text: var(--exp-cyan);
+    --marker: var(--exp-cyan);
+    --on-marker: var(--exp-navy);
+    --marker-2: var(--exp-cyan);
 
-  --shadow--sm: 0 4px 0 var(--exp-cyan-soft);
-  --shadow--md: 0 6px 0 var(--exp-cyan-soft);
+    --shadow--sm: 0 4px 0 var(--exp-cyan-soft);
+    --shadow--md: 0 6px 0 var(--exp-cyan-soft);
 
-  background-color: #05101f;
-  color-scheme: dark;
-}
-
-/* page background */
-:root[data-theme="dark"] body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background:
-    radial-gradient(
-      circle at 18% 4%,
-      rgba(57, 211, 255, 0.16),
-      transparent 26rem
-    ),
-    radial-gradient(
-      circle at 86% 12%,
-      rgba(78, 50, 232, 0.16),
-      transparent 24rem
-    ),
-    linear-gradient(180deg, #05101f 0%, #071a30 48%, #04101e 100%);
-}
-
-:root[data-theme="dark"] body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.18;
-  background-image: radial-gradient(
-    circle at 20px 20px,
-    rgba(117, 221, 232, 0.45) 1px,
-    transparent 1px
-  );
-  background-size: 42px 42px;
-}
-
-/* scrollbars (page and all scrollable panels) */
-@supports not selector(::-webkit-scrollbar) {
-  :root[data-theme="dark"] * {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(117, 221, 232, 0.45) transparent;
+    background-color: #05101f;
+    color-scheme: dark;
   }
-}
 
-:root[data-theme="dark"] *::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
+  /* page background */
+  :root[data-theme="dark"] body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(
+        circle at 18% 4%,
+        rgba(57, 211, 255, 0.16),
+        transparent 26rem
+      ),
+      radial-gradient(
+        circle at 86% 12%,
+        rgba(78, 50, 232, 0.16),
+        transparent 24rem
+      ),
+      linear-gradient(180deg, #05101f 0%, #071a30 48%, #04101e 100%);
+  }
 
-:root[data-theme="dark"] *::-webkit-scrollbar-corner,
-:root[data-theme="dark"] *::-webkit-scrollbar-track {
-  background: transparent;
-}
+  :root[data-theme="dark"] body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: radial-gradient(
+      circle at 20px 20px,
+      rgba(117, 221, 232, 0.45) 1px,
+      transparent 1px
+    );
+    background-size: 42px 42px;
+  }
 
-:root[data-theme="dark"] *::-webkit-scrollbar-thumb {
-  background: rgba(117, 221, 232, 0.4);
-  border-radius: 99px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
+  /* scrollbars (page and all scrollable panels) */
+  @supports not selector(::-webkit-scrollbar) {
+    :root[data-theme="dark"] * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(117, 221, 232, 0.45) transparent;
+    }
+  }
 
-:root[data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
-  background: rgba(117, 221, 232, 0.7);
-  background-clip: padding-box;
-}
+  :root[data-theme="dark"] *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 
-/* header buttons */
-:root[data-theme="dark"] :is(.home-button, .glossary-button) {
-  --background: var(--exp-navy);
-  --color: var(--exp-white);
-  --background-hover: var(--exp-cyan-soft);
-  --color-hover: var(--exp-navy);
-  border-color: var(--exp-cyan-soft);
-  border-top: 5px solid var(--exp-white);
-}
+  :root[data-theme="dark"] *::-webkit-scrollbar-corner,
+  :root[data-theme="dark"] *::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-/* lesson intro */
-:root[data-theme="dark"] .intro-card {
-  border: 3px solid var(--line);
-  box-shadow: var(--exp-shadow);
-  background: var(--exp-navy);
-}
+  :root[data-theme="dark"] *::-webkit-scrollbar-thumb {
+    background: rgba(117, 221, 232, 0.4);
+    border-radius: 99px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
 
-:root[data-theme="dark"] .intro-card::before {
-  border-top-color: var(--line);
-}
+  :root[data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
+    background: rgba(117, 221, 232, 0.7);
+    background-clip: padding-box;
+  }
 
-:root[data-theme="dark"] .lesson-label {
-  box-shadow: 0 3px 0 var(--exp-sea);
-}
+  /* header buttons */
+  :root[data-theme="dark"] :is(.home-button, .glossary-button) {
+    --background: var(--exp-navy);
+    --color: var(--exp-white);
+    --background-hover: var(--exp-cyan-soft);
+    --color-hover: var(--exp-navy);
+    border-color: var(--exp-cyan-soft);
+    border-top: 5px solid var(--exp-white);
+  }
 
-:root[data-theme="dark"] .worksheet-button {
-  --background-hover: var(--exp-cyan-soft);
-  box-shadow: 0 4px 0 var(--exp-sea);
-}
+  /* lesson intro */
+  :root[data-theme="dark"] .intro-card {
+    border: 3px solid var(--line);
+    box-shadow: var(--exp-shadow);
+    background: var(--exp-navy);
+  }
 
-:root[data-theme="dark"] .learning-objective-text {
-  background: var(--exp-teal);
-}
+  :root[data-theme="dark"] .intro-card::before {
+    border-top-color: var(--line);
+  }
 
-:root[data-theme="dark"] .formula-step {
-  background: var(--exp-teal);
-  box-shadow: none;
-}
+  :root[data-theme="dark"] .lesson-label {
+    box-shadow: 0 3px 0 var(--exp-sea);
+  }
 
-/* Content box */
-:root[data-theme="dark"] .content-box {
-  background: var(--exp-navy);
-}
+  :root[data-theme="dark"] .worksheet-button {
+    --background-hover: var(--exp-cyan-soft);
+    box-shadow: 0 4px 0 var(--exp-sea);
+  }
 
-/* modals */
-:root[data-theme="dark"] .modal-content {
-  box-shadow: var(--exp-shadow);
-}
+  :root[data-theme="dark"] .learning-objective-text {
+    background: var(--exp-teal);
+  }
 
-:root[data-theme="dark"] :is(.close-button, .teacher-close) {
-  --background: var(--exp-panel);
-  --color: var(--exp-cyan-soft);
-  --background-hover: color-mix(in srgb, var(--exp-panel) 80%, white 20%);
-  --color-hover: var(--exp-cyan-soft);
-}
+  :root[data-theme="dark"] .formula-step {
+    background: var(--exp-teal);
+    box-shadow: none;
+  }
 
-:root[data-theme="dark"] .vocab-card {
-  border-width: 1px;
-}
+  /* Content box */
+  :root[data-theme="dark"] .content-box {
+    background: var(--exp-navy);
+  }
 
-:root[data-theme="dark"] .vocab-card h3 {
-  color: var(--exp-cyan);
-}
+  /* modals */
+  :root[data-theme="dark"] .modal-content {
+    box-shadow: var(--exp-shadow);
+  }
 
-:root[data-theme="dark"] .teacher-section-list button:hover {
-  background: rgba(57, 211, 255, 0.18);
-}
+  :root[data-theme="dark"] :is(.close-button, .teacher-close) {
+    --background: var(--exp-panel);
+    --color: var(--exp-cyan-soft);
+    --background-hover: color-mix(in srgb, var(--exp-panel) 80%, white 20%);
+    --color-hover: var(--exp-cyan-soft);
+  }
 
-:root[data-theme="dark"] .teacher-secondary-button {
-  background: var(--exp-panel);
-  color: var(--exp-white);
-  --background-hover: rgba(57, 211, 255, 0.25);
-}
+  :root[data-theme="dark"] .vocab-card {
+    border-width: 1px;
+  }
 
-:root[data-theme="dark"] .pdf-modal-actions .general-button {
-  --background: var(--exp-cyan);
-  --color: var(--exp-navy);
-}
+  :root[data-theme="dark"] .vocab-card h3 {
+    color: var(--exp-cyan);
+  }
 
-/* ---------- Plant Experiment Theme (simple styling) ---------- */
-/* Lesson heading: left-aligned hero like the original Plant Lab page —
-   a small uppercase eyebrow with a green dot, a tighter title with the
-   key words in purple, and a muted subtitle. */
-/* left-aligned, so clear the fixed Home button above it */
-:root[data-theme="simple"] .lesson-intro {
-  padding-top: 100px;
-}
-:root[data-theme="simple"] .lesson-heading {
-  max-width: none;
-  margin: 0 0 18px;
-  text-align: left;
-}
-:root[data-theme="simple"] .lesson-label {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 7px;
-  padding: 0;
-  background: none;
-  color: var(--purple);
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-:root[data-theme="simple"] .lesson-label::before {
-  content: "";
-  flex: 0 0 10px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--green);
-}
-:root[data-theme="simple"] .lesson-heading h1 {
-  margin: 0;
-  font-size: clamp(2.1rem, 3.2vw, 3rem);
-  letter-spacing: -0.045em;
-  line-height: 1.14;
-}
-:root[data-theme="simple"] .lesson-heading h1 strong {
-  color: var(--accent-text);
-  font-weight: inherit;
-}
-:root[data-theme="simple"] .lesson-summary {
-  max-width: fit-content;
-  margin: 10px 0 0;
-  padding: 5px;
+  :root[data-theme="dark"] .teacher-section-list button:hover {
+    background: rgba(57, 211, 255, 0.18);
+  }
 
-  color: var(--text);
-  font-size: 1rem;
-  font-weight: 700;
+  :root[data-theme="dark"] .teacher-secondary-button {
+    background: var(--exp-panel);
+    color: var(--exp-white);
+    --background-hover: rgba(57, 211, 255, 0.25);
+  }
 
-  background: var(--soft-yellow);
-  border: 2px solid var(--line);
-  border-radius: 99px;
-}
-@media (max-width: 800px) {
+  :root[data-theme="dark"] .pdf-modal-actions .general-button {
+    --background: var(--exp-cyan);
+    --color: var(--exp-navy);
+  }
+
+  /* ---------- Plant Experiment Theme (simple styling) ---------- */
+  /* Lesson heading: left-aligned hero like the original Plant Lab page —
+     a small uppercase eyebrow with a green dot, a tighter title with the
+     key words in purple, and a muted subtitle. */
+  /* left-aligned, so clear the fixed Home button above it */
   :root[data-theme="simple"] .lesson-intro {
     padding-top: 100px;
   }
-}
-@media (max-width: 560px) {
-  :root[data-theme="simple"] .lesson-summary {
-    font-size: 0.94rem;
+  :root[data-theme="simple"] .lesson-heading {
+    max-width: none;
+    margin: 0 0 18px;
+    text-align: left;
   }
-}
+  :root[data-theme="simple"] .lesson-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 7px;
+    padding: 0;
+    background: none;
+    color: var(--purple);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+  :root[data-theme="simple"] .lesson-label::before {
+    content: "";
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  :root[data-theme="simple"] .lesson-heading h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 3.2vw, 3rem);
+    letter-spacing: -0.045em;
+    line-height: 1.14;
+  }
+  :root[data-theme="simple"] .lesson-heading h1 strong {
+    color: var(--accent-text);
+    font-weight: inherit;
+  }
+  :root[data-theme="simple"] .lesson-summary {
+    max-width: fit-content;
+    margin: 10px 0 0;
+    padding: 5px;
 
-:root[data-theme="simple"] .section-title {
-  background: var(--paper);
-  padding: 5px 15px;
-  border: 2px solid var(--line);
-  border-left: 6px solid var(--accent);
-  box-shadow: none;
-  margin: 0 0 10px 0;
-  font-size: clamp(1.3rem, 2vw, 1.7rem);
-  letter-spacing: -0.025em;
-}
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
 
-:root[data-theme="simple"] .next-button,
-:root[data-theme="simple"] .completed-note {
-  display: none !important;
+    background: var(--soft-yellow);
+    border: 2px solid var(--line);
+    border-radius: 99px;
+  }
+  @media (max-width: 800px) {
+    :root[data-theme="simple"] .lesson-intro {
+      padding-top: 100px;
+    }
+  }
+  @media (max-width: 560px) {
+    :root[data-theme="simple"] .lesson-summary {
+      font-size: 0.94rem;
+    }
+  }
+
+  :root[data-theme="simple"] .section-title {
+    background: var(--paper);
+    padding: 5px 15px;
+    border: 2px solid var(--line);
+    border-left: 6px solid var(--accent);
+    box-shadow: none;
+    margin: 0 0 10px 0;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    letter-spacing: -0.025em;
+  }
+
+  :root[data-theme="simple"] .next-button,
+  :root[data-theme="simple"] .completed-note {
+    display: none !important;
+  }
 }

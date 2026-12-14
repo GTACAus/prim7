@@ -22,576 +22,596 @@
    Do not add a separate "overrides" stylesheet.
    ================================================== */
 
-:root {
-  /* Core GTAC palette */
-  --cream: #f9f6e7;
-  --paper: #fffdf4;
-  --yellow: #ffcd1d;
-  --orange: #ff6d3a;
-  --green: #00c77a;
-  --mint: #67e5c1;
-  --purple: #4e32e8;
-  --lavender: #c0adff;
-  --blue: #75dde8;
-  --charcoal: #30332f;
+/* Cascade layers, weakest first. A rule in a later layer beats one in an
+   earlier layer whatever its specificity, so no selector tricks are needed:
+     reset       element defaults (box-sizing, body)
+     tokens      design tokens (:root custom properties)
+     base        shared global classes (the rest of this file)
+     components  every component's <style> (put there by vite.config.js), and
+                 the shared component styles main.js loads first (themes.css,
+                 pages/data-tables.css, pages/graphs.css)
+     pages       one page's stylesheet (src/styles/pages/<page>.css), views' <style>
+     utilities   one-job overrides (pdf.css)
+   CSS outside any layer beats all of them, so every stylesheet must be in one.
+   !important reverses the order: an earlier layer's !important wins. */
+@layer reset, tokens, base, components, pages, utilities;
 
-  /* Functional aliases */
-  --bg: var(--cream);
-  --card: var(--paper);
-  --text: var(--charcoal);
-  --muted: #62655f;
-  --soft: rgba(48, 51, 47, 0.16);
-  --line: var(--charcoal);
+@layer tokens {
+  :root {
+    /* Core GTAC palette */
+    --cream: #f9f6e7;
+    --paper: #fffdf4;
+    --yellow: #ffcd1d;
+    --orange: #ff6d3a;
+    --green: #00c77a;
+    --mint: #67e5c1;
+    --purple: #4e32e8;
+    --lavender: #c0adff;
+    --blue: #75dde8;
+    --charcoal: #30332f;
 
-  --soft-yellow: #fff0a8;
-  --soft-orange: #ffd3c3;
-  --soft-green: #d7f5e9;
-  --soft-purple: #ded7ff;
-  --soft-blue: #d7f2f4;
+    /* Functional aliases */
+    --bg: var(--cream);
+    --card: var(--paper);
+    --text: var(--charcoal);
+    --muted: #62655f;
+    --soft: rgba(48, 51, 47, 0.16);
+    --line: var(--charcoal);
 
-  --button: var(--green);
-  --button-hover: var(--purple);
+    --soft-yellow: #fff0a8;
+    --soft-orange: #ffd3c3;
+    --soft-green: #d7f5e9;
+    --soft-purple: #ded7ff;
+    --soft-blue: #d7f2f4;
 
-  /* Theme tokens: components use these (not the palette) for anything a theme
-     may change. A theme overrides them in src/styles/themes.css. */
-  --surface: white; /* inset cards on a card */
-  --accent: var(--purple); /* label backgrounds */
-  --on-accent: white;
-  --accent-text: var(--purple); /* eyebrows, small headings */
-  --marker: var(--yellow); /* numbered circles, highlighted buttons */
-  --on-marker: var(--text);
-  --marker-2: var(--mint);
+    --button: var(--green);
+    --button-hover: var(--purple);
 
-  --radius--sm: 12px;
-  --radius--md: 20px;
-  --radius--lg: 26px;
-  --radius--pill: 999px;
-  --radius--round: 50%;
+    /* Theme tokens: components use these (not the palette) for anything a theme
+       may change. A theme overrides them in src/styles/themes.css. */
+    --surface: white; /* inset cards on a card */
+    --accent: var(--purple); /* label backgrounds */
+    --on-accent: white;
+    --accent-text: var(--purple); /* eyebrows, small headings */
+    --marker: var(--yellow); /* numbered circles, highlighted buttons */
+    --on-marker: var(--text);
+    --marker-2: var(--mint);
 
-  --shadow--size--sm: 4px;
-  --shadow--size--md: 6px;
-  --shadow--size--soft: 4px;
-  --shadow--sm: 0 var(--shadow--size--sm) 0 var(--line);
-  --shadow--md: 0 var(--shadow--size--md) 0 var(--line);
-  --shadow--soft: 0 var(--shadow--size--soft) 0 var(--soft);
+    --radius--sm: 12px;
+    --radius--md: 20px;
+    --radius--lg: 26px;
+    --radius--pill: 999px;
+    --radius--round: 50%;
 
-  --border-width--sm: 1px;
-  --border-width--md: 2px;
-  --border-width--lg: 4px;
-  --border-width--sm--bold: calc(var(--border-width--sm) * 2);
-  --border-width--md--bold: calc(var(--border-width--md) * 2);
-  --border-width--lg--bold: calc(var(--border-width--lg) * 2);
+    --shadow--size--sm: 4px;
+    --shadow--size--md: 6px;
+    --shadow--size--soft: 4px;
+    --shadow--sm: 0 var(--shadow--size--sm) 0 var(--line);
+    --shadow--md: 0 var(--shadow--size--md) 0 var(--line);
+    --shadow--soft: 0 var(--shadow--size--soft) 0 var(--soft);
 
-  --border--sm: var(--border-width--sm) solid var(--line);
-  --border--md: var(--border-width--md) solid var(--line);
-  --border--lg: var(--border-width--lg) solid var(--line);
+    --border-width--sm: 1px;
+    --border-width--md: 2px;
+    --border-width--lg: 4px;
+    --border-width--sm--bold: calc(var(--border-width--sm) * 2);
+    --border-width--md--bold: calc(var(--border-width--md) * 2);
+    --border-width--lg--bold: calc(var(--border-width--lg) * 2);
 
-  --border--sm--bold: var(--border-width--sm--bold) solid var(--line);
-  --border--md--bold: var(--border-width--md--bold) solid var(--line);
-  --border--lg--bold: var(--border-width--lg--bold) solid var(--line);
+    --border--sm: var(--border-width--sm) solid var(--line);
+    --border--md: var(--border-width--md) solid var(--line);
+    --border--lg: var(--border-width--lg) solid var(--line);
 
-  --opacity--light: 0.2;
-  --opacity--medium: 0.5;
-  --opacity--strong: 0.8;
+    --border--sm--bold: var(--border-width--sm--bold) solid var(--line);
+    --border--md--bold: var(--border-width--md--bold) solid var(--line);
+    --border--lg--bold: var(--border-width--lg--bold) solid var(--line);
 
-  /*----- Font Styling -----*/
-  /* Colors */
-  --color--muted: var(--muted);
+    --opacity--light: 0.2;
+    --opacity--medium: 0.5;
+    --opacity--strong: 0.8;
 
-  /* Font Size */
-  --font-size--xs: 0.75rem;
-  --font-size--sm: 0.85rem;
-  --font-size--base: 1rem;
-  --font-size--lg: 1.25rem;
-  --font-size--xl: clamp(1.3rem, 2vw, 1.7rem);
-  --font-size--2xl: clamp(2.1rem, 3.2vw, 3rem);
+    /*----- Font Styling -----*/
+    /* Colors */
+    --color--muted: var(--muted);
 
-  --letter-spacing--sm: 0.05rem;
-  --letter-spacing--md: 0.1rem;
-  --letter-spacing--lg: 0.2rem;
+    /* Font Size */
+    --font-size--xs: 0.75rem;
+    --font-size--sm: 0.85rem;
+    --font-size--base: 1rem;
+    --font-size--lg: 1.25rem;
+    --font-size--xl: clamp(1.3rem, 2vw, 1.7rem);
+    --font-size--2xl: clamp(2.1rem, 3.2vw, 3rem);
 
-  /* spacing scale */
-  --space--xs: 4px;
-  --space--sm: 8px;
-  --space--md: 12px;
-  --space--lg: 16px;
-  --space--xl: 24px;
-  --space--2xl: 32px;
+    --letter-spacing--sm: 0.05rem;
+    --letter-spacing--md: 0.1rem;
+    --letter-spacing--lg: 0.2rem;
 
-  /* padding size */
-  --padding--xs: 4px;
-  --padding--sm: 8px;
-  --padding--md: 12px;
-  --padding--lg: 16px;
-  --padding--xl: 24px;
-  --padding--2xl: 32px;
+    /* spacing scale */
+    --space--xs: 4px;
+    --space--sm: 8px;
+    --space--md: 12px;
+    --space--lg: 16px;
+    --space--xl: 24px;
+    --space--2xl: 32px;
 
-  /* margin size */
-  --margin--xs: 4px;
-  --margin--sm: 8px;
-  --margin--md: 12px;
-  --margin--lg: 16px;
-  --margin--xl: 24px;
-  --margin--2xl: 32px;
+    /* padding size */
+    --padding--xs: 4px;
+    --padding--sm: 8px;
+    --padding--md: 12px;
+    --padding--lg: 16px;
+    --padding--xl: 24px;
+    --padding--2xl: 32px;
 
-  /* page dimensions */
-  --page-sm: 900px;
-  --page-base: 1200px;
-  --page-lg: 1700px;
+    /* margin size */
+    --margin--xs: 4px;
+    --margin--sm: 8px;
+    --margin--md: 12px;
+    --margin--lg: 16px;
+    --margin--xl: 24px;
+    --margin--2xl: 32px;
 
-  /* named z-index layers (kill 2000/3000/9999/10000) */
-  --z-header: 100;
-  --z-modal: 200;
-  --z-drag-ghost: 300;
+    /* page dimensions */
+    --page-sm: 900px;
+    --page-base: 1200px;
+    --page-lg: 1700px;
 
-  --animation-pop-in: pop-fade-in 0.5s ease;
+    /* named z-index layers (kill 2000/3000/9999/10000) */
+    --z-header: 100;
+    --z-modal: 200;
+    --z-drag-ghost: 300;
 
-  touch-action: pan-x pan-y;
-  height: 100%;
-}
+    --animation-pop-in: pop-fade-in 0.5s ease;
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  margin: 0;
-
-  color: var(--text);
-
-  font-family: "DM Sans", Arial, sans-serif;
-
-  background-image: url("@/assets/homepage/background.png");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-}
-
-textarea {
-  resize: none;
-}
-
-.noselect {
-  -webkit-touch-callout: none; /* iOS Safari */
-  -webkit-user-select: none; /* Safari */
-  -khtml-user-select: none; /* Konqueror HTML */
-  -moz-user-select: none; /* Old versions of Firefox */
-  -ms-user-select: none; /* Internet Explorer/Edge */
-  user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
-
-  user-drag: none;
-  -webkit-user-drag: none; /* for Safari */
-  -moz-user-drag: none; /* for Firefox */
-  -ms-user-drag: none; /* for Internet Explorer */
-}
-
-/* ---------- Scrollbar ----------*/
-::-webkit-scrollbar {
-  overflow-y: auto;
-  width: 8px;
-  scrollbar-color: var(--line) transparent;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  border: 0px solid transparent;
-  background: var(--button-hover);
-  width: 8px;
-}
-
-::-webkit-scrollbar-button {
-  display: none;
-}
-
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-/* ---------- Checkbox Inputs ------------*/
-input[type="checkbox"]::before {
-  content: "✓";
-
-  color: var(--charcoal);
-  font-size: 14px;
-  font-weight: bold;
-
-  transform: scale(0);
-  opacity: 0;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-input[type="checkbox"] {
-  appearance: none;
-
-  width: 20px;
-  height: 20px;
-
-  background: var(--paper);
-  border: 2px solid var(--charcoal);
-  border-radius: 4px;
-
-  display: grid;
-  place-content: center;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.15s ease;
-}
-
-input[type="checkbox"]:checked {
-  background: var(--soft-green);
-}
-
-/* Animate the symbol in */
-input[type="checkbox"]:checked::before {
-  opacity: 1;
-  transform: scale(1);
-  animation: pop-fade-in 0.5s ease-out;
-}
-
-/* Optional click animation */
-input[type="checkbox"]:active {
-  transform: scale(0.9);
-}
-
-.lesson-heading {
-  max-width: 900px;
-  margin: 0 auto 22px;
-
-  text-align: center;
-}
-
-.lesson-heading h1 {
-  margin: 0 0 14px;
-
-  color: var(--text);
-
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-}
-
-@media (max-width: 520px) {
-  .lesson-heading h1 {
-    font-size: 2rem;
+    touch-action: pan-x pan-y;
+    height: 100%;
   }
 }
 
-.locked {
-  display: none !important;
-}
-
-/*
-  Shared activity framework (scripts/activities/). An activity whose
-  data-activity-depends-on hasn't been met yet gets this instead of
-  being hidden outright, so a page can still show it as "locked" in
-  place rather than making it disappear.
-*/
-[data-activity-hidden][hidden] {
-  display: none !important;
-}
-
-.diagram-box {
-  border-radius: 20px;
-  color: var(--muted);
-}
-
-/* Class for making something pop and fade into the screen */
-.pop-in {
-  animation: pop-fade-in 0.5s ease;
-}
-
-@keyframes pop-fade-in {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(0.5);
+@layer reset {
+  * {
+    box-sizing: border-box;
   }
-  30% {
-    opacity: 1;
-    transform: translateY(-6px);
+
+  html {
+    scroll-behavior: smooth;
   }
-  60% {
-    transform: translateY(2px) scale(1);
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+
+    color: var(--text);
+
+    font-family: "DM Sans", Arial, sans-serif;
+
+    background-image: url("@/assets/homepage/background.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
   }
-  100% {
-    transform: translateY(0);
+
+  textarea {
+    resize: none;
   }
 }
 
-.floating-title::before {
-  position: absolute;
-  top: -16px;
-  left: 18px;
+@layer base {
+  .noselect {
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
 
-  padding: 4px 12px;
-
-  background: var(--blue);
-
-  border: 2px solid var(--line);
-  border-radius: 999px;
-
-  color: var(--text);
-
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.diagram-activity {
-  display: block;
-  padding: 18px;
-  margin-bottom: 20px;
-  background: #ffffff;
-  border: 3px solid var(--line);
-  box-shadow: 0 5px 0 var(--line);
-}
-
-.part {
-  cursor: grab;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-  user-select: none;
-  max-width: 150px;
-  max-height: 150px;
-}
-
-.part img {
-  max-width: 100%;
-  max-height: 100%;
-}
-
-@media (max-width: 1024px) {
-  .part {
-    max-width: 15vw;
-    max-height: 15vw;
+    user-drag: none;
+    -webkit-user-drag: none; /* for Safari */
+    -moz-user-drag: none; /* for Firefox */
+    -ms-user-drag: none; /* for Internet Explorer */
   }
-}
 
-.part:active {
-  cursor: grabbing;
-}
+  /* ---------- Scrollbar ----------*/
+  ::-webkit-scrollbar {
+    overflow-y: auto;
+    width: 8px;
+    scrollbar-color: var(--line) transparent;
+  }
 
-.part:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-}
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-.part.placed {
-  opacity: 0.4;
-  pointer-events: none;
-}
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
 
-.tab:not(.active) {
-  background: var(--soft-green);
-  color: #30332f;
-}
+  ::-webkit-scrollbar-thumb:hover {
+    border: 0px solid transparent;
+    background: var(--button-hover);
+    width: 8px;
+  }
 
-.reset-button-container {
-  display: flex;
-  justify-content: center;
-  margin-top: 18px;
-}
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
 
-/* ---------- Download and navigation buttons ---------- */
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
 
-.general-button {
-  position: relative;
-  padding: 12px 22px;
+  /* ---------- Checkbox Inputs ------------*/
+  input[type="checkbox"]::before {
+    content: "✓";
 
-  background: var(--button);
-  color: white;
+    color: var(--charcoal);
+    font-size: 14px;
+    font-weight: bold;
 
-  border: 2px solid var(--charcoal);
-  border-radius: 12px;
-
-  box-shadow: 0 4px 0 var(--charcoal);
-
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-
-  animation: pop-fade-in 0.5s ease-out;
-
-  transition:
-    color 0.15s ease,
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    background 0.15s ease;
-}
-
-.general-button p {
-  display: inline-block;
-  margin: 0px;
-}
-
-.general-button a {
-  text-decoration: none;
-  display: inline-block;
-  margin: 0px;
-  color: inherit;
-  width: 100%;
-  height: 100%;
-}
-
-.general-button:hover {
-  background: var(--button-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow--md);
-}
-
-.general-button:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--line);
-}
-
-@keyframes bounce-in {
-  0% {
     transform: scale(0);
-  }
-  50% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes confetti {
-  0% {
-    transform: translateY(0) rotate(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-60px) rotate(360deg);
     opacity: 0;
-  }
-}
-
-/* ----- Prediction buttons (PredictionCheck, the yeast results table, VariableSort) -----*/
-
-.prediction-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.prediction-button.buzz {
-  box-shadow: none;
-  background: var(--orange);
-  transform: translateY(3px);
-  animation: predictionCheckBuzz 0.2s ease;
-}
-
-.prediction-button.buzz:hover {
-  background: var(--orange);
-  transform: translateY(3px);
-}
-
-.prediction-button {
-  color: var(--charcoal);
-  background: var(--soft-green);
-  min-width: 150px;
-}
-
-.prediction-button:hover {
-  background: var(--green);
-}
-
-.prediction-button.selected-answer {
-  color: var(--paper);
-  background: var(--button-hover);
-  box-shadow: none;
-  transform: translateY(3px);
-}
-
-.prediction-button.selected-answer:hover {
-  cursor: default;
-}
-
-@keyframes predictionCheckBuzz {
-  0%,
-  100% {
-    transform: translateX(0);
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
   }
 
-  25% {
-    transform: translateX(-6px);
+  input[type="checkbox"] {
+    appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    background: var(--paper);
+    border: 2px solid var(--charcoal);
+    border-radius: 4px;
+
+    display: grid;
+    place-content: center;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.15s ease;
   }
 
-  50% {
-    transform: translateX(6px);
+  input[type="checkbox"]:checked {
+    background: var(--soft-green);
   }
 
-  75% {
-    transform: translateX(-3px);
+  /* Animate the symbol in */
+  input[type="checkbox"]:checked::before {
+    opacity: 1;
+    transform: scale(1);
+    animation: pop-fade-in 0.5s ease-out;
   }
-}
 
-/* ---------- Numbered formula / step cards (shared by lessons 2-7) ---------- */
+  /* Optional click animation */
+  input[type="checkbox"]:active {
+    transform: scale(0.9);
+  }
 
-.formula-card {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-}
+  .lesson-heading {
+    max-width: 900px;
+    margin: 0 auto 22px;
 
-.formula-step {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: 0 3px 0 var(--soft);
-}
+    text-align: center;
+  }
 
-.formula-step-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 2px solid var(--line);
-  border-radius: 50%;
-  font-weight: 700;
-  background: var(--marker-2);
-  color: var(--on-marker);
-}
+  .lesson-heading h1 {
+    margin: 0 0 14px;
 
-.formula-step strong {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--text);
-}
+    color: var(--text);
 
-.formula-step span {
-  color: var(--muted);
-  line-height: 1.45;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  @media (max-width: 520px) {
+    .lesson-heading h1 {
+      font-size: 2rem;
+    }
+  }
+
+  .locked {
+    display: none !important;
+  }
+
+  /*
+    Shared activity framework (scripts/activities/). An activity whose
+    data-activity-depends-on hasn't been met yet gets this instead of
+    being hidden outright, so a page can still show it as "locked" in
+    place rather than making it disappear.
+  */
+  [data-activity-hidden][hidden] {
+    display: none !important;
+  }
+
+  .diagram-box {
+    border-radius: 20px;
+    color: var(--muted);
+  }
+
+  /* Class for making something pop and fade into the screen */
+  .pop-in {
+    animation: pop-fade-in 0.5s ease;
+  }
+
+  @keyframes pop-fade-in {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.5);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-6px);
+    }
+    60% {
+      transform: translateY(2px) scale(1);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  .floating-title::before {
+    position: absolute;
+    top: -16px;
+    left: 18px;
+
+    padding: 4px 12px;
+
+    background: var(--blue);
+
+    border: 2px solid var(--line);
+    border-radius: 999px;
+
+    color: var(--text);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .diagram-activity {
+    display: block;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 3px solid var(--line);
+    box-shadow: 0 5px 0 var(--line);
+  }
+
+  .part {
+    cursor: grab;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+    user-select: none;
+    max-width: 150px;
+    max-height: 150px;
+  }
+
+  .part img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  @media (max-width: 1024px) {
+    .part {
+      max-width: 15vw;
+      max-height: 15vw;
+    }
+  }
+
+  .part:active {
+    cursor: grabbing;
+  }
+
+  .part:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .part.placed {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .tab:not(.active) {
+    background: var(--soft-green);
+    color: #30332f;
+  }
+
+  .reset-button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  /* ---------- Download and navigation buttons ---------- */
+
+  .general-button {
+    position: relative;
+    padding: 12px 22px;
+
+    background: var(--button);
+    color: white;
+
+    border: 2px solid var(--charcoal);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 0 var(--charcoal);
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    animation: pop-fade-in 0.5s ease-out;
+
+    transition:
+      color 0.15s ease,
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      background 0.15s ease;
+  }
+
+  .general-button p {
+    display: inline-block;
+    margin: 0px;
+  }
+
+  .general-button a {
+    text-decoration: none;
+    display: inline-block;
+    margin: 0px;
+    color: inherit;
+    width: 100%;
+    height: 100%;
+  }
+
+  .general-button:hover {
+    background: var(--button-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow--md);
+  }
+
+  .general-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes confetti {
+    0% {
+      transform: translateY(0) rotate(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-60px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* ----- Prediction buttons (PredictionCheck, the yeast results table, VariableSort) -----*/
+
+  .prediction-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .prediction-button.buzz {
+    box-shadow: none;
+    background: var(--orange);
+    transform: translateY(3px);
+    animation: predictionCheckBuzz 0.2s ease;
+  }
+
+  .prediction-button.buzz:hover {
+    background: var(--orange);
+    transform: translateY(3px);
+  }
+
+  .prediction-button {
+    color: var(--charcoal);
+    background: var(--soft-green);
+    min-width: 150px;
+  }
+
+  .prediction-button:hover {
+    background: var(--green);
+  }
+
+  .prediction-button.selected-answer {
+    color: var(--paper);
+    background: var(--button-hover);
+    box-shadow: none;
+    transform: translateY(3px);
+  }
+
+  .prediction-button.selected-answer:hover {
+    cursor: default;
+  }
+
+  @keyframes predictionCheckBuzz {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    25% {
+      transform: translateX(-6px);
+    }
+
+    50% {
+      transform: translateX(6px);
+    }
+
+    75% {
+      transform: translateX(-3px);
+    }
+  }
+
+  /* ---------- Numbered formula / step cards (shared by lessons 2-7) ---------- */
+
+  .formula-card {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .formula-step {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 3px 0 var(--soft);
+  }
+
+  .formula-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    font-weight: 700;
+    background: var(--marker-2);
+    color: var(--on-marker);
+  }
+
+  .formula-step strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--text);
+  }
+
+  .formula-step span {
+    color: var(--muted);
+    line-height: 1.45;
+  }
 }

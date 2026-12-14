@@ -42,3 +42,6 @@ __screenshots__/
 
 *storybook.log
 storybook-static
+
+# Style refactor snapshots (scripts/style-snapshot.mjs)
+style-snapshots

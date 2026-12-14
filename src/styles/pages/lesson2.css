@@ -1,100 +1,92 @@
 /* ==================================================
    LESSON 2 - planning a fair test (Lesson2View)
-   Imported first in Lesson2View.vue so it loads before the component styles,
-   like the old stylesheet did (VariableSort.vue's base rules come after these).
+   Imported by Lesson2View.vue. In the "pages" layer, so it overrides the
+   component styles whatever the load order (see the top of base.css).
    ================================================== */
 
-[data-page="lesson2"] {
-  .fair-test-formula {
-    display: grid;
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  /* Lesson 2 differences from the shared .formula-step styles (build_style.css) */
-  .formula-step {
-    box-shadow: none;
-  }
-
-  .formula-step-number {
-    background: var(--yellow);
-  }
-
-  .formula-step.measure .formula-step-number {
-    background: var(--lavender);
-  }
-
-  .formula-step.control .formula-step-number {
-    background: var(--mint);
-  }
-
-  .variable-type-grid {
-    margin-top: 18px;
-  }
-
-  .fair-test-rule {
-    margin: 22px 0 0;
-    padding: 16px 18px;
-    border: 2px solid var(--line);
-    border-radius: 16px;
-    background: var(--soft-yellow);
-    box-shadow: var(--shadow--sm);
-    font-weight: 500;
-    text-align: center;
-    color: var(--text);
-  }
-
-  #choose-ball-pair .content-box {
-    padding: 14px 18px;
-  }
-
-  @media (max-width: 900px) {
-    .variable-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 650px) {
-    .variable-grid {
-      grid-template-columns: 1fr;
+@layer pages {
+  [data-page="lesson2"] {
+    .fair-test-formula {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
     }
 
+    /* Lesson 2 differences from the shared .formula-step styles (build_style.css) */
     .formula-step {
-      grid-template-columns: 44px 1fr;
+      box-shadow: none;
     }
-  }
 
-  /* Example 1 / Example 2 questions: plain text with a bold "Example N:" */
-  #sort-variables-one .variable-question,
-  #sort-variables-two .variable-question {
-    font-weight: 400;
-  }
+    .formula-step-number {
+      background: var(--yellow);
+    }
 
-  #sort-variables-one .variable-question strong,
-  #sort-variables-two .variable-question strong {
-    font-weight: 700;
-  }
-  .ol-step-count {
-    list-style: none;
-    counter-reset: step;
-    padding-left: 0;
-  }
+    .formula-step.measure .formula-step-number {
+      background: var(--lavender);
+    }
 
-  .ol-step-count li {
-    counter-increment: step;
-    position: relative;
-    padding-left: 80px;
-    margin-bottom: 16px;
-  }
+    .formula-step.control .formula-step-number {
+      background: var(--mint);
+    }
 
-  .ol-step-count li::before {
-    content: "STEP " counter(step);
-    position: absolute;
-    left: 0;
-    top: -5px;
-    font-weight: 700;
-    color: var(--purple);
-    border-radius: 10px;
-    padding: 5px;
+    .variable-type-grid {
+      margin-top: 18px;
+    }
+
+    .fair-test-rule {
+      margin: 22px 0 0;
+      padding: 16px 18px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      background: var(--soft-yellow);
+      box-shadow: var(--shadow--sm);
+      font-weight: 500;
+      text-align: center;
+      color: var(--text);
+    }
+
+    #choose-ball-pair .content-box {
+      padding: 14px 18px;
+    }
+
+    @media (max-width: 650px) {
+      .formula-step {
+        grid-template-columns: 44px 1fr;
+      }
+    }
+
+    /* Example 1 / Example 2 questions: plain text with a bold "Example N:" */
+    #sort-variables-one .variable-question,
+    #sort-variables-two .variable-question {
+      font-weight: 400;
+    }
+
+    #sort-variables-one .variable-question strong,
+    #sort-variables-two .variable-question strong {
+      font-weight: 700;
+    }
+    .ol-step-count {
+      list-style: none;
+      counter-reset: step;
+      padding-left: 0;
+    }
+
+    .ol-step-count li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 80px;
+      margin-bottom: 16px;
+    }
+
+    .ol-step-count li::before {
+      content: "STEP " counter(step);
+      position: absolute;
+      left: 0;
+      top: -5px;
+      font-weight: 700;
+      color: var(--purple);
+      border-radius: 10px;
+      padding: 5px;
+    }
   }
 }

@@ -274,4 +274,16 @@ defineExpose({ reset });
   max-height: 650px;
   object-fit: contain;
 }
+
+@media (max-width: 900px) {
+  .variable-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .variable-grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

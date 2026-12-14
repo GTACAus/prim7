@@ -244,11 +244,12 @@ const choices = [
       </div>
     </div>
 
-    <div id="labelsCompleteAfterContainer">
+    <div id="labelsCompleteAfterContainer" class="labels-complete-after-container">
       <StopAndCheck
         v-if="labelsDone && allEntered && resultsCorrect"
         ref="unusualCheck"
         id="yeastLabelsStopAndCheck"
+        class="yeast-labels-stop-and-check"
         name="unusual-results-check"
       >
         <template #content>
@@ -270,7 +271,7 @@ const choices = [
         </template>
       </StopAndCheck>
 
-      <div v-if="averagesShown" id="repeat-tests-average-intro" class="pop-in">
+      <div v-if="averagesShown" id="repeat-tests-average-intro" class="repeat-tests-average-intro pop-in">
         <div class="yeast-results-step-heading">
           <span>3</span>
           <div>
@@ -329,12 +330,12 @@ const choices = [
       ref="labelsActivity"
       id="yeastActivity"
       name="yeast-labels"
-      class="diagram-activity"
+      class="yeast-activity diagram-activity"
       strict
     >
       <div
         id="yeastLabelBank"
-        class="label-bank table-label-bank pdf-exclude"
+        class="yeast-label-bank label-bank table-label-bank pdf-exclude"
         data-dd-tray
         aria-label="Labels to place in the yeast experiment table"
       >
@@ -454,7 +455,7 @@ const choices = [
         <div
           v-if="feedback"
           id="yeastLabelFeedback"
-          class="activity-feedback table-activity-feedback pdf-exclude"
+          class="yeast-label-feedback activity-feedback table-activity-feedback pdf-exclude"
           :class="feedback.variant"
         >
           <strong>{{ feedback.title }}</strong>
@@ -587,7 +588,7 @@ const choices = [
   }
 }
 
-#yeast-labels .average-heading {
+.average-heading {
   font-size: clamp(0.7rem, 1vw, 0.9rem);
 }
 
@@ -683,14 +684,14 @@ const choices = [
   }
 }
 
-#yeastActivity {
+.yeast-activity {
   display: grid;
   grid-template-columns: clamp(10rem, 15vw, 15rem) 1fr;
   grid-template-rows: auto auto auto auto;
   gap: 10px;
 }
 
-#yeastLabelBank {
+.yeast-label-bank {
   grid-column: 1;
   grid-row: 1;
 }
@@ -700,27 +701,27 @@ const choices = [
   grid-row: 1;
 }
 
-#yeastLabelFeedback {
+.yeast-label-feedback {
   grid-column: 1 / -1;
   grid-row: 2;
 }
 
-#labelsCompleteAfterContainer {
+.labels-complete-after-container {
   display: flex;
   gap: 10px;
   grid-column: 1 / -1;
   grid-row: 4;
 }
 
-#yeastLabelsStopAndCheck {
+.yeast-labels-stop-and-check {
   flex: 1;
 }
 
-#repeat-tests-average-intro[hidden] {
+.repeat-tests-average-intro[hidden] {
   display: none;
 }
 
-#repeat-tests-average-intro {
+.repeat-tests-average-intro {
   display: flex;
   flex-direction: column;
   flex: 3;
@@ -734,13 +735,13 @@ const choices = [
   border-radius: 18px;
 }
 
-#repeat-tests-average-intro :deep(h3) {
+.repeat-tests-average-intro :deep(h3) {
   margin: 0;
 }
 
 /* ---------- Label bank ---------- */
 
-#yeast-labels .table-label-bank {
+.table-label-bank {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -773,7 +774,7 @@ const choices = [
    Behaviour (ghost, hover, reject) comes from DragDrop.vue;
    only the look is set here. */
 
-#yeastActivity {
+.yeast-activity {
   --dd-accent: var(--purple);
   --dd-slot-hover-bg: var(--soft-purple);
   --dd-reject: var(--orange);
@@ -785,8 +786,8 @@ const choices = [
 
 /* The labels are <DragItem>s, which render through a Teleport (and their drag
    ghost lives on <body>), so they can't carry this component's scope. Matched
-   on the lesson 3 page instead; :where() keeps the specificity of a single
-   class, so .general-button:hover still wins. */
+   on the lesson 3 page instead. This (components layer) beats base.css's
+   .general-button, so the hover/press shadows are repeated below. */
 :global(:where([data-page="lesson3"]) .drag-label) {
   display: inline-flex;
   align-items: center;
@@ -810,13 +811,18 @@ const choices = [
   text-align: center;
 }
 
-#yeastActivity :deep(.drag-label:hover) {
+.yeast-activity :deep(.drag-label:hover) {
   background: var(--soft-blue);
+  box-shadow: var(--shadow--md);
+}
+
+.yeast-activity :deep(.drag-label:active) {
+  box-shadow: 0 1px 0 var(--line);
 }
 
 /* ---------- Drop zones ---------- */
 
-#yeast-labels .label-drop-zone {
+.label-drop-zone {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -847,11 +853,12 @@ const choices = [
 
 /* ---------- Dependent-variable drop area ---------- */
 
-#yeast-labels .drop-heading {
+/* .experiment-table: out-ranks the shared th padding in data-tables.css */
+.experiment-table .drop-heading {
   padding: 10px 14px;
 }
 
-#yeast-labels .dependent-heading .label-drop-zone {
+.dependent-heading .label-drop-zone {
   min-height: 48px;
 
   background: rgba(255, 255, 255, 0.18);
@@ -862,40 +869,40 @@ const choices = [
 
 /* ---------- Completion feedback ---------- */
 
-#yeast-labels .table-activity-feedback {
+.table-activity-feedback {
   margin-top: 20px;
   padding: 16px 18px;
   text-align: center;
 }
 
-#yeast-labels .table-activity-feedback :deep(strong) {
+.table-activity-feedback :deep(strong) {
   margin-bottom: 4px;
   font-size: 1.05rem;
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  #labelsCompleteAfterContainer {
+  .labels-complete-after-container {
     flex-direction: column;
   }
-  #yeastActivity {
+  .yeast-activity {
     grid-template-columns: 1fr;
     grid-template-rows: none;
   }
-  #yeastLabelBank,
+  .yeast-label-bank,
   .yeast-table-card,
-  #yeastLabelFeedback {
+  .yeast-label-feedback {
     grid-column: 1;
     grid-row: auto;
   }
-  #yeast-labels .table-label-bank {
+  .table-label-bank {
     padding: 14px;
     gap: 9px;
     height: auto;
     flex-direction: row;
     flex-wrap: wrap;
   }
-  #yeastActivity :deep(.drag-label) {
+  .yeast-activity :deep(.drag-label) {
     padding: 9px 13px;
   }
 }

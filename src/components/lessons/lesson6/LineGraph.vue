@@ -961,7 +961,7 @@ defineExpose({ complete, predictionComplete });
             <svg
               :id="g.svgId"
               ref="svg"
-              class="graph-svg"
+              class="graph-svg linegraph-svg"
               :class="{ 'linegraph-worked-svg': workedGuide }"
               :viewBox="`0 0 760 ${canvasHeight}`"
               role="img"

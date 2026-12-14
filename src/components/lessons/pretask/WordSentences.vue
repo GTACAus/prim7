@@ -132,35 +132,35 @@ import DragItem from "@/components/activities/DragItem.vue";
       </button>
     </div>
 
-    <div id="wordSentencesCelebration" v-if="done">Well done!</div>
+    <div id="wordSentencesCelebration" class="word-sentences-celebration" v-if="done">Well done!</div>
   </DragDrop>
 </template>
 
 <style scoped>
 
-#wordSentencesActivity {
+.word-sentences-activity {
   --dd-accent: #22c55e;
   --dd-slot-hover-bg: #dcfce7;
   --dd-slot-hover-scale: 1.05;
   --dd-reject: #ef4444;
 }
 
-#wordSentencesActivity .wd-header {
+.word-sentences-activity .wd-header {
   margin-bottom: 1rem;
   text-align: center;
 }
 
-#wordSentencesActivity .wd-word-bank {
+.word-sentences-activity .wd-word-bank {
   margin-bottom: 1.5rem;
 }
 
-#wordSentencesActivity .wd-actions {
+.word-sentences-activity .wd-actions {
   display: flex;
   justify-content: center;
   gap: 0.75rem;
 }
 
-#wordSentencesActivity .wd-title {
+.word-sentences-activity .wd-title {
   margin-bottom: 0.5rem;
   line-height: 2.25rem;
   color: rgb(6, 78, 59);
@@ -169,14 +169,14 @@ import DragItem from "@/components/activities/DragItem.vue";
   font-style: normal;
 }
 
-#wordSentencesActivity .wd-subtitle {
+.word-sentences-activity .wd-subtitle {
   color: rgb(6, 95, 70);
   font-size: 16px;
   font-weight: 400;
   font-style: normal;
 }
 
-#wordSentencesActivity .wd-word-bank-label {
+.word-sentences-activity .wd-word-bank-label {
   margin-bottom: 0.75rem;
   color: rgb(6, 78, 59);
   font-size: 18px;
@@ -184,7 +184,7 @@ import DragItem from "@/components/activities/DragItem.vue";
   font-style: normal;
 }
 
-#wordSentencesActivity .sentence-card {
+.word-sentences-activity .sentence-card {
   line-height: 2.2;
   width: 100%;
   max-width: 800px;
@@ -195,7 +195,7 @@ import DragItem from "@/components/activities/DragItem.vue";
 
 /* ---------- blanks (data-dd-slot) ---------- */
 
-#wordSentencesActivity :deep([data-dd-slot]) {
+.word-sentences-activity :deep([data-dd-slot]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -208,28 +208,28 @@ import DragItem from "@/components/activities/DragItem.vue";
   background: rgba(255, 255, 255, 0.6);
 }
 
-#wordSentencesActivity :deep([data-dd-slot].dd-filled) {
+.word-sentences-activity :deep([data-dd-slot].dd-filled) {
   border: 2px solid var(--green);
   background: transparent;
 }
 
 /* The blank rule above outranks the base hover state, so restate it here
    to let --dd-accent and --dd-slot-hover-bg apply. */
-#wordSentencesActivity :deep([data-dd-slot].dd-hover),
-#wordSentencesActivity.dd-has-selection :deep([data-dd-slot]:not(.dd-filled):hover) {
+.word-sentences-activity :deep([data-dd-slot].dd-hover),
+.word-sentences-activity.dd-has-selection :deep([data-dd-slot]:not(.dd-filled):hover) {
   border-color: var(--dd-accent);
   background: var(--dd-slot-hover-bg);
 }
 
 /* strictSlots: brief red flash when a dropped word doesn't belong here. */
-#wordSentencesActivity :deep([data-dd-slot].dd-rejected) {
+.word-sentences-activity :deep([data-dd-slot].dd-rejected) {
   border-color: var(--dd-reject);
   background: #fee2e2;
 }
 
 /* ---------- word bank (data-dd-tray / data-dd-item) ---------- */
 
-#wordSentencesActivity :deep([data-dd-tray]) {
+.word-sentences-activity :deep([data-dd-tray]) {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
@@ -240,7 +240,7 @@ import DragItem from "@/components/activities/DragItem.vue";
   justify-content: center;
 }
 
-#wordSentencesActivity :deep([data-dd-item]),
+.word-sentences-activity :deep([data-dd-item]),
 
 
 
@@ -265,17 +265,17 @@ import DragItem from "@/components/activities/DragItem.vue";
   transition: transform 0.15s, opacity 0.15s, background 0.15s;
 }
 
-#wordSentencesActivity :deep([data-dd-item]:not(.dd-placed):active) {
+.word-sentences-activity :deep([data-dd-item]:not(.dd-placed):active) {
   transform: scale(0.95);
 }
 
-#wordSentencesActivity :deep([data-dd-item]:not(.dd-placed):hover) {
+.word-sentences-activity :deep([data-dd-item]:not(.dd-placed):hover) {
   background: var(--soft-green);
   transform: scale(1.05);
 }
 
 /* A word sitting in a blank reads like filled-in text, not a loose chip. */
-#wordSentencesActivity :deep([data-dd-item].dd-placed) {
+.word-sentences-activity :deep([data-dd-item].dd-placed) {
   background: transparent;
   color: #065f46;
   border: none;
@@ -295,14 +295,14 @@ import DragItem from "@/components/activities/DragItem.vue";
   100% { transform: translateY(0); }
 }
 
-#wordSentencesCelebration {
+.word-sentences-celebration {
   margin-top: 1.5rem;
   text-align: center;
   font-size: 2.25rem;
   line-height: 2.5rem;
 }
 
-#wordSentencesCelebration:not([hidden]) {
+.word-sentences-celebration:not([hidden]) {
   animation: bounce-once 0.6s ease-in-out;
 }
 

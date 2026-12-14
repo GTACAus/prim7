@@ -34,7 +34,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 </script>
 
 <template>
-  <div id="creatureGrid">
+  <div id="creatureGrid" class="creature-grid">
     <template v-for="group in guideGroups" :key="group.title">
       <section class="creature-zone">
         <h4>{{ group.title }}</h4>
@@ -55,7 +55,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
       </section>
 
       <!-- one information panel, under the group of the chosen animal -->
-      <div v-if="fish && inGroup(group)" id="creaturePanel">
+      <div v-if="fish && inGroup(group)" id="creaturePanel" class="creature-panel">
         <img :src="staticSrc(fish)" :alt="fish.name" />
         <div class="creature-info">
           <span class="creature-info-kicker">Species file // Field notes</span>
@@ -79,7 +79,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 /* POKEDEX ELEMENTS */
 
 /* Main gallery container */
-#creatureGrid {
+.creature-grid {
   display: block;
   margin: 18px 0;
 }
@@ -98,7 +98,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   margin: 0 0 14px;
 }
 
-#creatureGrid .creature-zone-grid :deep(button) {
+.creature-grid .creature-zone-grid :deep(button) {
   background: #0d3157;
   border: 2px solid #39d3ff;
   border-radius: 14px;
@@ -107,30 +107,30 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   cursor: pointer;
 }
 
-#creatureGrid .creature-zone-grid :deep(button > span),
-#creatureGrid .creature-zone-grid :deep(button > em) {
+.creature-grid .creature-zone-grid :deep(button > span),
+.creature-grid .creature-zone-grid :deep(button > em) {
   display: block;
 }
 
-#creatureGrid .creature-zone-grid :deep(button > em) {
+.creature-grid .creature-zone-grid :deep(button > em) {
   margin-top: 3px;
   color: #aee9ff;
   font-size: 0.72rem;
   line-height: 1.25;
 }
 
-#creatureGrid .creature-zone-grid :deep(button.open) {
+.creature-grid .creature-zone-grid :deep(button.open) {
   border-color: #ffcd1d;
   background: #16476a;
 }
 
-#creatureGrid .creature-zone-grid :deep(button:hover) {
+.creature-grid .creature-zone-grid :deep(button:hover) {
   border-color: #ffcd1d;
   background: #16476a;
 }
 
 /* Circular creature images */
-#creatureGrid .creature-zone-grid :deep(button img) {
+.creature-grid .creature-zone-grid :deep(button img) {
   display: block;
   width: 88px;
   height: 88px;
@@ -141,7 +141,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 }
 
 /* Shared information panel: larger image + easy-to-scan facts */
-#creaturePanel {
+.creature-panel {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   align-items: center;
@@ -153,11 +153,11 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   border-radius: 14px;
 }
 
-#creaturePanel[hidden] {
+.creature-panel[hidden] {
   display: none !important;
 }
 
-#creaturePanel > :deep(img) {
+.creature-panel > :deep(img) {
   display: block;
   width: 220px;
   height: 230px;
@@ -167,11 +167,11 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   background: radial-gradient(circle, rgba(57, 211, 255, 0.1), transparent 70%);
 }
 
-#creaturePanel .creature-info {
+.creature-panel .creature-info {
   min-width: 0;
 }
 
-#creaturePanel .creature-info-kicker {
+.creature-panel .creature-info-kicker {
   display: block;
   margin-bottom: 6px;
   font-size: 0.7rem;
@@ -181,19 +181,19 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   color: #39d3ff;
 }
 
-#creaturePanel .creature-scientific-name {
+.creature-panel .creature-scientific-name {
   margin: -8px 0 12px;
   color: #aee9ff;
   font-style: italic;
 }
 
-#creaturePanel :deep(h4) {
+.creature-panel :deep(h4) {
   margin: 0 0 12px;
   color: #ffffff;
   font-size: 1.25rem;
 }
 
-#creaturePanel .creature-facts {
+.creature-panel .creature-facts {
   margin: 0;
   padding-left: 1.4rem;
   list-style: disc;
@@ -202,24 +202,24 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   line-height: 1.5;
 }
 
-#creaturePanel .creature-facts :deep(li) {
+.creature-panel .creature-facts :deep(li) {
   margin-bottom: 9px;
   padding-left: 3px;
 }
 
-#creaturePanel .creature-facts :deep(li:last-child) {
+.creature-panel .creature-facts :deep(li:last-child) {
   margin-bottom: 0;
 }
 
-#creaturePanel .creature-facts :deep(li::marker) {
+.creature-panel .creature-facts :deep(li::marker) {
   color: #39d3ff;
 }
 
 @media (max-width: 850px) {
-  #creaturePanel {
+  .creature-panel {
     grid-template-columns: 1fr;
   }
-  #creaturePanel > :deep(img) {
+  .creature-panel > :deep(img) {
     width: min(100%, 240px);
     height: 210px;
     margin: 0 auto;

@@ -913,16 +913,16 @@ defineExpose({ buildActive: calculated, reset });
   gap: 8px;
 }
 
-#partBGraphSvg .partb-bar-fill {
+.partb-bar-fill {
   opacity: 0;
   transition: opacity 0.35s ease;
 }
 
-#partBGraphSvg .partb-bar-fill.visible {
+.partb-bar-fill.visible {
   opacity: 1;
 }
 
-#partBGraphSvg .partb-bar-outline {
+.partb-bar-outline {
   fill: none;
   stroke: var(--charcoal);
   stroke-width: 3;
@@ -931,7 +931,7 @@ defineExpose({ buildActive: calculated, reset });
   pointer-events: none;
 }
 
-#partBGraphSvg .partb-value-label {
+.partb-value-label {
   opacity: 0;
   font-size: 12px;
   font-weight: 800;
@@ -939,11 +939,11 @@ defineExpose({ buildActive: calculated, reset });
   transition: opacity 0.25s ease;
 }
 
-#partBGraphSvg .partb-value-label.visible {
+.partb-value-label.visible {
   opacity: 1;
 }
 
-#partBGraphSvg .partb-zero-bar-marker {
+.partb-zero-bar-marker {
   stroke: var(--orange);
   stroke-width: 7;
   stroke-linecap: round;
@@ -952,15 +952,15 @@ defineExpose({ buildActive: calculated, reset });
   transition: opacity 0.3s ease;
 }
 
-#partBGraphSvg .partb-zero-bar-marker.visible {
+.partb-zero-bar-marker.visible {
   opacity: 1;
 }
 
-#partBGraphSvg .partb-zero-bar-marker.fade-out {
+.partb-zero-bar-marker.fade-out {
   opacity: 0;
 }
 
-#partBGraphSvg .partb-value-label.analysis-highlight {
+.partb-value-label.analysis-highlight {
   fill: var(--purple);
   font-size: 15px;
 }
@@ -1063,7 +1063,7 @@ defineExpose({ buildActive: calculated, reset });
   line-height: 1.5;
 }
 
-#partBGraphSvg .partb-bar-fill.analysis-highlight {
+.partb-bar-fill.analysis-highlight {
   stroke: var(--purple);
   stroke-width: 5;
   filter: drop-shadow(0 3px 0 rgba(48, 51, 47, 0.18));

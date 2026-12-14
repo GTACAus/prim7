@@ -19,6 +19,25 @@ const dirname =
 // referenced with asset() (src/utils/asset.js), which adds this base path.
 const DEPLOY_BASE = "/prim7/";
 
+// Puts every .vue file's <style> block in a cascade layer (order declared at
+// the top of src/styles/base.css): views in "pages", everything else
+// (components, App.vue) in "components". Done here rather than in each file so
+// a new component can't forget it: unlayered CSS would beat every layer.
+function vueStyleLayers() {
+  return {
+    name: "vue-style-layers",
+    transform(code, id) {
+      const [file, query = ""] = id.split("?");
+      if (!file.endsWith(".vue") || !/(^|&)type=style(&|$)/.test(query)) return;
+      if (!/\.css$/.test(query)) return; // lang="scss" etc. aren't used here
+      const layer = /\/src\/views\//.test(file.replace(/\\/g, "/"))
+        ? "pages"
+        : "components";
+      return { code: `@layer ${layer} {\n${code}\n}\n`, map: null };
+    },
+  };
+}
+
 export default defineConfig(({ command, isPreview }) => ({
   base:
     process.env.BASE_PATH ||
@@ -38,6 +57,7 @@ export default defineConfig(({ command, isPreview }) => ({
         },
       },
     }),
+    vueStyleLayers(),
   ],
   devtools: {
     apply: "serve",

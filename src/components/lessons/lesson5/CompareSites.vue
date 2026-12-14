@@ -484,7 +484,6 @@ defineExpose({ sectionClass });
 .partd-data-table {
   width: 100%;
   min-width: 0;
-  margin: 0;
   table-layout: fixed;
 }
 
@@ -500,7 +499,7 @@ defineExpose({ sectionClass });
   background: rgba(192, 173, 255, 0.18);
 }
 
-.partd-data-table :deep(th:nth-child(3)),
+/* the header cell is purple, from graphs.css (.practice-table th:last-child) */
 .partd-data-table :deep(td:nth-child(3)) {
   background: rgba(215, 245, 233, 0.62);
 }
@@ -520,7 +519,6 @@ defineExpose({ sectionClass });
 }
 
 .partd-graph-card {
-  padding: 18px;
   overflow: hidden;
   margin-top: 18px;
 }

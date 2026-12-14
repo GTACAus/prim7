@@ -1332,6 +1332,7 @@ onBeforeUnmount(() => {
     <!-- Frogfish reference example: shown after students submit their own labels -->
     <div
       id="frogfishExampleModal"
+      class="frogfish-example-modal"
       role="dialog"
       aria-modal="true"
       aria-labelledby="frogfishExampleTitle"
@@ -1383,7 +1384,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div id="expedition-main" ref="main">
+    <div id="expedition-main" class="expedition-main" ref="main">
       <header class="expedition-banner" aria-label="Expedition Log header">
         <div class="banner-lead">
           <div class="banner-submarine">
@@ -3029,7 +3030,7 @@ onBeforeUnmount(() => {
     font-family: "Share Tech Mono", monospace;
   }
 
-  /* ---------- Scroll-driven zoom for #expedition-main ---------- */
+  /* ---------- Scroll-driven zoom for .expedition-main ---------- */
 
   .expedition-zoom-stage {
     position: relative;
@@ -3056,7 +3057,7 @@ onBeforeUnmount(() => {
     height: auto;
   }
 
-  #expedition-main {
+  .expedition-main {
     position: sticky;
     top: 16px;
     z-index: 5;
@@ -3067,7 +3068,7 @@ onBeforeUnmount(() => {
     will-change: width, height, margin-left;
   }
 
-  .expedition-zoom-stage.no-zoom #expedition-main {
+  .expedition-zoom-stage.no-zoom .expedition-main {
     position: static;
     width: auto !important;
     height: auto !important;
@@ -4664,7 +4665,7 @@ onBeforeUnmount(() => {
   }
 
   /* Frogfish example modal shown after CHECK. */
-  #frogfishExampleModal {
+  .frogfish-example-modal {
     position: fixed;
     inset: 0;
     z-index: 9999;
@@ -4674,7 +4675,7 @@ onBeforeUnmount(() => {
     background: rgba(3, 16, 30, 0.78);
   }
 
-  #frogfishExampleModal .frogfish-example-content {
+  .frogfish-example-modal .frogfish-example-content {
     width: min(900px, 94vw);
     max-height: 90vh;
     overflow: auto;
