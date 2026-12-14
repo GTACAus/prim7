@@ -152,14 +152,14 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="plant-detective-page">
-    <main v-if="!finished" id="game-area">
+    <main v-if="!finished" id="game-area" class="game-area">
       <div class="detective-question-card">
         <p class="detective-question">What does this plant need?</p>
         <p class="detective-hint">{{ scenario.hint }}</p>
       </div>
 
-      <div id="plant-comparison">
-        <div id="left-frame">
+      <div id="plant-comparison" class="plant-comparison">
+        <div id="left-frame" class="left-frame">
           <!-- keyed so a new plant starts without the last one's fade -->
           <img
             :key="current"
@@ -171,14 +171,14 @@ onBeforeUnmount(() => {
           <img
             :key="'healthy' + current"
             id="healthy-overlay"
-            class="scenario-img"
+            class="healthy-overlay scenario-img"
             :class="{ revealed: solved }"
             :src="IMG + 'healthy_plant.png'"
             alt="Vibrant healthy green houseplant"
           />
         </div>
-        <div id="arrow-separator"></div>
-        <div id="right-frame">
+        <div id="arrow-separator" class="arrow-separator"></div>
+        <div id="right-frame" class="right-frame">
           <img
             :src="IMG + 'healthy_plant.png'"
             alt="Vibrant healthy green houseplant goal"
@@ -219,8 +219,8 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div id="feedback" role="status" aria-live="polite">
-        <p v-if="solved" id="feedback-text">🌟 Correct! Great job!</p>
+      <div id="feedback" class="detective-feedback" role="status" aria-live="polite">
+        <p v-if="solved" id="feedback-text" class="detective-feedback-text">🌟 Correct! Great job!</p>
       </div>
     </main>
 
@@ -309,7 +309,7 @@ onBeforeUnmount(() => {
   font-weight: 700;
 }
 
-.plant-detective-page #game-area {
+.plant-detective-page .game-area {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -358,7 +358,7 @@ onBeforeUnmount(() => {
   font-weight: 500;
 }
 
-.plant-detective-page #plant-comparison {
+.plant-detective-page .plant-comparison {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -368,8 +368,8 @@ onBeforeUnmount(() => {
   margin: 8px 0 12px;
 }
 
-.plant-detective-page #left-frame,
-.plant-detective-page #right-frame {
+.plant-detective-page .left-frame,
+.plant-detective-page .right-frame {
   width: clamp(150px, 28vw, 255px);
   aspect-ratio: 1;
 
@@ -383,17 +383,17 @@ onBeforeUnmount(() => {
   box-shadow: 0 5px 0 var(--charcoal);
 }
 
-.plant-detective-page #left-frame {
+.plant-detective-page .left-frame {
   border-top: 12px solid var(--orange);
 }
 
-.plant-detective-page #right-frame {
+.plant-detective-page .right-frame {
   border-top: 12px solid var(--green);
 }
 
 /* Keep every plant image inside the same frame during the fade */
-.plant-detective-page #left-frame .scenario-img,
-.plant-detective-page #right-frame img {
+.plant-detective-page .left-frame .scenario-img,
+.plant-detective-page .right-frame img {
   position: absolute;
   inset: 0;
 
@@ -409,19 +409,19 @@ onBeforeUnmount(() => {
   object-position: center bottom;
 }
 
-.plant-detective-page #healthy-overlay {
+.plant-detective-page .healthy-overlay {
   z-index: 2;
   opacity: 0;
   pointer-events: none;
 }
 
-.plant-detective-page #healthy-overlay.revealed {
+.plant-detective-page .healthy-overlay.revealed {
   opacity: 1;
   transition: opacity 0.8s;
 }
 
-.plant-detective-page #left-frame::before,
-.plant-detective-page #right-frame::before {
+.plant-detective-page .left-frame::before,
+.plant-detective-page .right-frame::before {
   display: none;
   position: absolute;
   top: 8px;
@@ -442,15 +442,15 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 
-.plant-detective-page #left-frame::before {
+.plant-detective-page .left-frame::before {
   content: "Investigate";
 }
 
-.plant-detective-page #right-frame::before {
+.plant-detective-page .right-frame::before {
   content: "Healthy plant";
 }
 
-.plant-detective-page #arrow-separator {
+.plant-detective-page .arrow-separator {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -467,7 +467,7 @@ onBeforeUnmount(() => {
   box-shadow: 0 4px 0 var(--charcoal);
 }
 
-.plant-detective-page #arrow-separator::before {
+.plant-detective-page .arrow-separator::before {
   content: "→";
 
   color: white;
@@ -577,12 +577,12 @@ onBeforeUnmount(() => {
   outline-offset: 3px;
 }
 
-.plant-detective-page #feedback {
+.plant-detective-page .detective-feedback {
   min-height: 38px;
   margin-top: 8px;
 }
 
-.plant-detective-page #feedback-text {
+.plant-detective-page .detective-feedback-text {
   margin: 0;
   padding: 7px 13px;
 
@@ -662,16 +662,16 @@ onBeforeUnmount(() => {
     padding: 10px;
   }
 
-  .plant-detective-page #game-area {
+  .plant-detective-page .game-area {
     padding: 12px;
   }
 
-  .plant-detective-page #plant-comparison {
+  .plant-detective-page .plant-comparison {
     flex-direction: column;
     gap: 10px;
   }
 
-  .plant-detective-page #arrow-separator::before {
+  .plant-detective-page .arrow-separator::before {
     content: "↓";
   }
 
@@ -679,8 +679,8 @@ onBeforeUnmount(() => {
     grid-template-columns: repeat(2, minmax(105px, 1fr));
   }
 
-  .plant-detective-page #left-frame,
-  .plant-detective-page #right-frame {
+  .plant-detective-page .left-frame,
+  .plant-detective-page .right-frame {
     width: min(220px, 66vw);
   }
 }

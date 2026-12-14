@@ -262,8 +262,8 @@
     */
     /* The drag ghost is a clone on <body>, outside the activity roots, so the
        id-scoped item rules below need a ghost selector to reach it. */
-    #plantPartsActivity [data-dd-item],
-    #plantLabelsActivity [data-dd-item],
+    .plant-parts-activity [data-dd-item],
+    .plant-labels-activity [data-dd-item],
     .part.dd-ghost {
       --item-border-radius: 12px;
 
@@ -275,7 +275,7 @@
       border: 1px solid var(--charcoal);
     }
 
-    #plantLabelsActivity [data-dd-item],
+    .plant-labels-activity [data-dd-item],
     .part.dd-ghost:not(:has(img)) {
       box-shadow:
         0 4px 6px -1px rgba(0, 0, 0, 0.1),
@@ -285,7 +285,7 @@
       font-weight: 600;
     }
 
-    #plantPartsActivity [data-dd-item] img,
+    .plant-parts-activity [data-dd-item] img,
     .part.dd-ghost img {
       width: auto;
       height: auto;
@@ -295,8 +295,8 @@
       object-fit: contain;
     }
 
-    #plantPartsActivity [data-dd-item].dd-placed,
-    #plantLabelsActivity [data-dd-item].dd-placed {
+    .plant-parts-activity [data-dd-item].dd-placed,
+    .plant-labels-activity [data-dd-item].dd-placed {
       width: 100%;
       height: 100%;
       background: none;
@@ -305,15 +305,15 @@
       box-shadow: none;
     }
 
-    #plantPartsActivity [data-dd-slot].dd-filled,
-    #plantLabelsActivity [data-dd-slot].dd-filled {
+    .plant-parts-activity [data-dd-slot].dd-filled,
+    .plant-labels-activity [data-dd-slot].dd-filled {
       background: none;
       transform: none;
       border: none;
       box-shadow: none;
     }
 
-    #plantPartsActivity [data-dd-item].dd-placed img {
+    .plant-parts-activity [data-dd-item].dd-placed img {
       display: none;
     }
 

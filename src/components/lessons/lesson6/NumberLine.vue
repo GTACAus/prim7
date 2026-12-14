@@ -1606,7 +1606,7 @@ onBeforeUnmount(() => {
         >
           <div
             id="number-line-animal-buttons"
-            class="species-select-row"
+            class="number-line-animal-buttons species-select-row"
             :class="{ 'is-choice-coached': showAnimalCoach }"
             role="group"
             aria-label="Choose which animal to search for and graph"
@@ -2359,7 +2359,7 @@ onBeforeUnmount(() => {
   align-items: center;
 }
 
-#number-line-animal-buttons {
+.number-line-animal-buttons {
   grid-row: 1 / 3;
   grid-column: 1;
   flex-direction: column;
@@ -2856,25 +2856,25 @@ onBeforeUnmount(() => {
 }
 
 /* The same three buttons control both searching and graphing. */
-.number-line-workspace #number-line-animal-buttons {
+.number-line-workspace .number-line-animal-buttons {
   grid-column: 1;
   grid-row: 1 / 4;
   align-self: start;
   padding-top: 2px;
 }
 
-.number-line-workspace #number-line-animal-buttons .species-select-button {
+.number-line-workspace .number-line-animal-buttons .species-select-button {
   width: clamp(68px, 7vw, 84px);
   height: clamp(68px, 7vw, 84px);
   padding: 6px;
 }
 
-.number-line-workspace #number-line-animal-buttons .species-select-button-wrap {
+.number-line-workspace .number-line-animal-buttons .species-select-button-wrap {
   gap: 6px;
 }
 
 .number-line-workspace
-  #number-line-animal-buttons
+  .number-line-animal-buttons
   .species-select-button-wrap
   > .species-select-label {
   max-width: 135px;
@@ -2987,7 +2987,7 @@ onBeforeUnmount(() => {
     gap: 12px;
   }
 
-  .number-line-workspace #number-line-animal-buttons {
+  .number-line-workspace .number-line-animal-buttons {
     grid-column: 1;
     grid-row: 1;
     flex-direction: row;
@@ -3120,7 +3120,7 @@ onBeforeUnmount(() => {
 @media (min-width: 901px) {
   .number-line-workspace
     .line-panel-box:has(.stage-panel)
-    #number-line-animal-buttons {
+    .number-line-animal-buttons {
     grid-row: 1;
     align-self: center;
   }
@@ -3128,7 +3128,7 @@ onBeforeUnmount(() => {
      panel's row (and the number line under it) follows the panel smoothly. */
   .number-line-workspace
     .line-panel-box.is-panel-resizing
-    #number-line-animal-buttons {
+    .number-line-animal-buttons {
     grid-row: 1 / 4;
     align-self: start;
   }
@@ -3269,7 +3269,7 @@ onBeforeUnmount(() => {
 }
 /* Give all three choices exactly the same visual emphasis. The ring is
    outside the button, never intercepts clicks and does not change layout. */
-#number-line-animal-buttons.is-choice-coached
+.number-line-animal-buttons.is-choice-coached
   .species-select-button:not(:disabled) {
   outline: 3px solid var(--soft-yellow, #fff0a8);
   outline-offset: 2px;
@@ -3291,12 +3291,12 @@ onBeforeUnmount(() => {
       0 0 0 9px var(--soft-yellow, #fff0a8);
   }
 }
-#number-line-animal-buttons.is-choice-coached
+.number-line-animal-buttons.is-choice-coached
   .species-select-button:focus-visible {
   outline-color: var(--purple);
 }
 @media (prefers-reduced-motion: reduce) {
-  #number-line-animal-buttons.is-choice-coached
+  .number-line-animal-buttons.is-choice-coached
     .species-select-button:not(:disabled) {
     animation: none;
   }

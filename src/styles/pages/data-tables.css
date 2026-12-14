@@ -252,21 +252,21 @@
       font-weight: 700 !important;
     }
 
-    #labelsCompleteAfterContainer .stop-and-check {
+    .labels-complete-after-container .stop-and-check {
       margin: 10px 0 10px;
     }
 
-    #yeast-labels .dd-ghost {
+    .yeast-activity .dd-ghost {
       width: max-content;
       max-width: 90vw;
     }
 
     /* A label sitting in a table cell reads as the cell's text, not a chip */
-    #yeast-labels .label-drop-zone.dd-filled {
+    .yeast-activity .label-drop-zone.dd-filled {
       animation: pop-fade-in 0.5s ease;
     }
 
-    #yeast-labels .label-drop-zone [data-dd-item].dd-placed {
+    .yeast-activity .label-drop-zone [data-dd-item].dd-placed {
       min-height: 0;
       padding: 0;
       background: transparent;
@@ -281,36 +281,36 @@
 
     /* Make the drop target look active */
 
-    #yeast-labels .label-drop-zone.dd-hover {
+    .yeast-activity .label-drop-zone.dd-hover {
       border-color: var(--purple);
       box-shadow: 0 0 0 4px rgba(78, 50, 232, 0.15);
     }
 
-    #yeast-labels .independent-heading .label-drop-zone.dd-hover,
-    #yeast-labels .independent-value .label-drop-zone.dd-hover {
+    .yeast-activity .independent-heading .label-drop-zone.dd-hover,
+    .yeast-activity .independent-value .label-drop-zone.dd-hover {
       background: var(--soft-purple) !important;
     }
 
-    #yeast-labels .dependent-heading .label-drop-zone.dd-hover,
-    #yeast-labels .test-heading .label-drop-zone.dd-hover {
+    .yeast-activity .dependent-heading .label-drop-zone.dd-hover,
+    .yeast-activity .test-heading .label-drop-zone.dd-hover {
       background: var(--soft-yellow);
     }
 
     /* ---------- Incorrect drop ---------- */
 
-    #yeast-labels .label-drop-zone.dd-rejected {
+    .yeast-activity .label-drop-zone.dd-rejected {
       background: var(--soft-orange);
       border-color: var(--orange);
     }
 
-    #yeast-labels .dependent-heading .label-drop-zone.dd-hover {
+    .yeast-activity .dependent-heading .label-drop-zone.dd-hover {
       background: var(--soft-yellow);
       color: var(--text);
 
       border-color: var(--yellow);
     }
 
-    #yeast-labels .dependent-heading .label-drop-zone.dd-filled {
+    .yeast-activity .dependent-heading .label-drop-zone.dd-filled {
       background: transparent;
       color: white;
 
@@ -320,14 +320,14 @@
     }
 
     /* ---------- Independent-variable drop area ---------- */
-    #yeast-labels .independent-heading .label-drop-zone.dd-hover {
+    .yeast-activity .independent-heading .label-drop-zone.dd-hover {
       background: var(--soft-yellow);
       color: var(--text);
 
       border-color: var(--yellow);
     }
 
-    #yeast-labels .independent-heading .label-drop-zone.dd-filled {
+    .yeast-activity .independent-heading .label-drop-zone.dd-filled {
       background: transparent;
       border-color: transparent;
       text-transform: uppercase;
@@ -335,11 +335,11 @@
 
     /* ---------- Test-heading drop areas ---------- */
 
-    #yeast-labels .test-heading {
+    .yeast-activity .test-heading {
       padding: 10px;
     }
 
-    #yeast-labels .test-heading .label-drop-zone.dd-filled {
+    .yeast-activity .test-heading .label-drop-zone.dd-filled {
       background: transparent;
       border-color: transparent;
 
@@ -348,11 +348,11 @@
 
     /* ---------- Temperature row labels ---------- */
 
-    #yeast-labels .independent-value {
+    .yeast-activity .independent-value {
       padding: 10px;
     }
 
-    #yeast-labels .independent-value .label-drop-zone.dd-filled {
+    .yeast-activity .independent-value .label-drop-zone.dd-filled {
       background: transparent;
       border-color: transparent;
 
@@ -410,12 +410,12 @@
 
     /* ---------- Yeast number answer feedback (data-answer) ---------- */
 
-    #yeast-labels .table-result-list .ir-answer.ir-correct {
+    .yeast-activity .table-result-list .ir-answer.ir-correct {
       background: var(--soft-green);
       border-color: var(--green);
     }
 
-    #yeast-labels .table-result-list .ir-answer.ir-incorrect {
+    .yeast-activity .table-result-list .ir-answer.ir-incorrect {
       background: var(--soft-orange);
       border-color: var(--orange);
     }

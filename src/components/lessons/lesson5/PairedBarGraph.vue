@@ -80,23 +80,23 @@ const difference = computed(() => {
 
 <style scoped>
 
-#partDGraphSvg .partd-difference-marker.visible {
+.partd-difference-marker.visible {
   opacity: 1;
 }
 
-#partDGraphSvg .partd-difference-line {
+.partd-difference-line {
   stroke: var(--orange);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
-#partDGraphSvg .partd-difference-badge {
+.partd-difference-badge {
   fill: var(--soft-orange);
   stroke: var(--orange);
   stroke-width: 2.5;
 }
 
-#partDGraphSvg .partd-difference-text {
+.partd-difference-text {
   fill: var(--charcoal);
   font-size: 16px;
   font-weight: 800;

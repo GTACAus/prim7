@@ -122,7 +122,7 @@ watch(
             v-show="!controls.check.hidden"
             id="checkButton"
             type="button"
-            class="expedition-button control-button"
+            class="science-check-button expedition-button control-button"
             :disabled="controls.check.disabled"
             @click="emit('check')"
           >
@@ -132,7 +132,7 @@ watch(
             v-show="!controls.reset.hidden"
             id="resetButton"
             type="button"
-            class="expedition-button control-button"
+            class="science-reset-button expedition-button control-button"
             :disabled="controls.reset.disabled"
             @click="emit('reset')"
           >
@@ -142,7 +142,7 @@ watch(
             v-show="!controls.next.hidden"
             id="nextButton"
             type="button"
-            class="expedition-button control-button"
+            class="science-next-button expedition-button control-button"
             :disabled="controls.next.disabled"
             @click="emit('next')"
           >
@@ -280,28 +280,28 @@ watch(
     height: 45px;
   }
 
-  #checkButton {
+  .science-check-button {
     --background-colour: var(--green);
   }
 
-  #checkButton::before {
+  .science-check-button::before {
     content: "✓";
   }
 
-  #resetButton {
+  .science-reset-button {
     --background-colour: var(--orange);
   }
 
-  #resetButton::before {
+  .science-reset-button::before {
     content: "↻";
   }
 
-  #nextButton {
+  .science-next-button {
     --background-colour: var(--blue);
     /* color: var(--charcoal) !important; */
   }
 
-  #nextButton::before {
+  .science-next-button::before {
     content: ">>";
     /* color: white; */
   }

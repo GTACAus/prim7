@@ -353,8 +353,8 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 
 <style scoped>
 
+/* padding: graphs.css */
 .partc-data-card {
-  padding: 18px;
   margin-bottom: 18px;
 }
 
@@ -376,11 +376,6 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   align-items: start;
 }
 
-.partc-control-card,
-.partc-graph-card {
-  padding: 10px;
-}
-
 .partc-axis-bank {
   display: flex;
   flex-wrap: wrap;
@@ -392,22 +387,22 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   display: none !important;
 }
 
-:deep(#partCGraphSvg .partc-final-axis-label) {
+:deep(.partc-final-axis-label) {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-:deep(#partCGraphSvg .partc-final-axis-label.visible) {
+:deep(.partc-final-axis-label.visible) {
   opacity: 1;
 }
 
-:deep(#partCGraphSvg .partc-scaffold-layer) {
+:deep(.partc-scaffold-layer) {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
 
-:deep(#partCGraphSvg .partc-scaffold-layer.visible) {
+:deep(.partc-scaffold-layer.visible) {
   opacity: 1;
 }
 
@@ -448,7 +443,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   margin: 3px 0 5px;
   font-size: 1.08rem;
 }
-#partCGraphSvg .partc-practice-bar {
+.partc-practice-bar {
   stroke: var(--charcoal);
   stroke-width: 2.5;
   transition:
@@ -457,15 +452,15 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
     opacity 0.2s ease;
 }
 
-#partCGraphSvg .partc-practice-bar.preview {
+.partc-practice-bar.preview {
   opacity: 0.72;
 }
 
-#partCGraphSvg .partc-practice-bar.complete {
+.partc-practice-bar.complete {
   opacity: 1;
 }
 
-#partCGraphSvg .partc-value-label {
+.partc-value-label {
   opacity: 0;
   font-size: 13px;
   font-weight: 800;
@@ -473,16 +468,16 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   transition: opacity 0.25s ease;
 }
 
-#partCGraphSvg .partc-value-label.visible {
+.partc-value-label.visible {
   opacity: 1;
 }
 
-:deep(#partCGraphSvg .partc-category-label.complete) {
+:deep(.partc-category-label.complete) {
   fill: var(--green);
   font-weight: 800;
 }
 
-#partCGraphSvg .partc-practice-bar.analysis-highlight {
+.partc-practice-bar.analysis-highlight {
   stroke: var(--purple);
   stroke-width: 6;
   filter: drop-shadow(0 3px 0 rgba(48, 51, 47, 0.16));
@@ -548,9 +543,9 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #partCGraphSvg .partc-practice-bar,
-  :deep(#partCGraphSvg .partc-final-axis-label),
-  :deep(#partCGraphSvg .partc-scaffold-layer) {
+  .partc-practice-bar,
+  :deep(.partc-final-axis-label),
+  :deep(.partc-scaffold-layer) {
     transition: none !important;
     animation: none !important;
   }

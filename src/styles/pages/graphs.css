@@ -6,9 +6,7 @@
    ================================================== */
 
 @layer components {
-  /* :root still out-ranks some lesson 5 component rules (padding, table
-     margins, header colours); remove once those are sorted out. */
-  :root:is([data-page="lesson5"], [data-page="lesson6"]) {
+  :is([data-page="lesson5"], [data-page="lesson6"]) {
     /* ---------- Shared graph foundations used on this page ---------- */
     .graph-control-card,
     .graph-stage-card {
@@ -396,63 +394,27 @@
     }
 
     #partBGraphSvg .partb-final-axis-label,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-final-axis-label {
+    .linegraph-svg .partb-final-axis-label {
       opacity: 0;
       transition: opacity 0.25s ease;
     }
 
     #partBGraphSvg .partb-final-axis-label.visible,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-final-axis-label.visible {
+    .linegraph-svg .partb-final-axis-label.visible {
       opacity: 1;
     }
 
     #partBGraphSvg .partb-x-choice,
     #partBGraphSvg .partb-y-choice,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-x-choice,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-y-choice {
+    .linegraph-svg .partb-x-choice,
+    .linegraph-svg .partb-y-choice {
       cursor: pointer;
     }
 
     #partBGraphSvg .partb-x-hit,
     #partBGraphSvg .partb-y-hit,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-x-hit,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-y-hit {
+    .linegraph-svg .partb-x-hit,
+    .linegraph-svg .partb-y-hit {
       fill: transparent;
       pointer-events: all;
     }
@@ -461,127 +423,44 @@
     #partBGraphSvg .partb-y-choice:hover .partb-y-hit,
     #partBGraphSvg .partb-x-choice.active .partb-x-hit,
     #partBGraphSvg .partb-y-choice.active .partb-y-hit,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-x-choice:hover
-      .partb-x-hit,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-y-choice:hover
-      .partb-y-hit,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-x-choice.active
-      .partb-x-hit,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-y-choice.active
-      .partb-y-hit {
+    .linegraph-svg .partb-x-choice:hover .partb-x-hit,
+    .linegraph-svg .partb-y-choice:hover .partb-y-hit,
+    .linegraph-svg .partb-x-choice.active .partb-x-hit,
+    .linegraph-svg .partb-y-choice.active .partb-y-hit {
       fill: rgba(255, 205, 29, 0.22);
     }
 
     #partBGraphSvg .partb-x-choice.active text,
     #partBGraphSvg .partb-y-choice.active text,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-x-choice.active
-      text,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-y-choice.active
-      text {
+    .linegraph-svg .partb-x-choice.active text,
+    .linegraph-svg .partb-y-choice.active text {
       fill: var(--purple);
       font-weight: 800;
     }
 
     #partBGraphSvg .partb-y-choice.try-again .partb-y-hit,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-x-choice.try-again
-      .partb-x-hit,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-y-choice.try-again
-      .partb-y-hit {
+    .linegraph-svg .partb-x-choice.try-again .partb-x-hit,
+    .linegraph-svg .partb-y-choice.try-again .partb-y-hit {
       fill: rgba(255, 109, 58, 0.24);
       stroke: var(--orange);
       stroke-width: 2;
     }
 
     #partBGraphSvg .partb-y-choice.try-again text,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-x-choice.try-again
-      text,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-y-choice.try-again
-      text {
+    .linegraph-svg .partb-x-choice.try-again text,
+    .linegraph-svg .partb-y-choice.try-again text {
       fill: var(--orange);
       font-weight: 800;
     }
 
     #partBGraphSvg .partb-x-choice.complete text,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-x-choice.complete
-      text {
+    .linegraph-svg .partb-x-choice.complete text {
       fill: var(--green);
       font-weight: 800;
     }
 
     #partBGraphSvg .partb-guide,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-guide {
+    .linegraph-svg .partb-guide {
       stroke: var(--purple);
       stroke-width: 2.5;
       stroke-dasharray: 8 7;
@@ -591,24 +470,12 @@
     }
 
     #partBGraphSvg .partb-guide.visible,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-guide.visible {
+    .linegraph-svg .partb-guide.visible {
       opacity: 0.82;
     }
 
     #partBGraphSvg .partb-intersection-point,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-intersection-point {
+    .linegraph-svg .partb-intersection-point {
       fill: var(--orange);
       stroke: var(--charcoal);
       stroke-width: 3;
@@ -619,25 +486,13 @@
     }
 
     #partBGraphSvg .partb-intersection-point.visible,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-intersection-point.visible {
+    .linegraph-svg .partb-intersection-point.visible {
       opacity: 1;
       animation: graphPointPop 0.35s ease-out;
     }
 
     #partBGraphSvg .partb-intersection-point.wrong,
-    :is(
-        #lineGraphElephantSvg,
-        #lineGraphConniwinksSvg,
-        #lineGraphYeastSvg,
-        #lineGraphPlantsSvg
-      )
-      .partb-intersection-point.wrong {
+    .linegraph-svg .partb-intersection-point.wrong {
       fill: var(--soft-orange);
       stroke: var(--orange);
     }
@@ -669,6 +524,10 @@
       border: 3px solid var(--charcoal);
       border-radius: 20px;
       box-shadow: var(--shadow--sm);
+    }
+
+    .partc-data-card {
+      padding: 18px;
     }
 
     .partc-story-card {
@@ -1011,47 +870,20 @@
        ================================================== */
 
     /* Slightly larger step labels and instructions in the line-graph activities */
-    :is(
-        #line-graph-elephant,
-        #line-graph-conniwinks,
-        #line-graph-yeast,
-        #line-graph-plants
-      )
-      .challenge-step-label {
+    .lesson6-fair-test .challenge-step-label {
       font-size: 0.9rem;
       padding: 7px 11px;
     }
 
     /* Step 1 table instructions + Step 2 axis instructions */
-    :is(
-        #line-graph-elephant,
-        #line-graph-conniwinks,
-        #line-graph-yeast,
-        #line-graph-plants
-      )
-      .linegraph-data-card
-      > p,
-    :is(
-        #line-graph-elephant,
-        #line-graph-conniwinks,
-        #line-graph-yeast,
-        #line-graph-plants
-      )
-      .partb-control-panel
-      > div
-      > p {
+    .lesson6-fair-test .linegraph-data-card > p,
+    .lesson6-fair-test .partb-control-panel > div > p {
       font-size: 1.05rem;
       line-height: 1.55;
     }
 
     /* Instructions that appear during the plotting/building steps */
-    :is(
-        #line-graph-elephant,
-        #line-graph-conniwinks,
-        #line-graph-yeast,
-        #line-graph-plants
-      )
-      .partb-builder-prompt {
+    .lesson6-fair-test .partb-builder-prompt {
       font-size: 1.02rem;
     }
     /* ==================================================
