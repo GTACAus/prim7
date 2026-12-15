@@ -113,7 +113,7 @@ const tag = computed(() => {
 }
 
 :where(button, a) p {
-  margin: 0;
+  margin: 0 !important;
 }
 
 .delete-answer {
@@ -128,9 +128,15 @@ const tag = computed(() => {
 
   display: grid;
   place-items: center;
+
   flex-shrink: 0;
   width: 26px;
   height: 26px;
+  line-height: 1;
+}
+
+.delete-answer p {
+  padding: 0;
   line-height: 1;
 }
 

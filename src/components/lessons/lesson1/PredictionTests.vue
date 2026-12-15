@@ -2,6 +2,8 @@
 import { computed, nextTick, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import Pill from "@/components/ui/Pill.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 
 const props = defineProps({
@@ -62,27 +64,51 @@ defineExpose({ reset, isComplete });
     @reset="reset"
   >
     <div class="prediction-test-list">
-      <article
+      <Card
         v-for="(test, i) in tests"
         :key="i"
+        tag="article"
         class="prediction-test-card"
         :class="{ 'prediction-completed': correctEver[i] }"
+        padding="0"
+        margin="0"
       >
         <div class="prediction-test-heading">
-          <span class="prediction-test-number">Example {{ i + 1 }}</span>
+          <Pill
+            tag="span"
+            class="prediction-test-number"
+            :text="{ size: 'xs' }"
+            :border="{ radius: 'sm' }"
+            padding="sm md"
+            >Example {{ i + 1 }}</Pill
+          >
           <h3>{{ test.title }}</h3>
         </div>
 
         <div class="prediction-statement-grid">
-          <div class="prediction-statement">
+          <Card
+            class="prediction-statement"
+            :background="{ color: 'bg--highlight' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'soft', color: 'line--soft' }"
+            padding="lg"
+            margin="0"
+          >
             <span class="prediction-statement-label">Testable question</span>
             <p v-html="test.question"></p>
-          </div>
+          </Card>
 
-          <div class="prediction-statement">
+          <Card
+            class="prediction-statement"
+            :background="{ color: 'bg--accent' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'soft', color: 'line--soft' }"
+            padding="lg"
+            margin="0"
+          >
             <span class="prediction-statement-label">Reasoned prediction</span>
             <p v-html="test.prediction"></p>
-          </div>
+          </Card>
         </div>
 
         <h4 class="prediction-results-heading">Experiment results</h4>
@@ -91,7 +117,14 @@ defineExpose({ reset, isComplete });
           <img :src="test.image" alt="Experiment results" />
         </div>
 
-        <div class="prediction-choice-area">
+        <Card
+          class="prediction-choice-area"
+          :background="{ color: 'bg--surface' }"
+          :border="{ radius: 'md' }"
+          :shadow="{ size: 'none' }"
+          padding="lg"
+          margin="xl"
+        >
           <p class="prediction-choice-question">
             Do the results support the reasoned prediction?
           </p>
@@ -124,17 +157,22 @@ defineExpose({ reset, isComplete });
             </Button>
           </div>
 
-          <div
+          <Card
             v-if="answers[i] !== undefined"
             class="prediction-feedback"
             :class="correct(i) ? 'feedback-correct' : 'feedback-incorrect'"
+            :background="{ color: correct(i) ? 'bg--success' : 'bg--danger' }"
+            :border="{ radius: 'sm' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="lg 0 0"
             role="status"
             aria-live="polite"
           >
             {{ correct(i) ? test.correct : test.incorrect }}
-          </div>
-        </div>
-      </article>
+          </Card>
+        </Card>
+      </Card>
     </div>
 
     <div ref="completion" v-show="isComplete">
@@ -159,12 +197,6 @@ defineExpose({ reset, isComplete });
 
 .prediction-test-card {
   overflow: hidden;
-
-  background: var(--bg--card);
-  border: var(--border--lg);
-  border-radius: var(--radius--md);
-
-  box-shadow: var(--shadow--md);
 
   transition:
     border-color 0.2s ease,
@@ -198,21 +230,6 @@ defineExpose({ reset, isComplete });
 
 .prediction-test-number {
   flex: 0 0 auto;
-
-  padding: var(--padding--sm) var(--padding--md);
-
-  background: var(--bg--accent--strong);
-  color: var(--text--on-accent);
-
-  border: var(--border--md);
-  border-radius: var(--radius--sm);
-
-  box-shadow: var(--shadow--sm);
-
-  font-size: var(--font-size--xs);
-  font-weight: var(--font-weight--bold);
-  letter-spacing: var(--letter-spacing--sm);
-  text-transform: uppercase;
 }
 
 .prediction-statement-grid {
@@ -221,24 +238,6 @@ defineExpose({ reset, isComplete });
   gap: var(--space--lg);
 
   padding: var(--padding--xl);
-}
-
-.prediction-statement {
-  padding: var(--padding--lg);
-
-  background: var(--bg--surface);
-  border: var(--border--md);
-  border-radius: var(--radius--md);
-
-  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.18);
-}
-
-.prediction-statement:first-child {
-  background: var(--bg--highlight);
-}
-
-.prediction-statement:last-child {
-  background: var(--bg--accent);
 }
 
 .prediction-statement-label {
@@ -297,15 +296,6 @@ defineExpose({ reset, isComplete });
   border-radius: var(--radius--sm);
 }
 
-.prediction-choice-area {
-  margin: var(--margin--xl);
-  padding: var(--padding--lg);
-
-  background: var(--bg--surface);
-  border: var(--border--md);
-  border-radius: var(--radius--md);
-}
-
 .prediction-choice-question {
   margin: 0 0 var(--margin--lg);
 
@@ -342,14 +332,6 @@ defineExpose({ reset, isComplete });
 }
 
 .prediction-feedback {
-  margin-top: var(--margin--lg);
-  padding: var(--padding--lg);
-
-  border: var(--border--md);
-  border-radius: var(--radius--sm);
-
-  color: var(--text);
-
   font-weight: var(--font-weight--semibold);
   line-height: 1.55;
 }
@@ -378,17 +360,9 @@ defineExpose({ reset, isComplete });
   }
 }
 
-.feedback-correct {
-  background: var(--bg--success);
-}
-
 .feedback-correct::before {
   content: "✓ ";
   font-weight: var(--font-weight--bold);
-}
-
-.feedback-incorrect {
-  background: var(--bg--danger);
 }
 
 .feedback-incorrect::before {

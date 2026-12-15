@@ -132,19 +132,25 @@ defineExpose({ reset });
     @reset="reset"
     @restore="onRestore"
   >
-    <Card :background="{ color: 'blue--soft' }" class="flashcard-content">
+    <Card :background="{ color: 'bg--info' }" class="flashcard-content">
       <div class="layout">
         <div class="pile-section">
           <h2>{{ labels.left }}</h2>
           <div class="pile-container left-pile">
-            <div
+            <Card
               v-for="(text, i) in piles.left"
               :key="i"
               class="pile-card pop-in"
+              :background="{ color: 'bg--surface' }"
+              :text="{ size: 'xs' }"
+              :border="{ radius: 'sm' }"
+              :shadow="{ size: 'sm' }"
+              padding="sm"
+              margin="0"
             >
               <span class="pdf-exclude">{{ shortText(text) }}</span>
               <span class="pdf-only">{{ text }}</span>
-            </div>
+            </Card>
           </div>
           <p class="card-count left-count">{{ piles.left.length }}</p>
         </div>
@@ -154,7 +160,7 @@ defineExpose({ reset });
             <Card
               v-if="!done"
               class="current-card"
-              :accent="{ top: 'xl', color: 'green' }"
+              :accent="{ top: 'xl', color: 'line--success' }"
               :border="{ width: 'md', radius: 'sm' }"
               :shadow="{ size: 'sm' }"
               :class="{
@@ -201,6 +207,12 @@ defineExpose({ reset });
               v-for="(text, i) in piles.right"
               :key="i"
               class="pile-card pop-in"
+              :background="{ color: 'bg--surface' }"
+              :text="{ size: 'xs' }"
+              :border="{ radius: 'sm' }"
+              :shadow="{ size: 'sm' }"
+              padding="sm"
+              margin="0"
             >
               <span class="pdf-exclude">{{ shortText(text) }}</span>
               <span class="pdf-only">{{ text }}</span>
@@ -245,7 +257,7 @@ defineExpose({ reset });
 }
 
 .left-pile {
-  border-color: var(--mint);
+  border-color: var(--line--highlight--alt);
   background: var(--bg--success);
 }
 
@@ -397,12 +409,6 @@ defineExpose({ reset });
 }
 
 .pile-card {
-  box-shadow: var(--shadow--sm);
-  background: var(--bg--surface);
-  border-radius: var(--radius--sm);
-  padding: var(--padding--sm);
-  font-size: var(--font-size--xs);
-  border: var(--border--md);
   flex-shrink: 0;
 }
 

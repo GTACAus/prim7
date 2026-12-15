@@ -19,6 +19,7 @@ import l1Example2Img from "@/assets/lesson1/l1-example2.png";
 import l1Example3Img from "@/assets/lesson1/l1-example3.png";
 import l1Example4Img from "@/assets/lesson1/l1-example4.png";
 import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 
 // Learning objective and success criteria shown in the lesson intro
 const objective =
@@ -302,20 +303,30 @@ const sections = [
                 travels?
               </p>
               <div class="question-check-list">
-                <div class="question-check-row">
-                  <span class="question-check-icon correct">✓</span>
-                  <div>
-                    <strong>Is something being changed?</strong>
-                    <p>Yes. The angle of the ramp is changed.</p>
-                  </div>
-                </div>
-                <div class="question-check-row">
-                  <span class="question-check-icon correct">✓</span>
-                  <div>
-                    <strong>Can the effect be measured?</strong>
-                    <p>Yes. Measure the distance the car travels.</p>
-                  </div>
-                </div>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span class="question-check-icon correct">✓</span>
+                  </template>
+                  <strong>Is something being changed?</strong>
+                  <p>Yes. The angle of the ramp is changed.</p>
+                </Callout>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span class="question-check-icon correct">✓</span>
+                  </template>
+                  <strong>Can the effect be measured?</strong>
+                  <p>Yes. Measure the distance the car travels.</p>
+                </Callout>
               </div>
             </template>
           </LessonCard>
@@ -329,20 +340,30 @@ const sections = [
                 has?
               </p>
               <div class="question-check-list">
-                <div class="question-check-row">
-                  <span class="question-check-icon correct">✓</span>
-                  <div>
-                    <strong>Is something being changed?</strong>
-                    <p>Yes. The angle of the ramp is changed.</p>
-                  </div>
-                </div>
-                <div class="question-check-row">
-                  <span class="question-check-icon incorrect">×</span>
-                  <div>
-                    <strong>Can the effect be measured?</strong>
-                    <p>No. Fun is based on personal opinion.</p>
-                  </div>
-                </div>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span class="question-check-icon correct">✓</span>
+                  </template>
+                  <strong>Is something being changed?</strong>
+                  <p>Yes. The angle of the ramp is changed.</p>
+                </Callout>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span class="question-check-icon incorrect">×</span>
+                  </template>
+                  <strong>Can the effect be measured?</strong>
+                  <p>No. Fun is based on personal opinion.</p>
+                </Callout>
               </div>
             </template>
           </LessonCard>
@@ -356,20 +377,30 @@ const sections = [
                 car travels?
               </p>
               <div class="question-check-list">
-                <div class="question-check-row">
-                  <span class="question-check-icon correct">✓</span>
-                  <div>
-                    <strong>Is something being changed?</strong>
-                    <p>Yes. The size of the car is changed.</p>
-                  </div>
-                </div>
-                <div class="question-check-row">
-                  <span class="question-check-icon correct">✓</span>
-                  <div>
-                    <strong>Can the effect be measured?</strong>
-                    <p>Yes. Measure the distance the car travels.</p>
-                  </div>
-                </div>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span class="question-check-icon correct">✓</span>
+                  </template>
+                  <strong>Is something being changed?</strong>
+                  <p>Yes. The size of the car is changed.</p>
+                </Callout>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span class="question-check-icon correct">✓</span>
+                  </template>
+                  <strong>Can the effect be measured?</strong>
+                  <p>Yes. Measure the distance the car travels.</p>
+                </Callout>
               </div>
             </template>
           </LessonCard>
@@ -380,20 +411,30 @@ const sections = [
             <template #content>
               <p class="example-question">How far does the red car travel?</p>
               <div class="question-check-list">
-                <div class="question-check-row">
-                  <span class="question-check-icon incorrect">×</span>
-                  <div>
-                    <strong>Is something being changed?</strong>
-                    <p>No. Nothing is changed.</p>
-                  </div>
-                </div>
-                <div class="question-check-row">
-                  <span class="question-check-icon correct">✓</span>
-                  <div>
-                    <strong>Can the effect be measured?</strong>
-                    <p>Yes. The distance the car travels can be measured.</p>
-                  </div>
-                </div>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span class="question-check-icon incorrect">×</span>
+                  </template>
+                  <strong>Is something being changed?</strong>
+                  <p>No. Nothing is changed.</p>
+                </Callout>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span class="question-check-icon correct">✓</span>
+                  </template>
+                  <strong>Can the effect be measured?</strong>
+                  <p>Yes. The distance the car travels can be measured.</p>
+                </Callout>
               </div>
             </template>
           </LessonCard>
@@ -410,28 +451,38 @@ const sections = [
             <template #content>
               <h3>What makes a question testable?</h3>
               <div class="question-check-list">
-                <div class="question-check-row">
-                  <span
-                    class="question-check-icon question-guide-icon"
-                    aria-hidden="true"
-                    >1</span
-                  >
-                  <div>
-                    <strong>Is something being changed?</strong>
-                    <p>A fair test changes one thing.</p>
-                  </div>
-                </div>
-                <div class="question-check-row">
-                  <span
-                    class="question-check-icon question-guide-icon"
-                    aria-hidden="true"
-                    >2</span
-                  >
-                  <div>
-                    <strong>Can the effect be measured?</strong>
-                    <p>Look for a result you can observe or measure.</p>
-                  </div>
-                </div>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span
+                      class="question-check-icon question-guide-icon"
+                      aria-hidden="true"
+                      >1</span
+                    >
+                  </template>
+                  <strong>Is something being changed?</strong>
+                  <p>A fair test changes one thing.</p>
+                </Callout>
+                <Callout
+                  class="question-check-row"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  padding="lg"
+                  margin="0"
+                >
+                  <template #badge>
+                    <span
+                      class="question-check-icon question-guide-icon"
+                      aria-hidden="true"
+                      >2</span
+                    >
+                  </template>
+                  <strong>Can the effect be measured?</strong>
+                  <p>Look for a result you can observe or measure.</p>
+                </Callout>
               </div>
             </template>
           </LessonCard>
@@ -696,7 +747,7 @@ const sections = [
   }
 
   .row-header .prediction-organiser-cell {
-    color: #fff;
+    color: var(--text--on-accent);
     font-weight: var(--font-weight--bold);
     font-size: var(--font-size--base);
   }
@@ -784,14 +835,6 @@ const sections = [
     grid-template-columns: 34px 1fr;
     align-items: start;
     gap: var(--space--md);
-
-    padding: var(--padding--lg);
-
-    background: var(--bg--highlight);
-    border: var(--border--md);
-    border-radius: var(--radius--sm);
-
-    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.18);
   }
 
   .question-check-icon {
@@ -944,7 +987,7 @@ const sections = [
     display: grid;
     gap: var(--space--md);
     margin: var(--margin--lg) 0 0;
-    padding-left: 1.4rem;
+    padding-left: var(--space--xl);
   }
 
   .prediction-video-instructions li {

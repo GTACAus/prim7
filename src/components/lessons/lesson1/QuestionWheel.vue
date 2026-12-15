@@ -12,6 +12,7 @@
 import { computed, nextTick, onBeforeUnmount, reactive, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
 import StudentEntry from "@/components/ui/StudentEntry.vue";
 
 /* One entry per segment of the wheel. destination = the wheel angle (deg) that
@@ -170,7 +171,7 @@ function saveCard(card) {
 /* ---------- wheel ---------- */
 
 function spin() {
-  resultColor.value = "var(--purple--soft)";
+  resultColor.value = "var(--bg--accent)";
   if (spinning.value) return;
 
   spinning.value = true;
@@ -196,7 +197,7 @@ function finishSpin(chosen) {
 
   if (alreadySaved || alreadyBeingWritten) {
     result.value = `<strong>${chosen.word}</strong> has already been used.<br>Spin again to choose a different question starter.`;
-    resultColor.value = "var(--orange)";
+    resultColor.value = "var(--bg--danger--strong)";
     spinning.value = false;
     return;
   }
@@ -237,210 +238,216 @@ defineExpose({ reset });
 </script>
 
 <template>
-  <Activity
-    class="testable-question-activity"
-    :complete="isComplete"
-    :state="state"
-    @restore="onRestore"
-    @reset="reset"
+  <Card
+    class="testable-question-card"
+    :background="{ color: 'bg--highlight' }"
+    :border="{ radius: 'md' }"
+    :eyebrow="{ content: 'Your turn', size: 'xs' }"
   >
-    <div class="activity-heading">
-      <p class="activity-eyebrow">Your turn</p>
-      <h3>
-        Create two or more testable questions for the cars rolling down ramps
-        experiment
-      </h3>
-      <p class="pdf-exclude">Spin the wheel to start the question.</p>
-    </div>
-
-    <div class="question-wheel-layout">
-      <!-- Wheel side -->
-      <div class="wheel-panel pdf-exclude">
-        <div class="question-wheel-wrapper">
-          <div
-            class="question-wheel"
-            aria-label="Question starter wheel"
-            :style="wheelStyle"
-          >
-            <span
-              v-for="structure in structures"
-              :key="structure.word"
-              class="wheel-label"
-              :class="'wheel-label-' + structure.cls"
-              :style="labelStyle"
-              >{{ structure.word }}</span
-            >
-          </div>
-          <div class="wheel-pointer" aria-hidden="true"></div>
-        </div>
-
-        <Button
-          class="spin-wheel-button"
-          :disabled="spinDisabled"
-          @click="spin"
-        >
-          Spin the wheel
-        </Button>
-
-        <p
-          class="wheel-result"
-          aria-live="polite"
-          :style="{ backgroundColor: resultColor }"
-          v-html="result"
-        ></p>
+    <Activity
+      class="testable-question-activity"
+      :complete="isComplete"
+      :state="state"
+      @restore="onRestore"
+      @reset="reset"
+    >
+      <div class="activity-heading">
+        <h3>
+          Create two or more testable questions for the cars rolling down ramps
+          experiment
+        </h3>
+        <p class="pdf-exclude">Spin the wheel to start the question.</p>
       </div>
 
-      <!-- Question-writing side -->
-      <div class="question-builder-panel">
-        <div class="selected-question-template" aria-live="polite">
-          <p v-if="!cards.length" class="template-placeholder">
-            {{ placeholder }}
-          </p>
-
-          <div
-            v-for="card in cards"
-            :key="card.id"
-            class="wheel-question-card"
-            :class="{ saved: card.saved }"
-          >
-            <div class="wheel-question-card-header">
-              <span class="wheel-question-number"
-                >Question {{ card.number }}</span
-              >
-            </div>
-
-            <!-- saved: the finished sentence -->
-            <div v-if="card.saved" class="question-template-sentence">
-              <span
-                class="sentence-starter"
-                :class="'starter-' + card.structure.cls"
-                >{{ card.structure.word }}</span
-              >
-              <span>
-                {{ card.structure.before }}
-                <span class="submitted-variable">{{
-                  partText(card.parts.changed)
-                }}</span
-                >{{ card.structure.between.startsWith(",") ? "" : " "
-                }}{{ card.structure.between }}
-                <span class="submitted-variable">{{
-                  partText(card.parts.measured)
-                }}</span
-                >?
-              </span>
-            </div>
-
-            <!-- editing: the sentence with its two blanks -->
-            <div v-else class="question-template-sentence">
-              <span
-                class="sentence-starter"
-                :class="'starter-' + card.structure.cls"
-                >{{ card.structure.word }}</span
-              >
-              <span>{{ card.structure.before }}</span>
-
-              <StudentEntry
-                :ref="(el) => setCardInput(card.id, 'changed', el)"
-                v-model:answers="card.parts.changed.answers"
-                :multiple-inputs="false"
-                input-class="question-template-input"
-                placeholder="what you will change"
-                @update:answers="clearMessage(card)"
-              />
-
-              <span>{{ card.structure.between }}</span>
-
-              <StudentEntry
-                :ref="(el) => setCardInput(card.id, 'measured', el)"
-                v-model:answers="card.parts.measured.answers"
-                :multiple-inputs="false"
-                input-class="question-template-input"
-                placeholder="what you will measure"
-                @update:answers="clearMessage(card)"
-              />
-
-              <span>?</span>
-            </div>
-
-            <div v-if="!card.saved" class="wheel-question-checklist">
-              <h5>Check whether your question is testable</h5>
-
-              <label class="check-item">
-                <input v-model="card.checks.changed" type="checkbox" />
-                <span>
-                  <strong>Is something being changed?</strong>
-                  <small>What are you changing?</small>
-                </span>
-              </label>
-
-              <label class="check-item">
-                <input v-model="card.checks.measured" type="checkbox" />
-                <span>
-                  <strong>Can the effect be measured?</strong>
-                  <small>What will you observe or measure?</small>
-                </span>
-              </label>
-            </div>
-
-            <p
-              class="wheel-question-message"
-              :class="{
-                visible: card.message.visible,
-                success: card.message.success,
-                'pdf-exclude': card.saved,
-              }"
-              aria-live="polite"
+      <div class="question-wheel-layout">
+        <!-- Wheel side -->
+        <Card
+          class="wheel-panel pdf-exclude"
+          :background="{ color: 'bg--card' }"
+          :border="{ radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          margin="0"
+        >
+          <div class="question-wheel-wrapper">
+            <div
+              class="question-wheel"
+              aria-label="Question starter wheel"
+              :style="wheelStyle"
             >
-              {{ card.message.text }}
+              <span
+                v-for="structure in structures"
+                :key="structure.word"
+                class="wheel-label"
+                :class="'wheel-label-' + structure.cls"
+                :style="labelStyle"
+                >{{ structure.word }}</span
+              >
+            </div>
+            <div class="wheel-pointer" aria-hidden="true"></div>
+          </div>
+
+          <Button
+            class="spin-wheel-button"
+            :disabled="spinDisabled"
+            @click="spin"
+          >
+            Spin the wheel
+          </Button>
+
+          <p
+            class="wheel-result"
+            aria-live="polite"
+            :style="{ backgroundColor: resultColor }"
+            v-html="result"
+          ></p>
+        </Card>
+
+        <!-- Question-writing side -->
+        <Card
+          class="question-builder-panel"
+          :background="{ color: 'bg--card' }"
+          :border="{ radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          margin="0"
+        >
+          <Card
+            class="selected-question-template"
+            :background="{ color: 'bg--success' }"
+            :border="{ color: 'line--success', style: 'dashed', radius: 'md' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="0"
+            aria-live="polite"
+          >
+            <p v-if="!cards.length" class="template-placeholder">
+              {{ placeholder }}
             </p>
 
-            <Button
-              v-if="!card.saved"
-              class="wheel-save-button"
-              :disabled="!canSave(card)"
-              @click="saveCard(card)"
+            <Card
+              v-for="card in cards"
+              :key="card.id"
+              class="wheel-question-card"
+              :class="{ saved: card.saved }"
+              :background="{ color: 'bg--card' }"
+              :border="{ radius: 'md' }"
+              :shadow="{ size: 'soft', color: 'line--soft' }"
+              padding="lg"
+              margin="0"
             >
-              Save my question
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
+              <div class="wheel-question-card-header">
+                <span class="wheel-question-number"
+                  >Question {{ card.number }}</span
+                >
+              </div>
 
-    <div class="reset-button-container">
-      <Button :is-reset="true" @click="reset">Reset</Button>
-    </div>
-  </Activity>
+              <!-- saved: the finished sentence -->
+              <div v-if="card.saved" class="question-template-sentence">
+                <span
+                  class="sentence-starter"
+                  :class="'starter-' + card.structure.cls"
+                  >{{ card.structure.word }}</span
+                >
+                <span>
+                  {{ card.structure.before }}
+                  <span class="submitted-variable">{{
+                    partText(card.parts.changed)
+                  }}</span
+                  >{{ card.structure.between.startsWith(",") ? "" : " "
+                  }}{{ card.structure.between }}
+                  <span class="submitted-variable">{{
+                    partText(card.parts.measured)
+                  }}</span
+                  >?
+                </span>
+              </div>
+
+              <!-- editing: the sentence with its two blanks -->
+              <div v-else class="question-template-sentence">
+                <span
+                  class="sentence-starter"
+                  :class="'starter-' + card.structure.cls"
+                  >{{ card.structure.word }}</span
+                >
+                <span>{{ card.structure.before }}</span>
+
+                <StudentEntry
+                  :ref="(el) => setCardInput(card.id, 'changed', el)"
+                  v-model:answers="card.parts.changed.answers"
+                  :multiple-inputs="false"
+                  input-class="question-template-input"
+                  placeholder="what you will change"
+                  @update:answers="clearMessage(card)"
+                />
+
+                <span>{{ card.structure.between }}</span>
+
+                <StudentEntry
+                  :ref="(el) => setCardInput(card.id, 'measured', el)"
+                  v-model:answers="card.parts.measured.answers"
+                  :multiple-inputs="false"
+                  input-class="question-template-input"
+                  placeholder="what you will measure"
+                  @update:answers="clearMessage(card)"
+                />
+
+                <span>?</span>
+              </div>
+
+              <div v-if="!card.saved" class="wheel-question-checklist">
+                <h5>Check whether your question is testable</h5>
+
+                <label class="check-item">
+                  <input v-model="card.checks.changed" type="checkbox" />
+                  <span>
+                    <strong>Is something being changed?</strong>
+                    <small>What are you changing?</small>
+                  </span>
+                </label>
+
+                <label class="check-item">
+                  <input v-model="card.checks.measured" type="checkbox" />
+                  <span>
+                    <strong>Can the effect be measured?</strong>
+                    <small>What will you observe or measure?</small>
+                  </span>
+                </label>
+              </div>
+
+              <p
+                class="wheel-question-message"
+                :class="{
+                  visible: card.message.visible,
+                  success: card.message.success,
+                  'pdf-exclude': card.saved,
+                }"
+                aria-live="polite"
+              >
+                {{ card.message.text }}
+              </p>
+
+              <Button
+                v-if="!card.saved"
+                class="wheel-save-button"
+                :disabled="!canSave(card)"
+                @click="saveCard(card)"
+              >
+                Save my question
+              </Button>
+            </Card>
+          </Card>
+        </Card>
+      </div>
+
+      <div class="reset-button-container">
+        <Button :is-reset="true" @click="reset">Reset</Button>
+      </div>
+    </Activity>
+  </Card>
 </template>
 
 <style scoped>
-.testable-question-activity {
-  margin-bottom: var(--margin--xl);
-  padding: var(--padding--xl);
-
-  border: var(--border--lg);
-  border-radius: var(--radius--md);
-
-  box-shadow: var(--shadow--md);
-}
-
-.testable-question-activity {
-  background: var(--bg--highlight);
-}
-
 .activity-heading {
   margin-bottom: var(--margin--xl);
-}
-
-.activity-eyebrow {
-  margin: 0 0 var(--space--xs);
-
-  color: var(--text--accent);
-
-  font-size: var(--font-size--xs);
-  font-weight: var(--font-weight--bold);
-  letter-spacing: var(--letter-spacing--sm);
-  text-transform: uppercase;
 }
 
 .activity-heading :deep(h3) {
@@ -465,17 +472,6 @@ defineExpose({ reset });
   gap: var(--space--xl);
 }
 
-.wheel-panel,
-.question-builder-panel {
-  padding: var(--padding--xl);
-
-  background: var(--bg--card);
-  border: var(--border--lg);
-  border-radius: var(--radius--md);
-
-  box-shadow: var(--shadow--sm);
-}
-
 .wheel-panel {
   display: flex;
   flex-direction: column;
@@ -485,7 +481,7 @@ defineExpose({ reset });
 .question-builder-panel {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--space--xl);
 }
 
 .question-builder-panel :deep(h4) {
@@ -577,7 +573,7 @@ defineExpose({ reset });
   border: var(--border--md);
   border-radius: var(--radius--pill);
 
-  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.25);
+  box-shadow: var(--shadow--soft);
 
   font-size: var(--font-size--sm);
   font-weight: var(--font-weight--bold);
@@ -629,11 +625,6 @@ defineExpose({ reset });
   gap: var(--space--lg);
 
   min-height: 170px;
-  padding: var(--padding--lg);
-
-  background: var(--bg--success);
-  border: var(--border-width--md) dashed var(--line--success);
-  border-radius: var(--radius--md);
 }
 
 .template-placeholder {
@@ -641,16 +632,6 @@ defineExpose({ reset });
 
   color: var(--text--muted);
   line-height: 1.5;
-}
-
-.wheel-question-card {
-  padding: var(--padding--lg);
-
-  background: var(--bg--card);
-  border: var(--border--md);
-  border-radius: var(--radius--md);
-
-  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
 }
 
 .wheel-question-card-header {
@@ -688,14 +669,14 @@ defineExpose({ reset });
 
 :deep(.question-template-input) {
   margin: 0;
-  --padding: 8px 10px;
+  --padding: var(--padding--sm) var(--padding--md);
 
   --border: var(--border--md);
-  --border-radius: 10px;
+  --border-radius: var(--radius--sm);
 
   --color: var(--text);
 
-  --entry-font-size: 0.98rem;
+  --entry-font-size: var(--font-size--base);
 }
 
 :deep(.question-template-input:focus) {
@@ -856,7 +837,7 @@ defineExpose({ reset });
 
   cursor: pointer;
 
-  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.18);
+  box-shadow: var(--shadow--soft);
 }
 
 .check-item:last-child {
@@ -868,7 +849,7 @@ defineExpose({ reset });
   height: 23px;
   margin-top: 1px;
 
-  accent-color: var(--green);
+  accent-color: var(--line--success);
 }
 
 .check-item :deep(strong) {
