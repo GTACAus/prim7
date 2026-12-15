@@ -1,0 +1,56 @@
+<script setup>
+/* Lesson 7 draft: a hypothetical intact reference drawing beside REAL damaged ROV footage.
+   The sketch is deliberately identified as illustrative, not an original before photo.
+   Response is a reflection: there is no auto-grading of scientific accuracy. */
+defineProps({
+  modelValue: { type: String, default: "" },
+  disabled: { type: Boolean, default: false },
+});
+defineEmits(["update:modelValue"]);
+</script>
+
+<template>
+  <section class="inspection" aria-labelledby="inspection-title">
+    <h4 id="inspection-title">Compare with an intact camera</h4>
+    <figure class="reference-diagram">
+      <svg viewBox="0 0 360 164" role="img" aria-label="Simple illustration of an undamaged underwater camera: a clear lens and sealed casing">
+        <rect x="66" y="31" width="228" height="102" rx="18" fill="#d2f0ff" stroke="#153b56" stroke-width="5" />
+        <circle cx="173" cy="82" r="37" fill="#fff" stroke="#153b56" stroke-width="6" />
+        <circle cx="173" cy="82" r="23" fill="#9ed5ee" stroke="#153b56" stroke-width="3" />
+        <rect x="236" y="64" width="29" height="36" rx="5" fill="#77b4ce" stroke="#153b56" stroke-width="3" />
+        <line x1="70" y1="18" x2="114" y2="42" stroke="#1d5b78" stroke-width="2" />
+        <line x1="173" y1="26" x2="173" y2="46" stroke="#1d5b78" stroke-width="2" />
+        <text x="18" y="17" font-size="13" fill="#153b56" font-weight="700">Intact casing</text>
+        <text x="195" y="20" font-size="13" fill="#153b56" font-weight="700">Clear lens</text>
+        <text x="180" y="156" text-anchor="middle" font-size="12" fill="#153b56">Reference sketch: not a real before photo</text>
+      </svg>
+    </figure>
+    <label class="inspection-label" for="draft-camera-observation">What damage do you notice in the footage?</label>
+    <textarea
+      id="draft-camera-observation"
+      :value="modelValue"
+      :disabled="disabled"
+      rows="3"
+      maxlength="280"
+      placeholder="I noticed ..."
+      @input="$emit('update:modelValue', $event.target.value)"
+    ></textarea>
+    <details class="inspection-hints">
+      <summary>Need a clue?</summary>
+      <p>Look for colour changes on the casing and damage to the glass.</p>
+    </details>
+  </section>
+</template>
+
+<style scoped>
+.inspection { padding: 13px; border: 2px solid #4a7187; border-radius: 14px; background: #edf8ff; color: #163146; }
+.inspection h4 { margin: 0 0 9px; font-weight: 800; font-size: 1rem; }
+.reference-diagram { margin: 0 0 9px; padding: 3px; background: #fff; border-radius: 9px; }
+.reference-diagram svg { display: block; width: 100%; max-height: 165px; }
+.inspection-label { display: block; margin: 9px 0; font-weight: 800; }
+.inspection textarea { width: 100%; min-height: 86px; box-sizing: border-box; padding: 10px; border: 2px solid #507c92; border-radius: 8px; background: #fff; color: #172c3d; font: inherit; resize: vertical; }
+.inspection textarea:focus-visible { outline: 3px solid #007d94; outline-offset: 2px; }
+.inspection-hints { margin-top: 10px; }
+.inspection-hints summary { cursor: pointer; font-weight: 700; }
+.inspection-hints p { margin: 7px 0 0; font-size: 0.9rem; }
+</style>

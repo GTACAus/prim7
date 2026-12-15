@@ -88,6 +88,18 @@ const routes = [
     component: () => import("./views/Lesson7View.vue"),
   },
   {
+    // Experimental Lesson 7 is kept separate from the current lesson.
+    path: "/lesson7-draft",
+    name: "lesson7-draft",
+    meta: {
+      theme: "dark",
+      stylesheets: [
+        "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap",
+      ],
+    },
+    component: () => import("./views/Lesson7DraftView.vue"),
+  },
+  {
     path: "/lesson8",
     name: "lesson8",
     component: () => import("./views/Lesson8View.vue"),

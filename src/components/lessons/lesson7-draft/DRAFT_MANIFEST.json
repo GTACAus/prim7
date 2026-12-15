@@ -1,0 +1,16 @@
+{
+  "variant": "lesson7-draft",
+  "status": "alternative for discussion; not approved",
+  "version": "3",
+  "main_view": "src/views/Lesson7DraftView.vue",
+  "components_directory": "src/components/lessons/lesson7-draft/",
+  "entry_component": "DraftExpedition.vue",
+  "configuration_file": "draftExpedition.js",
+  "diagram_activity": "DraftDiagramDecisions.vue",
+  "mission2_stage_count": 6,
+  "progress_storage_key": "prim7:lesson7:draft:v2",
+  "route_path": "/lesson7-draft",
+  "route_definition": "src/main.js (already configured by the user)",
+  "original_untouched": true,
+  "notes": "Use DRAFT_FILE_MAP.md and DRAFT_DECISIONS.md; never automatically merge with the original lesson."
+}

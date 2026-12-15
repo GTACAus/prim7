@@ -1,0 +1,94 @@
+<script setup>
+/*
+  "Upload a photo" button for a hand-drawn scientific drawing. The photo is
+  only previewed on this page (it is not saved or sent anywhere).
+
+    <DrawingUpload label="Upload a photo of your drawing" />
+*/
+import { onBeforeUnmount, ref } from "vue";
+
+defineProps({
+  label: { type: String, default: "Upload a photo" },
+});
+
+const input = ref(null);
+const preview = ref("");
+const fileName = ref("");
+
+function onChange(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  if (preview.value) URL.revokeObjectURL(preview.value);
+  preview.value = URL.createObjectURL(file);
+  fileName.value = file.name;
+}
+
+onBeforeUnmount(() => {
+  if (preview.value) URL.revokeObjectURL(preview.value);
+});
+</script>
+
+<template>
+  <div class="drawing-upload">
+    <input
+      ref="input"
+      class="drawing-upload-input"
+      type="file"
+      accept="image/*"
+      @change="onChange"
+    />
+    <button
+      type="button"
+      class="expedition-button drawing-upload-button"
+      @click="input?.click()"
+    >
+      <span>📷 {{ preview ? "Change photo" : label }}</span>
+    </button>
+    <figure v-if="preview" class="drawing-upload-preview pop-in">
+      <img :src="preview" alt="Photo of your scientific drawing" />
+      <figcaption>{{ fileName }}</figcaption>
+    </figure>
+  </div>
+</template>
+
+<style scoped>
+.drawing-upload {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.drawing-upload-input {
+  display: none;
+}
+
+.drawing-upload-button {
+  --background-colour: var(--purple);
+  min-width: 0;
+}
+
+.drawing-upload-preview {
+  margin: 0;
+  width: 100%;
+  padding: 8px;
+  border: 3px solid var(--charcoal);
+  border-radius: 14px;
+  background: white;
+}
+
+.drawing-upload-preview img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+}
+
+.drawing-upload-preview figcaption {
+  margin-top: 6px;
+  color: var(--charcoal);
+  font-size: 0.8rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+</style>
