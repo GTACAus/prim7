@@ -1,4 +1,5 @@
 <script setup>
+import { reactive } from "vue";
 import group1Img from "@/assets/lesson6/plant-group-1.png";
 import group2Img from "@/assets/lesson6/plant-group-2.png";
 
@@ -9,17 +10,31 @@ const setups = {
   1: { image: group1Img, water: 100 },
   2: { image: group2Img, water: 300 },
 };
+
+// The current Canva PNGs are full 16:9 pages. Their artwork occupies a
+// shared smaller rectangle. Crop only these full-page exports on screen;
+// already-cropped replacements retain their natural aspect ratio.
+const fullCanvas = reactive({ 1: true, 2: true });
+function checkCanvas(group, event) {
+  const { naturalWidth, naturalHeight } = event.target;
+  if (naturalWidth && naturalHeight) {
+    fullCanvas[group] = Math.abs(naturalWidth / naturalHeight - 16 / 9) < 0.025;
+  }
+}
 </script>
 
 <template>
   <div class="plant-setup" :class="{ 'plant-setup-comparison': groups.length > 1 }" aria-label="Plant growing setups">
     <figure v-for="group in groups" :key="group" class="plant-setup-card">
-      <img
-        :src="setups[group].image"
-        :alt="`Group ${group}: three plants of the same starting size, a ruler to measure plant height in centimetres, and ${setups[group].water} mL of water per plant, twice a week.`"
-        loading="lazy"
-        decoding="async"
-      />
+      <div class="plant-setup-image" :class="{ 'plant-setup-image--full-canvas': fullCanvas[group] }">
+        <img
+          :src="setups[group].image"
+          :alt="`Group ${group}: three plants of the same starting size, a ruler to measure plant height in centimetres, and ${setups[group].water} mL of water per plant, twice a week.`"
+          loading="lazy"
+          decoding="async"
+          @load="checkCanvas(group, $event)"
+        />
+      </div>
       <figcaption class="plant-setup-small-caption">
         <strong>Group {{ group }}</strong> · {{ setups[group].water }} mL per plant, twice a week
       </figcaption>
@@ -48,12 +63,30 @@ const setups = {
   border-radius: 12px;
   background: #fff;
 }
-.plant-setup-card img {
+/* Crop the same window in both full Canva pages: x 410-1490,
+   y 125-1040 on the 2048 x 1152 reference. Keep all labels and padding. */
+.plant-setup-image {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+.plant-setup-image img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1076 / 904;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
   object-fit: contain;
+}
+.plant-setup-image--full-canvas {
+  aspect-ratio: 1080 / 915;
+}
+.plant-setup-image--full-canvas img {
+  position: absolute;
+  width: 189.62963%; /* 2048 / 1080 */
+  left: -37.96296%; /* 410 / 1080 */
+  top: -13.66120%; /* 125 / 915 */
 }
 .plant-setup-small-caption { display: none; }
 @media (max-width: 740px) {
