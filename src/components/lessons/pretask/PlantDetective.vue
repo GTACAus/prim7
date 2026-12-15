@@ -7,6 +7,8 @@
 */
 import { asset } from "@/utils/asset.js";
 import { computed, onBeforeUnmount, ref } from "vue";
+import Card from "@/components/ui/Card.vue";
+import Pill from "@/components/ui/Pill.vue";
 
 const IMG = asset("images/pretask/plant_detective/");
 
@@ -153,10 +155,17 @@ onBeforeUnmount(() => {
 <template>
   <div class="plant-detective-page">
     <main v-if="!finished" id="game-area" class="game-area">
-      <div class="detective-question-card">
+      <Card
+        class="detective-question-card"
+        :background="{ color: 'bg--highlight--strong' }"
+        :border="{ radius: 'sm' }"
+        :shadow="{ size: 'sm' }"
+        padding="md lg"
+        margin="0 auto md"
+      >
         <p class="detective-question">What does this plant need?</p>
         <p class="detective-hint">{{ scenario.hint }}</p>
-      </div>
+      </Card>
 
       <div id="plant-comparison" class="plant-comparison">
         <div id="left-frame" class="left-frame">
@@ -187,11 +196,16 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="detective-controls">
-        <div
+        <Card
           v-for="control in CONTROLS"
           :key="control.key"
           class="detective-control-group"
           :class="control.className"
+          :background="{ color: 'bg--card' }"
+          :border="{ radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          padding="md"
+          margin="0"
         >
           <button
             type="button"
@@ -212,10 +226,18 @@ onBeforeUnmount(() => {
           >
             ▼
           </button>
-        </div>
+        </Card>
 
         <div class="detective-header">
-          <p class="detective-score">{{ scoreText }}</p>
+          <Pill
+            tag="p"
+            class="detective-score"
+            :background="{ color: 'bg--highlight--alt' }"
+            :text="{ color: 'text', size: 'sm' }"
+            :shadow="{ size: 'none' }"
+            padding="sm md"
+            >{{ scoreText }}</Pill
+          >
         </div>
       </div>
 
@@ -224,15 +246,26 @@ onBeforeUnmount(() => {
       </div>
     </main>
 
-    <div v-else class="detective-complete-screen">
+    <Card
+      v-else
+      class="detective-complete-screen"
+      :background="{ color: 'bg--highlight--strong' }"
+      margin="auto"
+    >
       <p class="detective-complete-icon">🎉</p>
-      <span class="detective-label">Investigation complete</span>
+      <Pill
+        tag="span"
+        class="detective-label"
+        :text="{ size: 'xs' }"
+        padding="sm md"
+        >Investigation complete</Pill
+      >
       <h2>Well done! You helped all the plants.</h2>
       <p class="detective-final-score">You got {{ score }} out of 8 correct!</p>
       <button type="button" class="detective-replay-button" @click="startGame">
         Play again
       </button>
-    </div>
+    </Card>
   </div>
 </template>
 
@@ -247,9 +280,9 @@ onBeforeUnmount(() => {
   height: auto;
 
   margin: 0;
-  padding: 18px;
+  padding: var(--padding--lg);
 
-  background: var(--cream);
+  background: var(--bg--card);
   color: var(--text);
 
   font-family: "DM Sans", Arial, sans-serif;
@@ -260,53 +293,32 @@ onBeforeUnmount(() => {
   grid-column: 1 / -1;
 
   width: min(780px, 100%);
-  margin: 0 auto 12px;
+  margin: 0 auto var(--margin--md);
   text-align: center;
 }
 
 .detective-label {
   display: inline-block;
 
-  margin-bottom: 8px;
-  padding: 7px 13px;
-
-  background: var(--purple);
-  color: white;
-
-  border: 2px solid var(--line);
-  border-radius: 999px;
-
-  box-shadow: 0 3px 0 var(--line);
-
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  margin-bottom: var(--margin--sm);
 }
 
 .detective-header h1 {
-  margin: 5px 0 5px;
+  margin: var(--space--xs) 0 var(--space--xs);
 
   color: var(--text);
 
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
-  font-weight: 700;
+  font-size: var(--font-size--2xl);
+  font-weight: var(--font-weight--bold);
   line-height: 1.1;
 }
 
 .detective-score {
   display: grid;
-  margin: 4px 30%;
-  padding: 6px 11px;
+  margin: var(--space--xs) 30%;
 
-  background: var(--mint);
-  border: 2px solid var(--line);
-  border-radius: 999px;
-
-  color: var(--text);
-
-  font-size: 0.8rem;
-  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .plant-detective-page .game-area {
@@ -317,7 +329,7 @@ onBeforeUnmount(() => {
   width: min(900px, 100%);
   margin: 0 auto;
 
-  padding: 14px 18px 16px;
+  padding: var(--padding--lg) var(--padding--lg) var(--padding--lg);
 
   background: transparent;
   border: none;
@@ -327,16 +339,8 @@ onBeforeUnmount(() => {
 
 .detective-question-card {
   width: min(620px, 100%);
-  margin: 0 auto 10px;
-  padding: 10px 15px;
-
-  background: var(--yellow);
-  border: 2px solid var(--line);
-  border-radius: 14px;
 
   text-align: center;
-
-  box-shadow: 0 3px 0 var(--line);
 }
 
 .detective-question {
@@ -344,18 +348,18 @@ onBeforeUnmount(() => {
 
   color: var(--text);
 
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
 }
 
 .detective-hint {
   min-height: 1.3rem;
-  margin: 4px 0 0;
+  margin: var(--space--xs) 0 0;
 
   color: var(--text);
 
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--medium);
 }
 
 .plant-detective-page .plant-comparison {
@@ -364,8 +368,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
 
-  gap: 20px;
-  margin: 8px 0 12px;
+  gap: var(--space--xl);
+  margin: var(--margin--sm) 0 var(--margin--md);
 }
 
 .plant-detective-page .left-frame,
@@ -376,19 +380,19 @@ onBeforeUnmount(() => {
   position: relative;
   overflow: hidden;
 
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 20px;
+  background: var(--bg--card);
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
 
-  box-shadow: 0 5px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 .plant-detective-page .left-frame {
-  border-top: 12px solid var(--orange);
+  border-top: 12px solid var(--line--danger);
 }
 
 .plant-detective-page .right-frame {
-  border-top: 12px solid var(--green);
+  border-top: 12px solid var(--line--success);
 }
 
 /* Keep every plant image inside the same frame during the fade */
@@ -429,16 +433,16 @@ onBeforeUnmount(() => {
 
   z-index: 5;
 
-  padding: 4px 8px;
+  padding: var(--space--xs) var(--padding--sm);
 
-  background: var(--paper);
-  border: 2px solid var(--line);
-  border-radius: 999px;
+  background: var(--bg--card);
+  border: var(--border--md);
+  border-radius: var(--radius--pill);
 
   color: var(--text);
 
-  font-size: 0.67rem;
-  font-weight: 700;
+  font-size: var(--font-size--2xs);
+  font-weight: var(--font-weight--bold);
   text-transform: uppercase;
 }
 
@@ -458,22 +462,22 @@ onBeforeUnmount(() => {
   width: 48px;
   height: 48px;
 
-  background: var(--orange);
-  border: 3px solid var(--line);
-  border-radius: 50%;
+  background: var(--bg--danger--strong);
+  border: var(--border--lg);
+  border-radius: var(--radius--round);
 
-  color: white;
+  color: var(--text--on-accent);
 
-  box-shadow: 0 4px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 }
 
 .plant-detective-page .arrow-separator::before {
   content: "→";
 
-  color: white;
+  color: var(--text--on-accent);
 
-  font-size: 1.7rem;
-  font-weight: 700;
+  font-size: var(--font-size--xl);
+  font-weight: var(--font-weight--bold);
 }
 
 .detective-controls {
@@ -481,46 +485,38 @@ onBeforeUnmount(() => {
   grid-template-columns: repeat(4, minmax(110px, 1fr));
 
   width: min(760px, 100%);
-  margin: 10px auto 4px;
-  gap: 12px;
+  margin: var(--margin--md) auto var(--space--xs);
+  gap: var(--space--md);
 }
 
 .detective-control-group {
   display: grid;
   grid-template-rows: auto auto auto;
   justify-items: center;
-  gap: 7px;
-
-  padding: 11px;
-
-  background: var(--paper);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-
-  box-shadow: 0 4px 0 var(--line);
+  gap: var(--space--sm);
 }
 
 .water-control {
-  border-top: 9px solid var(--blue);
+  border-top: var(--border-width--xl--bold) solid var(--line--info);
 }
 
 .sunlight-control {
-  border-top: 9px solid var(--yellow);
+  border-top: var(--border-width--xl--bold) solid var(--line--highlight);
 }
 
 .co2-control {
-  border-top: 9px solid var(--lavender);
+  border-top: var(--border-width--xl--bold) solid var(--line--accent--alt);
 }
 
 .nutrient-control {
-  border-top: 9px solid var(--orange);
+  border-top: var(--border-width--xl--bold) solid var(--line--danger);
 }
 
 .control-label {
   color: var(--text);
 
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 .control-btn {
@@ -532,17 +528,17 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
 
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   color: var(--text);
 
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
   cursor: pointer;
 
-  box-shadow: 0 3px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 
   transition:
     transform 0.12s ease,
@@ -551,124 +547,115 @@ onBeforeUnmount(() => {
 }
 
 .control-more {
-  background: var(--green);
-  color: white;
+  background: var(--bg--success--strong);
+  color: var(--text--on-accent);
 }
 
 .control-less {
-  background: var(--paper);
+  background: var(--bg--card);
 }
 
 .control-btn:hover {
-  background: var(--purple);
-  color: white;
+  background: var(--bg--accent--strong);
+  color: var(--text--on-accent);
 
   transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 .control-btn:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 }
 
 .control-btn:focus-visible {
-  outline: 3px solid var(--yellow);
+  outline: 3px solid var(--line--highlight);
   outline-offset: 3px;
 }
 
 .plant-detective-page .detective-feedback {
   min-height: 38px;
-  margin-top: 8px;
+  margin-top: var(--margin--sm);
 }
 
 .plant-detective-page .detective-feedback-text {
   margin: 0;
-  padding: 7px 13px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  background: var(--mint);
-  border: 2px solid var(--line);
-  border-radius: 999px;
+  background: var(--bg--highlight--alt);
+  border: var(--border--md);
+  border-radius: var(--radius--pill);
 
   color: var(--text);
 
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
 
-  box-shadow: 0 3px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 }
 
 .detective-complete-screen {
   width: min(520px, 92%);
-  margin: auto;
-  padding: 30px;
 
-  background: var(--yellow);
-  border: 3px solid var(--line);
-  border-radius: 24px;
-
-  color: var(--text);
   text-align: center;
-
-  box-shadow: 0 7px 0 var(--line);
 }
 
 .detective-complete-icon {
-  margin: 0 0 8px;
+  margin: 0 0 var(--margin--sm);
   font-size: 3rem;
 }
 
 .detective-complete-screen h2 {
-  margin: 12px 0 8px;
+  margin: var(--margin--md) 0 var(--margin--sm);
 
   color: var(--text);
 
-  font-size: 1.7rem;
-  font-weight: 700;
+  font-size: var(--font-size--xl);
+  font-weight: var(--font-weight--bold);
 }
 
 .detective-final-score {
-  margin: 0 0 18px;
+  margin: 0 0 var(--margin--lg);
 
   color: var(--text);
 
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--semibold);
 }
 
 .detective-replay-button {
-  padding: 11px 20px;
+  padding: var(--padding--md) var(--padding--xl);
 
-  background: var(--orange);
-  color: white;
+  background: var(--bg--danger--strong);
+  color: var(--text--on-accent);
 
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
-  box-shadow: 0 4px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
   cursor: pointer;
 }
 
 .detective-replay-button:hover {
-  background: var(--purple);
+  background: var(--bg--accent--strong);
 }
 
 @media (max-width: 700px) {
   .plant-detective-page {
-    padding: 10px;
+    padding: var(--padding--md);
   }
 
   .plant-detective-page .game-area {
-    padding: 12px;
+    padding: var(--padding--md);
   }
 
   .plant-detective-page .plant-comparison {
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space--md);
   }
 
   .plant-detective-page .arrow-separator::before {

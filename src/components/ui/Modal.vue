@@ -284,9 +284,7 @@ defineExpose({ open: show, close });
           ></iframe>
 
           <div class="pdf-modal-actions">
-            <a class="general-button" :href="modal.options.src" download>
-              Download PDF
-            </a>
+            <Button :href="modal.options.src" download>Download PDF</Button>
           </div>
         </template>
 

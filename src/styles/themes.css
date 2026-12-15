@@ -201,7 +201,7 @@
     --background-hover: rgba(57, 211, 255, 0.25);
   }
 
-  :root[data-theme="dark"] .pdf-modal-actions .general-button {
+  :root[data-theme="dark"] .pdf-modal-actions .ui-button {
     --background: var(--exp-cyan);
     --color: var(--exp-navy);
   }

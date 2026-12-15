@@ -439,7 +439,7 @@ const sections = [
       </Section>
       <!-- Part C: How do we write testable questions? -->
       <Section name="testable-questions">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             A <strong>testable question</strong> describes two things:
           </p>
@@ -452,7 +452,7 @@ const sections = [
             <strong><i>What, How, Does and If</i></strong
             >.
           </p>
-        </div>
+        </Card>
         <QuestionWheel next-button-id="testableQuestionsNextButton" />
       </Section>
       <Section name="reasoned-prediction">
@@ -473,7 +473,6 @@ const sections = [
             <strong>reasoned prediction</strong>.
           </p>
         </Card>
-        <!-- <div class="diagram-box diagram-activity"> -->
         <div class="prediction-organiser">
           <div class="prediction-organiser-row row-header">
             <div class="prediction-organiser-cell">

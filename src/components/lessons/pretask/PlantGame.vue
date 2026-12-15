@@ -11,6 +11,7 @@ import leftLeafImg from "@/assets/pretask/left-leaf.png";
 import rootsImg from "@/assets/pretask/roots.png";
 import stemImg from "@/assets/pretask/stem.png";
 import sunflowerImg from "@/assets/pretask/sunflower.png";
+import Card from "@/components/ui/Card.vue";
 
 const plantGame = ref("parts");
 const plantParts = ref(null);
@@ -25,7 +26,14 @@ function switchGame(game) {
   <div class="plant-game">
     <div class="plant-canvas">
       <div class="plant-game-container">
-        <div class="tab-button-container">
+        <Card
+          class="tab-button-container"
+          padding="md"
+          margin="md md xl"
+          :background="{ color: 'bg--accent--strong' }"
+          :border="{ width: 'lg', radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+        >
           <Button
             class="tab option-button"
             :class="{ active: plantGame === 'parts' }"
@@ -41,7 +49,7 @@ function switchGame(game) {
           >
             Label the Plant
           </Button>
-        </div>
+        </Card>
         <main v-show="plantGame === 'parts'">
           <DragDrop
             id="plantPartsActivity"
@@ -52,11 +60,7 @@ function switchGame(game) {
           >
             <div class="plant-area">
               <div class="plant-image-container">
-                <img
-                  class="plant-image"
-                  :src="sunflowerImg"
-                  alt="Sunflower"
-                />
+                <img class="plant-image" :src="sunflowerImg" alt="Sunflower" />
               </div>
               <DropSlot
                 class="slot slot-flower"
@@ -79,11 +83,7 @@ function switchGame(game) {
 
             <div data-dd-tray class="parts-tray" v-show="!trayEmpty">
               <DragItem class="part" name="flower">
-                <img
-                  class="flower-image"
-                  :src="flowerImg"
-                  alt="Flower"
-                />
+                <img class="flower-image" :src="flowerImg" alt="Flower" />
               </DragItem>
               <DragItem class="part" name="left-leaf">
                 <img
@@ -93,18 +93,10 @@ function switchGame(game) {
                 />
               </DragItem>
               <DragItem class="part" name="stem">
-                <img
-                  class="stem-image"
-                  :src="stemImg"
-                  alt="Stem"
-                />
+                <img class="stem-image" :src="stemImg" alt="Stem" />
               </DragItem>
               <DragItem class="part" name="roots">
-                <img
-                  class="roots-image"
-                  :src="rootsImg"
-                  alt="Roots"
-                />
+                <img class="roots-image" :src="rootsImg" alt="Roots" />
               </DragItem>
             </div>
 
@@ -131,11 +123,7 @@ function switchGame(game) {
           >
             <div class="plant-area">
               <div class="plant-image-container">
-                <img
-                  class="plant-image"
-                  :src="sunflowerImg"
-                  alt="Sunflower"
-                />
+                <img class="plant-image" :src="sunflowerImg" alt="Sunflower" />
               </div>
 
               <DropSlot
@@ -183,25 +171,24 @@ function switchGame(game) {
 </template>
 
 <style scoped>
-
 .plant-canvas {
   min-height: 280px;
   background:
     radial-gradient(circle, rgba(78, 50, 232, 0.1) 1.5px, transparent 1.5px),
     var(--bg--card);
   background-size: 22px 22px;
-  border: 3px solid var(--line);
-  border-radius: 22px;
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
 }
 
 .plant-game-container {
   width: 100%;
   margin: 0;
-  padding-bottom: 10px;
+  padding-bottom: var(--padding--md);
 }
 
 :deep(.reset) {
-  background: var(--orange);
+  background: var(--bg--danger--strong);
 }
 
 .plant-area {
@@ -214,14 +201,14 @@ function switchGame(game) {
   max-width: 99%;
   max-height: 99%;
   border: 20px solid white;
-  border-radius: 20px;
+  border-radius: var(--radius--md);
 }
 
 .plant-parts-activity,
 .plant-labels-activity {
-  --dd-accent: var(--yellow);
-  --dd-slot-hover-bg: var(--yellow--soft);
-  --dd-reject: var(--orange);
+  --dd-accent: var(--line--highlight);
+  --dd-slot-hover-bg: var(--bg--highlight);
+  --dd-reject: var(--line--danger);
 }
 
 .slot-flower {
@@ -271,34 +258,23 @@ function switchGame(game) {
 }
 
 .option-button.tab {
-  padding: 0.5rem 1.25rem;
+  padding: var(--padding--sm) var(--padding--lg);
 }
 
 .option-button.tab:not(.active) {
-  --background-hover: var(--blue--soft);
+  --background-hover: var(--bg--info);
   --color-hover: var(--text);
 }
 
-.tab-button-container {
-  padding: 10px;
-  margin: 10px 10px 20px;
-
-  background: var(--purple);
-  border: 3px solid var(--line);
-  border-radius: 16px;
-
-  box-shadow: 0 4px 0 var(--line);
-}
-
 .tab-button-container .option-button {
-  border: 2px solid var(--line) !important;
-  border-radius: 12px !important;
+  border: var(--border-width--md) solid var(--line) !important;
+  border-radius: var(--radius--sm) !important;
 
-  background: var(--purple--soft);
+  background: var(--bg--accent);
   color: var(--text);
 
   font-family: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 /*
@@ -308,27 +284,27 @@ function switchGame(game) {
 */
 .parts-tray {
   display: flex;
-  gap: 10px;
-  border: 2px solid var(--line);
-  border-radius: 18px;
+  gap: var(--space--md);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
 
   background: var(--bg--card);
   min-height: 100px;
-  padding: 10px;
+  padding: var(--padding--md);
 }
 
 .plant-activity {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--space--md);
 }
 
 .success-1,
 .success-2 {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space--md);
   align-items: center;
 }
 
@@ -344,19 +320,30 @@ function switchGame(game) {
 .success-text {
   color: rgb(45, 80, 22);
 
-  font-size: 22px;
-  font-weight: 700;
+  font-size: var(--font-size--xl);
+  font-weight: var(--font-weight--bold);
   font-style: normal;
 }
 
 .success-icon {
   display: inline-block;
-  font-size: 1.875rem;
+  font-size: var(--font-size--xl);
   line-height: 2.25rem;
   animation: confetti 1s 5 ease-out;
 }
 
 .success-message {
   text-align: center;
+}
+
+@keyframes confetti {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60px) rotate(360deg);
+    opacity: 0;
+  }
 }
 </style>

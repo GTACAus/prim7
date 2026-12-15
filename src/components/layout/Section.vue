@@ -152,6 +152,12 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
 
 <style scoped>
 /* ---------- Main lesson sections ---------- */
+/* A section the student hasn't reached yet. !important so no page rule that
+   sets a section's display (e.g. display: grid) can show it early. */
+.section.locked {
+  display: none !important;
+}
+
 .next-button {
   --padding: var(--padding--md) var(--padding--lg);
   --background: var(--bg--danger--strong);

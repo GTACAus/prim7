@@ -525,8 +525,8 @@ defineExpose({ ...api, reset, done });
 
 /* ---------- ghost ---------- */
 /* The script only sets left/top/width/height, so position and pointer-events
-   are functional, not cosmetic: !important stops class rules such as
-   .general-button { position: relative } from putting the ghost back in flow. */
+   are functional, not cosmetic: !important stops an item's own class rules
+   (e.g. position: relative) from putting the ghost back in flow. */
 
 .dd-ghost {
   position: fixed !important;
@@ -544,7 +544,7 @@ defineExpose({ ...api, reset, done });
 
 /* Ghost bobs while over a slot. Deliberately NOT :where(): it must outrank
    `.dd-ghost { animation: none }` above (which exists to cancel button
-   animations like .general-button's pop-in), or it never plays. Animates the
+   animations like Button's pop-in), or it never plays. Animates the
    individual `translate` property so the ghost's scale/rotate transform is kept. */
 .dd-ghost.dd-ghost-hover {
   animation: dd-ghost-bounce var(--dd-ghost-bounce-time) ease-in-out infinite

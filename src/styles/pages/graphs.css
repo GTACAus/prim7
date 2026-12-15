@@ -89,14 +89,6 @@
       font-size: 12px;
       font-weight: 600;
     }
-    .general-button:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-      pointer-events: none;
-      transform: none;
-      box-shadow: 0 4px 0 var(--line);
-    }
-
     .challenge-step-label {
       display: inline-block;
       margin-bottom: 5px;
@@ -495,11 +487,6 @@
     .linegraph-svg .partb-intersection-point.wrong {
       fill: var(--orange--soft);
       stroke: var(--orange);
-    }
-
-    .partb-graph-check > .general-button {
-      display: block;
-      margin: 0 auto;
     }
 
     #partBGraphSvg .partb-x-choice.analysis-highlight text {

@@ -26,6 +26,7 @@ import McQuestion from "@/components/activities/McQuestion.vue";
 import McChoice from "@/components/activities/McChoice.vue";
 import StopAndCheck from "@/components/content/StopAndCheck.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
 import { openVideo } from "@/composables/useModal.js";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 
@@ -326,143 +327,144 @@ const choices = [
       </div>
     </div>
 
-    <DragDrop
-      ref="labelsActivity"
-      id="yeastActivity"
-      name="yeast-labels"
-      class="yeast-activity diagram-activity"
-      strict
-    >
-      <div
-        id="yeastLabelBank"
-        class="yeast-label-bank label-bank table-label-bank pdf-exclude"
-        data-dd-tray
-        aria-label="Labels to place in the yeast experiment table"
+    <Card>
+      <DragDrop
+        ref="labelsActivity"
+        id="yeastActivity"
+        name="yeast-labels"
+        class="yeast-activity"
+        strict
       >
-        <p class="dd-tray-heading">Label Bank</p>
-        <DragItem
-          v-for="label in labels"
-          :key="label.name"
-          tag="button"
-          class="general-button drag-label"
-          :name="label.name"
-        >
-          {{ label.text }}
-        </DragItem>
-      </div>
-
-      <div class="data-table-card yeast-table-card">
-        <div class="experiment-table-scroll">
-          <table
-            class="experiment-table yeast-table"
-            aria-label="Yeast experiment drag and drop data table"
-          >
-            <thead>
-              <tr>
-                <th class="independent-heading" rowspan="2">
-                  <DropSlot
-                    tag="span"
-                    class="label-drop-zone"
-                    name="yeast-iv"
-                    answer="yeast-iv"
-                  >
-                    Drop label
-                  </DropSlot>
-                </th>
-                <th class="dependent-heading drop-heading" colspan="4">
-                  <DropSlot
-                    tag="span"
-                    class="label-drop-zone"
-                    name="yeast-dv"
-                    answer="yeast-dv"
-                  >
-                    Drop label
-                  </DropSlot>
-                </th>
-              </tr>
-              <tr>
-                <th v-for="test in 3" :key="test" class="test-heading">
-                  <DropSlot
-                    tag="span"
-                    class="label-drop-zone"
-                    :name="`yeast-test-${test}`"
-                    :answer="`yeast-test-${test}`"
-                  >
-                    Drop label
-                  </DropSlot>
-                </th>
-                <th class="average-heading">Average</th>
-              </tr>
-            </thead>
-
-            <InputResponse
-              ref="resultsActivity"
-              tag="tbody"
-              id="yeastResultsActivity"
-              name="yeast-results"
-            >
-              <tr v-for="(row, index) in rows" :key="row.temp">
-                <th class="independent-value">
-                  <DropSlot
-                    tag="span"
-                    class="label-drop-zone"
-                    :name="`yeast-temp-${row.temp}`"
-                    :answer="`yeast-temp-${row.temp}`"
-                  >
-                    Drop label
-                  </DropSlot>
-                </th>
-                <ResponseBox
-                  v-for="cell in row.cells"
-                  :key="cell.key"
-                  tag="td"
-                  :group-key="cell.key"
-                  :min="1"
-                  :max="1"
-                  :answer="cell.answer"
-                  type="number"
-                  input-class="table-number-input table-number-control"
-                  :input-props="numberInputProps"
-                  :aria-label="cell.label"
-                  list-class="table-result-list"
-                />
-                <td
-                  class="average-cell"
-                  :class="{ 'average-result': calculated[index] }"
-                >
-                  <div v-if="calculated[index]" class="average-result-wrapper">
-                    <span class="average-result-value">{{ average(row) }}</span>
-                    <Button
-                      :is-delete="true"
-                      aria-label="Clear calculated average"
-                      @click="clearAverage(index)"
-                    />
-                  </div>
-                  <button
-                    v-else-if="averagesShown"
-                    type="button"
-                    class="average-button general-button"
-                    @click="calculate(index)"
-                  >
-                    Calculate
-                  </button>
-                </td>
-              </tr>
-            </InputResponse>
-          </table>
-        </div>
-
         <div
-          v-if="feedback"
-          id="yeastLabelFeedback"
-          class="yeast-label-feedback activity-feedback table-activity-feedback pdf-exclude"
-          :class="feedback.variant"
+          id="yeastLabelBank"
+          class="yeast-label-bank label-bank table-label-bank pdf-exclude"
+          data-dd-tray
+          aria-label="Labels to place in the yeast experiment table"
         >
-          <strong>{{ feedback.title }}</strong>
-          <span>{{ feedback.text }}</span>
+          <p class="dd-tray-heading">Label Bank</p>
+          <DragItem
+            v-for="label in labels"
+            :key="label.name"
+            tag="button"
+            class="drag-label"
+            :name="label.name"
+          >
+            {{ label.text }}
+          </DragItem>
         </div>
-      </div>
-    </DragDrop>
+
+        <div class="data-table-card yeast-table-card">
+          <div class="experiment-table-scroll">
+            <table
+              class="experiment-table yeast-table"
+              aria-label="Yeast experiment drag and drop data table"
+            >
+              <thead>
+                <tr>
+                  <th class="independent-heading" rowspan="2">
+                    <DropSlot
+                      tag="span"
+                      class="label-drop-zone"
+                      name="yeast-iv"
+                      answer="yeast-iv"
+                    >
+                      Drop label
+                    </DropSlot>
+                  </th>
+                  <th class="dependent-heading drop-heading" colspan="4">
+                    <DropSlot
+                      tag="span"
+                      class="label-drop-zone"
+                      name="yeast-dv"
+                      answer="yeast-dv"
+                    >
+                      Drop label
+                    </DropSlot>
+                  </th>
+                </tr>
+                <tr>
+                  <th v-for="test in 3" :key="test" class="test-heading">
+                    <DropSlot
+                      tag="span"
+                      class="label-drop-zone"
+                      :name="`yeast-test-${test}`"
+                      :answer="`yeast-test-${test}`"
+                    >
+                      Drop label
+                    </DropSlot>
+                  </th>
+                  <th class="average-heading">Average</th>
+                </tr>
+              </thead>
+
+              <InputResponse
+                ref="resultsActivity"
+                tag="tbody"
+                id="yeastResultsActivity"
+                name="yeast-results"
+              >
+                <tr v-for="(row, index) in rows" :key="row.temp">
+                  <th class="independent-value">
+                    <DropSlot
+                      tag="span"
+                      class="label-drop-zone"
+                      :name="`yeast-temp-${row.temp}`"
+                      :answer="`yeast-temp-${row.temp}`"
+                    >
+                      Drop label
+                    </DropSlot>
+                  </th>
+                  <ResponseBox
+                    v-for="cell in row.cells"
+                    :key="cell.key"
+                    tag="td"
+                    :group-key="cell.key"
+                    :min="1"
+                    :max="1"
+                    :answer="cell.answer"
+                    type="number"
+                    input-class="table-number-input table-number-control"
+                    :input-props="numberInputProps"
+                    :aria-label="cell.label"
+                    list-class="table-result-list"
+                  />
+                  <td
+                    class="average-cell"
+                    :class="{ 'average-result': calculated[index] }"
+                  >
+                    <div v-if="calculated[index]" class="average-result-wrapper">
+                      <span class="average-result-value">{{ average(row) }}</span>
+                      <Button
+                        :is-delete="true"
+                        aria-label="Clear calculated average"
+                        @click="clearAverage(index)"
+                      />
+                    </div>
+                    <Button
+                      v-else-if="averagesShown"
+                      class="average-button"
+                      @click="calculate(index)"
+                    >
+                      Calculate
+                    </Button>
+                  </td>
+                </tr>
+              </InputResponse>
+            </table>
+          </div>
+
+          <div
+            v-if="feedback"
+            id="yeastLabelFeedback"
+            class="yeast-label-feedback activity-feedback table-activity-feedback pdf-exclude"
+            :class="feedback.variant"
+          >
+            <strong>{{ feedback.title }}</strong>
+            <span>{{ feedback.text }}</span>
+          </div>
+        </div>
+      </DragDrop>
+    </Card>
 
     <PredictionCheck
       v-if="allCalculated"
@@ -780,14 +782,11 @@ const choices = [
   --dd-reject: var(--orange);
   --dd-ghost-scale: 1.05;
   --dd-ghost-rotate: 0deg;
-
-  border-radius: 20px;
 }
 
 /* The labels are <DragItem>s, which render through a Teleport (and their drag
    ghost lives on <body>), so they can't carry this component's scope. Matched
-   on the lesson 3 page instead. This (components layer) beats base.css's
-   .general-button, so the hover/press shadows are repeated below. */
+   on the lesson 3 page instead. */
 :global(:where([data-page="lesson3"]) .drag-label) {
   display: inline-flex;
   align-items: center;
@@ -805,18 +804,32 @@ const choices = [
 
   box-shadow: 0 3px 0 rgba(48, 51, 47, 0.16);
 
+  font-family: inherit;
   font-size: clamp(0.7rem, 1vw, 0.9rem);
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+/* Zero specificity, so DragDrop's `.dd-ghost { animation: none }` still stops
+   the drag ghost popping in. */
+:global(:where([data-page="lesson3"] .drag-label)) {
+  animation: var(--animation--pop-in);
 }
 
 .yeast-activity :deep(.drag-label:hover) {
   background: var(--blue--soft);
+  transform: translateY(-2px);
   box-shadow: var(--shadow--md);
 }
 
 .yeast-activity :deep(.drag-label:active) {
+  transform: translateY(3px);
   box-shadow: 0 1px 0 var(--line);
 }
 

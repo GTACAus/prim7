@@ -8,6 +8,7 @@
 */
 import { ref } from "vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
 import sourdoughBreadImg from "@/assets/lesson3/sourdough-bread.jpg";
 import sourdoughStarterImg from "@/assets/lesson3/sourdough-starter.jpg";
 import sugarBlocksImg from "@/assets/lesson3/sugar-blocks.jpg";
@@ -50,7 +51,7 @@ function close() {
 </script>
 
 <template>
-  <div class="diagram-box diagram-activity yeast-image-activity">
+  <Card class="yeast-image-activity">
     <div
       v-for="(card, i) in cards"
       :key="card.image"
@@ -63,7 +64,7 @@ function close() {
         <p>{{ card.text }}</p>
       </div>
     </div>
-  </div>
+  </Card>
 
   <!-- Full-screen mobile overlay -->
   <Teleport to="body">

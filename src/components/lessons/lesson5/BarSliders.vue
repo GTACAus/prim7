@@ -26,6 +26,7 @@
 */
 import { computed, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
+import Button from "@/components/ui/Button.vue";
 
 const props = defineProps({
   rows: { type: Array, required: true },
@@ -158,13 +159,7 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
         </div>
       </div>
 
-      <button
-        type="button"
-        class="general-button check-button"
-        @click="check"
-      >
-        {{ checkLabel }}
-      </button>
+      <Button class="check-button" @click="check">{{ checkLabel }}</Button>
     </template>
 
     <slot name="complete" v-if="isComplete" />

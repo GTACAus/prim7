@@ -397,10 +397,10 @@ defineExpose({ sectionClass });
                   <img :src="q.image" :alt="q.alt" />
                 </div>
                 <div class="more-less-buttons">
-                  <McChoice value="more" class="general-button more-less-button"
+                  <McChoice value="more" class="more-less-button"
                     >More</McChoice
                   >
-                  <McChoice value="less" class="general-button more-less-button"
+                  <McChoice value="less" class="more-less-button"
                     >Less</McChoice
                   >
                 </div>
@@ -676,13 +676,36 @@ defineExpose({ sectionClass });
 }
 
 .more-less-button {
+  min-width: 110px;
+  padding: var(--padding--md) var(--padding--xl);
+
   color: var(--text);
   background: var(--green--soft);
-  min-width: 110px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  box-shadow: var(--shadow--sm);
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: var(--font-weight--bold);
+  cursor: pointer;
+
+  animation: var(--animation--pop-in);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
 
 .more-less-button:hover {
   background: var(--purple--soft);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow--md);
+}
+
+.more-less-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
 }
 
 .more-less-button.selected-answer {
