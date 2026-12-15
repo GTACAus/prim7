@@ -12,6 +12,7 @@ import {
 import { modal, openModal, closeModal } from "@/composables/useModal.js";
 import Button from "./Button.vue";
 import Media from "./Media.vue";
+import Card from "./Card.vue";
 
 const props = defineProps({
   label: { type: String, default: "" },
@@ -196,17 +197,15 @@ defineExpose({ open: show, close });
     :aria-label="modalTitle"
     @click.self="close"
   >
-    <div
+    <Card
       ref="panel"
       class="modal-content"
       :class="`${modal.type}-modal-content`"
     >
+      <template #eyebrow>{{ modalLabel }}</template>
       <!-- Shared header -->
       <div class="modal-header">
         <div>
-          <p v-if="modalLabel" class="modal-label">
-            {{ modalLabel }}
-          </p>
           <h2>{{ modalTitle }}</h2>
         </div>
 
@@ -296,7 +295,7 @@ defineExpose({ open: show, close });
           :alt="modal.options.alt || modalTitle"
         />
       </div>
-    </div>
+    </Card>
   </div>
 </template>
 
@@ -320,11 +319,6 @@ defineExpose({ open: show, close });
   width: min(720px, 100%);
   max-height: calc(100dvh - 48px);
   overflow: hidden;
-
-  background: var(--bg--card);
-  border: 3px solid var(--line);
-  border-radius: 24px;
-  box-shadow: 0 8px 0 var(--line);
 }
 
 .modal-header {
@@ -332,50 +326,41 @@ defineExpose({ open: show, close });
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 24px 28px 16px;
+  gap: var(--space--lg);
+  padding: var(--padding--lg) var(--padding--lg) var(--padding--lg);
 }
 
 .modal-body {
   min-height: 0;
   overflow-y: auto;
-  padding: 4px 28px 28px;
+  padding: var(--padding--xs) var(--padding--sm) var(--padding--xl);
 }
 
 .modal-header :deep(h2) {
   margin: 0;
   color: var(--text);
-  font-size: 1.55rem;
-  font-weight: 600;
+  font-size: var(--font-size--xl);
+  font-weight: var(--font-weight--extrabold);
 }
 
 .close-button {
-  --radius: 40px;
   display: flex;
+  --diameter: var(--space--2xl);
 
   align-items: center;
   justify-content: center;
-  width: var(--radius);
-  height: var(--radius);
+  width: var(--diameter);
+  height: var(--diameter);
 
-  --ui-radius: 50%;
+  --ui-radius: var(--radius--round);
   --ui-bg: var(--orange--soft);
   --ui-shadow: none;
   --ui-color: var(--text);
-  --ui-font-size: 1.4rem;
+  --ui-font-size: var(--font-size--lg);
 
   --button-bg-hover: var(--orange);
   --button-color-hover: var(--paper);
   --button-bg-active: var(--orange);
-}
-
-.modal-label {
-  margin: 0 0 5px;
-  color: var(--text--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 /* Glossary cards and teacher navigation share the same card treatment */

@@ -19,6 +19,7 @@ import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 import Card from "@/components/ui/Card.vue";
+import FloatingTitleBox from "@/components/ui/FloatingTitleBox.vue";
 
 const variableConfig = {
   size: {
@@ -319,9 +320,14 @@ defineExpose({ reset, isComplete, checked });
         </button>
       </nav>
 
-      <section
-        class="bk3-top-controls pdf-exclude"
+      <Card
+        tag="section"
+        class="pdf-exclude"
         aria-label="Experiment choices"
+        :background="{ color: 'bg--card' }"
+        :border="{ radius: 'md' }"
+        padding="lg"
+        margin="0 0 lg"
       >
         <!-- 1. CHANGE -->
         <template v-if="state.stage === 'change'">
@@ -339,7 +345,15 @@ defineExpose({ reset, isComplete, checked });
             </Button>
           </div>
 
-          <div v-if="changeConfig" class="bk3-choice-panel">
+          <Card
+            v-if="changeConfig"
+            class="bk3-choice-panel"
+            :background="{ color: 'bg--info' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="lg 0 0"
+          >
             <p class="bk3-panel-heading">CHANGING · {{ changeConfig.label }}</p>
             <template v-if="changeConfig.changeOptions.length > 1">
               <p class="bk3-panel-prompt">Which pair will you compare?</p>
@@ -359,15 +373,29 @@ defineExpose({ reset, isComplete, checked });
               </div>
             </template>
             <div class="bk3-comparison" aria-label="Experiment comparison">
-              <div class="bk3-comparison-condition">
+              <Card
+                class="bk3-comparison-condition"
+                :background="{ color: 'bg--surface' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                padding="md lg"
+                margin="0"
+              >
                 <small>Experiment A</small><strong>{{ comparison[0] }}</strong>
-              </div>
+              </Card>
               <span class="bk3-versus" aria-hidden="true">vs</span>
-              <div class="bk3-comparison-condition">
+              <Card
+                class="bk3-comparison-condition"
+                :background="{ color: 'bg--surface' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                padding="md lg"
+                margin="0"
+              >
                 <small>Experiment B</small><strong>{{ comparison[1] }}</strong>
-              </div>
+              </Card>
             </div>
-          </div>
+          </Card>
         </template>
 
         <!-- 2. MEASURE -->
@@ -386,7 +414,15 @@ defineExpose({ reset, isComplete, checked });
             </Button>
           </div>
 
-          <div v-if="state.measureOutcome" class="bk3-choice-panel">
+          <Card
+            v-if="state.measureOutcome"
+            class="bk3-choice-panel"
+            :background="{ color: 'bg--info' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="lg 0 0"
+          >
             <p class="bk3-panel-heading">MEASURING · {{ outcomeLabel }}</p>
             <p class="bk3-panel-prompt">
               How will you measure it? Choose a method:
@@ -403,7 +439,7 @@ defineExpose({ reset, isComplete, checked });
                 {{ tool.label }}
               </Button>
             </div>
-          </div>
+          </Card>
         </template>
 
         <!-- 3. KEEP THE SAME -->
@@ -429,7 +465,15 @@ defineExpose({ reset, isComplete, checked });
             setting.
           </p>
 
-          <div v-if="controlConfig" class="bk3-choice-panel">
+          <Card
+            v-if="controlConfig"
+            class="bk3-choice-panel"
+            :background="{ color: 'bg--info' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="lg 0 0"
+          >
             <p class="bk3-panel-heading">
               KEEP THE SAME · {{ controlConfig.label }}
             </p>
@@ -454,14 +498,20 @@ defineExpose({ reset, isComplete, checked });
                 {{ option.label }}
               </Button>
             </div>
-          </div>
+          </Card>
           <p v-else class="control-editor-empty">
             Choose a setting to review what both experiments will share.
           </p>
         </template>
-      </section>
+      </Card>
 
-      <section class="bk3-main-card">
+      <Card
+        tag="section"
+        class="bk3-main-card"
+        :border="{ radius: 'md' }"
+        padding="lg"
+        margin="0"
+      >
         <div class="bk3-canvas" aria-label="Visual experiment builder">
           <div class="ruler" aria-hidden="true">
             <span class="ruler-caption">Drop height</span>
@@ -487,30 +537,63 @@ defineExpose({ reset, isComplete, checked });
             <span>{{ surfaceLabel(experiments.b.surface) }}</span>
           </div>
         </div>
-      </section>
+      </Card>
 
-      <section class="bk3-blueprint">
+      <Card
+        tag="section"
+        class="bk3-blueprint"
+        :border="{ radius: 'md' }"
+        padding="lg"
+        margin="lg 0 0"
+      >
         <h2>Fair test experiment design</h2>
         <div class="blueprint-grid">
-          <article class="blueprint-card independent-card">
+          <Card
+            tag="article"
+            class="blueprint-card independent-card"
+            :background="{ color: 'bg--surface' }"
+            :border="{ radius: 'sm' }"
+            :shadow="{ size: 'sm' }"
+            padding="md"
+            margin="0"
+          >
             <strong>Change</strong><span>{{ blueprintChange }}</span>
-          </article>
-          <article class="blueprint-card dependent-card">
+          </Card>
+          <Card
+            tag="article"
+            class="blueprint-card dependent-card"
+            :background="{ color: 'bg--surface' }"
+            :border="{ radius: 'sm' }"
+            :shadow="{ size: 'sm' }"
+            padding="md"
+            margin="0"
+          >
             <strong>Measure</strong><span>{{ blueprintMeasure }}</span>
-          </article>
-          <article class="blueprint-card control-card">
+          </Card>
+          <Card
+            tag="article"
+            class="blueprint-card control-card"
+            :background="{ color: 'bg--surface' }"
+            :border="{ radius: 'sm' }"
+            :shadow="{ size: 'sm' }"
+            padding="md"
+            margin="0"
+          >
             <strong>Keep the same</strong><span>{{ blueprintControl }}</span>
-          </article>
+          </Card>
         </div>
 
-        <Card
+        <FloatingTitleBox
           v-if="!isComplete && checked"
           class="blueprint-message blueprint-warning"
+          title="You still need to select"
+          color="danger"
+          title-color="text--on-accent"
         >
           <ul>
             <li v-for="item in missing" :key="item">{{ item }}</li>
           </ul>
-        </Card>
+        </FloatingTitleBox>
 
         <div class="bk3-actions">
           <Button is-reset @click="reset" />
@@ -518,7 +601,7 @@ defineExpose({ reset, isComplete, checked });
             Check my fair test plan
           </Button>
         </div>
-      </section>
+      </Card>
     </div>
   </Activity>
 </template>
@@ -526,12 +609,12 @@ defineExpose({ reset, isComplete, checked });
 <style scoped>
 /* Scoped: the plain p / h2 rules below only touch this builder. */
 .bk-area {
-  margin-bottom: 10px;
+  margin-bottom: var(--margin--md);
 }
 
 .bk3-page {
   width: min(1440px, calc(100% - 32px));
-  margin: 24px auto;
+  margin: var(--margin--xl) auto;
 }
 
 h2,
@@ -539,7 +622,7 @@ p {
   margin: 0;
 }
 h2 {
-  font-size: 1.15rem;
+  font-size: var(--font-size--lg);
 }
 
 /* ---------- stage tabs ---------- */
@@ -547,20 +630,20 @@ h2 {
 .bk3-progress {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: var(--space--md);
+  margin-bottom: var(--margin--md);
 }
 .bk3-progress-step {
-  padding: 12px 16px;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
+  padding: var(--padding--md) var(--padding--lg);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  background: var(--bg--surface);
   color: var(--text);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 4px 0 var(--line);
+  box-shadow: var(--shadow--sm);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease,
@@ -568,68 +651,60 @@ h2 {
 }
 .bk3-progress-step:not(.active):hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 .bk3-progress-step.active {
-  color: #fff;
-  background: var(--purple);
-  border-color: var(--purple);
+  color: var(--text--on-accent);
+  background: var(--bg--accent--strong);
+  border-color: var(--line--accent);
   box-shadow: none;
   transform: translateY(2px);
 }
 .bk3-progress-step.stage-change {
-  border-top: 6px solid var(--yellow);
+  border-top: var(--border-width--lg--bold) solid var(--line--highlight);
 }
 .bk3-progress-step.stage-measure {
-  border-top: 6px solid var(--purple);
+  border-top: var(--border-width--lg--bold) solid var(--line--accent);
 }
 .bk3-progress-step.stage-control {
-  border-top: 6px solid var(--green);
+  border-top: var(--border-width--lg--bold) solid var(--line--success);
 }
 .bk3-progress-step.active.stage-change {
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
   border-color: var(--line);
   color: var(--text);
 }
 .bk3-progress-step.active.stage-control {
-  background: var(--green--soft);
+  background: var(--bg--success);
   border-color: var(--line);
   color: var(--text);
 }
 
 /* ---------- choices ---------- */
 
-.bk3-top-controls {
-  margin-bottom: 14px;
-  padding: 18px;
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 5px 0 var(--line);
-}
 .control-instruction {
-  margin: 0 0 10px;
-  font-weight: 700;
+  margin: 0 0 var(--margin--md);
+  font-weight: var(--font-weight--bold);
 }
 .choice-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space--sm);
 }
 .choice-button {
-  --ui-padding: 8px 13px;
-  --ui-bg: #fff;
+  --ui-padding: var(--padding--sm) var(--padding--md);
+  --ui-bg: var(--bg--surface);
   --ui-color: var(--text);
-  --ui-radius: 11px;
-  --ui-font-weight: 700;
+  --ui-radius: var(--radius--sm);
+  --ui-font-weight: var(--font-weight--bold);
 
-  --button-bg-hover: var(--purple--soft);
+  --button-bg-hover: var(--bg--accent);
   --button-color-hover: var(--text);
   --button-translate-hover: -2px;
 
-  --button-bg-active: var(--purple);
-  --button-color-active: #fff;
-  --button-border-color-active: var(--purple);
+  --button-bg-active: var(--bg--accent--strong);
+  --button-color-active: var(--text--on-accent);
+  --button-border-color-active: var(--line--accent);
   --button-translate-active: 4px;
 
   min-height: 42px;
@@ -638,59 +713,50 @@ h2 {
 /* Always-visible choices instead of dropdown menus */
 .bk3-choice-panel {
   display: grid;
-  gap: 10px;
-  margin-top: 16px;
-  padding: 15px 17px;
-  background: var(--blue--soft);
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  gap: var(--space--md);
 }
 .bk3-panel-heading {
-  color: var(--purple);
-  font-size: 0.79rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  color: var(--text--accent);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 .bk3-panel-prompt {
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .bk3-comparison {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space--md);
 }
 .bk3-comparison-condition {
   display: grid;
   flex: 1;
   min-width: 0;
-  gap: 3px;
-  padding: 10px 14px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  gap: var(--space--xs);
   text-align: center;
 }
 .bk3-comparison-condition small {
   color: var(--text--muted);
-  font-size: 0.77rem;
-  font-weight: 600;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--semibold);
 }
 .bk3-comparison-condition strong {
-  font-size: 1rem;
+  font-size: var(--font-size--base);
 }
 .bk3-versus {
   flex: 0 0 auto;
-  color: var(--purple);
-  font-weight: 800;
+  color: var(--text--accent);
+  font-weight: var(--font-weight--extrabold);
 }
 
 .bk3-hint,
 .control-editor-empty {
-  margin-top: 12px;
+  margin-top: var(--margin--md);
   color: var(--text--muted);
-  font-size: 0.9rem;
+  font-size: var(--font-size--sm);
   line-height: 1.5;
 }
 
@@ -698,21 +764,15 @@ h2 {
 
 .bk3-main-card,
 .bk3-blueprint {
-  background: linear-gradient(to bottom, white, var(--blue--soft));
-  border: 3px solid var(--line);
-  border-radius: 20px;
-  box-shadow: 0 5px 0 var(--line);
-}
-.bk3-main-card {
-  padding: 16px;
+  background: linear-gradient(to bottom, var(--bg--surface), var(--bg--info));
 }
 
 .bk3-canvas {
   position: relative;
   min-height: 480px;
   overflow: hidden;
-  border: 2px solid var(--line);
-  border-radius: 18px;
+  border: var(--border--md);
+  border-radius: var(--radius--md);
   background: linear-gradient(to bottom, #fffdf4 0 88%, #eee7d6 88% 100%);
 }
 
@@ -723,20 +783,20 @@ h2 {
   top: 8%;
   width: 78px;
   height: 70%;
-  background: #fff8c9;
-  border: 4px solid var(--line);
-  border-radius: 10px;
+  background: var(--bg--highlight);
+  border: var(--border--xl);
+  border-radius: var(--radius--sm);
 }
 .ruler::before,
 .ruler::after {
   position: absolute;
   left: 88px;
   width: 72px;
-  padding-top: 7px;
-  border-top: 3px solid var(--purple);
-  color: var(--purple);
-  font-size: 1rem;
-  font-weight: 700;
+  padding-top: var(--padding--sm);
+  border-top: var(--border-width--lg) solid var(--line--accent);
+  color: var(--text--accent);
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
 }
 /* below the bottom of a ball dropped from 1.5 m (top: 29%) */
 .ruler::before {
@@ -753,8 +813,8 @@ h2 {
   top: -27px;
   left: -8px;
   color: var(--text);
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
   white-space: nowrap;
 }
 
@@ -762,17 +822,17 @@ h2 {
   position: absolute;
   top: 18px;
   transform: translateX(-50%);
-  padding: 6px 12px;
-  background: #fff;
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  font-weight: 700;
+  padding: var(--padding--sm) var(--padding--md);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--pill);
+  font-weight: var(--font-weight--bold);
 }
 .drop-line {
   position: absolute;
   top: 17%;
   bottom: 18%;
-  border-left: 3px dashed #888;
+  border-left: var(--border-width--lg) dashed #888;
   opacity: 0.65;
 }
 .lane-label.a,
@@ -794,8 +854,8 @@ h2 {
   width: var(--size);
   height: var(--size);
   transform: translate(-50%, -50%);
-  border: 4px solid var(--line);
-  border-radius: 50%;
+  border: var(--border--xl);
+  border-radius: var(--radius--round);
   box-shadow: 0 8px 0 rgba(48, 51, 47, 0.14);
   transition:
     width 0.25s,
@@ -864,9 +924,9 @@ h2 {
   place-items: center;
   width: 28%;
   height: 58px;
-  border: 4px solid var(--line);
-  border-radius: 10px 10px 4px 4px;
-  font-weight: 700;
+  border: var(--border--xl);
+  border-radius: var(--radius--sm) var(--radius--sm) 4px 4px;
+  font-weight: var(--font-weight--bold);
   transition: background 0.25s;
 }
 .surface.a {
@@ -888,72 +948,47 @@ h2 {
 
 /* ---------- blueprint ---------- */
 
-.bk3-blueprint {
-  margin-top: 14px;
-  padding: 16px;
-}
 .blueprint-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 12px;
+  gap: var(--space--md);
+  margin-top: var(--margin--md);
 }
 .blueprint-card {
   min-height: 108px;
-  padding: 12px;
-  background: #fff;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 4px 0 var(--line);
 }
 .blueprint-card strong {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--margin--sm);
 }
 .independent-card {
-  border-top: 4px solid var(--yellow);
+  border-top: var(--border-width--xl) solid var(--line--highlight);
 }
 .dependent-card {
-  border-top: 4px solid var(--purple);
+  border-top: var(--border-width--xl) solid var(--line--accent);
 }
 .control-card {
-  border-top: 4px solid var(--green);
+  border-top: var(--border-width--xl) solid var(--line--success);
 }
 
 .blueprint-message {
-  position: relative;
-  margin-top: 20px;
-  color: var(--text);
-  font-weight: 800;
+  margin-top: var(--margin--xl);
+  font-weight: var(--font-weight--extrabold);
 }
+/* FloatingTitleBox is a white card; the warning keeps its soft danger fill. */
 .blueprint-warning {
-  background: var(--orange--soft);
-  border-top: 4px solid var(--orange);
-}
-.blueprint-warning::before {
-  content: "YOU STILL NEED TO SELECT";
-  position: absolute;
-  top: -16px;
-  left: 18px;
-  padding: 4px 12px;
-  background: var(--orange);
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  color: var(--paper);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  background: var(--bg--danger);
 }
 
 .bk3-actions {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 14px;
+  gap: var(--space--md);
+  margin-top: var(--margin--lg);
 }
 .bk3-actions .primary {
-  --ui-bg: var(--purple);
-  --ui-color: #fff;
+  --ui-bg: var(--bg--accent--strong);
+  --ui-color: var(--text--on-accent);
   margin-left: auto;
 }
 
@@ -985,24 +1020,24 @@ h2 {
     left: 1%;
     top: 9%;
     width: 27px;
-    border-width: 2px;
+    border-width: var(--border-width--md);
   }
   .ruler::before,
   .ruler::after {
     left: 27px;
     width: 30px;
-    padding-top: 3px;
-    border-top-width: 2px;
-    font-size: 0.67rem;
+    padding-top: var(--space--xs);
+    border-top-width: var(--border-width--md);
+    font-size: var(--font-size--2xs);
   }
   .ruler-caption {
     left: 0;
-    font-size: 0.65rem;
+    font-size: var(--font-size--2xs);
   }
   .lane-label {
     top: 15px;
-    padding: 4px 6px;
-    font-size: 0.68rem;
+    padding: var(--space--xs) var(--padding--sm);
+    font-size: var(--font-size--2xs);
     white-space: nowrap;
   }
   .lane-label.a,
@@ -1017,8 +1052,8 @@ h2 {
   }
   .surface {
     height: 49px;
-    border-width: 3px;
-    font-size: 0.68rem;
+    border-width: var(--border-width--lg);
+    font-size: var(--font-size--2xs);
     line-height: 1.25;
     text-align: center;
   }
@@ -1032,20 +1067,20 @@ h2 {
 
 @media (max-width: 460px) {
   .bk3-comparison {
-    gap: 7px;
+    gap: var(--space--sm);
   }
   .bk3-comparison-condition {
-    padding: 9px 6px;
+    padding: var(--padding--sm);
   }
   .bk3-comparison-condition small {
-    font-size: 0.65rem;
+    font-size: var(--font-size--2xs);
     white-space: nowrap;
   }
   .bk3-comparison-condition strong {
-    font-size: 0.87rem;
+    font-size: var(--font-size--sm);
   }
   .bk3-choice-panel {
-    padding: 12px;
+    padding: var(--padding--md);
   }
 }
 </style>

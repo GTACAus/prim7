@@ -215,7 +215,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
             </div>
 
             <div class="formula-step measure">
-              <NumberBadge :background="{ color: 'lavender' }">2</NumberBadge>
+              <NumberBadge :background="{ color: 'bg--accent--alt' }">2</NumberBadge>
               <div>
                 <strong>Measure the effect this causes</strong>
                 <span>Measure the dependent variable.</span>

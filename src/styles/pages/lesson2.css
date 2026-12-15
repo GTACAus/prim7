@@ -8,8 +8,8 @@
   [data-page="lesson2"] {
     .fair-test-formula {
       display: grid;
-      gap: 10px;
-      margin-top: 16px;
+      gap: var(--space--md);
+      margin-top: var(--margin--lg);
     }
 
     /* Lesson 2 differences from the shared .formula-step styles (build_style.css) */
@@ -18,16 +18,16 @@
     }
 
     .variable-type-grid {
-      margin-top: 18px;
+      margin-top: var(--margin--lg);
     }
 
     .fair-test-rule {
-      font-weight: 500;
+      font-weight: var(--font-weight--medium);
       text-align: center;
     }
 
     #choose-ball-pair .card {
-      padding: 14px 18px;
+      padding: var(--padding--lg);
     }
 
     @media (max-width: 650px) {
@@ -39,12 +39,12 @@
     /* Example 1 / Example 2 questions: plain text with a bold "Example N:" */
     #sort-variables-one .variable-question,
     #sort-variables-two .variable-question {
-      font-weight: 400;
+      font-weight: var(--font-weight--regular);
     }
 
     #sort-variables-one .variable-question strong,
     #sort-variables-two .variable-question strong {
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
     }
     .ol-step-count {
       list-style: none;
@@ -56,7 +56,7 @@
       counter-increment: step;
       position: relative;
       padding-left: 80px;
-      margin-bottom: 16px;
+      margin-bottom: var(--margin--lg);
     }
 
     .ol-step-count li::before {
@@ -64,10 +64,10 @@
       position: absolute;
       left: 0;
       top: -5px;
-      font-weight: 700;
-      color: var(--purple);
-      border-radius: 10px;
-      padding: 5px;
+      font-weight: var(--font-weight--bold);
+      color: var(--text--accent);
+      border-radius: var(--radius--sm);
+      padding: var(--space--xs);
     }
   }
 }

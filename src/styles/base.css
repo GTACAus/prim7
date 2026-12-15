@@ -184,15 +184,19 @@
     --space--2xl: 32px;
 
     /* common component padding and margin */
+    --padding--xs: var(--space--xs);
     --padding--sm: var(--space--sm);
     --padding--md: var(--space--md);
     --padding--lg: var(--space--lg);
     --padding--xl: var(--space--xl);
+    --padding--2xl: var(--space--2xl);
 
+    --margin--xs: var(--space--xs);
     --margin--sm: var(--space--sm);
     --margin--md: var(--space--md);
     --margin--lg: var(--space--lg);
     --margin--xl: var(--space--xl);
+    --margin--2xl: var(--space--2xl);
 
     /* page dimensions */
     --page--sm: 900px;
