@@ -617,20 +617,20 @@ h2 {
   gap: 8px;
 }
 .choice-button {
-  --padding: 8px 13px;
-  --background: #fff;
-  --color: var(--text);
-  --border-radius: 11px;
-  --font-weight: 700;
+  --ui-padding: 8px 13px;
+  --ui-bg: #fff;
+  --ui-color: var(--text);
+  --ui-radius: 11px;
+  --ui-font-weight: 700;
 
-  --background-hover: var(--purple--soft);
-  --color-hover: var(--text);
-  --translate-amount-hover: -2px;
+  --button-bg-hover: var(--purple--soft);
+  --button-color-hover: var(--text);
+  --button-translate-hover: -2px;
 
-  --background-active: var(--purple);
-  --color-active: #fff;
-  --border-color-active: var(--purple);
-  --translate-amount-active: 4px;
+  --button-bg-active: var(--purple);
+  --button-color-active: #fff;
+  --button-border-color-active: var(--purple);
+  --button-translate-active: 4px;
 
   min-height: 42px;
 }
@@ -952,8 +952,8 @@ h2 {
   margin-top: 14px;
 }
 .bk3-actions .primary {
-  --background: var(--purple);
-  --color: #fff;
+  --ui-bg: var(--purple);
+  --ui-color: #fff;
   margin-left: auto;
 }
 

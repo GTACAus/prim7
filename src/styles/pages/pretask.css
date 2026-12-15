@@ -60,7 +60,6 @@
     }
 
     .video-row,
-    .plant-game,
     .learning-row {
       display: grid;
       gap: var(--space--lg);
@@ -154,7 +153,8 @@
       background: var(--bg--surface);
       border: var(--border--md);
       border-radius: var(--radius--sm);
-      padding: var(--padding--sm) var(--padding--md) var(--padding--sm) var(--padding--lg);
+      padding: var(--padding--sm) var(--padding--md) var(--padding--sm)
+        var(--padding--lg);
       margin-bottom: var(--margin--sm);
       box-shadow: var(--shadow--soft);
     }
@@ -222,7 +222,8 @@
 
     .part:hover {
       transform: scale(1.05);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 var(--shadow--size--md) var(--shadow--size--md)
+        var(--charcoal);
     }
 
     @media (max-width: 1024px) {
@@ -327,7 +328,6 @@
 
     @media (max-width: 960px) {
       .video-row,
-      .plant-game,
       .learning-row {
         grid-template-columns: 1fr;
       }
@@ -350,21 +350,11 @@
       color: var(--text--muted);
     }
 
-    /* radius: PlantGame.vue */
-    .plant-canvas {
-      color: var(--text--muted);
-    }
-
     .thinglink-box {
       border: var(--border--lg);
       border-radius: var(--radius--md);
 
       box-shadow: var(--shadow--md);
-    }
-
-    .tab-button-container .active,
-    .tab-button-container button.active {
-      background: var(--bg--highlight--strong) !important;
     }
 
     .postit-answer .brainstorm-answer.visible {

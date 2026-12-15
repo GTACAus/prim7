@@ -154,17 +154,17 @@ defineExpose({ reset, isComplete });
 <style scoped>
 .prediction-test-list {
   display: grid;
-  gap: 28px;
+  gap: var(--space--xl);
 }
 
 .prediction-test-card {
   overflow: hidden;
 
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 22px;
+  background: var(--bg--card);
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
 
-  box-shadow: 0 5px 0 var(--line);
+  box-shadow: var(--shadow--md);
 
   transition:
     border-color 0.2s ease,
@@ -173,19 +173,19 @@ defineExpose({ reset, isComplete });
 }
 
 .prediction-test-card.prediction-completed {
-  border-color: var(--green);
-  box-shadow: 0 5px 0 var(--green);
+  border-color: var(--line--success);
+  box-shadow: 0 var(--shadow--size--md) 0 var(--line--success);
 }
 
 .prediction-test-heading {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space--lg);
 
-  padding: 18px 20px;
+  padding: var(--padding--lg) var(--padding--xl);
 
-  background: var(--blue--soft);
-  border-bottom: 3px solid var(--line);
+  background: var(--bg--info);
+  border-bottom: var(--border--lg);
 }
 
 .prediction-test-heading :deep(h3) {
@@ -193,64 +193,64 @@ defineExpose({ reset, isComplete });
 
   color: var(--text);
 
-  font-size: 1.25rem;
+  font-size: var(--font-size--lg);
 }
 
 .prediction-test-number {
   flex: 0 0 auto;
 
-  padding: 7px 11px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  background: var(--purple);
-  color: white;
+  background: var(--bg--accent--strong);
+  color: var(--text--on-accent);
 
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
-  box-shadow: 0 2px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .prediction-statement-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--space--lg);
 
-  padding: 20px;
+  padding: var(--padding--xl);
 }
 
 .prediction-statement {
-  padding: 17px;
+  padding: var(--padding--lg);
 
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
 
-  box-shadow: 0 3px 0 rgba(48, 51, 47, 0.18);
+  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.18);
 }
 
 .prediction-statement:first-child {
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
 }
 
 .prediction-statement:last-child {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
 }
 
 .prediction-statement-label {
   display: block;
 
-  margin-bottom: 8px;
+  margin-bottom: var(--margin--sm);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -263,23 +263,23 @@ defineExpose({ reset, isComplete });
 }
 
 .prediction-results-heading {
-  margin: 22px 20px 10px;
+  margin: var(--margin--xl) var(--margin--xl) var(--margin--md);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
 }
 
 .prediction-result-image {
   width: 100%;
-  margin-bottom: 20px;
-  padding: 18px;
+  margin-bottom: var(--margin--xl);
+  padding: var(--padding--lg);
 
-  background: var(--green--soft);
+  background: var(--bg--success);
 
-  border: 2px dashed var(--green);
-  border-radius: 18px;
+  border: var(--border-width--md) dashed var(--line--success);
+  border-radius: var(--radius--md);
 }
 
 .prediction-result-image :deep(img) {
@@ -291,28 +291,28 @@ defineExpose({ reset, isComplete });
 
   margin: 0 auto;
 
-  background: white;
+  background: var(--bg--surface);
 
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
 .prediction-choice-area {
-  margin: 20px;
-  padding: 18px;
+  margin: var(--margin--xl);
+  padding: var(--padding--lg);
 
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 18px;
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
 }
 
 .prediction-choice-question {
-  margin: 0 0 14px;
+  margin: 0 0 var(--margin--lg);
 
   color: var(--text);
 
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
   text-align: center;
 }
 
@@ -320,7 +320,7 @@ defineExpose({ reset, isComplete });
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space--md);
 }
 
 .prediction-choice-button {
@@ -329,28 +329,28 @@ defineExpose({ reset, isComplete });
 
 .prediction-choice-button.selected {
   transform: translateY(2px);
-  --box-shadow: none;
+  --ui-shadow: none;
 }
 
 .prediction-choice-button.correct {
-  --background: var(--mint) !important;
-  --color: var(--text);
+  --ui-bg: var(--bg--highlight--alt) !important;
+  --ui-color: var(--text);
 }
 
 .prediction-choice-button.incorrect {
-  background: var(--orange) !important;
+  background: var(--bg--danger--strong) !important;
 }
 
 .prediction-feedback {
-  margin-top: 16px;
-  padding: 14px 16px;
+  margin-top: var(--margin--lg);
+  padding: var(--padding--lg);
 
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   color: var(--text);
 
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   line-height: 1.55;
 }
 
@@ -379,20 +379,20 @@ defineExpose({ reset, isComplete });
 }
 
 .feedback-correct {
-  background: var(--green--soft);
+  background: var(--bg--success);
 }
 
 .feedback-correct::before {
   content: "✓ ";
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .feedback-incorrect {
-  background: var(--orange--soft);
+  background: var(--bg--danger);
 }
 
 .feedback-incorrect::before {
   content: "↻ ";
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 </style>

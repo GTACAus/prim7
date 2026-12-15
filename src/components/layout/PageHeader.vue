@@ -58,8 +58,8 @@ defineProps({
 .home-button {
   border-top: var(--border-width--lg--bold) solid var(--line--highlight);
   pointer-events: auto;
-  --background-hover: var(--bg--highlight);
-  --background-active: var(--bg--highlight--strong);
+  --button-bg-hover: var(--bg--highlight);
+  --button-bg-active: var(--bg--highlight--strong);
 }
 
 .glossary-button {
@@ -67,9 +67,9 @@ defineProps({
   justify-self: end;
 
   border-top: var(--border-width--lg--bold) solid var(--text--accent);
-  --background-hover: var(--bg--accent);
-  --background-active: var(--bg--accent--strong);
-  --color-active: var(--text--on-accent);
+  --button-bg-hover: var(--bg--accent);
+  --button-bg-active: var(--bg--accent--strong);
+  --button-color-active: var(--text--on-accent);
 }
 
 .save-work-button {
@@ -100,8 +100,8 @@ defineProps({
 
 .home-button,
 .glossary-button {
-  --background: var(--bg--card);
-  --color: var(--text);
+  --ui-bg: var(--bg--card);
+  --ui-color: var(--text);
 }
 
 /* ---------- Smaller screens ---------- */

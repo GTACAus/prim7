@@ -351,23 +351,22 @@ defineExpose({ open: show, close });
 
 .close-button {
   --radius: 40px;
-  --display: flex;
+  display: flex;
 
   align-items: center;
   justify-content: center;
-  --width: var(--radius);
-  --height: var(--radius);
+  width: var(--radius);
+  height: var(--radius);
 
-  --border-radius: 50%;
-  --background: var(--orange--soft);
-  --border: var(--border--md);
-  --box-shadow: none;
-  --color: var(--text);
-  --font-size: 1.4rem;
+  --ui-radius: 50%;
+  --ui-bg: var(--orange--soft);
+  --ui-shadow: none;
+  --ui-color: var(--text);
+  --ui-font-size: 1.4rem;
 
-  --background-hover: var(--orange);
-  --color-hover: var(--paper);
-  --background-active: var(--orange);
+  --button-bg-hover: var(--orange);
+  --button-color-hover: var(--paper);
+  --button-bg-active: var(--orange);
 }
 
 .modal-label {
@@ -429,7 +428,7 @@ defineExpose({ open: show, close });
   text-align: left;
   font-size: 0.98rem;
   font-weight: 600;
-  --box-shadow-hover: none;
+  --button-shadow-hover: none;
 }
 .teacher-section-list :deep(button:hover) {
   background: var(--yellow--soft);
@@ -450,7 +449,7 @@ defineExpose({ open: show, close });
   border-radius: 12px;
   font-weight: 600;
 
-  --background-hover: var(--green--soft);
+  --button-bg-hover: var(--green--soft);
 }
 
 .teacher-note {

@@ -344,7 +344,7 @@ onBeforeUnmount(() => {
 
   background: var(--charcoal);
   color: white;
-  --background-active: var(--purple);
+  --button-bg-active: var(--purple);
   border-radius: 10px;
 
   font: inherit;

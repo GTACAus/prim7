@@ -842,10 +842,10 @@ defineExpose({ countsCorrect, reset });
 .stack-toggle-button {
   flex: 1 1 180px;
   background: var(--purple--soft);
-  --color: var(--text);
+  --ui-color: var(--text);
 
-  --color-hover: var(--paper);
-  --background-active: var(--green);
+  --button-color-hover: var(--paper);
+  --button-bg-active: var(--green);
   /* --color-active: var(--paper); */
 }
 

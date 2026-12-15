@@ -649,18 +649,18 @@ const sections = [
 
 [data-page="lesson1"] {
   ol li::marker {
-    color: var(--purple);
-    font-weight: 700;
+    color: var(--text--accent);
+    font-weight: var(--font-weight--bold);
   }
 
   /* ==================================================
           REASONED PREDICTION ORGANISER
           ================================================== */
   .prediction-organiser {
-    border: 3px solid var(--line);
-    border-radius: 20px;
+    border: var(--border--lg);
+    border-radius: var(--radius--md);
     overflow: hidden;
-    box-shadow: 0 5px 0 var(--line);
+    box-shadow: var(--shadow--md);
   }
 
   /* Each row is a horizontal stripe */
@@ -670,7 +670,7 @@ const sections = [
         0,
         1fr
       );
-    border-bottom: 2px solid var(--line);
+    border-bottom: var(--border--md);
   }
 
   .prediction-organiser-row:last-child {
@@ -679,11 +679,11 @@ const sections = [
 
   .prediction-organiser-cell {
     min-width: 0;
-    padding: 14px 18px;
+    padding: var(--padding--lg);
     overflow-wrap: anywhere;
-    font-size: 0.95rem;
+    font-size: var(--font-size--base);
     line-height: 1.55;
-    border-right: 2px solid var(--line);
+    border-right: var(--border--md);
   }
 
   .prediction-organiser-cell:last-child {
@@ -692,25 +692,25 @@ const sections = [
 
   /* Row-type colour bands */
   .row-header {
-    background: var(--purple);
+    background: var(--bg--accent--strong);
   }
 
   .row-header .prediction-organiser-cell {
     color: #fff;
-    font-weight: 700;
-    font-size: 1rem;
+    font-weight: var(--font-weight--bold);
+    font-size: var(--font-size--base);
   }
 
   .row-relationship {
-    background: var(--yellow--soft);
+    background: var(--bg--highlight);
   }
 
   .row-prediction {
-    background: var(--green--soft);
+    background: var(--bg--success);
   }
 
   .row-reason {
-    background: var(--purple--soft);
+    background: var(--bg--accent);
   }
 
   .row-full {
@@ -726,30 +726,30 @@ const sections = [
   /* Label column — always slightly darker */
   .cell-label {
     background: rgba(0, 0, 0, 0.04);
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
     overflow-wrap: break-word;
   }
 
   /* sub-labels inside cells */
   .cell-sublabel {
     display: block;
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: var(--font-size--sm);
+    font-weight: var(--font-weight--bold);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--purple);
-    margin-bottom: 4px;
+    letter-spacing: var(--letter-spacing--sm);
+    color: var(--text--accent);
+    margin-bottom: var(--space--xs);
   }
 
   .row-header .cell-sublabel {
-    color: var(--cream);
+    color: var(--text--on-accent);
   }
 
   /* italic helper lines (PredictionTable.vue, which reuses these organiser
      classes, styles its own; its .reason-inline one differs) */
   .prediction-organiser-cell:not(.reason-inline) > .cell-helper {
     display: block;
-    font-size: 0.88rem;
+    font-size: var(--font-size--sm);
     color: var(--text--muted);
     font-style: italic;
     line-height: 1.5;
@@ -764,34 +764,34 @@ const sections = [
      ================================================== */
 
   .testable-card {
-    background: color-mix(in srgb, var(--green--soft) 50%, var(--bg--surface) 50%);
-    border-top: var(--border-width--xl--bold) solid var(--green);
+    background: color-mix(in srgb, var(--bg--success) 50%, var(--bg--surface) 50%);
+    border-top: var(--border-width--xl--bold) solid var(--line--success);
   }
 
   .untestable-card {
-    background: color-mix(in srgb, var(--orange--soft) 20%, var(--bg--surface) 80%);
-    border-top: var(--border-width--xl--bold) solid var(--orange);
+    background: color-mix(in srgb, var(--bg--danger) 20%, var(--bg--surface) 80%);
+    border-top: var(--border-width--xl--bold) solid var(--line--danger);
   }
 
   .question-check-list {
     display: grid;
-    gap: 14px;
-    margin-top: 18px;
+    gap: var(--space--lg);
+    margin-top: var(--margin--lg);
   }
 
   .question-check-row {
     display: grid;
     grid-template-columns: 34px 1fr;
     align-items: start;
-    gap: 12px;
+    gap: var(--space--md);
 
-    padding: 14px 16px;
+    padding: var(--padding--lg);
 
-    background: var(--yellow--soft);
-    border: 2px solid var(--line);
-    border-radius: 14px;
+    background: var(--bg--highlight);
+    border: var(--border--md);
+    border-radius: var(--radius--sm);
 
-    box-shadow: 0 3px 0 rgba(48, 51, 47, 0.18);
+    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.18);
   }
 
   .question-check-icon {
@@ -802,17 +802,17 @@ const sections = [
     width: 28px;
     height: 28px;
 
-    border: 2px solid var(--line);
-    border-radius: 8px;
+    border: var(--border--md);
+    border-radius: var(--radius--sm);
 
-    font-size: 1rem;
-    font-weight: 700;
+    font-size: var(--font-size--base);
+    font-weight: var(--font-weight--bold);
     line-height: 1;
   }
 
   .question-check-row strong {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: var(--space--xs);
 
     color: var(--text);
   }
@@ -830,50 +830,50 @@ const sections = [
           ================================================== */
   .stw-box .stw-input-row {
     display: flex;
-    gap: 8px;
+    gap: var(--space--sm);
   }
 
   .stw-box .stw-input-row input {
     flex: 1;
     width: 100%;
     min-width: 0;
-    margin-bottom: 8px;
-    padding: 9px 10px;
-    background: white;
+    margin-bottom: var(--margin--sm);
+    padding: var(--padding--sm) var(--padding--md);
+    background: var(--bg--surface);
     color: var(--text);
-    border: 2px solid var(--line);
-    border-radius: 12px;
+    border: var(--border--md);
+    border-radius: var(--radius--sm);
     box-shadow: inset 0 -2px 0 rgba(48, 51, 47, 0.09);
     font: inherit;
   }
 
   .stw-box .stw-input-row input:focus {
     outline: 3px solid rgba(78, 50, 232, 0.18);
-    border-color: var(--purple);
+    border-color: var(--line--accent);
   }
 
   .stw-box .stw-input-row button {
     align-self: flex-start;
-    padding: 9px 12px;
-    color: white;
-    background: var(--green);
-    border: 2px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 3px 0 var(--line);
+    padding: var(--padding--sm) var(--padding--md);
+    color: var(--text--on-accent);
+    background: var(--bg--success--strong);
+    border: var(--border--md);
+    border-radius: var(--radius--sm);
+    box-shadow: var(--shadow--sm);
     font: inherit;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
     cursor: pointer;
   }
 
   .stw-box .stw-input-row button:hover {
-    background: var(--purple);
+    background: var(--bg--accent--strong);
   }
 
   .stw-box .stw-list {
-    margin: 6px 0 0;
+    margin: var(--margin--sm) 0 0;
     padding: 0;
     color: var(--text);
-    font-size: 0.9rem;
+    font-size: var(--font-size--sm);
     line-height: 1.4;
     list-style: none;
   }
@@ -882,19 +882,19 @@ const sections = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 6px;
-    padding: 7px 9px;
-    background: white;
-    border: 2px solid var(--line);
-    border-radius: 10px;
+    gap: var(--space--md);
+    margin-bottom: var(--margin--sm);
+    padding: var(--padding--sm);
+    background: var(--bg--surface);
+    border: var(--border--md);
+    border-radius: var(--radius--sm);
   }
 
   .flashcards-learning-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) minmax(250px, 0.9fr);
     align-items: start;
-    gap: 20px;
+    gap: var(--space--xl);
   }
 
   .flashcards-learning-grid .flashcard-box {
@@ -902,38 +902,38 @@ const sections = [
   }
 
   .flashcards-learning-grid .flashcard-content {
-    padding: 24px 8px;
+    padding: var(--padding--xl) var(--padding--sm);
   }
 
   .testable-question-guide {
     min-width: 0;
-    padding: 20px;
+    padding: var(--padding--xl);
   }
 
   .testable-question-guide h3 {
     margin: 0;
     color: var(--text);
-    font-size: 1.2rem;
+    font-size: var(--font-size--lg);
     line-height: 1.35;
   }
 
   .testable-question-guide .question-check-list {
-    gap: 10px;
-    margin-top: 14px;
+    gap: var(--space--md);
+    margin-top: var(--margin--lg);
   }
 
   .testable-question-guide .question-check-row {
     grid-template-columns: 34px minmax(0, 1fr);
-    gap: 10px;
-    padding: 12px;
+    gap: var(--space--md);
+    padding: var(--padding--md);
   }
 
   .testable-question-guide .question-guide-icon {
-    background: var(--mint);
+    background: var(--bg--highlight--alt);
   }
 
   .testable-question-guide .question-check-row p {
-    font-size: 0.9rem;
+    font-size: var(--font-size--sm);
   }
 
   /* ==================================================
@@ -942,13 +942,13 @@ const sections = [
 
   .prediction-video-instructions ol {
     display: grid;
-    gap: 10px;
-    margin: 16px 0 0;
+    gap: var(--space--md);
+    margin: var(--margin--lg) 0 0;
     padding-left: 1.4rem;
   }
 
   .prediction-video-instructions li {
-    padding-left: 4px;
+    padding-left: var(--space--xs);
     line-height: 1.5;
   }
 
@@ -959,37 +959,37 @@ const sections = [
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: var(--space--sm);
     justify-self: center;
-    padding: 14px;
-    color: white;
-    background: var(--green);
-    border-radius: 18px;
+    padding: var(--padding--lg);
+    color: var(--text--on-accent);
+    background: var(--bg--success--strong);
+    border-radius: var(--radius--md);
     font: inherit;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
 
-    --background-active: var(--purple);
+    --button-bg-active: var(--bg--accent--strong);
   }
 
   .prediction-video-button:focus-visible {
-    outline: 3px solid var(--purple);
+    outline: 3px solid var(--line--accent);
   }
 
   .prediction-video-play {
     width: 54px;
     height: 54px;
     place-content: center;
-    padding-left: 4px;
-    color: var(--purple);
-    background: var(--paper);
-    border: 2px solid var(--line);
-    border-radius: 50%;
-    font-size: 1.8rem;
+    padding-left: var(--space--xs);
+    color: var(--text--accent);
+    background: var(--bg--card);
+    border: var(--border--md);
+    border-radius: var(--radius--round);
+    font-size: var(--font-size--xl);
     line-height: 1;
   }
 
   .prediction-video-label {
-    font-size: 0.95rem;
+    font-size: var(--font-size--base);
   }
 
   @media (max-width: 960px) {
@@ -1009,12 +1009,12 @@ const sections = [
   }
 
   .question-check-icon.correct {
-    background: var(--green--soft);
+    background: var(--bg--success);
     color: var(--text);
   }
 
   .question-check-icon.incorrect {
-    background: var(--orange--soft);
+    background: var(--bg--danger);
     color: var(--text);
   }
 }

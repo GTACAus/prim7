@@ -57,14 +57,20 @@
        variable tiles and choice cards. Unselected choices are left out.
        Add pdf-include to keep any other button. */
 
-    :is(button, .ui-button, input[type="button"], input[type="submit"], input[type="reset"]):not(
-        .pdf-include,
-        [aria-pressed="true"],
-        .selected,
-        .dd-placed,
-        .variable-tile,
-        .choice-card
-      ) {
+    :is(
+      button,
+      .ui-button,
+      input[type="button"],
+      input[type="submit"],
+      input[type="reset"]
+    ):not(
+      .pdf-include,
+      [aria-pressed="true"],
+      .selected,
+      .dd-placed,
+      .variable-tile,
+      .choice-card
+    ) {
       display: none !important;
     }
 
@@ -183,6 +189,7 @@
     }
 
     .intro-card {
+      background: white !important;
       padding: 5mm !important;
     }
 

@@ -503,9 +503,9 @@
       grid-row: 1;
       justify-self: end;
       margin-top: -8px; /* aligns with the section pill's top margin */
-      --background: var(--yellow);
-      --background-hover: var(--yellow--soft);
-      --color: var(--text);
+      --ui-bg: var(--yellow);
+      --button-bg-hover: var(--yellow--soft);
+      --ui-color: var(--text);
       padding: 9px 14px;
       font-size: 0.86rem;
       line-height: 1.25;

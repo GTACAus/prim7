@@ -923,9 +923,9 @@ const posterCheck = ref(null);
 
   .l8-template-button {
     display: inline-block;
-    --background: var(--bg--highlight--strong);
-    --color: var(--text--on-highlight);
-    --background-hover: var(--bg--highlight--alt);
+    --ui-bg: var(--bg--highlight--strong);
+    --ui-color: var(--text--on-highlight);
+    --button-bg-hover: var(--bg--highlight--alt);
   }
 
   .l8-checklist {

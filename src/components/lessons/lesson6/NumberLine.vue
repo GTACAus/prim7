@@ -2572,7 +2572,7 @@ onBeforeUnmount(() => {
   border: 2px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 3px 0 var(--line);
-  --color: var(--text);
+  --ui-color: var(--text);
   font-family: inherit;
   font-size: 0.92rem;
   font-weight: 700;

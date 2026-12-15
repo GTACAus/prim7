@@ -646,26 +646,26 @@ defineExpose({ reset, isComplete });
 }
 .pk-switch-choice {
   /* fill the grid cell and centre the label both ways */
-  --display: flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
   margin: 0;
   text-align: center;
   /* no pressed-in shift, so both options stay level inside the switch */
-  --translate-amount-active: 0;
+  --button-translate-active: 0;
   padding: 9px 17px;
   border: 2px solid transparent;
   box-shadow: none;
   border-radius: 9px;
   background: transparent;
-  --color: var(--text);
+  --ui-color: var(--text);
   font-size: 0.89rem;
   font-weight: 700;
 
-  --background-hover: var(--blue--soft);
-  --background-active: var(--purple);
-  --color-active: white;
+  --button-bg-hover: var(--blue--soft);
+  --button-bg-active: var(--purple);
+  --button-color-active: white;
 }
 
 /* ---------- Step tabs ---------- */
@@ -688,19 +688,19 @@ defineExpose({ reset, isComplete });
   border-top-width: 7px;
   border-radius: 17px;
 
-  --background-hover: var(--yellow--soft);
+  --button-bg-hover: var(--yellow--soft);
 }
 .pk-step--change {
   border-top-color: var(--yellow);
-  --background-active: var(--yellow--soft);
+  --button-bg-active: var(--yellow--soft);
 }
 .pk-step--measure {
   border-top-color: var(--purple);
-  --background-active: var(--purple--soft);
+  --button-bg-active: var(--purple--soft);
 }
 .pk-step--control {
   border-top-color: var(--green);
-  --background-active: var(--green--soft);
+  --button-bg-active: var(--green--soft);
 }
 .pk-step strong,
 .pk-step small {
@@ -796,9 +796,9 @@ defineExpose({ reset, isComplete });
   border: 3px solid var(--line);
   border-radius: 15px;
 
-  --background-hover: var(--blue--soft);
+  --button-bg-hover: var(--blue--soft);
 
-  --background-active: var(--pk-soft);
+  --button-bg-active: var(--pk-soft);
 }
 .pk-option.selected {
   outline: 3px solid var(--pk-accent);
@@ -877,15 +877,15 @@ defineExpose({ reset, isComplete });
   min-height: 59px;
   padding: 10px 29px 10px 12px;
   text-align: left;
-  --color: var(--text);
+  --ui-color: var(--text);
   background: white;
   border-radius: 14px;
   font-size: 0.88rem;
   font-weight: 700;
 
-  --color-hover: white;
-  --background-active: var(--purple);
-  --color-active: white;
+  --button-color-hover: white;
+  --button-bg-active: var(--purple);
+  --button-color-active: white;
 }
 .pk-measure-btn.selected::after {
   content: "\2713";
@@ -1227,7 +1227,7 @@ defineExpose({ reset, isComplete });
 }
 .pk-check-button {
   min-width: 210px;
-  --background-active: var(--purple);
+  --button-bg-active: var(--purple);
 }
 .pk-feedback {
   flex: 1 1 300px;

@@ -47,7 +47,7 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
     fall through to this component on their own.
 */
 const props = defineProps({
-  tag: { type: String, default: "div" },
+  tag: { type: [String, Object], default: "div" }, // an element name or a component (e.g. RouterLink)
   text: { type: Object, default: () => ({}) },
   background: { type: Object, default: () => ({}) },
   border: { type: Object, default: () => ({}) },

@@ -159,11 +159,11 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
 }
 
 .next-button {
-  --padding: var(--padding--md) var(--padding--lg);
-  --background: var(--bg--danger--strong);
-  --background-hover: var(--bg--accent--strong);
-  --background-active: var(--bg--accent--strong);
-  --border-color-active: var(--line);
+  --ui-padding: var(--padding--md) var(--padding--lg);
+  --ui-bg: var(--bg--danger--strong);
+  --button-bg-hover: var(--bg--accent--strong);
+  --button-bg-active: var(--bg--accent--strong);
+  --button-border-color-active: var(--line);
 
   margin-top: var(--margin--xl);
   width: fit-content;

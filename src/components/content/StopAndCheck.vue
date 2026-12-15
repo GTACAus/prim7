@@ -69,11 +69,11 @@ defineExpose({ pressed });
   margin: 0 auto;
   margin-top: var(--margin--xl);
   background: var(--bg--highlight--alt);
-  --color: var(--text);
+  --ui-color: var(--text);
   font-weight: var(--font-weight--semibold);
   grid-column: 1 / -1;
 
-  --color-hover: var(--text--on-accent);
+  --button-color-hover: var(--text--on-accent);
 }
 
 .stop-and-check-button[hidden] {

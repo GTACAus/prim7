@@ -134,10 +134,10 @@
 
   /* header buttons */
   :root[data-theme="dark"] :is(.home-button, .glossary-button) {
-    --background: var(--exp-navy);
-    --color: var(--exp-white);
-    --background-hover: var(--exp-cyan-soft);
-    --color-hover: var(--exp-navy);
+    --ui-bg: var(--exp-navy);
+    --ui-color: var(--exp-white);
+    --button-bg-hover: var(--exp-cyan-soft);
+    --button-color-hover: var(--exp-navy);
     border-color: var(--exp-cyan-soft);
     border-top: 5px solid var(--exp-white);
   }
@@ -158,7 +158,7 @@
   }
 
   :root[data-theme="dark"] .worksheet-button {
-    --background-hover: var(--exp-cyan-soft);
+    --button-bg-hover: var(--exp-cyan-soft);
     box-shadow: 0 4px 0 var(--exp-sea);
   }
 
@@ -177,10 +177,10 @@
   }
 
   :root[data-theme="dark"] :is(.close-button, .teacher-close) {
-    --background: var(--exp-panel);
-    --color: var(--exp-cyan-soft);
-    --background-hover: color-mix(in srgb, var(--exp-panel) 80%, white 20%);
-    --color-hover: var(--exp-cyan-soft);
+    --ui-bg: var(--exp-panel);
+    --ui-color: var(--exp-cyan-soft);
+    --button-bg-hover: color-mix(in srgb, var(--exp-panel) 80%, white 20%);
+    --button-color-hover: var(--exp-cyan-soft);
   }
 
   :root[data-theme="dark"] .vocab-card {
@@ -198,12 +198,12 @@
   :root[data-theme="dark"] .teacher-secondary-button {
     background: var(--exp-panel);
     color: var(--exp-white);
-    --background-hover: rgba(57, 211, 255, 0.25);
+    --button-bg-hover: rgba(57, 211, 255, 0.25);
   }
 
   :root[data-theme="dark"] .pdf-modal-actions .ui-button {
-    --background: var(--exp-cyan);
-    --color: var(--exp-navy);
+    --ui-bg: var(--exp-cyan);
+    --ui-color: var(--exp-navy);
   }
 
   /* ---------- Plant Experiment Theme (simple styling) ---------- */

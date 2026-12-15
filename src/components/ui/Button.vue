@@ -1,7 +1,33 @@
 <script setup>
 import { computed, useAttrs } from "vue";
 import { RouterLink } from "vue-router";
+import StyledUIComponent from "./StyledUIComponent.vue";
 
+/*
+  Button: every clickable button or button-styled link.
+  A StyledUIComponent with button defaults (green, white bold text, small
+  radius, small shadow) plus hover / pressed states. Takes every
+  StyledUIComponent style prop (text, background, border, shadow, accent,
+  padding, margin).
+
+    <Button @click="check">Check</Button>
+    <Button symbol="▶" @click="play">Watch</Button>
+    <Button to="/lesson2">Next lesson</Button>          (a RouterLink)
+    <Button :href="file" download>Download PDF</Button> (an <a>)
+    <Button :is-reset="true" @click="reset" />
+    <Button :is-delete="true" aria-label="Remove" @click="remove" />
+
+  Restyle a button from its own class by re-pointing the variables, never
+  the real properties (see StyledUIComponent):
+    --ui-*                 resting look (--ui-bg, --ui-color, --ui-padding...)
+    --button-shadow-size   the resting shadow's depth
+    --button-bg-hover, --button-color-hover, --button-translate-hover,
+    --button-shadow-hover
+    --button-bg-active, --button-color-active, --button-translate-active,
+    --button-shadow-active, --button-border-color-active
+  "active" covers :active plus the .selected / .active / [aria-checked="true"]
+  states.
+*/
 const props = defineProps({
   symbol: String,
   content: String,
@@ -24,8 +50,8 @@ const tag = computed(() => {
 </script>
 
 <template>
-  <component
-    :is="tag"
+  <StyledUIComponent
+    :tag="tag"
     :to="to || undefined"
     :type="tag === 'button' ? 'button' : undefined"
     class="ui-button"
@@ -41,55 +67,43 @@ const tag = computed(() => {
     <slot v-if="!isDelete && !isReset">{{ content }}</slot>
     <p v-if="isDelete">&times;</p>
     <p v-if="!isDelete && isReset">Reset</p>
-  </component>
+  </StyledUIComponent>
 </template>
 
 <style scoped>
-:where(button, a) {
-  --padding: var(--padding--md) var(--padding--lg);
-  --background: var(--green);
-  --color: white;
-  --border: var(--border--md);
-  --border-radius: var(--radius--sm);
-  --box-shadow-size: var(--shadow--size--sm);
-  --box-shadow: 0 var(--box-shadow-size) 0 var(--line);
-  --font-weight: 700;
+/* Button defaults (see StyledUIComponent for the --ui-* list).
+   Unscoped .ui-button (specificity 0,1,0): above StyledUIComponent's
+   zero-specificity defaults whatever order the two style tags load in, and
+   below any caller's scoped class (0,2,0), so callers still override them. */
+:global(.ui-button) {
+  --ui-color: white;
+  --ui-font-weight: 700;
+  --ui-bg: var(--button);
+  --ui-radius: var(--radius--sm);
+  --ui-padding: var(--padding--md) var(--padding--lg);
+  --button-shadow-size: var(--shadow--size--sm);
+  --ui-shadow: 0 var(--button-shadow-size) 0 var(--line);
 
-  --background-hover: var(--purple);
-  --color-hover: var(--color);
-  --translate-amount-hover: -2px;
-
-  /* Automatically adjust the box-shadow based on how much the button translates */
-  --box-shadow-hover: 0
-    calc(var(--box-shadow-size) + abs(var(--translate-amount-hover))) 0
+  --button-bg-hover: var(--button--hover);
+  --button-color-hover: var(--ui-color);
+  --button-translate-hover: -2px;
+  /* The shadow grows by as much as the button lifts. */
+  --button-shadow-hover: 0
+    calc(var(--button-shadow-size) + abs(var(--button-translate-hover))) 0
     var(--line);
 
-  --border-color-hover: var(--border);
+  --button-bg-active: var(--mint);
+  --button-color-active: var(--ui-color);
+  --button-translate-active: 3px;
+  --button-shadow-active: none;
+  --button-border-color-active: var(--ui-border-color);
+}
 
-  --background-active: var(--mint);
-  --color-active: var(--color);
-  --translate-amount-active: 3px;
-  --box-shadow-active: none;
-  --border-color-active: var(--border);
-
-  --animation: var(--animation--pop-in);
-
-  padding: var(--padding);
-  width: var(--width, auto);
-  height: var(--height, auto);
-
-  display: var(--display, inline-block);
-
-  background: var(--background);
-  color: var(--color);
-  border: var(--border);
-  border-radius: var(--border-radius);
-  box-shadow: var(--box-shadow);
-  font-weight: var(--font-weight);
-  font-size: var(--font-size);
+/* Real properties sit in :where() so a caller's class always overrides them. */
+:where(.ui-button) {
+  display: inline-block;
   text-decoration: none;
   cursor: pointer;
-  animation: var(--animation);
 
   transition:
     color 0.15s ease,
@@ -103,41 +117,40 @@ const tag = computed(() => {
 }
 
 .delete-answer {
-  --background: var(--orange--soft);
-  --color: var(--text);
-  --box-shadow: none;
-  --border: var(--border--md);
-  --border-radius: var(--radius--round);
-  --padding: 0;
-  --width: 26px;
-  --height: 26px;
-  --display: grid;
-  --font-weight: 700;
+  --ui-bg: var(--orange--soft);
+  --ui-color: var(--text);
+  --ui-shadow: none;
+  --ui-radius: var(--radius--round);
+  --ui-padding: 0;
 
-  --background-hover: var(--orange);
-  --color-hover: var(--paper);
+  --button-bg-hover: var(--orange);
+  --button-color-hover: var(--paper);
 
-  flex-shrink: 0;
-  line-height: 1;
+  display: grid;
   place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  line-height: 1;
 }
 
 .watch-video-button {
+  --ui-color: var(--text);
+  --ui-bg: var(--green--soft);
+  --ui-padding: var(--padding--sm);
+
+  --button-bg-hover: var(--yellow--soft);
+  --button-color-hover: var(--text);
+
   display: flex;
   gap: var(--space--xs);
   align-items: center;
-  --color: var(--text);
-  --background: var(--green--soft);
-  --padding: var(--padding--sm);
-
-  --background-hover: var(--yellow--soft);
-  --color-hover: var(--text);
 }
 
 :is(button, a):hover {
-  background: var(--background-hover);
-  transform: translateY(var(--translate-amount-hover));
-  box-shadow: var(--box-shadow-hover);
+  background: var(--button-bg-hover);
+  transform: translateY(var(--button-translate-hover));
+  box-shadow: var(--button-shadow-hover);
 }
 
 :where(button:disabled, a[aria-disabled="true"]) {
@@ -152,18 +165,18 @@ const tag = computed(() => {
 :is(button, a)[aria-checked="true"],
 :is(button, a).selected,
 :is(button, a).active {
-  background: var(--background-active);
-  transform: translateY(var(--translate-amount-active));
-  box-shadow: var(--box-shadow-active);
-  border-color: var(--border-color-active);
+  background: var(--button-bg-active);
+  transform: translateY(var(--button-translate-active));
+  box-shadow: var(--button-shadow-active);
+  border-color: var(--button-border-color-active);
 }
 
 /* Text colour for hover/active sits in zero-specificity :where() rules, like
    the default colour, so a plain `color: ...` set on a button keeps applying in
-   every state. --color-hover/--color-active only matter when you set them, and
-   default to the button's own --color. */
+   every state. --button-color-hover/-active only matter when you set them, and
+   default to the button's own --ui-color. */
 :where(button:hover, a:hover) {
-  color: var(--color-hover);
+  color: var(--button-color-hover);
 }
 
 :where(
@@ -176,7 +189,7 @@ const tag = computed(() => {
   button.active,
   a.active
 ) {
-  color: var(--color-active);
+  color: var(--button-color-active);
 }
 
 :is(button, a):focus-visible {
@@ -184,11 +197,9 @@ const tag = computed(() => {
 }
 
 .reset-btn {
-  --background: var(--orange);
-  --background-hover: var(--button--hover);
-
-  --background-active: var(--button--hover);
-  --border-color-active: var(--line);
+  --ui-bg: var(--bg--danger--strong);
+  --button-bg-hover: var(--button--hover);
+  --button-bg-active: var(--button--hover);
 }
 
 .bounce-symbol {

@@ -952,8 +952,8 @@ defineExpose({ reset, complete });
   border: 3px solid;
   border-radius: 50%;
 
-  --background-hover: var(--green--soft);
-  --translate-amount-hover: -5px;
+  --button-bg-hover: var(--green--soft);
+  --button-translate-hover: -5px;
 }
 
 .gb-choice span {

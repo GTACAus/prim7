@@ -415,40 +415,40 @@ defineExpose({ reset });
 
 <style scoped>
 .testable-question-activity {
-  margin-bottom: 24px;
-  padding: 22px;
+  margin-bottom: var(--margin--xl);
+  padding: var(--padding--xl);
 
-  border: 3px solid var(--line);
-  border-radius: 20px;
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
 
-  box-shadow: 0 5px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 .testable-question-activity {
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
 }
 
 .activity-heading {
-  margin-bottom: 22px;
+  margin-bottom: var(--margin--xl);
 }
 
 .activity-eyebrow {
-  margin: 0 0 5px;
+  margin: 0 0 var(--space--xs);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .activity-heading :deep(h3) {
-  margin: 0 0 8px;
+  margin: 0 0 var(--margin--sm);
 
   color: var(--text);
 
-  font-size: 1.4rem;
+  font-size: var(--font-size--xl);
 }
 
 .activity-heading :deep(p:last-child) {
@@ -462,18 +462,18 @@ defineExpose({ reset });
   display: grid;
   grid-template-columns: minmax(280px, 0.8fr) minmax(320px, 1.2fr);
   align-items: start;
-  gap: 22px;
+  gap: var(--space--xl);
 }
 
 .wheel-panel,
 .question-builder-panel {
-  padding: 22px;
+  padding: var(--padding--xl);
 
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 20px;
+  background: var(--bg--card);
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
 
-  box-shadow: 0 4px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 }
 
 .wheel-panel {
@@ -489,11 +489,11 @@ defineExpose({ reset });
 }
 
 .question-builder-panel :deep(h4) {
-  margin: 0 0 14px;
+  margin: 0 0 var(--margin--lg);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 1.05rem;
+  font-size: var(--font-size--base);
 }
 
 .question-wheel-wrapper {
@@ -502,7 +502,7 @@ defineExpose({ reset });
   width: min(280px, 78vw);
   aspect-ratio: 1;
 
-  margin: 4px auto 20px;
+  margin: var(--space--xs) auto var(--margin--xl);
 }
 
 .question-wheel {
@@ -515,14 +515,14 @@ defineExpose({ reset });
 
   background: conic-gradient(
     from -45deg,
-    var(--yellow) 0deg 90deg,
-    var(--lavender) 90deg 180deg,
-    var(--orange) 180deg 270deg,
-    var(--mint) 270deg 360deg
+    var(--bg--highlight--strong) 0deg 90deg,
+    var(--bg--accent--alt) 90deg 180deg,
+    var(--bg--danger--strong) 180deg 270deg,
+    var(--bg--highlight--alt) 270deg 360deg
   );
 
-  border: 5px solid var(--line);
-  border-radius: 50%;
+  border: var(--border-width--lg--bold) solid var(--line);
+  border-radius: var(--radius--round);
 
   transition: transform 3.2s cubic-bezier(0.15, 0.7, 0.1, 1);
 }
@@ -538,13 +538,13 @@ defineExpose({ reset });
   width: 44px;
   height: 44px;
 
-  background: var(--paper);
-  border: 4px solid var(--line);
-  border-radius: 50%;
+  background: var(--bg--card);
+  border: var(--border--xl);
+  border-radius: var(--radius--round);
 
   transform: translate(-50%, -50%);
 
-  box-shadow: 0 3px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 }
 
 .wheel-pointer {
@@ -558,7 +558,7 @@ defineExpose({ reset });
 
   border-left: 17px solid transparent;
   border-right: 17px solid transparent;
-  border-top: 32px solid var(--purple);
+  border-top: 32px solid var(--line--accent);
 
   transform: translateX(-50%);
 
@@ -569,18 +569,18 @@ defineExpose({ reset });
   position: absolute;
   z-index: 3;
 
-  padding: 5px 10px;
+  padding: var(--space--xs) var(--padding--md);
 
   background: rgba(255, 253, 244, 0.88);
   color: var(--text);
 
-  border: 2px solid var(--line);
-  border-radius: 999px;
+  border: var(--border--md);
+  border-radius: var(--radius--pill);
 
-  box-shadow: 0 2px 0 rgba(48, 51, 47, 0.25);
+  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.25);
 
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
   text-align: center;
   white-space: nowrap;
 
@@ -611,29 +611,29 @@ defineExpose({ reset });
 
 .wheel-result {
   min-height: 48px;
-  margin: 18px 0 0;
-  padding: 10px 13px;
+  margin: var(--margin--lg) 0 0;
+  padding: var(--padding--md);
 
-  background: var(--purple--soft);
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  background: var(--bg--accent);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   color: var(--text);
 
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
 }
 
 .selected-question-template {
   display: grid;
-  gap: 16px;
+  gap: var(--space--lg);
 
   min-height: 170px;
-  padding: 18px;
+  padding: var(--padding--lg);
 
-  background: var(--green--soft);
-  border: 2px dashed var(--green);
-  border-radius: 16px;
+  background: var(--bg--success);
+  border: var(--border-width--md) dashed var(--line--success);
+  border-radius: var(--radius--md);
 }
 
 .template-placeholder {
@@ -644,30 +644,30 @@ defineExpose({ reset });
 }
 
 .wheel-question-card {
-  padding: 16px;
+  padding: var(--padding--lg);
 
-  background: var(--paper);
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  background: var(--bg--card);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
 
-  box-shadow: 0 3px 0 rgba(48, 51, 47, 0.2);
+  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
 }
 
 .wheel-question-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space--md);
 
-  margin-bottom: 14px;
+  margin-bottom: var(--margin--lg);
 }
 
 .wheel-question-number {
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -675,14 +675,14 @@ defineExpose({ reset });
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space--sm);
 
   margin: 0;
 
   color: var(--text);
 
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--semibold);
   line-height: 1.8;
 }
 
@@ -700,7 +700,7 @@ defineExpose({ reset });
 
 :deep(.question-template-input:focus) {
   outline: 3px solid rgba(78, 50, 232, 0.18);
-  border-color: var(--purple);
+  border-color: var(--line--accent);
 }
 
 .sentence-starter {
@@ -708,79 +708,79 @@ defineExpose({ reset });
   align-items: center;
   justify-content: center;
 
-  padding: 6px 11px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   color: var(--text);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 
-  box-shadow: 0 2px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 }
 
 .starter-what {
-  background: var(--yellow);
+  background: var(--bg--highlight--strong);
 }
 
 .starter-how {
-  background: var(--mint);
+  background: var(--bg--highlight--alt);
 }
 
 .starter-does {
-  background: var(--lavender);
+  background: var(--bg--accent--alt);
 }
 
 .starter-if {
-  background: var(--orange--soft);
+  background: var(--bg--danger);
 }
 
 .submitted-variable {
   display: inline-block;
 
-  margin: 2px 3px;
-  padding: 4px 8px;
+  margin: 2px var(--space--xs);
+  padding: var(--space--xs) var(--padding--sm);
 
-  background: var(--blue--soft);
-  border: 2px solid var(--line);
-  border-radius: 9px;
+  background: var(--bg--info);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   color: var(--text);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .wheel-question-checklist {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: var(--margin--lg);
+  padding-top: var(--padding--lg);
 
-  border-top: 2px dashed rgba(48, 51, 47, 0.35);
+  border-top: var(--border-width--md) dashed rgba(48, 51, 47, 0.35);
 }
 
 .wheel-question-checklist :deep(h5) {
-  margin: 0 0 12px;
+  margin: 0 0 var(--margin--md);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 0.95rem;
+  font-size: var(--font-size--base);
 }
 
 .wheel-save-button {
-  margin-top: 14px;
+  margin-top: var(--margin--lg);
 }
 
 .wheel-question-message {
   display: none;
 
-  margin: 12px 0 0;
+  margin: var(--margin--md) 0 0;
 
-  color: var(--orange);
+  color: var(--text--danger);
 
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 .wheel-question-message.success {
-  color: var(--green);
+  color: var(--text--success);
 }
 
 /* ---------- Mobile ---------- */
@@ -800,7 +800,7 @@ defineExpose({ reset });
   }
 
   :deep(.question-template-input) {
-    margin: 4px 0;
+    margin: var(--space--xs) 0;
   }
 
   .question-template-sentence {
@@ -831,8 +831,8 @@ defineExpose({ reset });
 /* One card is created after every spin */
 
 .wheel-question-card.saved {
-  background: white;
-  border-color: var(--green);
+  background: var(--bg--surface);
+  border-color: var(--line--success);
 }
 
 /* Save button and validation message */
@@ -845,18 +845,18 @@ defineExpose({ reset });
   display: grid;
   grid-template-columns: 34px 1fr;
   align-items: start;
-  gap: 12px;
+  gap: var(--space--md);
 
-  margin-bottom: 12px;
-  padding: 14px 16px;
+  margin-bottom: var(--margin--md);
+  padding: var(--padding--lg);
 
-  background: var(--paper);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  background: var(--bg--card);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   cursor: pointer;
 
-  box-shadow: 0 3px 0 rgba(48, 51, 47, 0.18);
+  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.18);
 }
 
 .check-item:last-child {
@@ -873,7 +873,7 @@ defineExpose({ reset });
 
 .check-item :deep(strong) {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--space--xs);
 
   color: var(--text);
 }
@@ -881,6 +881,6 @@ defineExpose({ reset });
 .check-item :deep(small) {
   color: var(--text--muted);
 
-  font-size: 0.9rem;
+  font-size: var(--font-size--sm);
 }
 </style>

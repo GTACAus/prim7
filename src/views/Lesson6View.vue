@@ -515,7 +515,7 @@ const plants = ref(null);
   gap: 7px;
   max-width: 100%;
   margin: 0;
-  --padding: 10px 16px;
+  --ui-padding: 10px 16px;
   font-size: .95rem;
   line-height: 1.35;
   text-align: center;
@@ -590,16 +590,16 @@ const plants = ref(null);
 .lesson6-tide-toolbar h3 { margin: 0; font-size: 1rem; line-height: 1.35; color: var(--text); }
 .lesson6-tide-switch {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  --padding: 9px 14px;
-  --background: var(--soft-blue);
-  --color: var(--text);
-  --background-hover: var(--mint);
-  --font-size: .9rem;
+  --ui-padding: 9px 14px;
+  --ui-bg: var(--soft-blue);
+  --ui-color: var(--text);
+  --button-bg-hover: var(--mint);
+  --ui-font-size: .9rem;
   min-height: 42px; max-width: 100%; margin: 0; font-weight: 700;
 }
 .lesson6-tide-switch.is-play {
-  --background: #176447; --color: white; --background-hover: var(--purple);
-  --background-active: #176447; --color-active: white;
+  --ui-bg: #176447; --ui-color: white; --button-bg-hover: var(--purple);
+  --button-bg-active: #176447; --button-color-active: white;
 }
 @media (max-width: 480px) {
   .lesson6-tide-toolbar { align-items: flex-start; }

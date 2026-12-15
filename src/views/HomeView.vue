@@ -916,8 +916,8 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   background: var(--paper);
 
-  --border-color-active: var(--line);
-  --background-hover: var(--yellow);
+  --button-border-color-active: var(--line);
+  --button-bg-hover: var(--yellow);
 }
 .carousel-control::before {
   width: 10px;

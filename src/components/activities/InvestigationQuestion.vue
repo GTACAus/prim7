@@ -365,10 +365,10 @@ defineExpose({ reset, isComplete, text });
   font: inherit;
   font-weight: var(--font-weight--bold);
 
-  --background-hover: var(--bg--info);
-  --color-hover: inherit;
-  --background-active: var(--bg--highlight);
-  --color-active: inherit;
+  --button-bg-hover: var(--bg--info);
+  --button-color-hover: inherit;
+  --button-bg-active: var(--bg--highlight);
+  --button-color-active: inherit;
 }
 
 /* ==================================================
@@ -384,17 +384,17 @@ defineExpose({ reset, isComplete, text });
 
 .question-structure-card.question-structure-how {
   border-top: var(--border-width--xl) solid var(--line--info);
-  --background-active: var(--bg--info);
+  --button-bg-active: var(--bg--info);
 }
 
 .question-structure-card.question-structure-does {
   border-top: var(--border-width--xl) solid var(--line--success);
-  --background-active: var(--bg--success);
+  --button-bg-active: var(--bg--success);
 }
 
 .question-structure-card.question-structure-if {
   border-top: var(--border-width--xl) solid var(--line--accent);
-  --background-active: var(--bg--accent);
+  --button-bg-active: var(--bg--accent);
 }
 
 .investigation-question-builder.builder-active {

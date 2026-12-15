@@ -12,6 +12,7 @@ import rootsImg from "@/assets/pretask/roots.png";
 import stemImg from "@/assets/pretask/stem.png";
 import sunflowerImg from "@/assets/pretask/sunflower.png";
 import Card from "@/components/ui/Card.vue";
+import Grid from "@/components/layout/Grid.vue";
 
 const plantGame = ref("parts");
 const plantParts = ref(null);
@@ -24,154 +25,144 @@ function switchGame(game) {
 
 <template>
   <div class="plant-game">
-    <div class="plant-canvas">
-      <div class="plant-game-container">
-        <Card
-          class="tab-button-container"
-          padding="md"
-          margin="md md xl"
-          :background="{ color: 'bg--accent--strong' }"
-          :border="{ width: 'lg', radius: 'md' }"
-          :shadow="{ size: 'sm' }"
-        >
-          <Button
-            class="tab option-button"
-            :class="{ active: plantGame === 'parts' }"
-            @click="switchGame('parts')"
-          >
-            Build a Plant
+    <Card
+      class="tab-button-container"
+      padding="md"
+      margin="md md xl"
+      :background="{ color: 'bg--accent--strong' }"
+      :border="{ width: 'lg', radius: 'md' }"
+      :shadow="{ size: 'sm' }"
+    >
+      <Button
+        class="option-button"
+        :class="{ active: plantGame === 'parts' }"
+        @click="switchGame('parts')"
+      >
+        Build a Plant
+      </Button>
+      <Button
+        class="option-button"
+        :disabled="!partsDone"
+        :class="{ active: plantGame === 'labels' }"
+        @click="switchGame('labels')"
+      >
+        Label the Plant
+      </Button>
+    </Card>
+    <main v-show="plantGame === 'parts'">
+      <DragDrop
+        id="plantPartsActivity"
+        ref="plantParts"
+        class="plant-parts-activity plant-activity"
+        strict
+        v-slot="{ done, trayEmpty, reset }"
+      >
+        <div class="plant-area">
+          <div class="plant-image-container">
+            <img class="plant-image" :src="sunflowerImg" alt="Sunflower" />
+          </div>
+          <DropSlot class="slot slot-flower" name="flower" answer="flower" />
+          <DropSlot
+            class="slot slot-left-leaf"
+            name="left-leaf"
+            answer="left-leaf"
+          />
+          <DropSlot class="slot slot-stem" name="stem" answer="stem" />
+          <DropSlot class="slot slot-roots" name="roots" answer="roots" />
+        </div>
+
+        <div id="success-1" class="success-1" v-if="done">
+          <p class="success-text">Beautiful! Your plant is complete!</p>
+          <span class="success-icon">🌻</span>
+        </div>
+
+        <Card padding="md" :border="{ width: 'md', radius: 'md' }">
+          <Grid data-dd-tray cols="repeat(4, 1fr)" v-show="!trayEmpty">
+            <DragItem class="part" name="flower">
+              <img class="flower-image" :src="flowerImg" alt="Flower" />
+            </DragItem>
+            <DragItem class="part" name="left-leaf">
+              <img class="left-leaf-image" :src="leftLeafImg" alt="Left Leaf" />
+            </DragItem>
+            <DragItem class="part" name="stem">
+              <img class="stem-image" :src="stemImg" alt="Stem" />
+            </DragItem>
+            <DragItem class="part" name="roots">
+              <img class="roots-image" :src="rootsImg" alt="Roots" />
+            </DragItem>
+          </Grid>
+        </Card>
+
+        <div class="option-button-container">
+          <Button class="option-button" is-reset @click="reset">
+            Start Over
           </Button>
           <Button
-            class="tab option-button"
-            :disabled="!partsDone"
-            :class="{ active: plantGame === 'labels' }"
+            v-if="done"
+            class="option-button"
             @click="switchGame('labels')"
           >
-            Label the Plant
+            Continue →
           </Button>
+        </div>
+      </DragDrop>
+    </main>
+    <main v-show="plantGame === 'labels'">
+      <DragDrop
+        id="plantLabelsActivity"
+        class="plant-labels-activity plant-activity"
+        strict
+        v-slot="{ done, trayEmpty, reset }"
+      >
+        <div class="plant-area">
+          <div class="plant-image-container">
+            <img class="plant-image" :src="sunflowerImg" alt="Sunflower" />
+          </div>
+
+          <DropSlot
+            class="label-slot label-flower-slot"
+            name="flower"
+            answer="flower"
+          />
+          <DropSlot
+            class="label-slot label-leaf-slot"
+            name="leaf"
+            answer="leaf"
+          />
+          <DropSlot
+            class="label-slot label-stem-slot"
+            name="stem"
+            answer="stem"
+          />
+          <DropSlot
+            class="label-slot label-roots-slot"
+            name="roots"
+            answer="roots"
+          />
+        </div>
+
+        <div id="success-2" class="success-2 success-message" v-if="done">
+          <p class="success-text">Well done! All labels are correct!</p>
+          <span class="success-icon">🌻</span>
+        </div>
+
+        <Card padding="md" :border="{ width: 'md', radius: 'md' }">
+          <Grid data-dd-tray cols="repeat(4, 1fr)" v-show="!trayEmpty">
+            <DragItem class="part" name="flower">Flower</DragItem>
+            <DragItem class="part" name="leaf">Leaf</DragItem>
+            <DragItem class="part" name="stem">Stem</DragItem>
+            <DragItem class="part" name="roots">Roots</DragItem>
+          </Grid>
         </Card>
-        <main v-show="plantGame === 'parts'">
-          <DragDrop
-            id="plantPartsActivity"
-            ref="plantParts"
-            class="plant-parts-activity plant-activity"
-            strict
-            v-slot="{ done, trayEmpty, reset }"
-          >
-            <div class="plant-area">
-              <div class="plant-image-container">
-                <img class="plant-image" :src="sunflowerImg" alt="Sunflower" />
-              </div>
-              <DropSlot
-                class="slot slot-flower"
-                name="flower"
-                answer="flower"
-              />
-              <DropSlot
-                class="slot slot-left-leaf"
-                name="left-leaf"
-                answer="left-leaf"
-              />
-              <DropSlot class="slot slot-stem" name="stem" answer="stem" />
-              <DropSlot class="slot slot-roots" name="roots" answer="roots" />
-            </div>
 
-            <div id="success-1" class="success-1" v-if="done">
-              <p class="success-text">Beautiful! Your plant is complete!</p>
-              <span class="success-icon">🌻</span>
-            </div>
-
-            <div data-dd-tray class="parts-tray" v-show="!trayEmpty">
-              <DragItem class="part" name="flower">
-                <img class="flower-image" :src="flowerImg" alt="Flower" />
-              </DragItem>
-              <DragItem class="part" name="left-leaf">
-                <img
-                  class="left-leaf-image"
-                  :src="leftLeafImg"
-                  alt="Left Leaf"
-                />
-              </DragItem>
-              <DragItem class="part" name="stem">
-                <img class="stem-image" :src="stemImg" alt="Stem" />
-              </DragItem>
-              <DragItem class="part" name="roots">
-                <img class="roots-image" :src="rootsImg" alt="Roots" />
-              </DragItem>
-            </div>
-
-            <div class="option-button-container">
-              <Button class="option-button reset" @click="reset">
-                Start Over
-              </Button>
-              <Button
-                v-if="done"
-                class="option-button"
-                @click="switchGame('labels')"
-              >
-                Continue →
-              </Button>
-            </div>
-          </DragDrop>
-        </main>
-        <main v-show="plantGame === 'labels'">
-          <DragDrop
-            id="plantLabelsActivity"
-            class="plant-labels-activity plant-activity"
-            strict
-            v-slot="{ done, trayEmpty, reset }"
-          >
-            <div class="plant-area">
-              <div class="plant-image-container">
-                <img class="plant-image" :src="sunflowerImg" alt="Sunflower" />
-              </div>
-
-              <DropSlot
-                class="label-slot label-flower-slot"
-                name="flower"
-                answer="flower"
-              />
-              <DropSlot
-                class="label-slot label-leaf-slot"
-                name="leaf"
-                answer="leaf"
-              />
-              <DropSlot
-                class="label-slot label-stem-slot"
-                name="stem"
-                answer="stem"
-              />
-              <DropSlot
-                class="label-slot label-roots-slot"
-                name="roots"
-                answer="roots"
-              />
-            </div>
-
-            <div id="success-2" class="success-2 success-message" v-if="done">
-              <p class="success-text">Well done! All labels are correct! 🎉</p>
-              <span class="success-icon">🌻</span>
-            </div>
-
-            <div data-dd-tray class="parts-tray" v-show="!trayEmpty">
-              <DragItem class="part" name="flower">Flower</DragItem>
-              <DragItem class="part" name="leaf">Leaf</DragItem>
-              <DragItem class="part" name="stem">Stem</DragItem>
-              <DragItem class="part" name="roots">Roots</DragItem>
-            </div>
-
-            <Button class="option-button reset" @click="reset">
-              Start Over
-            </Button>
-          </DragDrop>
-        </main>
-      </div>
-    </div>
+        <Button class="option-button reset" @click="reset"> Start Over </Button>
+      </DragDrop>
+    </main>
   </div>
 </template>
 
 <style scoped>
-.plant-canvas {
+.plant-game {
   min-height: 280px;
   background:
     radial-gradient(circle, rgba(78, 50, 232, 0.1) 1.5px, transparent 1.5px),
@@ -179,16 +170,9 @@ function switchGame(game) {
   background-size: 22px 22px;
   border: var(--border--lg);
   border-radius: var(--radius--md);
-}
-
-.plant-game-container {
+  padding-bottom: var(--padding--md);
   width: 100%;
   margin: 0;
-  padding-bottom: var(--padding--md);
-}
-
-:deep(.reset) {
-  background: var(--bg--danger--strong);
 }
 
 .plant-area {
@@ -257,41 +241,18 @@ function switchGame(game) {
   right: 110px;
 }
 
-.option-button.tab {
-  padding: var(--padding--sm) var(--padding--lg);
-}
-
-.option-button.tab:not(.active) {
-  --background-hover: var(--bg--info);
-  --color-hover: var(--text);
-}
-
 .tab-button-container .option-button {
-  border: var(--border-width--md) solid var(--line) !important;
-  border-radius: var(--radius--sm) !important;
-
-  background: var(--bg--accent);
-  color: var(--text);
-
-  font-family: inherit;
-  font-weight: var(--font-weight--bold);
+  --ui-bg: var(--bg--accent);
+  --button-bg-active: var(--bg--highlight--strong);
+  --button-bg-hover: var(--bg--info);
+  --button-color-hover: var(--text);
+  --ui-color: var(--text);
 }
-
 /*
   Tray holding the draggable plant parts and labels.
   Was ".canva-section" with an inline background from the Canva export;
   the inline value never applied because this rule used !important.
 */
-.parts-tray {
-  display: flex;
-  gap: var(--space--md);
-  border: var(--border--md);
-  border-radius: var(--radius--md);
-
-  background: var(--bg--card);
-  min-height: 100px;
-  padding: var(--padding--md);
-}
 
 .plant-activity {
   display: flex;
@@ -318,7 +279,7 @@ function switchGame(game) {
 
 /* Success message shown when a drag-and-drop activity is finished. */
 .success-text {
-  color: rgb(45, 80, 22);
+  color: var(--text--success);
 
   font-size: var(--font-size--xl);
   font-weight: var(--font-weight--bold);
@@ -329,6 +290,7 @@ function switchGame(game) {
   display: inline-block;
   font-size: var(--font-size--xl);
   line-height: 2.25rem;
+  opacity: 0;
   animation: confetti 1s 5 ease-out;
 }
 
