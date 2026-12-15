@@ -170,7 +170,7 @@ function saveCard(card) {
 /* ---------- wheel ---------- */
 
 function spin() {
-  resultColor.value = "var(--soft-purple)";
+  resultColor.value = "var(--purple--soft)";
   if (spinning.value) return;
 
   spinning.value = true;
@@ -425,7 +425,7 @@ defineExpose({ reset });
 }
 
 .testable-question-activity {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
 }
 
 .activity-heading {
@@ -454,7 +454,7 @@ defineExpose({ reset });
 .activity-heading :deep(p:last-child) {
   margin: 0;
 
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.6;
 }
 
@@ -614,7 +614,7 @@ defineExpose({ reset });
   margin: 18px 0 0;
   padding: 10px 13px;
 
-  background: var(--soft-purple);
+  background: var(--purple--soft);
   border: 2px solid var(--line);
   border-radius: 12px;
 
@@ -631,7 +631,7 @@ defineExpose({ reset });
   min-height: 170px;
   padding: 18px;
 
-  background: var(--soft-green);
+  background: var(--green--soft);
   border: 2px dashed var(--green);
   border-radius: 16px;
 }
@@ -639,7 +639,7 @@ defineExpose({ reset });
 .template-placeholder {
   margin: 0;
 
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.5;
 }
 
@@ -732,7 +732,7 @@ defineExpose({ reset });
 }
 
 .starter-if {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
 }
 
 .submitted-variable {
@@ -741,7 +741,7 @@ defineExpose({ reset });
   margin: 2px 3px;
   padding: 4px 8px;
 
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border: 2px solid var(--line);
   border-radius: 9px;
 
@@ -879,7 +879,7 @@ defineExpose({ reset });
 }
 
 .check-item :deep(small) {
-  color: var(--muted);
+  color: var(--text--muted);
 
   font-size: 0.9rem;
 }

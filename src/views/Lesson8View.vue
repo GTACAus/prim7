@@ -7,9 +7,10 @@ import Grid from "@/components/layout/Grid.vue";
 import VariableSummary from "@/components/content/VariableSummary.vue";
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
 import Button from "@/components/ui/Button.vue";
 import Media from "@/components/ui/Media.vue";
+import Callout from "@/components/ui/Callout.vue";
 import HighlightText from "@/components/activities/HighlightText.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
 import PredictionTable from "@/components/activities/PredictionTable.vue";
@@ -282,7 +283,7 @@ const posterCheck = ref(null);
       <Section name="nervous-system">
         <NerveImpulse />
 
-        <ContentBox class="l8-card">
+        <Card class="l8-card">
           <p class="l8-activity-instruction">
             <strong>Activity:</strong> Click on the information you think is
             most important to highlight it. The first one has been done for you.
@@ -292,14 +293,14 @@ const posterCheck = ref(null);
             :blocks="nervousSystemText"
             :required="3"
           />
-        </ContentBox>
+        </Card>
       </Section>
 
       <!-- ==================================================
            2. REACTION TIME
            ================================================== -->
       <Section name="reaction-time">
-        <ContentBox class="l8-card">
+        <Card class="l8-card">
           <p>
             <strong>Reaction time</strong> is how long it takes you to start
             moving after you notice something.
@@ -312,24 +313,24 @@ const posterCheck = ref(null);
             <strong>Reaction time</strong> is the time from the moment you see
             the ball to the moment your fingers start to squeeze.
           </p>
-        </ContentBox>
+        </Card>
 
         <p class="l8-activity-instruction">
           <strong>Activity:</strong> Click on the information you think is most
           important to highlight it. The first one has been done for you.
         </p>
         <Grid :cols="2" gap="lg" class="l8-bubbles">
-          <ContentBox class="l8-bubble">
+          <Card class="l8-bubble">
             <h3>How fast is it?</h3>
             <HighlightText name="how-fast-highlight" :blocks="howFastText" />
-          </ContentBox>
-          <ContentBox class="l8-bubble">
+          </Card>
+          <Card class="l8-bubble">
             <h3>Why is it different for everyone?</h3>
             <HighlightText
               name="why-different-highlight"
               :blocks="whyDifferentText"
             />
-          </ContentBox>
+          </Card>
         </Grid>
       </Section>
 
@@ -354,7 +355,7 @@ const posterCheck = ref(null);
            4. FAIR TEST TIME: VARIABLES, QUESTION, PREDICTION
            ================================================== -->
       <Section name="fair-test-plan">
-        <ContentBox class="l8-card">
+        <Card class="l8-card">
           <h3>Reaction Time Test</h3>
           <p>
             You will be using your sense of sight to measure how quickly you
@@ -368,7 +369,7 @@ const posterCheck = ref(null);
             <li>your left eye only</li>
             <li>your right eye only.</li>
           </ul>
-        </ContentBox>
+        </Card>
 
         <h3 class="l8-step-heading">
           What are the variables in this <strong>fair test</strong>?
@@ -428,10 +429,14 @@ const posterCheck = ref(null);
            5. THE REACTION TIME TEST
            ================================================== -->
       <Section name="reaction-test">
-        <p class="l8-callout">
+        <Callout
+          tag="p"
+          class="l8-callout"
+          :background="{ color: 'bg--success' }"
+        >
           Now it's time to put your own <strong>reaction time</strong> to the
           test! Make sure you are in an area without distractions.
-        </p>
+        </Callout>
         <ReactionTimeTest
           name="reaction-time-test"
           @change="results = $event"
@@ -442,7 +447,7 @@ const posterCheck = ref(null);
            6. GRAPH THE RESULTS
            ================================================== -->
       <Section name="results-graph">
-        <ContentBox class="l8-card">
+        <Card class="l8-card">
           <p>
             Now that you have your data from your reaction time test, you need
             to make a graph to visualise your results. Select either the bar
@@ -459,7 +464,7 @@ const posterCheck = ref(null);
             </li>
           </ul>
           <p>You decide what you want to share.</p>
-        </ContentBox>
+        </Card>
         <ReactionGraph name="reaction-graph" :results="results" />
       </Section>
 
@@ -468,13 +473,13 @@ const posterCheck = ref(null);
            ================================================== -->
       <Section name="observations">
         <Grid :cols="2" gap="lg">
-          <ContentBox class="l8-card">
+          <Card class="l8-card">
             <h3>Here is what you have completed so far:</h3>
             <ul class="l8-done-list">
               <li v-for="item in completedSoFar" :key="item">{{ item }}</li>
             </ul>
-          </ContentBox>
-          <ContentBox class="l8-card">
+          </Card>
+          <Card class="l8-card">
             <h3>What did you notice about how the experiment went?</h3>
             <p>Here you can mention:</p>
             <ul>
@@ -484,7 +489,7 @@ const posterCheck = ref(null);
               <li>Did you do extra steps?</li>
               <li>What was easy or hard?</li>
             </ul>
-          </ContentBox>
+          </Card>
         </Grid>
 
         <InputResponse class="l8-written">
@@ -514,7 +519,7 @@ const posterCheck = ref(null);
         </p>
 
         <Grid cols="2fr 3fr" gap="lg" align="start">
-          <ContentBox class="l8-card l8-example">
+          <Card class="l8-card l8-example">
             <span class="l8-eyebrow">Example</span>
             <h3>Reasoned prediction</h3>
             <p>
@@ -538,7 +543,7 @@ const posterCheck = ref(null);
                 test for my right eye only.
               </li>
             </ul>
-          </ContentBox>
+          </Card>
           <ReactionChart :results="EXAMPLE_RESULTS" />
         </Grid>
 
@@ -581,7 +586,7 @@ const posterCheck = ref(null);
            9. POSTER OR REPORT
            ================================================== -->
       <Section name="poster">
-        <ContentBox class="l8-card">
+        <Card class="l8-card">
           <p>
             Now you are ready to put this all together as a
             <strong>SCIENTIFIC POSTER</strong> or <strong>REPORT</strong>!
@@ -604,7 +609,7 @@ const posterCheck = ref(null);
           >
             Open the report template
           </Button>
-        </ContentBox>
+        </Card>
 
         <h3 class="l8-step-heading">
           Here is what you need to put where in the poster:
@@ -668,25 +673,17 @@ const posterCheck = ref(null);
     margin: 0 0 12px;
     padding: 10px 14px;
 
-    background: var(--soft-yellow);
+    background: var(--yellow--soft);
     border: 2px solid var(--line);
     border-radius: 12px;
   }
 
   .l8-callout {
-    margin: 0 0 18px;
-    padding: 14px 18px;
-
-    background: var(--soft-green);
-    border: 2px solid var(--line);
-    border-radius: 14px;
-    box-shadow: var(--shadow--sm);
-
     font-weight: 600;
   }
 
   .l8-eyebrow {
-    color: var(--accent-text);
+    color: var(--text--accent);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -702,7 +699,7 @@ const posterCheck = ref(null);
     margin-bottom: 18px;
     padding: 32px 20px;
 
-    background: var(--soft-blue);
+    background: var(--blue--soft);
     border: 3px dashed var(--line);
     border-radius: 20px;
 
@@ -719,7 +716,7 @@ const posterCheck = ref(null);
   }
 
   .l8-placeholder small {
-    color: var(--muted);
+    color: var(--text--muted);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -738,7 +735,7 @@ const posterCheck = ref(null);
 
   .l8-bubble h3 {
     margin: 0 0 8px;
-    color: var(--accent-text);
+    color: var(--text--accent);
   }
 
   /* ---------- Observations ---------- */
@@ -765,7 +762,7 @@ const posterCheck = ref(null);
     width: 22px;
     height: 22px;
 
-    background: var(--soft-green);
+    background: var(--green--soft);
     border: 2px solid var(--line);
     border-radius: 6px;
 
@@ -926,9 +923,9 @@ const posterCheck = ref(null);
 
   .l8-template-button {
     display: inline-block;
-    --background: var(--marker);
-    --color: var(--on-marker);
-    --background-hover: var(--marker-2);
+    --background: var(--bg--highlight--strong);
+    --color: var(--text--on-highlight);
+    --background-hover: var(--bg--highlight--alt);
   }
 
   .l8-checklist {

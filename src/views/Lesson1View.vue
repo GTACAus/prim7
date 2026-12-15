@@ -11,7 +11,6 @@ import LessonCard from "@/components/content/LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
 import ThinkBox from "@/components/activities/ThinkBox.vue";
 import Media from "@/components/ui/Media.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
 
 import { openVideo } from "@/composables/useModal.js";
 import Button from "@/components/ui/Button.vue";
@@ -457,7 +456,7 @@ const sections = [
         <QuestionWheel next-button-id="testableQuestionsNextButton" />
       </Section>
       <Section name="reasoned-prediction">
-        <ContentBox>
+        <Card>
           <p>
             You have a <strong>testable question</strong>. Next you make a
             <strong>reasoned prediction</strong>. State what you think the
@@ -473,7 +472,7 @@ const sections = [
             You can use a graphic organiser to help you write a
             <strong>reasoned prediction</strong>.
           </p>
-        </ContentBox>
+        </Card>
         <!-- <div class="diagram-box diagram-activity"> -->
         <div class="prediction-organiser">
           <div class="prediction-organiser-row row-header">
@@ -578,7 +577,7 @@ const sections = [
       </Section>
       <!-- ---------- Reasoned Prediction Builder ---------- -->
       <Section name="reasoned-builder">
-        <ContentBox>
+        <Card>
           <Grid cols="1fr minmax(140px, 20%)" align="center" gap="lg">
             <div class="prediction-video-instructions">
               <p class="activity-instruction">
@@ -613,7 +612,7 @@ const sections = [
               </span>
             </Button>
           </Grid>
-        </ContentBox>
+        </Card>
         <PredictionTable
           :change-options="changeOptions"
           :measure-options="measureOptions"
@@ -622,7 +621,7 @@ const sections = [
       </Section>
       <!-- ---------- Testing Reasoned Predictions ---------- -->
       <Section name="testing-predictions">
-        <ContentBox>
+        <Card>
           <p>
             To test a <strong>reasoned prediction</strong>, you do an
             <strong>experiment</strong>. Look at the results of these four
@@ -637,7 +636,7 @@ const sections = [
             Unsupported results still teach you something. That is what science
             is about!
           </p>
-        </ContentBox>
+        </Card>
         <PredictionTests :tests="predictionTests" />
       </Section>
     </template>
@@ -704,19 +703,19 @@ const sections = [
   }
 
   .row-relationship {
-    background: var(--soft-yellow);
+    background: var(--yellow--soft);
   }
 
   .row-prediction {
-    background: var(--soft-green);
+    background: var(--green--soft);
   }
 
   .row-reason {
-    background: var(--soft-purple);
+    background: var(--purple--soft);
   }
 
   .row-full {
-    background: var(--card);
+    background: var(--bg--card);
   }
 
   /* Span-2 cell (no right border on the spanning cell) */
@@ -752,7 +751,7 @@ const sections = [
   .prediction-organiser-cell:not(.reason-inline) > .cell-helper {
     display: block;
     font-size: 0.88rem;
-    color: var(--muted);
+    color: var(--text--muted);
     font-style: italic;
     line-height: 1.5;
   }
@@ -766,13 +765,13 @@ const sections = [
      ================================================== */
 
   .testable-card {
-    background: color-mix(in srgb, var(--soft-green) 50%, var(--surface) 50%);
-    border-top: var(--border-width--lg--bold) solid var(--green);
+    background: color-mix(in srgb, var(--green--soft) 50%, var(--bg--surface) 50%);
+    border-top: var(--border-width--xl--bold) solid var(--green);
   }
 
   .untestable-card {
-    background: color-mix(in srgb, var(--soft-orange) 20%, var(--surface) 80%);
-    border-top: var(--border-width--lg--bold) solid var(--orange);
+    background: color-mix(in srgb, var(--orange--soft) 20%, var(--bg--surface) 80%);
+    border-top: var(--border-width--xl--bold) solid var(--orange);
   }
 
   .question-check-list {
@@ -789,7 +788,7 @@ const sections = [
 
     padding: 14px 16px;
 
-    background: var(--soft-yellow);
+    background: var(--yellow--soft);
     border: 2px solid var(--line);
     border-radius: 14px;
 
@@ -1011,12 +1010,12 @@ const sections = [
   }
 
   .question-check-icon.correct {
-    background: var(--soft-green);
+    background: var(--green--soft);
     color: var(--text);
   }
 
   .question-check-icon.incorrect {
-    background: var(--soft-orange);
+    background: var(--orange--soft);
     color: var(--text);
   }
 }

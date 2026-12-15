@@ -108,7 +108,7 @@ const ariaLabel = computed(
         <path
           :d="`M${L} ${T}V${T + PH}H${W - R}`"
           fill="none"
-          stroke="var(--charcoal)"
+          stroke="var(--line)"
           stroke-width="3"
         />
       </svg>
@@ -156,7 +156,7 @@ const ariaLabel = computed(
 }
 
 .reaction-chart svg text {
-  fill: var(--charcoal);
+  fill: var(--text);
   font-weight: 700;
 }
 

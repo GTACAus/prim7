@@ -37,7 +37,12 @@
 @layer reset, tokens, base, components, pages, utilities;
 
 @layer tokens {
-  :root {
+  /* .surface--light: a light box inside a dark theme (a white card, a yellow
+     prompt...). It re-declares every token with its default value, so
+     everything inside uses the light roles (dark text, dark lines) whatever
+     the page theme says. */
+  :root,
+  .surface--light {
     /* Core GTAC palette */
     --cream: #f9f6e7;
     --paper: #fffdf4;
@@ -50,32 +55,68 @@
     --blue: #75dde8;
     --charcoal: #30332f;
 
-    /* Functional aliases */
-    --bg: var(--cream);
-    --card: var(--paper);
-    --text: var(--charcoal);
-    --muted: #62655f;
-    --soft: rgba(48, 51, 47, 0.16);
-    --line: var(--charcoal);
+    /* Palette tints */
+    --yellow--soft: #fff0a8;
+    --orange--soft: #ffd3c3;
+    --green--soft: #d7f5e9;
+    --purple--soft: #ded7ff;
+    --blue--soft: #d7f2f4;
 
-    --soft-yellow: #fff0a8;
-    --soft-orange: #ffd3c3;
-    --soft-green: #d7f5e9;
-    --soft-purple: #ded7ff;
-    --soft-blue: #d7f2f4;
+    /* ----- Role tokens -----
+       Components use these, never the palette above. Names are
+       --<part>--<role>[--strong]: part is bg, line or text.
+       A theme overrides them in src/styles/themes.css. */
+    --bg--card: var(--paper);
+    --bg--surface: white; /* inset cards on a card */
+    --text: var(--charcoal);
+    --text--muted: #62655f;
+    --line: var(--charcoal);
+    --line--soft: rgba(48, 51, 47, 0.16); /* soft shadows */
 
     --button: var(--green);
-    --button-hover: var(--purple);
+    --button--hover: var(--purple);
 
-    /* Theme tokens: components use these (not the palette) for anything a theme
-       may change. A theme overrides them in src/styles/themes.css. */
-    --surface: white; /* inset cards on a card */
-    --accent: var(--purple); /* label backgrounds */
-    --on-accent: white;
-    --accent-text: var(--purple); /* eyebrows, small headings */
-    --marker: var(--yellow); /* numbered circles, highlighted buttons */
-    --on-marker: var(--text);
-    --marker-2: var(--mint);
+    /* accent: labels, eyebrows, small headings */
+    --bg--accent: var(--purple--soft);
+    --bg--accent--strong: var(--purple);
+    --bg--accent--alt: var(--lavender);
+    --line--accent: var(--purple);
+    --line--accent--alt: var(--lavender);
+    --text--accent: var(--purple);
+    --text--on-accent: white;
+
+    /* success: correct answers, done states */
+    --bg--success: var(--green--soft);
+    --bg--success--strong: var(--green);
+    --line--success: var(--green);
+    --text--success: var(--green);
+
+    /* danger: wrong answers, try again, warnings */
+    --bg--danger: var(--orange--soft);
+    --bg--danger--strong: var(--orange);
+    --line--danger: var(--orange);
+    --text--danger: var(--orange);
+
+    /* highlight: numbered circles, highlighted buttons, hover */
+    --bg--highlight: var(--yellow--soft);
+    --bg--highlight--strong: var(--yellow);
+    --bg--highlight--alt: var(--mint);
+    --line--highlight: var(--yellow);
+    --text--on-highlight: var(--text);
+
+    /* info: explanations, worked examples */
+    --bg--info: var(--blue--soft);
+    --bg--info--strong: var(--blue);
+    --line--info: var(--blue);
+    --text--info: var(--blue);
+
+    /* Category tokens: one colour per kind of thing, used across lessons */
+    --variable--independent: var(--yellow);
+    --variable--dependent: var(--blue);
+    --variable--controlled: var(--green);
+    --variable--independent--soft: var(--yellow--soft);
+    --variable--dependent--soft: var(--blue--soft);
+    --variable--controlled--soft: var(--green--soft);
 
     --radius--sm: 12px;
     --radius--md: 20px;
@@ -88,32 +129,33 @@
     --shadow--size--soft: 4px;
     --shadow--sm: 0 var(--shadow--size--sm) 0 var(--line);
     --shadow--md: 0 var(--shadow--size--md) 0 var(--line);
-    --shadow--soft: 0 var(--shadow--size--soft) 0 var(--soft);
+    --shadow--soft: 0 var(--shadow--size--soft) 0 var(--line--soft);
 
     --border-width--sm: 1px;
     --border-width--md: 2px;
-    --border-width--lg: 4px;
+    --border-width--lg: 3px;
+    --border-width--xl: 4px;
     --border-width--sm--bold: calc(var(--border-width--sm) * 2);
     --border-width--md--bold: calc(var(--border-width--md) * 2);
     --border-width--lg--bold: calc(var(--border-width--lg) * 2);
+    --border-width--xl--bold: calc(var(--border-width--xl) * 2);
 
     --border--sm: var(--border-width--sm) solid var(--line);
     --border--md: var(--border-width--md) solid var(--line);
     --border--lg: var(--border-width--lg) solid var(--line);
+    --border--xl: var(--border-width--xl) solid var(--line);
 
     --border--sm--bold: var(--border-width--sm--bold) solid var(--line);
     --border--md--bold: var(--border-width--md--bold) solid var(--line);
     --border--lg--bold: var(--border-width--lg--bold) solid var(--line);
+    --border--xl--bold: var(--border-width--xl--bold) solid var(--line);
 
     --opacity--light: 0.2;
     --opacity--medium: 0.5;
     --opacity--strong: 0.8;
 
     /*----- Font Styling -----*/
-    /* Colors */
-    --color--muted: var(--muted);
-
-    /* Font Size */
+    --font-size--2xs: 0.625rem; /* small screens only: dense tables */
     --font-size--xs: 0.75rem;
     --font-size--sm: 0.85rem;
     --font-size--base: 1rem;
@@ -121,11 +163,18 @@
     --font-size--xl: clamp(1.3rem, 2vw, 1.7rem);
     --font-size--2xl: clamp(2.1rem, 3.2vw, 3rem);
 
+    --font-weight--regular: 400;
+    --font-weight--medium: 500;
+    --font-weight--semibold: 600;
+    --font-weight--bold: 700;
+    --font-weight--extrabold: 800;
+    --font-weight--black: 900;
+
     --letter-spacing--sm: 0.05rem;
     --letter-spacing--md: 0.1rem;
     --letter-spacing--lg: 0.2rem;
 
-    /* spacing scale */
+    /* spacing scale: gaps and anything that isn't padding or margin */
     --space--xs: 4px;
     --space--sm: 8px;
     --space--md: 12px;
@@ -133,34 +182,31 @@
     --space--xl: 24px;
     --space--2xl: 32px;
 
-    /* padding size */
-    --padding--xs: 4px;
-    --padding--sm: 8px;
-    --padding--md: 12px;
-    --padding--lg: 16px;
-    --padding--xl: 24px;
-    --padding--2xl: 32px;
+    /* common component padding and margin */
+    --padding--sm: var(--space--sm);
+    --padding--md: var(--space--md);
+    --padding--lg: var(--space--lg);
+    --padding--xl: var(--space--xl);
 
-    /* margin size */
-    --margin--xs: 4px;
-    --margin--sm: 8px;
-    --margin--md: 12px;
-    --margin--lg: 16px;
-    --margin--xl: 24px;
-    --margin--2xl: 32px;
+    --margin--sm: var(--space--sm);
+    --margin--md: var(--space--md);
+    --margin--lg: var(--space--lg);
+    --margin--xl: var(--space--xl);
 
     /* page dimensions */
-    --page-sm: 900px;
-    --page-base: 1200px;
-    --page-lg: 1700px;
+    --page--sm: 900px;
+    --page--base: 1200px;
+    --page--lg: 1700px;
 
     /* named z-index layers (kill 2000/3000/9999/10000) */
-    --z-header: 100;
-    --z-modal: 200;
-    --z-drag-ghost: 300;
+    --z--header: 100;
+    --z--modal: 200;
+    --z--drag-ghost: 300;
 
-    --animation-pop-in: pop-fade-in 0.5s ease;
+    --animation--pop-in: pop-fade-in 0.5s ease;
+  }
 
+  :root {
     touch-action: pan-x pan-y;
     height: 100%;
   }
@@ -196,6 +242,12 @@
 }
 
 @layer base {
+  /* A light box's own text colour: color is inherited as a value, not a token,
+     so without this it keeps the dark theme's white from its parent. */
+  .surface--light {
+    color: var(--text);
+  }
+
   .noselect {
     -webkit-touch-callout: none; /* iOS Safari */
     -webkit-user-select: none; /* Safari */
@@ -230,7 +282,7 @@
 
   ::-webkit-scrollbar-thumb:hover {
     border: 0px solid transparent;
-    background: var(--button-hover);
+    background: var(--button--hover);
     width: 8px;
   }
 
@@ -246,7 +298,7 @@
   input[type="checkbox"]::before {
     content: "✓";
 
-    color: var(--charcoal);
+    color: var(--text);
     font-size: 14px;
     font-weight: bold;
 
@@ -264,7 +316,7 @@
     height: 20px;
 
     background: var(--paper);
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 4px;
 
     display: grid;
@@ -279,7 +331,7 @@
   }
 
   input[type="checkbox"]:checked {
-    background: var(--soft-green);
+    background: var(--green--soft);
   }
 
   /* Animate the symbol in */
@@ -334,7 +386,7 @@
 
   .diagram-box {
     border-radius: 20px;
-    color: var(--muted);
+    color: var(--text--muted);
   }
 
   /* Class for making something pop and fade into the screen */
@@ -424,7 +476,7 @@
   }
 
   .tab:not(.active) {
-    background: var(--soft-green);
+    background: var(--green--soft);
     color: #30332f;
   }
 
@@ -443,10 +495,10 @@
     background: var(--button);
     color: white;
 
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 12px;
 
-    box-shadow: 0 4px 0 var(--charcoal);
+    box-shadow: 0 4px 0 var(--line);
 
     font-family: inherit;
     font-size: 0.95rem;
@@ -477,7 +529,7 @@
   }
 
   .general-button:hover {
-    background: var(--button-hover);
+    background: var(--button--hover);
     transform: translateY(-2px);
     box-shadow: var(--shadow--md);
   }
@@ -532,8 +584,8 @@
   }
 
   .prediction-button {
-    color: var(--charcoal);
-    background: var(--soft-green);
+    color: var(--text);
+    background: var(--green--soft);
     min-width: 150px;
   }
 
@@ -543,7 +595,7 @@
 
   .prediction-button.selected-answer {
     color: var(--paper);
-    background: var(--button-hover);
+    background: var(--button--hover);
     box-shadow: none;
     transform: translateY(3px);
   }
@@ -587,21 +639,8 @@
     padding: 12px 14px;
     border: 2px solid var(--line);
     border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 3px 0 var(--soft);
-  }
-
-  .formula-step-number {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    border: 2px solid var(--line);
-    border-radius: 50%;
-    font-weight: 700;
-    background: var(--marker-2);
-    color: var(--on-marker);
+    background: var(--bg--surface);
+    box-shadow: 0 3px 0 var(--line--soft);
   }
 
   .formula-step strong {
@@ -611,7 +650,7 @@
   }
 
   .formula-step span {
-    color: var(--muted);
+    color: var(--text--muted);
     line-height: 1.45;
   }
 }

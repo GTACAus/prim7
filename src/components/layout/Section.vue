@@ -11,6 +11,8 @@ import {
 } from "vue";
 import Button from "@/components/ui/Button.vue";
 import Card from "../ui/Card.vue";
+import Pill from "../ui/Pill.vue";
+import Callout from "../ui/Callout.vue";
 
 const props = defineProps({
   name: { type: String, default: "" },
@@ -96,7 +98,7 @@ function completeIfLast() {
 onMounted(completeIfLast);
 watch([complete, locked], completeIfLast);
 function scrollTo() {
-  // element is the <ContentBox> component, so scroll its root element
+  // element is the <Card> component, so scroll its root element
   element.value?.$el?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 page?.registerSection(sectionId.value, { reset, scrollTo });
@@ -118,51 +120,44 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
     :id="sectionId"
     :class="{ locked, completed }"
   >
-    <h2 v-if="sectionTitle" class="section-title">
+    <Pill
+      v-if="sectionTitle"
+      tag="h2"
+      class="section-title"
+      :background="{ color: 'bg--highlight--strong' }"
+      :text="{ color: 'text' }"
+      :border="{ radius: 'sm' }"
+      margin="0 0 xl"
+    >
       <slot name="title">{{ sectionTitle }}</slot>
-    </h2>
+    </Pill>
     <slot />
     <template v-if="!sectionLast">
       <Button v-if="showNext" class="next-button" @click="next">Next</Button>
 
-      <p v-if="completed && showCompleteNote" class="completed-note">
+      <Callout
+        v-if="completed && showCompleteNote"
+        tag="p"
+        class="completed-note"
+        :background="{ color: 'bg--success' }"
+        :shadow="{ size: 'none' }"
+        padding="sm md"
+        margin="0"
+      >
         Completed — next activity unlocked.
-      </p>
+      </Callout>
     </template>
   </Card>
 </template>
 
 <style scoped>
 /* ---------- Main lesson sections ---------- */
-.section-title {
-  display: inline-block;
-  align-items: center;
-
-  margin: 0 0 var(--margin--xl);
-  padding: var(--padding--sm) var(--padding--lg);
-
-  background: var(--yellow);
-  color: var(--charcoal);
-
-  border: var(--border--md);
-  border-radius: var(--radius--sm);
-
-  box-shadow: var(--shadow--sm);
-
-  font-size: var(--font-size--sm);
-  font-weight: 700;
-  letter-spacing: var(--letter-spacing--sm);
-  text-transform: uppercase;
-}
-
 .next-button {
   --padding: var(--padding--md) var(--padding--lg);
-  --background: var(--orange);
-
-  --background-hover: var(--purple);
-
-  --background-active: var(--purple);
-  --border-color-active: var(--charcoal);
+  --background: var(--bg--danger--strong);
+  --background-hover: var(--bg--accent--strong);
+  --background-active: var(--bg--accent--strong);
+  --border-color-active: var(--line);
 
   margin-top: var(--margin--xl);
   width: fit-content;
@@ -185,14 +180,9 @@ defineExpose({ locked, completed, complete, reset, next, scrollTo });
   display: none;
 
   width: fit-content;
-  padding: var(--padding--sm) var(--padding--md);
-
-  background: var(--soft-green);
-  border: var(--border--md);
-  border-radius: var(--radius--sm);
 
   font-size: var(--font-size--sm);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .section.completed .completed-note {

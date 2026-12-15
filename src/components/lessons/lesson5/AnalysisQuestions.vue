@@ -129,8 +129,8 @@ defineExpose({ isComplete, solved, reset });
   display: inline-block;
   margin-bottom: 10px;
   padding: 5px 9px;
-  background: var(--soft-purple);
-  border: 2px solid var(--charcoal);
+  background: var(--purple--soft);
+  border: 2px solid var(--line);
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 800;
@@ -142,7 +142,7 @@ defineExpose({ isComplete, solved, reset });
   margin-top: 10px;
   padding: 14px;
   background: var(--paper);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 14px;
 }
 

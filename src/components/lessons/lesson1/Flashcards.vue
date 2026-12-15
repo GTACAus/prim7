@@ -155,7 +155,7 @@ defineExpose({ reset });
             <Card
               v-if="!done"
               class="current-card"
-              :accent="{ top: 'lg', color: 'green' }"
+              :accent="{ top: 'xl', color: 'green' }"
               :border="{ width: 'md', radius: 'sm' }"
               :shadow="{ size: 'sm' }"
               :class="{
@@ -217,14 +217,14 @@ defineExpose({ reset });
 <style scoped>
 .flashcard-box {
   padding: 12px;
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border: 3px solid var(--line);
   border-radius: 22px;
   box-shadow: 0 5px 0 var(--line);
 }
 
 .flashcard-content {
-  background-color: var(--soft-blue);
+  background-color: var(--blue--soft);
   padding: 50px 0;
   flex: 1;
   display: flex;
@@ -265,12 +265,12 @@ defineExpose({ reset });
 
 .left-pile {
   border-color: var(--mint);
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .right-pile {
   border-color: var(--yellow);
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
 }
 
 .card-count {
@@ -312,7 +312,7 @@ defineExpose({ reset });
   }
 
   .center-section {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size--xl);
   }
 }
 
@@ -378,7 +378,7 @@ defineExpose({ reset });
 
 .btn-investigable,
 .btn-uninvestigable {
-  --background-hover: var(--button-hover);
+  --background-hover: var(--button--hover);
   --color-hover: var(--paper);
 }
 
@@ -417,7 +417,7 @@ defineExpose({ reset });
 
 .pile-card {
   box-shadow: var(--shadow--sm);
-  background: var(--surface);
+  background: var(--bg--surface);
   border-radius: var(--radius--sm);
   padding: var(--padding--sm);
   font-size: var(--font-size--xs);

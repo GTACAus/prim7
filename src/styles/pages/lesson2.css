@@ -17,35 +17,16 @@
       box-shadow: none;
     }
 
-    .formula-step-number {
-      background: var(--yellow);
-    }
-
-    .formula-step.measure .formula-step-number {
-      background: var(--lavender);
-    }
-
-    .formula-step.control .formula-step-number {
-      background: var(--mint);
-    }
-
     .variable-type-grid {
       margin-top: 18px;
     }
 
     .fair-test-rule {
-      margin: 22px 0 0;
-      padding: 16px 18px;
-      border: 2px solid var(--line);
-      border-radius: 16px;
-      background: var(--soft-yellow);
-      box-shadow: var(--shadow--sm);
       font-weight: 500;
       text-align: center;
-      color: var(--text);
     }
 
-    #choose-ball-pair .content-box {
+    #choose-ball-pair .card {
       padding: 14px 18px;
     }
 

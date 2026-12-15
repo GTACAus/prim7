@@ -507,8 +507,8 @@ defineExpose({ sectionClass });
 .partd-builder-complete {
   margin-top: 14px;
   padding: 14px 16px;
-  background: var(--soft-green);
-  border: 2px solid var(--charcoal);
+  background: var(--green--soft);
+  border: 2px solid var(--line);
   border-left: 8px solid var(--green);
   border-radius: 14px;
   line-height: 1.5;
@@ -533,7 +533,7 @@ defineExpose({ sectionClass });
 
 .partd-analysis-panel {
   margin-top: 18px;
-  background: linear-gradient(to bottom, white, var(--soft-blue) 220%);
+  background: linear-gradient(to bottom, white, var(--blue--soft) 220%);
 }
 
 .partd-analysis-panel[hidden],
@@ -599,7 +599,7 @@ defineExpose({ sectionClass });
 */
 .stop-and-check-graph :deep(.partd-site1-bar),
 .stop-and-check-graph :deep(.partd-site2-bar) {
-  stroke: var(--charcoal);
+  stroke: var(--line);
   stroke-width: 3.5;
   opacity: 1;
 }
@@ -638,9 +638,9 @@ defineExpose({ sectionClass });
   padding: 10px;
 
   background: white;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-top: 6px solid var(--green);
-  box-shadow: 0 6px 0 var(--charcoal);
+  box-shadow: 0 6px 0 var(--line);
   border-radius: 10px;
 }
 
@@ -656,7 +656,7 @@ defineExpose({ sectionClass });
   height: 96px;
   overflow: hidden;
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 50%;
 
   background: rgba(255, 255, 255, 0.72);
@@ -676,18 +676,18 @@ defineExpose({ sectionClass });
 }
 
 .more-less-button {
-  color: var(--charcoal);
-  background: var(--soft-green);
+  color: var(--text);
+  background: var(--green--soft);
   min-width: 110px;
 }
 
 .more-less-button:hover {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
 }
 
 .more-less-button.selected-answer {
   color: var(--paper);
-  background: var(--button-hover);
+  background: var(--button--hover);
   box-shadow: none;
   transform: translateY(3px);
 }
@@ -721,7 +721,7 @@ defineExpose({ sectionClass });
   width: 100%;
   height: 200px;
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 12px;
 }
 

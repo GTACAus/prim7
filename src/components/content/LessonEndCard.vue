@@ -12,6 +12,7 @@
   The parent decides when it shows (v-if / v-show).
 */
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
 import { saveLessonPDF, savingPDF } from "@/composables/useSaveLessonPDF.js";
 
 defineProps({
@@ -26,7 +27,15 @@ defineProps({
 </script>
 
 <template>
-  <div class="lesson-completion-card" role="status" aria-live="polite">
+  <Card
+    class="lesson-completion-card"
+    role="status"
+    aria-live="polite"
+    :background="{ color: 'bg--card' }"
+    :border="{ width: 'lg', radius: 'md' }"
+    padding="0"
+    margin="xl 0 0"
+  >
     <header class="lesson-completion-banner">
       <h2>
         {{ title || `You have completed Lesson ${lessonNumber}` }}
@@ -66,73 +75,62 @@ defineProps({
         </Button>
       </div>
     </div>
-  </div>
+  </Card>
 </template>
 
 <style scoped>
 .lesson-completion-card {
-  margin-top: 28px;
   overflow: hidden;
 
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow--md);
-
-  color: var(--text);
   text-align: center;
 
-  --banner-bg: var(--soft-green);
-  --pill-bg: var(--soft-purple);
-  --pill-border: var(--purple);
+  --banner-bg: var(--bg--success);
+  --pill-bg: var(--bg--accent);
+  --pill-border: var(--line--accent);
   --heading-color: var(--text);
-
-  animation: pop-fade-in 0.5s ease;
 }
 
 /* dark theme: the soft pastels would clash with white text */
 :root[data-theme="dark"] .lesson-completion-card {
-  --banner-bg: var(--accent);
-  --pill-bg: var(--surface);
-  --heading-color: var(--accent-text);
+  --banner-bg: var(--bg--accent--strong);
+  --pill-bg: var(--bg--surface);
+  --heading-color: var(--text--accent);
 }
 
 .lesson-completion-banner {
-  padding: 22px 20px 18px;
+  padding: var(--padding--xl) var(--padding--xl) var(--padding--lg);
 
   background: var(--banner-bg);
-  border-bottom: 3px solid var(--line);
+  border-bottom: var(--border--lg);
 }
 
 .lesson-completion-banner h2 {
   display: block;
-  margin: 0 0 4px;
+  margin: 0 0 var(--space--xs);
 
   text-transform: capitalize;
   color: var(--heading-color);
-  font-size: 2rem;
-  letter-spacing: 0.01em;
+  font-size: var(--font-size--xl);
 }
 
 .lesson-completion-banner h3 {
   display: block;
   margin: 0;
 
-  color: var(--accent-text);
-  font-size: 1.15rem;
+  color: var(--text--accent);
+  font-size: var(--font-size--lg);
   text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
 }
 
 .lesson-completion-body {
-  padding: 20px 24px 24px;
+  padding: var(--padding--xl);
 }
 
 .lesson-recap-intro {
   margin: 0;
-  color: var(--text);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   line-height: 1.5;
 }
 
@@ -140,11 +138,10 @@ defineProps({
   display: grid;
   width: fit-content;
   max-width: 100%;
-  gap: 8px;
-  margin: 12px auto 16px;
+  gap: var(--space--sm);
+  margin: var(--margin--md) auto var(--margin--lg);
   padding: 0;
 
-  color: var(--text);
   text-align: left;
   line-height: 1.4;
   list-style: none;
@@ -154,15 +151,16 @@ defineProps({
 .lesson-recap-list :deep(li) {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space--md);
 
   margin: 0;
-  padding: 8px 14px 8px 8px;
+  padding: var(--padding--sm) var(--padding--lg) var(--padding--sm)
+    var(--padding--sm);
 
-  border: 2px solid var(--pill-border);
+  border: var(--border-width--md) solid var(--pill-border);
   color: var(--text);
-  font-weight: 700;
-  border-radius: 999px;
+  font-weight: var(--font-weight--bold);
+  border-radius: var(--radius--pill);
   counter-increment: recap;
 }
 
@@ -175,23 +173,22 @@ defineProps({
   width: 1.7rem;
   height: 1.7rem;
 
-  background: var(--soft-yellow);
-  border: 2px solid var(--marker);
-  border-radius: 50%;
+  background: var(--bg--highlight);
+  border: var(--border-width--md) solid var(--line--highlight);
+  border-radius: var(--radius--round);
 
-  color: var(--on-marker, var(--charcoal));
-  font-size: 0.85rem;
-  font-weight: 700;
+  color: var(--text--on-highlight);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 .lesson-completion-closing {
-  padding-top: 16px;
-  border-top: 2px dashed var(--green);
+  padding-top: var(--padding--lg);
+  border-top: var(--border-width--md) dashed var(--line--success);
 }
 
 .lesson-completion-closing p {
   margin: 0;
-  color: var(--text);
   line-height: 1.5;
 }
 
@@ -199,11 +196,11 @@ defineProps({
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
+  gap: var(--space--md);
 
   width: 240px;
   max-width: 100%;
-  margin: 14px auto 0;
+  margin: var(--margin--lg) auto 0;
 }
 
 /* Both buttons fill the column; overrides the header's save button layout */
@@ -212,46 +209,46 @@ defineProps({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: var(--space--sm);
 
   width: 100%;
   margin: 0;
 }
 
 .lesson-completion-actions :deep(.home-button) {
-  --background: var(--card);
+  --background: var(--bg--card);
   --color: var(--text);
 }
 
 /* Same look as the header's buttons (PageHeader.vue). Kept light (no
    .lesson-completion-actions) so the colour theme's header-button rules still win. */
 :deep(.home-button) {
-  --background-hover: var(--soft-yellow);
-  --background-active: var(--yellow);
+  --background-hover: var(--bg--highlight);
+  --background-active: var(--bg--highlight--strong);
 
-  border-top: 5px solid var(--marker);
+  border-top: var(--border-width--lg--bold) solid var(--line--highlight);
 }
 
 :deep(.save-work-button) {
-  background: var(--purple) !important;
-  color: var(--paper) !important;
+  background: var(--bg--accent--strong) !important;
+  color: var(--text--on-accent) !important;
 }
 
 :deep(.save-work-button:hover) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 :deep(.save-work-button:active) {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--line);
+  box-shadow: 0 var(--border-width--sm) 0 var(--line);
 }
 
 @media (max-width: 800px) {
   :deep(.save-work-button),
   :deep(.home-button) {
-    padding: 10px 14px;
-    font-size: 0.7rem;
+    padding: var(--padding--md) var(--padding--lg);
+    font-size: var(--font-size--xs);
     white-space: nowrap;
   }
 }

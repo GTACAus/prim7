@@ -311,7 +311,7 @@ watch(
     filter: grayscale(1);
     cursor: not-allowed;
     transform: none;
-    box-shadow: 0 4px 0 var(--charcoal);
+    box-shadow: 0 4px 0 var(--line);
   }
 
   .control-button:not(:disabled):hover::before {

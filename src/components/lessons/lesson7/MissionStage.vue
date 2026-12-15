@@ -46,13 +46,13 @@ defineProps({
         <div class="mission-window-body">
           <!-- The title bar already shows the mission, so only show stage progress. -->
           <div v-if="chip" class="stage-progress-row">
-            <span class="stage-progress-chip">{{ chip }}</span>
+            <span class="stage-progress-chip surface--light">{{ chip }}</span>
           </div>
 
           <slot />
 
           <div
-            class="variable-feedback stage-feedback"
+            class="variable-feedback stage-feedback surface--light"
             :class="feedback ? 'feedback-' + feedback.variant : null"
             role="status"
             aria-live="polite"
@@ -64,7 +64,7 @@ defineProps({
               <span class="ball-pair-feedback-text">{{ feedback.text }}</span>
             </template>
           </div>
-          <p v-if="prompt" class="activity-prompt" v-html="prompt"></p>
+          <p v-if="prompt" class="activity-prompt surface--light" v-html="prompt"></p>
         </div>
       </div>
     </div>
@@ -131,14 +131,14 @@ defineProps({
   gap: 5px;
   margin-top: 18px;
   padding: 14px 16px;
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 14px;
   line-height: 1.45;
   animation: pop-fade-in 0.5s ease;
 }
 
 .variable-feedback {
-  color: var(--charcoal);
+  color: var(--text);
 }
 
 /* Only show feedback after CHECK has given it a result */
@@ -148,12 +148,12 @@ defineProps({
 }
 
 .feedback-success {
-  background: var(--soft-green);
+  background: var(--green--soft);
   border-left: 9px solid var(--green);
 }
 
 .feedback-try-again {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   border-left: 9px solid var(--orange);
 }
 
@@ -162,7 +162,7 @@ defineProps({
 }
 
 .ball-pair-feedback-text {
-  color: var(--charcoal);
+  color: var(--text);
 }
 
 /* v-show hides inactive stages. Every stage sits in the same grid cell of
@@ -209,11 +209,11 @@ defineProps({
 :slotted(.activity-prompt) {
   margin-top: 18px;
   padding: 14px 16px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-left: 9px solid var(--yellow);
   border-radius: 14px;
-  background: var(--soft-yellow);
-  color: var(--charcoal);
+  background: var(--yellow--soft);
+  color: var(--text);
   line-height: 1.5;
   font-weight: 600;
 }

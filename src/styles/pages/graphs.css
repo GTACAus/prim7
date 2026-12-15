@@ -10,7 +10,7 @@
     /* ---------- Shared graph foundations used on this page ---------- */
     .graph-control-card,
     .graph-stage-card {
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 20px;
       box-shadow: var(--shadow--sm);
     }
@@ -20,7 +20,7 @@
         to bottom,
         var(--paper) 0%,
         var(--paper) 60%,
-        var(--soft-blue) 180%
+        var(--blue--soft) 180%
       );
     }
     .graph-control-card h3 {
@@ -29,7 +29,7 @@
     }
     .graph-control-card > p {
       margin: 0;
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.5;
     }
     .graph-stage-card {
@@ -56,7 +56,7 @@
     }
     .graph-stage-heading p {
       margin: 3px 0 0;
-      color: var(--muted);
+      color: var(--text--muted);
       font-size: 0.92rem;
     }
     .graph-svg-wrap {
@@ -77,7 +77,7 @@
       stroke-width: 1;
     }
     .graph-axis {
-      stroke: var(--charcoal);
+      stroke: var(--line);
       stroke-width: 3;
       stroke-linecap: round;
     }
@@ -94,7 +94,7 @@
       cursor: not-allowed;
       pointer-events: none;
       transform: none;
-      box-shadow: 0 4px 0 var(--charcoal);
+      box-shadow: 0 4px 0 var(--line);
     }
 
     .challenge-step-label {
@@ -102,8 +102,8 @@
       margin-bottom: 5px;
       padding: 6px 10px;
       width: fit-content;
-      background: var(--soft-blue);
-      border: 2px solid var(--charcoal);
+      background: var(--blue--soft);
+      border: 2px solid var(--line);
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
@@ -113,7 +113,7 @@
       padding: 10px 12px;
       background: var(--paper);
       color: var(--text);
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 13px;
       box-shadow: 0 3px 0 rgba(48, 51, 47, 0.24);
       font: inherit;
@@ -126,16 +126,16 @@
     }
     .challenge-choice:hover,
     .challenge-choice:focus-visible {
-      background: var(--soft-yellow);
+      background: var(--yellow--soft);
       transform: translateY(-2px);
       outline: 3px solid rgba(78, 50, 232, 0.2);
     }
     .challenge-choice.correct-choice {
-      background: var(--soft-green);
+      background: var(--green--soft);
       border-color: var(--green);
     }
     .challenge-choice.try-again-choice {
-      background: var(--soft-orange);
+      background: var(--orange--soft);
       border-color: var(--orange);
       animation: choice-buzz 0.28s ease;
     }
@@ -147,8 +147,8 @@
       margin-top: 14px;
       margin-bottom: 20px;
       padding: 12px 14px;
-      background: var(--soft-blue);
-      border: 2px solid var(--charcoal);
+      background: var(--blue--soft);
+      border: 2px solid var(--line);
       border-left: 8px solid var(--blue);
       border-radius: 13px;
       line-height: 1.45;
@@ -158,11 +158,11 @@
       margin-bottom: 3px;
     }
     :where(.challenge-feedback).success {
-      background: var(--soft-green);
+      background: var(--green--soft);
       border-left-color: var(--green);
     }
     :where(.challenge-feedback).try-again {
-      background: var(--soft-orange);
+      background: var(--orange--soft);
       border-left-color: var(--orange);
     }
     .practice-table {
@@ -173,15 +173,15 @@
     .practice-table th,
     .practice-table td {
       padding: 7px 8px;
-      border: 1px solid var(--charcoal);
+      border: 1px solid var(--line);
       text-align: center;
       font-size: 0.88rem;
     }
     .practice-table th {
-      background: var(--soft-yellow);
+      background: var(--yellow--soft);
     }
     .practice-table th:last-child {
-      background: var(--soft-purple);
+      background: var(--purple--soft);
     }
 
     /* ==================================================
@@ -200,8 +200,8 @@
        ================================================== */
     .partb-data-card {
       padding: 20px;
-      background: linear-gradient(to bottom, var(--paper), var(--soft-blue) 190%);
-      border: 3px solid var(--charcoal);
+      background: linear-gradient(to bottom, var(--paper), var(--blue--soft) 190%);
+      border: 3px solid var(--line);
       border-radius: 20px;
       box-shadow: var(--shadow--sm);
     }
@@ -213,7 +213,7 @@
 
     .partb-data-card > p,
     .partb-control-panel > p {
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.5;
     }
 
@@ -242,12 +242,12 @@
     }
 
     .partb-average-cell {
-      background: var(--soft-blue);
+      background: var(--blue--soft);
       font-weight: 800;
     }
 
     .partb-average-cell.calculated {
-      background: var(--soft-green);
+      background: var(--green--soft);
       animation: pop-fade-in 0.45s ease;
     }
 
@@ -279,7 +279,7 @@
       padding: 14px;
       min-height: 82px;
       background: var(--paper);
-      border: 2px dashed var(--charcoal);
+      border: 2px dashed var(--line);
       border-radius: 14px;
     }
 
@@ -288,28 +288,28 @@
       padding: 9px 13px;
       background: white;
       color: var(--text);
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-top: 6px solid var(--blue);
       border-radius: 12px;
-      box-shadow: 0 3px 0 var(--charcoal);
+      box-shadow: 0 3px 0 var(--line);
       font: inherit;
       font-weight: 700;
     }
 
     .axis-card:hover {
-      background: var(--soft-blue);
+      background: var(--blue--soft);
     }
 
     .axis-card:active {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--charcoal);
+      box-shadow: 0 1px 0 var(--line);
     }
 
     .partb-builder-prompt {
       margin-top: 16px;
       padding: 14px;
-      background: var(--soft-blue);
-      border: 2px solid var(--charcoal);
+      background: var(--blue--soft);
+      border: 2px solid var(--line);
       border-radius: 14px;
       line-height: 1.5;
     }
@@ -331,7 +331,7 @@
 
     .axis-slot {
       --dd-accent: var(--purple);
-      --dd-slot-hover-bg: var(--soft-yellow);
+      --dd-slot-hover-bg: var(--yellow--soft);
       position: absolute;
       display: flex;
       align-items: center;
@@ -340,7 +340,7 @@
       background: rgba(215, 242, 244, 0.86);
       border: 2.5px dashed var(--blue);
       border-radius: 9px;
-      color: var(--muted);
+      color: var(--text--muted);
       font-size: inherit;
       font-weight: 700;
       text-align: center;
@@ -365,12 +365,12 @@
     }
 
     .axis-slot.dd-rejected {
-      background: var(--soft-orange);
+      background: var(--orange--soft);
       border-color: var(--orange);
     }
 
     .axis-slot.dd-filled {
-      background: var(--soft-green);
+      background: var(--green--soft);
       border-color: var(--green);
       border-style: solid;
     }
@@ -477,7 +477,7 @@
     #partBGraphSvg .partb-intersection-point,
     .linegraph-svg .partb-intersection-point {
       fill: var(--orange);
-      stroke: var(--charcoal);
+      stroke: var(--line);
       stroke-width: 3;
       opacity: 0;
       pointer-events: none;
@@ -493,7 +493,7 @@
 
     #partBGraphSvg .partb-intersection-point.wrong,
     .linegraph-svg .partb-intersection-point.wrong {
-      fill: var(--soft-orange);
+      fill: var(--orange--soft);
       stroke: var(--orange);
     }
 
@@ -521,7 +521,7 @@
     .partc-analysis-panel,
     .partc-complete-card {
       background: white;
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 20px;
       box-shadow: var(--shadow--sm);
     }
@@ -537,7 +537,7 @@
       align-items: center;
       margin-bottom: 18px;
       padding: 18px 20px;
-      background: var(--soft-purple);
+      background: var(--purple--soft);
     }
 
     .partc-story-card h3,
@@ -554,12 +554,12 @@
     .partc-analysis-panel > p,
     .partc-complete-card > p {
       margin: 0;
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.55;
     }
 
     .partc-data-table tr.partc-complete-row td {
-      background: var(--soft-green);
+      background: var(--green--soft);
     }
 
     #partCGraphSvg .partc-category-label.active {
@@ -581,7 +581,7 @@
     .partd-analysis-panel,
     .partd-complete-card {
       background: white;
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 20px;
       box-shadow: var(--shadow--sm);
     }
@@ -596,7 +596,7 @@
 
     .partd-intro-card {
       margin-bottom: 18px;
-      background: var(--soft-purple);
+      background: var(--purple--soft);
     }
 
     .partd-intro-card h3,
@@ -613,19 +613,19 @@
     .partd-analysis-panel > p,
     .partd-complete-card > p {
       margin: 0;
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.55;
     }
 
     #bar-compare.partd-edit-site1 .partd-data-table th:nth-child(2),
     #bar-compare.partd-edit-site1 .partd-data-table td:nth-child(2) {
-      background: var(--soft-purple);
+      background: var(--purple--soft);
       font-weight: 800;
     }
 
     #bar-compare.partd-edit-site2 .partd-data-table th:nth-child(3),
     #bar-compare.partd-edit-site2 .partd-data-table td:nth-child(3) {
-      background: var(--soft-green);
+      background: var(--green--soft);
       font-weight: 800;
     }
 
@@ -652,7 +652,7 @@
       .partd-builder-controls
       input[type="range"]::-webkit-slider-runnable-track {
       height: 8px;
-      border: 1px solid var(--charcoal);
+      border: 1px solid var(--line);
       border-radius: 999px;
       background: linear-gradient(
         to right,
@@ -668,14 +668,14 @@
       height: 15px;
       margin-top: -3.5px;
       appearance: none;
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 50%;
       background: var(--partd-slider-fill);
     }
 
     #bar-compare .partd-builder-controls input[type="range"]::-moz-range-track {
       height: 8px;
-      border: 1px solid var(--charcoal);
+      border: 1px solid var(--line);
       border-radius: 999px;
       background: linear-gradient(
         to right,
@@ -693,7 +693,7 @@
     #bar-compare .partd-builder-controls input[type="range"]::-moz-range-thumb {
       width: 16px;
       height: 16px;
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 50%;
       background: var(--partd-slider-fill);
     }
@@ -703,7 +703,7 @@
       flex-wrap: wrap;
       gap: 10px 18px;
       margin: 10px 0 8px;
-      color: var(--muted);
+      color: var(--text--muted);
       font-size: 0.86rem;
       font-weight: 700;
     }
@@ -717,13 +717,13 @@
     .partd-swatch {
       width: 18px;
       height: 18px;
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 4px;
     }
 
     #partDGraphSvg .partd-site1-bar,
     #partDGraphSvg .partd-site2-bar {
-      stroke: var(--charcoal);
+      stroke: var(--line);
       stroke-width: 2.5;
       transition:
         y 0.18s ease,
@@ -801,7 +801,7 @@
     .project-question-card {
       padding: 15px 16px;
       background: var(--paper);
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 14px;
     }
 
@@ -830,7 +830,7 @@
       min-height: 0;
 
       background: white;
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 14px;
     }
     .pdf-modal-image {
@@ -839,7 +839,7 @@
       max-height: 72vh;
       object-fit: contain;
       background: white;
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 14px;
     }
 
@@ -915,7 +915,7 @@
     .formula-step ul {
       margin: 5px 0 0;
       padding-left: 20px;
-      color: var(--muted);
+      color: var(--text--muted);
     }
 
     .formula-step li {
@@ -1133,9 +1133,9 @@
 
     .more-less-button.try-again-choice,
     .prediction-button.try-again-choice {
-      background: var(--soft-orange);
+      background: var(--orange--soft);
       border-color: var(--orange);
-      color: var(--charcoal);
+      color: var(--text);
       animation: choice-buzz 0.28s ease;
     }
   }

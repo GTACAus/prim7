@@ -188,7 +188,7 @@ function switchGame(game) {
   min-height: 280px;
   background:
     radial-gradient(circle, rgba(78, 50, 232, 0.1) 1.5px, transparent 1.5px),
-    var(--card);
+    var(--bg--card);
   background-size: 22px 22px;
   border: 3px solid var(--line);
   border-radius: 22px;
@@ -220,7 +220,7 @@ function switchGame(game) {
 .plant-parts-activity,
 .plant-labels-activity {
   --dd-accent: var(--yellow);
-  --dd-slot-hover-bg: var(--soft-yellow);
+  --dd-slot-hover-bg: var(--yellow--soft);
   --dd-reject: var(--orange);
 }
 
@@ -275,7 +275,7 @@ function switchGame(game) {
 }
 
 .option-button.tab:not(.active) {
-  --background-hover: var(--soft-blue);
+  --background-hover: var(--blue--soft);
   --color-hover: var(--text);
 }
 
@@ -294,7 +294,7 @@ function switchGame(game) {
   border: 2px solid var(--line) !important;
   border-radius: 12px !important;
 
-  background: var(--soft-purple);
+  background: var(--purple--soft);
   color: var(--text);
 
   font-family: inherit;
@@ -312,7 +312,7 @@ function switchGame(game) {
   border: 2px solid var(--line);
   border-radius: 18px;
 
-  background: var(--card);
+  background: var(--bg--card);
   min-height: 100px;
   padding: 10px;
 }

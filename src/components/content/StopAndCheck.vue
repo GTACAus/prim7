@@ -20,7 +20,7 @@ defineExpose({ pressed });
   <ButtonReveal ref="reveal" class="stop-and-check" v-slot="{ pressed, press }">
     <FloatingTitleBox
       title="STOP AND THINK"
-      border-color="var(--blue)"
+      color="info"
       class="stop-and-check-box"
     >
       <div class="stop-and-check-content">
@@ -31,8 +31,8 @@ defineExpose({ pressed });
       <FloatingTitleBox
         v-if="pressed"
         title="Answer"
-        border-color="var(--green)"
-        title-color="var(--paper)"
+        color="success"
+        title-color="paper"
         class="stop-and-check-answer"
       >
         <slot name="answer" />
@@ -51,29 +51,29 @@ defineExpose({ pressed });
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(150px, 1fr);
   align-items: center;
-  column-gap: 16px;
+  column-gap: var(--space--lg);
   margin: 0;
-  font-weight: 500;
+  font-weight: var(--font-weight--medium);
 }
 
 .stop-and-check-answer {
   grid-column: 1 / -1;
-  margin: 20px 0 0;
-  padding: 15px 15px 10px;
-  background-color: var(--soft-green);
-  font-weight: 500;
+  margin: var(--margin--xl) 0 0;
+  padding: var(--padding--lg) var(--padding--lg) var(--padding--md);
+  background-color: var(--bg--success);
+  font-weight: var(--font-weight--medium);
 }
 
 .stop-and-check-button {
   width: fit-content;
   margin: 0 auto;
-  margin-top: 20px;
-  background: var(--mint);
+  margin-top: var(--margin--xl);
+  background: var(--bg--highlight--alt);
   --color: var(--text);
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   grid-column: 1 / -1;
 
-  --color-hover: var(--paper);
+  --color-hover: var(--text--on-accent);
 }
 
 .stop-and-check-button[hidden] {
@@ -83,7 +83,7 @@ defineExpose({ pressed });
 .stop-and-check {
   container-type: inline-size;
 
-  margin: 30px 0 24px;
+  margin: var(--margin--xl) 0;
 }
 
 .stop-and-check[hidden] {
@@ -105,17 +105,17 @@ defineExpose({ pressed });
 
 /* ---------- Save my work (PDF): a compact box ---------- */
 .pdf-export .stop-and-check {
-  margin: 16px 0 8px;
+  margin: var(--margin--lg) 0 var(--margin--sm);
 }
 
 .pdf-export .stop-and-check-box {
   grid-template-columns: minmax(0, 1fr) 90px;
-  padding: 18px 14px 10px;
+  padding: var(--padding--lg) var(--padding--lg) var(--padding--md);
   line-height: 1.3;
 }
 
 .pdf-export .stop-and-check-content :deep(p) {
-  margin: 0 0 4px;
+  margin: 0 0 var(--space--xs);
 }
 
 .pdf-export .stop-and-check img {
@@ -123,8 +123,8 @@ defineExpose({ pressed });
 }
 
 .pdf-export .stop-and-check-answer {
-  margin-top: 10px;
-  padding: 12px 12px 8px;
+  margin-top: var(--margin--md);
+  padding: var(--padding--md) var(--padding--md) var(--padding--sm);
   line-height: 1.3;
 }
 </style>

@@ -365,7 +365,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 }
 
 .partc-average-cell {
-  background: var(--soft-purple) !important;
+  background: var(--purple--soft) !important;
   font-weight: 800;
 }
 
@@ -409,8 +409,8 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 .partc-unit-check {
   margin: 14px 0;
   padding: 14px;
-  background: var(--soft-blue);
-  border: 2px solid var(--charcoal);
+  background: var(--blue--soft);
+  border: 2px solid var(--line);
   border-radius: 14px;
 }
 
@@ -428,8 +428,8 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 .partc-slider-stage {
   margin-top: 10px;
   padding: 10px;
-  background: var(--soft-yellow);
-  border: 2px solid var(--charcoal);
+  background: var(--yellow--soft);
+  border: 2px solid var(--line);
   border-radius: 15px;
 }
 
@@ -444,7 +444,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   font-size: 1.08rem;
 }
 .partc-practice-bar {
-  stroke: var(--charcoal);
+  stroke: var(--line);
   stroke-width: 2.5;
   transition:
     y 0.18s ease,
@@ -514,8 +514,8 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 
 .partc-result-statement {
   padding: 16px 18px;
-  background: var(--soft-green);
-  border: 2px solid var(--charcoal);
+  background: var(--green--soft);
+  border: 2px solid var(--line);
   border-left: 8px solid var(--green);
   border-radius: 14px;
   line-height: 1.55;
@@ -523,8 +523,8 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 
 .partc-next-hook {
   padding: 16px 18px;
-  background: var(--soft-yellow);
-  border: 2px solid var(--charcoal);
+  background: var(--yellow--soft);
+  border: 2px solid var(--line);
   border-left: 8px solid var(--yellow);
   border-radius: 14px;
   line-height: 1.55;

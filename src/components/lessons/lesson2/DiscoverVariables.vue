@@ -105,10 +105,10 @@ defineExpose({ reset });
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border: 2px dashed var(--line);
   border-radius: 20px;
-  color: var(--muted);
+  color: var(--text--muted);
   text-align: center;
 }
 
@@ -128,7 +128,7 @@ defineExpose({ reset });
   gap: 10px;
   border: 2px solid var(--line);
   border-radius: 18px;
-  background: var(--soft-green);
+  background: var(--green--soft);
   box-shadow: 0 4px 0 rgba(48, 51, 47, 0.18);
 }
 

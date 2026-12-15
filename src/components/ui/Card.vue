@@ -11,8 +11,8 @@ import { resolveToken } from "@/utils/cssTokens.js";
 
     <Card
       :eyebrow="{ content: 'Change', color: 'purple', size: 'sm' }"
-      :background="{ color: 'soft-yellow' }"
-      :accent="{ color: 'purple', top: 'lg' }"
+      :background="{ color: 'yellow--soft' }"
+      :accent="{ color: 'purple', top: 'xl' }"
     >
       ...
     </Card>
@@ -50,27 +50,35 @@ const eyebrowStyle = computed(() => {
 .card {
   /* Card defaults (see StyledUIComponent for the full list). */
   --ui-font-size: var(--font-size--base);
-  --ui-bg: white;
+  --ui-bg: var(--bg--card);
   --ui-radius: var(--radius--lg);
   --ui-shadow: var(--shadow--md);
-  --ui-padding: 20px;
-  --ui-margin: 0 0 20px;
+  --ui-padding: var(--padding--xl);
+  --ui-margin: 0 0 var(--margin--xl);
 
-  --eyebrow-color: var(--accent-text);
+  --eyebrow-color: var(--text--accent);
   --eyebrow-size: var(--font-size--sm);
+}
 
+/* Real properties sit in :where() so a caller's class always overrides them. */
+:where(.card) {
   display: block;
+}
+
+/* A card on a card (e.g. inside a Section) is an inset surface. */
+.card .card {
+  --ui-bg: var(--bg--surface);
 }
 
 .card .eyebrow :deep(*),
 .card .eyebrow {
-  margin: 0 0 7px;
+  margin: 0 0 var(--margin--sm);
 
   color: var(--eyebrow-color);
 
   font-size: var(--eyebrow-size);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 </style>

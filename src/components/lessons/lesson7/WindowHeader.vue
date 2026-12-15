@@ -18,7 +18,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="mission-window-bar" :class="{ light, center }">
+  <div class="mission-window-bar" :class="{ light, center, 'surface--light': light }">
     <div v-if="dots" class="window-dots" aria-hidden="true">
       <span></span><span></span><span></span>
     </div>
@@ -57,8 +57,8 @@ defineProps({
 .mission-window-bar.light {
   padding: 7px 12px;
   background: #aee0f7;
-  border-bottom: 3px solid var(--charcoal);
-  color: var(--charcoal);
+  border-bottom: 3px solid var(--line);
+  color: var(--text);
 }
 
 .mission-window-bar.light strong {
@@ -91,7 +91,7 @@ defineProps({
 .light .window-dots span {
   width: 14px;
   height: 14px;
-  border-color: var(--charcoal);
+  border-color: var(--line);
 }
 
 .light .window-dots span:nth-child(1) {

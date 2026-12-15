@@ -20,6 +20,7 @@
 */
 import { computed, ref } from "vue";
 import Activity from "./Activity.vue";
+import Callout from "@/components/ui/Callout.vue";
 
 const props = defineProps({
   tag: { type: String, default: "div" },
@@ -103,7 +104,14 @@ defineExpose({ reset, complete });
         </template>
       </component>
     </div>
-    <p class="highlight-count pdf-exclude" aria-live="polite">
+    <Callout
+      tag="p"
+      class="highlight-count pdf-exclude"
+      aria-live="polite"
+      :background="{ color: 'bg--info' }"
+      padding="sm md"
+      margin="md 0 0"
+    >
       <template v-if="complete">
         ✓ Great! You highlighted {{ picked.length }}
         {{ picked.length === 1 ? "part" : "parts" }}.
@@ -112,7 +120,7 @@ defineExpose({ reset, complete });
         Highlight at least {{ required }}
         {{ required === 1 ? "part" : "parts" }} of your own to continue.
       </template>
-    </p>
+    </Callout>
   </Activity>
 </template>
 
@@ -123,12 +131,12 @@ defineExpose({ reset, complete });
 
 .highlight-passage :deep(ul),
 .highlight-passage :deep(ol) {
-  margin: 8px 0 14px;
-  padding-left: 26px;
+  margin: var(--margin--sm) 0 var(--margin--lg);
+  padding-left: var(--padding--xl);
 }
 
 .highlight-passage :deep(li) {
-  margin-bottom: 6px;
+  margin-bottom: var(--margin--sm);
 }
 
 .highlight-phrase {
@@ -136,7 +144,6 @@ defineExpose({ reset, complete });
 
   background: transparent;
   color: inherit;
-  border-radius: var(--border--sm);
 
   cursor: pointer;
   box-decoration-break: clone;
@@ -146,31 +153,25 @@ defineExpose({ reset, complete });
 
 .highlight-phrase:hover,
 .highlight-phrase:focus-visible {
-  background: var(--soft-yellow);
+  background: var(--bg--highlight);
   outline: none;
 }
 
 .highlight-phrase.is-on {
-  background: var(--mint);
+  background: var(--bg--highlight--alt);
 }
 
 /* the worked example: highlighted, but not the student's to change */
 .highlight-phrase.is-example {
   cursor: default;
-  background: var(--soft-green);
-  box-shadow: inset 0 -2px 0 var(--green);
+  background: var(--bg--success);
+  box-shadow: inset 0 calc(-1 * var(--border-width--md)) 0 var(--line--success);
 }
 
 .highlight-count {
   width: fit-content;
-  margin: 12px 0 0;
-  padding: 8px 12px;
 
-  background: var(--soft-blue);
-  border: 2px solid var(--line);
-  border-radius: var(--border--sm);
-
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 </style>

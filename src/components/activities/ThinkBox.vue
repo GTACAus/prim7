@@ -40,18 +40,18 @@ defineProps({
 <style scoped>
 .think-box {
   min-height: 500px;
-  background: var(--soft-yellow);
+  background: var(--bg--highlight);
   border: var(--border--md);
   border-radius: var(--radius--md);
   padding: 0;
-  color: var(--color--muted);
+  color: var(--text--muted);
   overflow: hidden;
   box-shadow: var(--shadow--md);
 }
 
 .stw-column {
   padding: var(--padding--lg);
-  border-bottom: var(--border-width--md) dashed var(--color--muted);
+  border-bottom: var(--border-width--md) dashed var(--text--muted);
 }
 
 .stw-column:last-child {
@@ -60,16 +60,16 @@ defineProps({
 
 .stw-column :deep(h3) {
   margin: 0 0 var(--margin--sm);
-  color: var(--accent-text);
+  color: var(--text--accent);
   font-size: var(--font-size--base);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   text-transform: uppercase;
 }
 
 .stw-column :deep(p) {
   margin: 0 0 var(--margin--md);
   font-size: var(--font-size--sm);
-  color: var(--color--muted);
+  color: var(--text--muted);
 }
 
 :deep(.stw-list) {

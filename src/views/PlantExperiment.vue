@@ -228,7 +228,7 @@ watch(questionMatchesPlan, (valid, wasValid) => {
 <style scoped>
 .pk-writing-wait {
   padding: 16px 18px;
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border: 2px dashed var(--line);
   border-radius: 14px;
   color: var(--text);
@@ -238,7 +238,7 @@ watch(questionMatchesPlan, (valid, wasValid) => {
 .pk-writing-feedback {
   margin: 0 0 12px;
   padding: 11px 14px;
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   border: 2px solid var(--line);
   border-radius: 12px;
   color: var(--text);
@@ -247,6 +247,6 @@ watch(questionMatchesPlan, (valid, wasValid) => {
 }
 
 .pk-writing-feedback.is-success {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 </style>

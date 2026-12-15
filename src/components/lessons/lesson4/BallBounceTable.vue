@@ -405,7 +405,7 @@ defineExpose({ reset });
   padding: 22px;
 
   background: white;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 18px;
 
   text-align: center;
@@ -425,7 +425,7 @@ defineExpose({ reset });
 
 .ball-bounce-video-card > p:not(.ball-bounce-video-label) {
   margin: 0 0 8px;
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.45;
 }
 
@@ -444,7 +444,7 @@ defineExpose({ reset });
   padding: 18px;
 
   background: var(--paper);
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow--sm);
 
@@ -509,7 +509,7 @@ defineExpose({ reset });
   border: 2px dashed var(--line);
   border-radius: 12px;
 
-  color: var(--muted);
+  color: var(--text--muted);
   font-weight: 600;
   cursor: default;
   user-select: none;
@@ -562,8 +562,8 @@ defineExpose({ reset });
   gap: 8px;
   padding: 14px 16px;
 
-  background: var(--soft-blue);
-  border: 2px solid var(--charcoal);
+  background: var(--blue--soft);
+  border: 2px solid var(--line);
   border-radius: 14px;
 
   line-height: 1.5;
@@ -608,8 +608,8 @@ defineExpose({ reset });
   padding: 0 12px;
   align-self: flex-end;
 
-  color: var(--charcoal);
-  background-color: var(--soft-orange);
+  color: var(--text);
+  background-color: var(--orange--soft);
   border: 2px solid var(--orange);
   border-left: 7px solid var(--orange);
   border-radius: 10px;
@@ -644,7 +644,7 @@ defineExpose({ reset });
 }
 
 :deep(.table-text-input::placeholder) {
-  color: var(--muted);
+  color: var(--text--muted);
   opacity: 0.75;
 }
 </style>

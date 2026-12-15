@@ -20,7 +20,7 @@
         var(--blue) 300%
       );
 
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 24px;
       box-shadow: var(--shadow--sm);
     }
@@ -48,7 +48,7 @@
       height: 82px;
       padding: 12px 14px;
 
-      border: 1px solid var(--charcoal);
+      border: 1px solid var(--line);
       border-radius: 0;
 
       box-shadow: none;
@@ -93,7 +93,7 @@
     }
 
     .average-heading {
-      background: var(--soft-blue);
+      background: var(--blue--soft);
       color: var(--text);
       font-weight: 600;
       line-height: 1.25;
@@ -112,7 +112,7 @@
     /* VALUES OF THE INDEPENDENT VARIABLE = SOFT YELLOW */
     .independent-value {
       width: 170px;
-      background: var(--soft-yellow);
+      background: var(--yellow--soft);
       text-transform: uppercase;
     }
 
@@ -243,11 +243,11 @@
     }
 
     .average-button:hover {
-      background: var(--soft-blue);
+      background: var(--blue--soft);
     }
 
     .average-result {
-      background: var(--soft-green) !important;
+      background: var(--green--soft) !important;
       font-size: 1.1rem;
       font-weight: 700 !important;
     }
@@ -288,23 +288,23 @@
 
     .yeast-activity .independent-heading .label-drop-zone.dd-hover,
     .yeast-activity .independent-value .label-drop-zone.dd-hover {
-      background: var(--soft-purple) !important;
+      background: var(--purple--soft) !important;
     }
 
     .yeast-activity .dependent-heading .label-drop-zone.dd-hover,
     .yeast-activity .test-heading .label-drop-zone.dd-hover {
-      background: var(--soft-yellow);
+      background: var(--yellow--soft);
     }
 
     /* ---------- Incorrect drop ---------- */
 
     .yeast-activity .label-drop-zone.dd-rejected {
-      background: var(--soft-orange);
+      background: var(--orange--soft);
       border-color: var(--orange);
     }
 
     .yeast-activity .dependent-heading .label-drop-zone.dd-hover {
-      background: var(--soft-yellow);
+      background: var(--yellow--soft);
       color: var(--text);
 
       border-color: var(--yellow);
@@ -321,7 +321,7 @@
 
     /* ---------- Independent-variable drop area ---------- */
     .yeast-activity .independent-heading .label-drop-zone.dd-hover {
-      background: var(--soft-yellow);
+      background: var(--yellow--soft);
       color: var(--text);
 
       border-color: var(--yellow);
@@ -395,7 +395,7 @@
       align-items: center;
       justify-content: center;
 
-      background: var(--soft-orange);
+      background: var(--orange--soft);
       color: var(--text);
 
       border: 2px solid var(--line);
@@ -411,12 +411,12 @@
     /* ---------- Yeast number answer feedback (data-answer) ---------- */
 
     .yeast-activity .table-result-list .ir-answer.ir-correct {
-      background: var(--soft-green);
+      background: var(--green--soft);
       border-color: var(--green);
     }
 
     .yeast-activity .table-result-list .ir-answer.ir-incorrect {
-      background: var(--soft-orange);
+      background: var(--orange--soft);
       border-color: var(--orange);
     }
 
@@ -462,14 +462,14 @@
     .table-activity-feedback span {
       display: block;
 
-      color: var(--muted);
+      color: var(--text--muted);
       font-size: 0.95rem;
     }
 
     /* ---------- Try again / warning ---------- */
 
     .table-activity-feedback.feedback-try-again {
-      background: var(--soft-orange);
+      background: var(--orange--soft);
       border-color: var(--orange);
     }
 

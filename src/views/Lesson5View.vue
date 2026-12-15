@@ -13,7 +13,9 @@ import SiteTwoBarGraph from "@/components/lessons/lesson5/SiteTwoBarGraph.vue";
 import CompareSites from "@/components/lessons/lesson5/CompareSites.vue";
 import Media from "@/components/ui/Media.vue";
 import { openPDF } from "@/composables/useModal.js";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
+import Pill from "@/components/ui/Pill.vue";
 import Grid from "@/components/layout/Grid.vue";
 import LessonCard from "@/components/content/LessonCard.vue";
 
@@ -166,7 +168,9 @@ const partD = ref(null);
               :key="step.title"
               class="formula-step"
             >
-              <div class="formula-step-number">{{ i + 1 }}</div>
+              <NumberBadge :background="{ color: 'bg--highlight--alt' }">{{
+                i + 1
+              }}</NumberBadge>
               <div>
                 <strong>{{ step.title }}</strong>
                 <ul>
@@ -191,7 +195,9 @@ const partD = ref(null);
         <div class="project-possum-flow">
           <article class="project-step-card">
             <div class="project-step-heading">
-              <span class="project-step-number">1</span>
+              <NumberBadge size="lg" :text="{ weight: 'extrabold' }"
+                >1</NumberBadge
+              >
               <div>
                 <h3>Project Possum</h3>
               </div>
@@ -255,7 +261,12 @@ const partD = ref(null);
 
           <article class="project-step-card">
             <div class="project-step-heading">
-              <span class="project-step-number">2</span>
+              <NumberBadge
+                size="lg"
+                :text="{ weight: 'extrabold' }"
+                :background="{ color: 'bg--accent' }"
+                >2</NumberBadge
+              >
               <div>
                 <h3>Compare Site 1 with Site 2</h3>
                 <p>List any differences you can see</p>
@@ -312,7 +323,12 @@ const partD = ref(null);
 
           <article class="project-step-card">
             <div class="project-step-heading">
-              <span class="project-step-number">3</span>
+              <NumberBadge
+                size="lg"
+                :text="{ weight: 'extrabold' }"
+                :background="{ color: 'bg--info--strong' }"
+                >3</NumberBadge
+              >
               <h3>The fair test plan</h3>
             </div>
 
@@ -322,19 +338,19 @@ const partD = ref(null);
               class="variable-type-grid"
               aria-label="Variables in the Site 1 and Site 2 fair test"
             >
-              <ContentBox class="variable-type-card independent">
+              <Card class="variable-type-card independent">
                 <template #eyebrow>Change</template>
                 <h3>Independent variable</h3>
                 <p>Compare forest Site 1 and Site 2.</p>
-              </ContentBox>
+              </Card>
 
-              <ContentBox class="variable-type-card dependent">
+              <Card class="variable-type-card dependent">
                 <template #eyebrow>Measure</template>
                 <h3>Dependent variable</h3>
                 <p>Count the number of each animal.</p>
-              </ContentBox>
+              </Card>
 
-              <ContentBox class="variable-type-card controlled">
+              <Card class="variable-type-card controlled">
                 <template #eyebrow>Keep the same</template>
                 <h3>Controlled variables</h3>
                 <ul>
@@ -356,15 +372,15 @@ const partD = ref(null);
                     count at each site.
                   </li>
                 </ul>
-              </ContentBox>
+              </Card>
             </Grid>
 
-            <ContentBox>
+            <Card>
               <p>
                 You start by training your team to recognise these 5 animals at
                 night:
               </p>
-            </ContentBox>
+            </Card>
 
             <div
               class="project-animal-grid"
@@ -392,7 +408,12 @@ const partD = ref(null);
 
         <div>
           <div class="project-spotlight-intro">
-            <span class="project-step-number">4</span>
+            <NumberBadge
+              size="lg"
+              :text="{ weight: 'extrabold' }"
+              :background="{ color: 'bg--highlight--alt' }"
+              >4</NumberBadge
+            >
             <div>
               <h3>
                 Spotlighting activity - Count the number of animals at site 1
@@ -411,7 +432,14 @@ const partD = ref(null);
                 </ul>
               </div>
             </div>
-            <span class="project-site-one-badge">Site 1</span>
+            <Pill
+              class="project-site-one-badge"
+              :background="{ color: 'bg--highlight--alt' }"
+              :text="{ color: 'text', weight: 'extrabold' }"
+              :shadow="{ size: 'none' }"
+              padding="sm md"
+              >Site 1</Pill
+            >
           </div>
 
           <SpotlightSurvey ref="survey" name="spotlight-survey" />

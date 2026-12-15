@@ -1,22 +1,25 @@
 /* ==================================================
    THEMES
 
-   The site's colours are CSS variables (see :root in
-   build_style.css). A page picks a theme with
+   The site's colours are CSS variables (see the
+   tokens layer in base.css). A page picks a theme with
    meta: { theme: "name" } in its route (src/main.js),
    which sets data-theme="name" on <html>.
 
    A theme only re-points the variables the shared
-   components use (--text, --line, --paper, --card,
-   --surface, --accent, --marker ...), so the intro,
-   modals and header restyle themselves. The brand
-   palette (--green, --yellow ...) is NOT overridden,
-   because pages still use it for their own cards.
+   components use (--text, --line, --paper, --bg--card,
+   --bg--surface, --bg--accent--strong, --bg--highlight--strong ...), so the intro,
+   modals and header restyle themselves. Light boxes on
+   a themed page carry .surface--light to get the light
+   values back (see base.css).
+
+   The token overrides are in the tokens layer; the
+   theme's other rules are in components.
    ================================================== */
 
-@layer components {
-  /* ---------- Expedition (lesson 7): dark deep-sea theme ---------- */
+/* ---------- Expedition (lesson 7): dark deep-sea theme ---------- */
 
+@layer tokens {
   :root[data-theme="dark"] {
     /* theme palette */
     --exp-navy: #06182e;
@@ -42,22 +45,26 @@
 
     /* shared theme tokens */
     --text: var(--exp-white);
-    --muted: var(--exp-muted);
+    --text--muted: var(--exp-muted);
     --line: var(--exp-cyan);
     --paper: var(--exp-navy-dark);
-    --card: var(--exp-navy);
-    --surface: rgba(255, 255, 255, 0.05);
-    --soft: rgba(0, 0, 0, 0.3);
-    --accent: var(--exp-panel);
-    --on-accent: var(--exp-cyan-soft);
-    --accent-text: var(--exp-cyan);
-    --marker: var(--exp-cyan);
-    --on-marker: var(--exp-navy);
-    --marker-2: var(--exp-cyan);
+    --bg--card: var(--exp-navy);
+    --bg--surface: rgba(255, 255, 255, 0.05);
+    --line--soft: rgba(0, 0, 0, 0.3);
+    --bg--accent--strong: var(--exp-panel);
+    --text--on-accent: var(--exp-cyan-soft);
+    --text--accent: var(--exp-cyan);
+    --bg--highlight--strong: var(--exp-cyan);
+    --text--on-highlight: var(--exp-navy);
+    --bg--highlight--alt: var(--exp-cyan);
 
     --shadow--sm: 0 4px 0 var(--exp-cyan-soft);
     --shadow--md: 0 6px 0 var(--exp-cyan-soft);
+  }
+}
 
+@layer components {
+  :root[data-theme="dark"] {
     background-color: #05101f;
     color-scheme: dark;
   }
@@ -164,11 +171,6 @@
     box-shadow: none;
   }
 
-  /* Content box */
-  :root[data-theme="dark"] .content-box {
-    background: var(--exp-navy);
-  }
-
   /* modals */
   :root[data-theme="dark"] .modal-content {
     box-shadow: var(--exp-shadow);
@@ -247,7 +249,7 @@
     line-height: 1.14;
   }
   :root[data-theme="simple"] .lesson-heading h1 strong {
-    color: var(--accent-text);
+    color: var(--text--accent);
     font-weight: inherit;
   }
   :root[data-theme="simple"] .lesson-summary {
@@ -259,7 +261,7 @@
     font-size: 1rem;
     font-weight: 700;
 
-    background: var(--soft-yellow);
+    background: var(--yellow--soft);
     border: 2px solid var(--line);
     border-radius: 99px;
   }
@@ -278,7 +280,7 @@
     background: var(--paper);
     padding: 5px 15px;
     border: 2px solid var(--line);
-    border-left: 6px solid var(--accent);
+    border-left: 6px solid var(--bg--accent--strong);
     box-shadow: none;
     margin: 0 0 10px 0;
     font-size: clamp(1.3rem, 2vw, 1.7rem);

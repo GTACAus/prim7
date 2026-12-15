@@ -18,7 +18,8 @@ import {
   PLANT_TIME,
   PLANT_COMPARISON,
 } from "@/components/lessons/lesson6/lineGraphs.js";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Grid from "@/components/layout/Grid.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 import tideAnimationGif from "@/assets/lesson6/tide-animation-slow.gif";
@@ -161,7 +162,9 @@ const plants = ref(null);
               :key="step.title"
               class="formula-step"
             >
-              <div class="formula-step-number">{{ i + 1 }}</div>
+              <NumberBadge :background="{ color: 'bg--highlight--alt' }">{{
+                i + 1
+              }}</NumberBadge>
               <div>
                 <strong>{{ step.title }}</strong>
                 <ul>
@@ -176,14 +179,14 @@ const plants = ref(null);
 
     <template #sections>
       <!-- Lesson overview: a standalone card, outside the intro and unlock chain. -->
-      <ContentBox tag="section" class="lesson6-overview" aria-label="Lesson fair tests">
+      <Card tag="section" class="lesson6-overview" aria-label="Lesson fair tests" :background="{ color: 'bg--surface' }">
         <p>In this lesson, you will construct and interpret line graphs for three fair tests:</p>
         <ol>
           <li>How does the number of marine snails change from the low tide mark to the high tide mark?</li>
           <li>How does changing the temperature affect the growth of yeast?</li>
           <li>How does changing the amount of water affect the height of plants over time?</li>
         </ol>
-      </ContentBox>
+      </Card>
 
       <!-- ==================================================
            MARINE-SNAIL CONTEXT
@@ -445,7 +448,7 @@ const plants = ref(null);
     margin: -20px -20px 16px;
     font-size: 1rem;
     line-height: 1.55;
-    color: var(--muted);
+    color: var(--text--muted);
   }
   .lesson6-fair-test .linegraph-data-card,
   .lesson6-fair-test .partb-control-panel,
@@ -476,7 +479,7 @@ const plants = ref(null);
   /* Question and prediction cards are intentionally retained: their different
      accent colours identify different parts of the scientific inquiry process. */
   .lesson6-fair-test .project-question-grid { margin: 0 0 16px; }
-  .lesson6-fair-test .project-question-card { color: var(--muted); }
+  .lesson6-fair-test .project-question-card { color: var(--text--muted); }
   .lesson6-fair-test .project-question-card h4 {
     color: var(--text);
     font-size: 1rem;
@@ -502,7 +505,7 @@ const plants = ref(null);
 
 <style scoped>
 /* Lesson 6 visual hierarchy. Main section and intro cards are the shared PRIM7
-   ContentBoxes. Narrative is not another card. Concept callouts, illustrations,
+   Cards. Narrative is not another card. Concept callouts, illustrations,
    and workspaces are lighter inset surfaces. Keep the existing interactive
    graph geometry, cue colours, and controls. */
 .lesson6-variables-resource {
@@ -523,7 +526,7 @@ const plants = ref(null);
 .lesson6-tides figcaption {
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--text--muted);
   text-align: left;
 }
 .lesson6-overview {
@@ -546,10 +549,10 @@ const plants = ref(null);
 }
 .lesson6-tides figure {
   margin: 0;
-  border: var(--border-medium);
+  border: var(--border--md);
   border-radius: 14px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--bg--surface);
 }
 .lesson6-tides img { display: block; width: 100%; height: auto; }
 .lesson6-tides figcaption { padding: 12px 14px; }
@@ -557,10 +560,10 @@ const plants = ref(null);
 .lesson6-tide-presentation .lesson6-tides { margin: 0 0 6px; }
 .lesson6-tide-animation {
   margin: 0 auto 6px;
-  border: var(--border-medium);
+  border: var(--border--md);
   border-radius: 14px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--bg--surface);
 }
 .lesson6-tide-scene { position: relative; }
 .lesson6-tide-scene img { display: block; width: 100%; height: auto; }
@@ -575,7 +578,7 @@ const plants = ref(null);
 }
 .lesson6-tide-captions {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
-  padding: 10px 14px; color: var(--muted); font-size: 1rem; line-height: 1.55;
+  padding: 10px 14px; color: var(--text--muted); font-size: 1rem; line-height: 1.55;
 }
 .lesson6-tide-captions p { margin: 0; }
 .lesson6-tide-captions strong { color: var(--text); }
@@ -605,7 +608,7 @@ const plants = ref(null);
 .lesson6-tide-switch:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
 .lesson6-fair-test .lesson6-illustration {
   margin: 0 auto 16px;
-  border: var(--border-medium);
+  border: var(--border--md);
   border-radius: 14px;
   box-shadow: none;
   width: min(880px, 100%);
@@ -620,10 +623,10 @@ const plants = ref(null);
 .lesson6-concept {
   margin: 0 0 16px;
   padding: 14px 16px;
-  background: color-mix(in srgb, var(--soft-blue) 48%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--line) 40%, var(--surface));
+  background: color-mix(in srgb, var(--blue--soft) 48%, var(--bg--surface));
+  border: 1px solid color-mix(in srgb, var(--line) 40%, var(--bg--surface));
   border-left: 4px solid var(--blue);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius--sm);
 }
 .lesson6-concept h3 {
   margin: 0 0 5px;

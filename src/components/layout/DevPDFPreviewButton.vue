@@ -27,7 +27,7 @@ import Button from "../ui/Button.vue";
   padding: 6px 12px;
   border: 2px dashed #c00;
   border-radius: 8px;
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   --color: black;
   font:
     600 0.8rem "Consolas",

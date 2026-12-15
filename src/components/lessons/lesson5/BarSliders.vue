@@ -188,7 +188,7 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
   gap: 5px;
   padding: 8px 8px;
   background: var(--paper);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 13px;
 }
 .bar-builder-row :deep(label) {
@@ -204,8 +204,8 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
   display: grid;
   place-items: center;
   min-height: 36px;
-  background: var(--soft-blue);
-  border: 2px solid var(--charcoal);
+  background: var(--blue--soft);
+  border: 2px solid var(--line);
   border-radius: 10px;
   font-weight: 700;
 }
@@ -216,10 +216,10 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
   accent-color: var(--purple);
 }
 .bar-builder-row.needs-fix {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
 }
 .bar-builder-row.correct-bar {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 .partd-site-switcher {
@@ -234,9 +234,9 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
   padding: 9px 12px;
   background: white;
   color: var(--text);
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 13px;
-  box-shadow: 0 3px 0 var(--charcoal);
+  box-shadow: 0 3px 0 var(--line);
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -266,7 +266,7 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
 }
 
 .partd-site-toggle.needs-fix {
-  background: var(--soft-orange);
+  background: var(--orange--soft);
 }
 
 @media (max-width: 620px) {

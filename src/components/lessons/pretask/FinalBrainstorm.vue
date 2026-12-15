@@ -64,7 +64,7 @@ defineProps({
 
 .final-branch {
   width: 100%;
-  background: var(--card);
+  background: var(--bg--card);
   border: 3px solid var(--line);
   border-radius: 18px;
   padding: 18px;

@@ -72,7 +72,7 @@ const tag = computed(() => {
   --box-shadow-active: none;
   --border-color-active: var(--border);
 
-  --animation: var(--animation-pop-in);
+  --animation: var(--animation--pop-in);
 
   padding: var(--padding);
   width: var(--width, auto);
@@ -103,7 +103,7 @@ const tag = computed(() => {
 }
 
 .delete-answer {
-  --background: var(--soft-orange);
+  --background: var(--orange--soft);
   --color: var(--text);
   --box-shadow: none;
   --border: var(--border--md);
@@ -126,12 +126,12 @@ const tag = computed(() => {
   display: flex;
   gap: var(--space--xs);
   align-items: center;
-  --color: var(--charcoal);
-  --background: var(--soft-green);
-  --padding: var(--padding--xs);
+  --color: var(--text);
+  --background: var(--green--soft);
+  --padding: var(--padding--sm);
 
-  --background-hover: var(--soft-yellow);
-  --color-hover: var(--charcoal);
+  --background-hover: var(--yellow--soft);
+  --color-hover: var(--text);
 }
 
 :is(button, a):hover {
@@ -185,10 +185,10 @@ const tag = computed(() => {
 
 .reset-btn {
   --background: var(--orange);
-  --background-hover: var(--button-hover);
+  --background-hover: var(--button--hover);
 
-  --background-active: var(--button-hover);
-  --border-color-active: var(--charcoal);
+  --background-active: var(--button--hover);
+  --border-color-active: var(--line);
 }
 
 .bounce-symbol {

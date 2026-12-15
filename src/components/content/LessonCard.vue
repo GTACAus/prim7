@@ -2,11 +2,12 @@
 import Card from "@/components/ui/Card.vue";
 
 // LessonCard's own look. Whatever the parent passes is spread on top, key by
-// key, so :accent="{ color: 'orange' }" keeps top: 'lg' and only adds the colour.
+// key, so :accent="{ color: 'orange' }" keeps top: 'xl' and only adds the colour.
 const DEFAULTS = {
   background: { color: "paper" },
-  accent: { top: "lg" },
-  eyebrow: { color: "purple", size: "sm" },
+  accent: { top: "xl" },
+  // no eyebrow colour: Card's default (--text--accent) follows the theme
+  eyebrow: { size: "sm" },
 };
 
 const props = defineProps({
@@ -18,6 +19,7 @@ const props = defineProps({
 
 <template>
   <Card
+    class="intro-card"
     :background="{ ...DEFAULTS.background, ...props.background }"
     :accent="{ ...DEFAULTS.accent, ...props.accent }"
     :eyebrow="{ ...DEFAULTS.eyebrow, ...props.eyebrow }"
@@ -32,42 +34,13 @@ const props = defineProps({
 </template>
 
 <style scoped>
-.intro-card {
-  position: relative;
-}
-
 .intro-card::before {
   content: "";
   display: block;
 
   width: 54%;
-  margin: 0 0 18px;
+  margin: 0 0 var(--margin--lg);
 
-  border-top: 3px dashed var(--marker-2);
-}
-
-.intro-card h2 {
-  margin: 0 0 9px;
-
-  color: var(--text);
-
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.intro-eyebrow {
-  margin: 0 0 7px;
-
-  color: var(--accent-text);
-
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.intro-card p {
-  color: var(--muted);
-  line-height: 1.6;
+  border-top: var(--border-width--lg) dashed var(--bg--highlight--alt);
 }
 </style>

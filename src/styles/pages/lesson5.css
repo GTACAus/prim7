@@ -12,7 +12,7 @@
         to bottom,
         var(--paper) 0%,
         var(--paper) 72%,
-        var(--soft-green) 190%
+        var(--green--soft) 190%
       );
     }
     .challenge-choice-grid.three-choice {
@@ -56,7 +56,7 @@
       background:
         linear-gradient(rgba(215, 245, 233, 0.28), rgba(229, 238, 255, 0.26)),
         var(--paper);
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 20px;
       box-shadow: var(--shadow--sm);
     }
@@ -99,7 +99,7 @@
     .project-step-card,
     .project-spotlight-intro {
       background: white;
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 20px;
       box-shadow: var(--shadow--sm);
     }
@@ -115,27 +115,6 @@
       margin-bottom: 14px;
     }
 
-    .project-step-number {
-      display: grid;
-      place-items: center;
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
-      border: 2px solid var(--charcoal);
-      border-radius: 50%;
-      background: var(--yellow);
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .project-step-card:nth-child(2) .project-step-number {
-      background: var(--soft-purple);
-    }
-
-    .project-step-card:nth-child(3) .project-step-number {
-      background: var(--blue);
-    }
-
     .project-step-heading h3,
     .project-spotlight-intro h3 {
       margin: 0 0 4px;
@@ -143,7 +122,7 @@
 
     .project-step-heading p {
       margin: 0;
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.45;
     }
 
@@ -155,8 +134,8 @@
     .project-species-lead {
       margin: 0;
       padding: 15px 17px;
-      background: var(--soft-yellow);
-      border: 2px solid var(--charcoal);
+      background: var(--yellow--soft);
+      border: 2px solid var(--line);
       border-left: 8px solid var(--yellow);
       border-radius: 14px;
       line-height: 1.55;
@@ -165,8 +144,8 @@
     /* Used by CompareSites (Part D) */
     .project-learn-block {
       padding: 15px 17px;
-      background: var(--soft-blue);
-      border: 2px solid var(--charcoal);
+      background: var(--blue--soft);
+      border: 2px solid var(--line);
       border-left: 8px solid var(--blue);
       border-radius: 14px;
     }
@@ -178,7 +157,7 @@
 
     .project-learn-block p {
       margin: 0 0 11px;
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.45;
     }
 
@@ -200,7 +179,7 @@
       min-height: 260px;
       padding: 18px;
       background: var(--cream);
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 18px;
       text-align: center;
     }
@@ -208,7 +187,7 @@
     .project-species-portrait img {
       width: min(100%, 185px);
       object-fit: contain;
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       filter: drop-shadow(0 5px 0 rgba(48, 51, 47, 0.12));
       background: white;
       border-radius: 50%;
@@ -220,7 +199,7 @@
     }
 
     .project-species-portrait small {
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.35;
     }
 
@@ -230,8 +209,8 @@
       justify-content: center;
       width: fit-content;
       padding: 5px 9px;
-      background: var(--soft-orange);
-      border: 2px solid var(--charcoal);
+      background: var(--orange--soft);
+      border: 2px solid var(--line);
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 800;
@@ -244,7 +223,7 @@
       align-items: center;
       min-height: 160px;
       padding: 15px 16px;
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 15px;
     }
 
@@ -253,9 +232,9 @@
       min-height: 112px;
       padding: 10px;
       background: rgba(255, 255, 255, 0.72);
-      border: 2px dashed var(--charcoal);
+      border: 2px dashed var(--line);
       border-radius: 12px;
-      color: var(--muted);
+      color: var(--text--muted);
       text-align: center;
     }
 
@@ -264,12 +243,12 @@
     }
 
     .project-site-card.current {
-      background: var(--soft-green);
+      background: var(--green--soft);
       border-top: 7px solid var(--green);
     }
 
     .project-site-card.future {
-      background: var(--soft-purple);
+      background: var(--purple--soft);
       border-top: 7px solid var(--purple);
     }
 
@@ -299,7 +278,7 @@
       min-height: 220px;
       padding: 16px 12px;
       background: var(--paper);
-      border: 2px solid var(--charcoal);
+      border: 2px solid var(--line);
       border-radius: 15px;
       text-align: center;
     }
@@ -318,7 +297,7 @@
       width: 126px;
       height: 126px;
       background: white;
-      border: 3px solid var(--charcoal);
+      border: 3px solid var(--line);
       border-radius: 50%;
       overflow: hidden;
     }
@@ -337,8 +316,8 @@
     .project-survey-tip {
       margin-top: 13px;
       padding: 12px 14px;
-      background: var(--soft-yellow);
-      border: 2px solid var(--charcoal);
+      background: var(--yellow--soft);
+      border: 2px solid var(--line);
       border-left: 8px solid var(--yellow);
       border-radius: 13px;
       line-height: 1.45;
@@ -351,20 +330,12 @@
       align-items: center;
       margin: 2px 0 14px;
       padding: 16px 18px;
-      background: var(--soft-blue);
-    }
-
-    .project-spotlight-intro .project-step-number {
-      background: var(--mint);
+      background: var(--blue--soft);
     }
 
     .project-site-one-badge {
-      padding: 7px 11px;
-      background: var(--mint);
-      border: 2px solid var(--charcoal);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
+      letter-spacing: normal;
+      text-transform: none;
       white-space: nowrap;
     }
 
@@ -479,7 +450,7 @@
 
     #bar-practice .variable-type-card p {
       margin: 0;
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.55;
     }
 
@@ -500,7 +471,7 @@
     #bar-practice .variable-type-card.controlled ul {
       margin: 8px 0 0;
       padding-left: 20px;
-      color: var(--muted);
+      color: var(--text--muted);
       line-height: 1.45;
     }
 
@@ -533,8 +504,8 @@
       justify-self: end;
       margin-top: -8px; /* aligns with the section pill's top margin */
       --background: var(--yellow);
-      --background-hover: var(--soft-yellow);
-      --color: var(--charcoal);
+      --background-hover: var(--yellow--soft);
+      --color: var(--text);
       padding: 9px 14px;
       font-size: 0.86rem;
       line-height: 1.25;
@@ -617,13 +588,13 @@
     }
 
     .stop-and-check-graph .partd-difference-badge {
-      fill: var(--soft-orange);
+      fill: var(--orange--soft);
       stroke: var(--orange);
       stroke-width: 2.5;
     }
 
     .stop-and-check-graph .partd-difference-text {
-      fill: var(--charcoal);
+      fill: var(--text);
       font-size: 16px;
       font-weight: 800;
       text-anchor: middle;

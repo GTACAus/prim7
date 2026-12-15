@@ -18,7 +18,7 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
       :background="{ color: 'soft-yellow' }"
       :border="{ color: 'orange', width: 'small', style: 'dashed', radius: 'md' }"
       :shadow="{ size: 'sm', color: 'orange' }"
-      :accent="{ color: 'purple', top: 'lg' }"
+      :accent="{ color: 'purple', top: 'xl' }"
       padding="md lg"
       margin="0 0 lg"
     />
@@ -29,7 +29,7 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
   shadow:     { size, color }              size -> --shadow--size--*; size "none" removes it
   accent:     { color, top, right, bottom, left }
               Thickens and colours chosen sides. A side takes a size ("lg" ->
-              --border-width--lg--bold), true (the bold version of this
+              --border-width--xl--bold), true (the bold version of this
               component's border width) or raw CSS ("8px").
   padding / margin: CSS shorthand, each part a --space--* size or raw CSS
               ("md", "sm lg", "0 0 lg", "auto").
@@ -39,7 +39,7 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
     variables on your own class - never the real properties:
 
       <StyledUIComponent class="pill"><slot /></StyledUIComponent>
-      .pill { --ui-radius: var(--radius--pill); --ui-bg: var(--accent); }
+      .pill { --ui-radius: var(--radius--pill); --ui-bg: var(--bg--accent--strong); }
 
     The base's defaults sit inside :where(), so your class always wins over
     them whatever order the CSS loads in, and the props (inline styles) always
@@ -178,8 +178,10 @@ const uiStyle = computed(() => {
    nested component never inherits its parent's values. */
 :where(.ui-component) {
   --ui-color: var(--text);
-  --ui-font-size: inherit;
-  --ui-font-weight: inherit;
+  /* initial = unset, so the var() fallback below applies. ("inherit" here
+     would copy the parent component's --ui-* value, not its font size.) */
+  --ui-font-size: initial;
+  --ui-font-weight: initial;
   --ui-bg: transparent;
   --ui-border-color: var(--line);
   --ui-border-width: var(--border-width--md);
@@ -188,7 +190,7 @@ const uiStyle = computed(() => {
   --ui-shadow: none;
   --ui-padding: 0;
   --ui-margin: 0;
-  --ui-animation: var(--animation-pop-in);
+  --ui-animation: var(--animation--pop-in);
 
   /* Per side, so accent can thicken and colour individual sides. */
   --ui-border-top-width: var(--ui-border-width);
@@ -201,8 +203,8 @@ const uiStyle = computed(() => {
   --ui-border-left-color: var(--ui-border-color);
 
   color: var(--ui-color);
-  font-size: var(--ui-font-size);
-  font-weight: var(--ui-font-weight);
+  font-size: var(--ui-font-size, inherit);
+  font-weight: var(--ui-font-weight, inherit);
   background: var(--ui-bg);
   border-style: var(--ui-border-style);
   border-width: var(--ui-border-top-width) var(--ui-border-right-width)

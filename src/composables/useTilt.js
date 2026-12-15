@@ -21,6 +21,14 @@ const BASE_SHADOW_BLUR = 10; // Minimum shadow blur in px
 const EXTRA_SHADOW_BLUR = 10; // Additional blur toward corners
 const SHADOW_OPACITY = 0.4;
 
+// Accepts a ref to a DOM element or to a component (e.g. <Card ref="card">),
+// in which case the component's root element is used.
+function resolveElement(target) {
+  const value = target.value;
+  if (!value) return null;
+  return value instanceof Element ? value : (value.$el ?? null);
+}
+
 export function useTilt(elementRef, canTilt = () => true) {
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
@@ -51,7 +59,7 @@ export function useTilt(elementRef, canTilt = () => true) {
   };
 
   function applyStyles() {
-    const element = elementRef.value;
+    const element = resolveElement(elementRef);
     if (!element) return;
 
     const distance = Math.min(Math.hypot(dx, dy), 1);
@@ -134,7 +142,9 @@ export function useTilt(elementRef, canTilt = () => true) {
   function onMove(event) {
     if (!canTilt()) return;
 
-    const rect = elementRef.value.getBoundingClientRect();
+    const element = resolveElement(elementRef);
+    if (!element) return;
+    const rect = element.getBoundingClientRect();
     dx = Math.max(
       -1,
       Math.min(
@@ -160,8 +170,13 @@ export function useTilt(elementRef, canTilt = () => true) {
     start();
   }
 
+  // Kept so the listeners are removed from the same element they were added to.
+  let boundElement = null;
+
   onMounted(() => {
-    const element = elementRef.value;
+    const element = resolveElement(elementRef);
+    if (!element) return;
+    boundElement = element;
     element.addEventListener("mouseenter", onEnter);
     element.addEventListener("mousemove", onMove);
     element.addEventListener("mouseleave", reset);
@@ -169,7 +184,8 @@ export function useTilt(elementRef, canTilt = () => true) {
 
   onBeforeUnmount(() => {
     cancelAnimationFrame(frame);
-    const element = elementRef.value;
+    const element = boundElement;
+    boundElement = null;
     if (!element) return;
     element.removeEventListener("mouseenter", onEnter);
     element.removeEventListener("mousemove", onMove);

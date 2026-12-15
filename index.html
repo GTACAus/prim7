@@ -6,6 +6,12 @@
     <!-- tab icon (public/favicon.svg); without one the browser asks for /favicon.ico -->
     <link rel="icon" href="/favicon.ico" />
 
+    <!-- Cascade layer order (see src/styles/base.css). Declared here, before any
+         stylesheet, so a style injected early (e.g. a dev tool's) can't reorder it. -->
+    <style>
+      @layer reset, tokens, base, components, pages, utilities;
+    </style>
+
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;700&family=Press+Start+2P&display=swap"
       rel="stylesheet"

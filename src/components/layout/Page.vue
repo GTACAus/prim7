@@ -343,21 +343,21 @@ defineExpose({
   display: contents;
 }
 .page {
-  width: min(var(--page-base), 94%);
+  width: min(var(--page--base), 94%);
   margin: 0 auto;
-  padding: var(--padding--2xl) 0 var(--padding--2xl);
+  padding: var(--padding--xl) 0 var(--padding--xl);
 }
 .page :deep(.section:nth-child(2n) .section-title) {
-  background: var(--green);
+  background: var(--bg--success--strong);
 }
 .page :deep(.section:nth-child(3n) .section-title) {
-  background: var(--blue);
+  background: var(--bg--info--strong);
 }
 .page :deep(.section:nth-child(4n) .section-title) {
-  background: var(--orange);
+  background: var(--bg--danger--strong);
 }
 .page :deep(.section:nth-child(5n) .section-title) {
-  background: var(--lavender);
+  background: var(--bg--accent--alt);
 }
 .return-to-top {
   display: grid;
@@ -370,6 +370,6 @@ defineExpose({
   text-align: center;
   --color: var(--text);
   --background: var(--paper);
-  --background-hover: var(--soft-green);
+  --background-hover: var(--green--soft);
 }
 </style>

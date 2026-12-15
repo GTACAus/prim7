@@ -572,7 +572,7 @@ const choices = [
 <style scoped>
 .label-bank {
   border-radius: 20px;
-  color: var(--muted);
+  color: var(--text--muted);
 }
 
 .label-bank {
@@ -604,9 +604,9 @@ const choices = [
   margin: 0 0 10px;
   padding: 20px 22px;
 
-  background: var(--soft-blue);
+  background: var(--blue--soft);
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 18px;
 }
 
@@ -633,7 +633,7 @@ const choices = [
 
   background: var(--blue);
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 999px;
 
   font-weight: 700;
@@ -657,7 +657,7 @@ const choices = [
 .yeast-results-instruction {
   margin: 0 0 16px 48px;
 
-  color: var(--muted);
+  color: var(--text--muted);
   line-height: 1.5;
 }
 
@@ -729,9 +729,9 @@ const choices = [
   margin: 10px 0 10px;
   padding: 20px 22px;
 
-  background: var(--soft-blue);
+  background: var(--blue--soft);
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 18px;
 }
 
@@ -761,7 +761,7 @@ const choices = [
     to bottom,
     var(--paper) 0%,
     var(--paper) 55%,
-    var(--soft-blue) 160%
+    var(--blue--soft) 160%
   );
 
   border: 3px solid var(--line);
@@ -776,7 +776,7 @@ const choices = [
 
 .yeast-activity {
   --dd-accent: var(--purple);
-  --dd-slot-hover-bg: var(--soft-purple);
+  --dd-slot-hover-bg: var(--purple--soft);
   --dd-reject: var(--orange);
   --dd-ghost-scale: 1.05;
   --dd-ghost-rotate: 0deg;
@@ -812,7 +812,7 @@ const choices = [
 }
 
 .yeast-activity :deep(.drag-label:hover) {
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   box-shadow: var(--shadow--md);
 }
 
@@ -833,9 +833,9 @@ const choices = [
   box-sizing: border-box;
 
   background: rgba(255, 255, 255, 0.38);
-  color: var(--charcoal);
+  color: var(--text);
 
-  border: 2px dashed var(--charcoal);
+  border: 2px dashed var(--line);
   border-radius: 6px;
 
   font-size: clamp(0.7rem, 1vw, 0.9rem);
@@ -910,7 +910,7 @@ const choices = [
 /* ---------- Success ---------- */
 
 .table-activity-feedback.feedback-success {
-  background: var(--soft-green);
+  background: var(--green--soft);
   border-color: var(--green);
 }
 
@@ -920,7 +920,7 @@ const choices = [
 
   background: var(--paper);
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-left: 8px solid var(--blue);
   border-radius: 16px;
 }
@@ -945,7 +945,7 @@ const choices = [
 
   background: white;
 
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 12px;
 }
 
@@ -999,7 +999,7 @@ const choices = [
 .math-numerator {
   padding: 0 10px 5px;
 
-  border-bottom: 2px solid var(--charcoal);
+  border-bottom: 2px solid var(--line);
 }
 
 .math-denominator {
@@ -1013,7 +1013,7 @@ const choices = [
 .average-equation-result :deep(strong) {
   padding: 6px 12px;
 
-  background: var(--soft-green);
+  background: var(--green--soft);
 
   border-radius: 8px;
 }

@@ -23,6 +23,7 @@
 import { computed, nextTick, ref, watch } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Grid from "@/components/layout/Grid.vue";
 import PlantScene from "./PlantScene.vue";
 import { openImage } from "@/composables/useModal.js";
@@ -269,7 +270,13 @@ defineExpose({ reset, isComplete });
         :aria-current="step === s.key ? 'step' : undefined"
         @click="step = s.key"
       >
-        <span class="pk-step-number">{{ s.number }}</span>
+        <NumberBadge
+          class="pk-step-number"
+          :background="{ color: 'bg--surface' }"
+          :border="{ radius: 'sm' }"
+          :text="{ weight: 'extrabold' }"
+          >{{ s.number }}</NumberBadge
+        >
         <span
           ><strong>{{ s.title }}</strong
           ><small>{{ s.subtitle }}</small></span
@@ -592,17 +599,17 @@ defineExpose({ reset, isComplete });
 /* Change / Measure / Keep the same each have an accent colour */
 .pk {
   --pk-accent: var(--yellow);
-  --pk-soft: var(--soft-yellow);
+  --pk-soft: var(--yellow--soft);
   color: var(--text);
   line-height: 1.5;
 }
 .pk--measure {
   --pk-accent: var(--purple);
-  --pk-soft: var(--soft-purple);
+  --pk-soft: var(--purple--soft);
 }
 .pk--control {
   --pk-accent: var(--green);
-  --pk-soft: var(--soft-green);
+  --pk-soft: var(--green--soft);
 }
 
 .pk button,
@@ -626,7 +633,7 @@ defineExpose({ reset, isComplete });
   gap: 16px;
   margin: 0 0 20px;
   padding: 15px 18px;
-  background: var(--soft-blue);
+  background: var(--blue--soft);
   border: 2px solid var(--line);
   border-radius: 17px;
   box-shadow: 0 4px 0 var(--line);
@@ -656,7 +663,7 @@ defineExpose({ reset, isComplete });
   font-size: 0.89rem;
   font-weight: 700;
 
-  --background-hover: var(--soft-blue);
+  --background-hover: var(--blue--soft);
   --background-active: var(--purple);
   --color-active: white;
 }
@@ -681,30 +688,19 @@ defineExpose({ reset, isComplete });
   border-top-width: 7px;
   border-radius: 17px;
 
-  --background-hover: var(--soft-yellow);
+  --background-hover: var(--yellow--soft);
 }
 .pk-step--change {
   border-top-color: var(--yellow);
-  --background-active: var(--soft-yellow);
+  --background-active: var(--yellow--soft);
 }
 .pk-step--measure {
   border-top-color: var(--purple);
-  --background-active: var(--soft-purple);
+  --background-active: var(--purple--soft);
 }
 .pk-step--control {
   border-top-color: var(--green);
-  --background-active: var(--soft-green);
-}
-.pk-step-number {
-  display: grid;
-  place-items: center;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 11px;
-  font-weight: 800;
+  --background-active: var(--green--soft);
 }
 .pk-step strong,
 .pk-step small {
@@ -717,7 +713,7 @@ defineExpose({ reset, isComplete });
 .pk-step small {
   margin-top: 3px;
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--text--muted);
 }
 
 /* ---------- Cards ---------- */
@@ -768,7 +764,7 @@ defineExpose({ reset, isComplete });
 }
 .pk-help {
   margin: -6px 0 12px;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.9rem;
 }
 .pk-text-button {
@@ -800,7 +796,7 @@ defineExpose({ reset, isComplete });
   border: 3px solid var(--line);
   border-radius: 15px;
 
-  --background-hover: var(--soft-blue);
+  --background-hover: var(--blue--soft);
 
   --background-active: var(--pk-soft);
 }
@@ -811,7 +807,7 @@ defineExpose({ reset, isComplete });
 .pk-change-summary {
   margin-top: 21px;
   padding: 15px 14px;
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   border: 2px solid var(--line);
   border-top: 6px solid var(--yellow);
   border-radius: 16px;
@@ -1007,7 +1003,7 @@ defineExpose({ reset, isComplete });
   margin: 12px 0 0;
   font-size: 0.79rem;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--text--muted);
 }
 
 /* ---------- Materials & care ---------- */
@@ -1025,7 +1021,7 @@ defineExpose({ reset, isComplete });
   margin-bottom: 10px;
 }
 .pk-materials-heading span {
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.81rem;
   line-height: 1.45;
 }
@@ -1123,7 +1119,7 @@ defineExpose({ reset, isComplete });
 }
 .pk-material-none {
   font-size: 1.65rem;
-  color: var(--muted);
+  color: var(--text--muted);
 }
 .pk-material-copy {
   min-width: 0;
@@ -1131,7 +1127,7 @@ defineExpose({ reset, isComplete });
 .pk-material-which {
   display: block;
   margin-bottom: 3px;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.7rem;
   font-weight: 650;
 }
@@ -1219,7 +1215,7 @@ defineExpose({ reset, isComplete });
   border-bottom: none;
 }
 .pk-table-changed {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   font-weight: 700;
 }
 .pk-check-row {
@@ -1236,14 +1232,14 @@ defineExpose({ reset, isComplete });
 .pk-feedback {
   flex: 1 1 300px;
   padding: 12px 15px;
-  background: var(--soft-orange);
+  background: var(--orange--soft);
   border: 2px solid var(--line);
   border-radius: 12px;
   font-size: 0.9rem;
   font-weight: 700;
 }
 .pk-feedback.is-success {
-  background: var(--soft-green);
+  background: var(--green--soft);
 }
 
 /* ---------- Smaller screens ---------- */
@@ -1294,12 +1290,9 @@ defineExpose({ reset, isComplete });
     padding: 11px 6px 12px;
     border-radius: 13px;
   }
-  .pk-step-number {
-    flex-basis: 26px;
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    font-size: 0.83rem;
+  .pk-step .pk-step-number {
+    --number-badge-size: 26px;
+    --ui-font-size: var(--font-size--sm);
   }
   .pk-step strong {
     font-size: 0.73rem;
@@ -1410,7 +1403,7 @@ defineExpose({ reset, isComplete });
 }
 .pk-change-summary-value small {
   display: block;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.7rem;
   font-weight: 700;
   margin-bottom: 2px;
@@ -1439,7 +1432,7 @@ defineExpose({ reset, isComplete });
 .pk-control-note {
   margin: 0 0 10px;
   font-size: 0.86rem;
-  color: var(--muted);
+  color: var(--text--muted);
 }
 .pk-control-list {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1460,7 +1453,7 @@ defineExpose({ reset, isComplete });
 }
 .pk-scene-intro {
   margin: 3px 0 0;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.84rem;
 }
 .pk-scene-grid {
@@ -1507,7 +1500,7 @@ defineExpose({ reset, isComplete });
   border: 1px solid transparent;
 }
 .pk-scene-material.is-different {
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   border-color: var(--yellow);
 }
 .pk-scene-material-art,
@@ -1538,7 +1531,7 @@ defineExpose({ reset, isComplete });
   object-fit: contain;
 }
 .pk-scene-material-empty {
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 1.35rem;
 }
 .pk-scene-material-copy {
@@ -1547,7 +1540,7 @@ defineExpose({ reset, isComplete });
 }
 .pk-scene-material-copy span {
   display: block;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.68rem;
 }
 .pk-scene-material-copy strong {
@@ -1558,7 +1551,7 @@ defineExpose({ reset, isComplete });
 .pk-scene-tiny-note {
   margin: 0;
   padding: 10px 14px;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: 0.84rem;
 }
 .pk-plan {
@@ -1578,7 +1571,7 @@ defineExpose({ reset, isComplete });
 .pk-plan-heading p {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text--muted);
 }
 .pk-table-scroll {
   border: 2px solid var(--line);
@@ -1596,7 +1589,7 @@ defineExpose({ reset, isComplete });
   font-weight: 650;
 }
 .pk-table-measures {
-  background: var(--soft-purple);
+  background: var(--purple--soft);
 }
 .pk-table-measures th {
   color: #fff;

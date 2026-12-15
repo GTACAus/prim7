@@ -215,7 +215,7 @@ defineExpose({ clearTimers, resetSonar });
        the detected contacts can be selected. -->
   <div v-if="m5.phase === 'sonar'" class="m5-phase">
     <div class="m5-panel">
-      <div class="m5-status-strip">
+      <div class="m5-status-strip surface--light">
         <span><span class="m5-status-light"></span>Sonar online</span>
         <span>{{ sonarPinged ? 'Echoes found' : 'Ready to scan' }}</span>
       </div>
@@ -247,7 +247,7 @@ defineExpose({ clearTimers, resetSonar });
             @click="selectContact(contact)"
           ></button>
         </div>
-        <article class="sonar-instructions">
+        <article class="sonar-instructions surface--light">
           <h4>How does sonar work?</h4>
           <p>Sound travels out, bounces off an object, then comes back as an <strong>echo</strong>.</p>
           <div class="sonar-how" aria-label="Sound goes out and an echo returns">
@@ -281,7 +281,7 @@ defineExpose({ clearTimers, resetSonar });
 
   <div v-else-if="m5.phase === 'observe'" class="m5-phase">
     <div class="m5-panel">
-      <div class="m5-status-strip">
+      <div class="m5-status-strip surface--light">
         <span><span class="m5-status-light"></span>Live observation feed</span>
         <span>{{
           m5.contactId ? `Contact ${m5.contactId} acquired` : "Contact acquired"
@@ -346,7 +346,7 @@ defineExpose({ clearTimers, resetSonar });
           alt="Static image of the deep-sea organism for scientific drawing"
         />
       </div>
-      <article class="drawing-instructions-card">
+      <article class="drawing-instructions-card surface--light">
         <div class="record-steps" aria-label="Photo and drawing steps">
           <span class="record-step-done">✓ Photo taken</span>
           <span class="record-step-current">2. Draw it!</span>
@@ -399,10 +399,10 @@ defineExpose({ clearTimers, resetSonar });
   gap: 12px;
   margin-bottom: 14px;
   padding: 10px 12px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 12px;
-  background: var(--soft-blue);
-  color: var(--charcoal);
+  background: var(--blue--soft);
+  color: var(--text);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -537,7 +537,7 @@ defineExpose({ clearTimers, resetSonar });
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  background: var(--soft-yellow);
+  background: var(--yellow--soft);
   box-shadow:
     0 0 8px var(--yellow),
     0 0 18px rgba(255, 205, 29, 0.85);
@@ -566,10 +566,10 @@ defineExpose({ clearTimers, resetSonar });
   flex-direction: column;
   justify-content: center;
   padding: 18px;
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 18px;
-  background: var(--soft-blue);
-  color: var(--charcoal);
+  background: var(--blue--soft);
+  color: var(--text);
 }
 
 .sonar-instructions :deep(h4) {
@@ -579,7 +579,7 @@ defineExpose({ clearTimers, resetSonar });
 
 .sonar-instructions :deep(p) {
   margin: 0 0 12px;
-  color: var(--charcoal);
+  color: var(--text);
   line-height: 1.55;
 }
 
@@ -589,7 +589,7 @@ defineExpose({ clearTimers, resetSonar });
   margin-top: 8px;
   padding-top: 12px;
   border-top: 2px dashed rgba(48, 51, 47, 0.26);
-  color: var(--charcoal);
+  color: var(--text);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -789,10 +789,10 @@ defineExpose({ clearTimers, resetSonar });
 
 .drawing-instructions-card {
   padding: 20px;
-  border: 3px solid var(--charcoal);
+  border: 3px solid var(--line);
   border-radius: 18px;
-  background: var(--soft-yellow);
-  color: var(--charcoal);
+  background: var(--yellow--soft);
+  color: var(--text);
 }
 
 .drawing-instructions-card :deep(h4) {
@@ -802,7 +802,7 @@ defineExpose({ clearTimers, resetSonar });
 
 .drawing-instructions-card :deep(p) {
   margin: 0 0 12px;
-  color: var(--charcoal);
+  color: var(--text);
   line-height: 1.55;
 }
 
@@ -848,7 +848,7 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .sonar-echo-wave {
-  border-color: var(--soft-yellow);
+  border-color: var(--yellow--soft);
   border-style: dashed;
   animation: sonar-echo-in 1.6s ease-in forwards;
 }
@@ -893,7 +893,7 @@ defineExpose({ clearTimers, resetSonar });
 .sonar-how span:first-child,
 .sonar-how span:last-child {
   padding: 7px 9px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 9px;
   background: white;
 }
@@ -904,8 +904,9 @@ defineExpose({ clearTimers, resetSonar });
   font-size: 0.83rem;
 }
 
-.sonar-action-hint {
-  margin: 10px 0 0 !important;
+/* inside .sonar-instructions, so it must beat its :deep(p) margin */
+.sonar-instructions .sonar-action-hint {
+  margin: 10px 0 0;
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -921,7 +922,7 @@ defineExpose({ clearTimers, resetSonar });
 
 .record-steps span {
   padding: 7px 9px;
-  border: 2px solid var(--charcoal);
+  border: 2px solid var(--line);
   border-radius: 9px;
 }
 

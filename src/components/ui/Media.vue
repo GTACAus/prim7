@@ -89,7 +89,7 @@ const hasCaption = computed(
 
 .media--framed {
   overflow: hidden;
-  background: var(--surface);
+  background: var(--bg--surface);
   border: var(--border--md);
   border-radius: var(--radius--md);
   box-shadow: var(--shadow--md);
@@ -97,7 +97,7 @@ const hasCaption = computed(
 
 .media-credit {
   display: block;
-  margin-top: var(--margin--xs);
+  margin-top: var(--margin--sm);
   font-size: var(--font-size--sm);
   font-weight: 400;
   opacity: var(--opacity--strong);

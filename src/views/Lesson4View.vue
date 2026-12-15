@@ -6,7 +6,9 @@ import Section from "@/components/layout/Section.vue";
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import LessonCard from "@/components/content/LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
-import ContentBox from "@/components/ui/ContentBox.vue";
+import Card from "@/components/ui/Card.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
+import Callout from "@/components/ui/Callout.vue";
 import StopAndCheck from "@/components/content/StopAndCheck.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
 import PredictionTable from "@/components/activities/PredictionTable.vue";
@@ -89,22 +91,41 @@ const predictionActivity = ref(null);
         Practice what you have learned by doing a ball bounce experiment
 
         <template #mission>
-          <LessonCard class="objectives-card">
+          <LessonCard :accent="{ color: 'orange' }">
             <template #eyebrow>
               <p>Learning intention</p>
             </template>
             <template #content>
-              <p class="learning-objective-text">{{ objective }}</p>
+              <Callout
+                tag="p"
+                class="learning-objective-text"
+                :shadow="{ size: 'sm' }"
+                margin="md 0 lg"
+                >{{ objective }}</Callout
+              >
 
               <p class="success-heading">Success criteria</p>
               <ol class="objective-list">
-                <li v-for="item in criteria" :key="item">{{ item }}</li>
+                <Card
+                  v-for="(item, i) in criteria"
+                  :key="item"
+                  tag="li"
+                  class="objective-item"
+                  :border="{ radius: 'sm' }"
+                  :shadow="{ size: 'soft', color: 'line--soft' }"
+                  margin="0 0 md"
+                >
+                  <NumberBadge size="sm" class="objective-number">{{
+                    i + 1
+                  }}</NumberBadge>
+                  {{ item }}
+                </Card>
               </ol>
             </template>
           </LessonCard>
 
           <Grid :cols="2" gap="lg">
-            <LessonCard class="observation-card">
+            <LessonCard :accent="{ color: 'orange' }">
               <template #eyebrow>
                 <p>Think like a scientist</p>
               </template>
@@ -117,21 +138,27 @@ const predictionActivity = ref(null);
                 </p>
                 <div class="formula-card">
                   <div class="formula-step">
-                    <div class="formula-step-number">1</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >1</NumberBadge
+                    >
                     <div>
                       <strong>Change one factor</strong>
                       <span>Choose the independent variable.</span>
                     </div>
                   </div>
                   <div class="formula-step">
-                    <div class="formula-step-number">2</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >2</NumberBadge
+                    >
                     <div>
                       <strong>Measure the effect this causes</strong>
                       <span>Measure the dependent variable.</span>
                     </div>
                   </div>
                   <div class="formula-step">
-                    <div class="formula-step-number">3</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >3</NumberBadge
+                    >
                     <div>
                       <strong>Keep everything else the same</strong>
                       <span>Control all other variables.</span>
@@ -141,7 +168,7 @@ const predictionActivity = ref(null);
               </template>
             </LessonCard>
 
-            <LessonCard class="observation-card">
+            <LessonCard :accent="{ color: 'purple' }">
               <template #eyebrow>
                 <p>Think like a scientist</p>
               </template>
@@ -155,7 +182,9 @@ const predictionActivity = ref(null);
                 </p>
                 <div class="formula-card">
                   <div class="formula-step">
-                    <div class="formula-step-number">1</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >1</NumberBadge
+                    >
                     <div>
                       <strong
                         >The independent variable and how you will change
@@ -167,7 +196,9 @@ const predictionActivity = ref(null);
                     </div>
                   </div>
                   <div class="formula-step">
-                    <div class="formula-step-number">2</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >2</NumberBadge
+                    >
                     <div>
                       <strong
                         >The dependent variable and the measurements you
@@ -177,7 +208,9 @@ const predictionActivity = ref(null);
                     </div>
                   </div>
                   <div class="formula-step">
-                    <div class="formula-step-number">3</div>
+                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
+                      >3</NumberBadge
+                    >
                     <div>
                       <strong>Repeat each test three times</strong>
                       <span>
@@ -195,7 +228,10 @@ const predictionActivity = ref(null);
     </template>
 
     <template #sections>
-      <ContentBox class="step-sections pdf-page-break">
+      <Card
+        class="step-sections pdf-page-break"
+        :background="{ color: 'bg--surface' }"
+      >
         <h2 class="step-heading-title">Practice planning a fair test</h2>
         <!-- ==================================================
              1. SETUP AND VARIABLES
@@ -354,7 +390,7 @@ const predictionActivity = ref(null);
             </p>
           </BallBounceTable>
         </Section>
-      </ContentBox>
+      </Card>
     </template>
   </Page>
 </template>
@@ -372,7 +408,9 @@ const predictionActivity = ref(null);
 
     animation: pop-fade-in 0.5s ease;
   }
+  /* the sections inside keep the card colour, not the nested-card surface */
   .step-sections > * {
+    background: var(--bg--card);
     border: none;
     box-shadow: none;
     margin: 0;
@@ -387,12 +425,12 @@ const predictionActivity = ref(null);
     padding: 9px 18px;
 
     background: var(--yellow);
-    color: var(--charcoal);
+    color: var(--text);
 
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 12px;
 
-    box-shadow: 0 3px 0 var(--charcoal);
+    box-shadow: 0 3px 0 var(--line);
 
     font-size: 0.84rem;
     font-weight: 700;
@@ -407,7 +445,7 @@ const predictionActivity = ref(null);
     padding: 24px;
 
     background: var(--paper);
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 20px;
     box-shadow: var(--shadow--sm);
   }
@@ -455,7 +493,7 @@ const predictionActivity = ref(null);
     box-sizing: border-box;
 
     background: var(--blue);
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 999px;
 
     font-weight: 700;
@@ -466,7 +504,7 @@ const predictionActivity = ref(null);
   }
 
   .step-heading.observation-heading > span {
-    background: var(--soft-green);
+    background: var(--green--soft);
   }
 
   .step-heading h3 {
@@ -477,7 +515,7 @@ const predictionActivity = ref(null);
 
   .step-instruction {
     margin: 0 0 18px 50px;
-    color: var(--muted);
+    color: var(--text--muted);
     line-height: 1.5;
   }
 
@@ -490,8 +528,8 @@ const predictionActivity = ref(null);
     align-items: center;
     justify-content: center;
 
-    background: var(--soft-blue);
-    border: 2px dashed var(--charcoal);
+    background: var(--blue--soft);
+    border: 2px dashed var(--line);
     border-radius: 16px;
   }
 
@@ -516,7 +554,7 @@ const predictionActivity = ref(null);
     padding: 22px;
 
     background: white;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 18px;
     box-shadow: var(--shadow--sm);
   }
@@ -553,7 +591,7 @@ const predictionActivity = ref(null);
     display: block;
     width: 100%;
     margin: 18px auto 0;
-    border: 2px solid var(--charcoal);
+    border: 2px solid var(--line);
     border-radius: 14px;
   }
 
@@ -580,9 +618,9 @@ const predictionActivity = ref(null);
       padding-bottom: 8px;
     }
 
-    /* the number circle, centred in its row */
-    .objective-list > li::before {
-      top: calc(50% - 15px);
+    /* the number badge, centred in its row */
+    .objective-list .objective-number {
+      top: calc(50% - 16px);
     }
 
     .learning-objective-text {

@@ -91,6 +91,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
           class="mission-button"
           :class="{
             active: state.started && i === state.currentMissionIndex,
+            'surface--light': state.started && i === state.currentMissionIndex,
             complete: state.completedMissions[i],
           }"
           :data-number="m.nav.number"
@@ -191,6 +192,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
           class="mission-button"
           :class="{
             active: state.started,
+            'surface--light': state.started,
             complete: state.completedMissions[state.currentMissionIndex],
           }"
           :data-number="mission.nav.number"
@@ -383,8 +385,8 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   }
 
   .mission-button.active {
-    background: var(--soft-yellow);
-    color: var(--charcoal);
+    background: var(--yellow--soft);
+    color: var(--text);
     border-color: var(--yellow);
     box-shadow: inset 6px 0 0 var(--yellow);
   }
@@ -605,7 +607,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
 
   .substage-button.active {
     background: rgba(255, 205, 29, 0.16);
-    color: var(--soft-yellow);
+    color: var(--yellow--soft);
   }
 
   .substage-button.complete {

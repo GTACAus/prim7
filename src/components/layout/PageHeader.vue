@@ -48,7 +48,7 @@ defineProps({
   display: grid;
   grid-template-columns: auto 1fr auto;
   grid-template-rows: auto auto;
-  row-gap: 0.6rem;
+  row-gap: var(--space--sm);
   align-items: center;
 
   z-index: 2000;
@@ -56,52 +56,51 @@ defineProps({
 }
 
 .home-button {
-  border-top: 5px solid var(--marker);
+  border-top: var(--border-width--lg--bold) solid var(--line--highlight);
   pointer-events: auto;
-  --background-hover: var(--soft-yellow);
-  --background-active: var(--yellow);
+  --background-hover: var(--bg--highlight);
+  --background-active: var(--bg--highlight--strong);
 }
 
 .glossary-button {
   pointer-events: auto;
   justify-self: end;
 
-  border-top: 5px solid var(--accent-text);
-  --background-hover: var(--soft-purple);
-  --background-active: var(--purple);
-  --color-active: var(--paper);
+  border-top: var(--border-width--lg--bold) solid var(--text--accent);
+  --background-hover: var(--bg--accent);
+  --background-active: var(--bg--accent--strong);
+  --color-active: var(--text--on-accent);
 }
 
 .save-work-button {
-  margin-top: 12px;
   justify-self: start;
   align-items: center;
 
   z-index: inherit;
   pointer-events: auto;
 
-  background: var(--purple) !important;
-  color: var(--paper) !important;
+  background: var(--bg--accent--strong) !important;
+  color: var(--text--on-accent) !important;
 
   display: block;
   width: fit-content;
-  margin: 28px auto 0;
+  margin: var(--margin--xl) auto 0;
 }
 
 .save-work-button:hover {
-  background: var(--green);
+  background: var(--bg--success--strong);
   transform: translateY(-2px);
-  box-shadow: 0 6px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 .save-work-button:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--line);
+  box-shadow: 0 var(--border-width--sm) 0 var(--line);
 }
 
 .home-button,
 .glossary-button {
-  --background: var(--card);
+  --background: var(--bg--card);
   --color: var(--text);
 }
 
@@ -116,8 +115,8 @@ defineProps({
   .glossary-button,
   .save-work-button {
     margin: 0;
-    padding: 10px 14px;
-    font-size: 0.7rem;
+    padding: var(--padding--md) var(--padding--lg);
+    font-size: var(--font-size--xs);
     white-space: nowrap;
   }
 }
