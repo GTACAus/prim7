@@ -212,7 +212,13 @@ defineExpose({ sectionClass });
 
 <template>
   <div class="workbench partd-workbench">
-    <div class="partd-data-card">
+    <Card class="partd-data-card"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'lg', radius: 'md' }"
+      :shadow="{ size: 'sm' }"
+      padding="md"
+      margin="0"
+    >
       <p>
         The average results for site 1 and site 2 are shown in the table below.
       </p>
@@ -247,7 +253,7 @@ defineExpose({ sectionClass });
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
 
     <BarSliders
       ref="sliders"
@@ -290,7 +296,13 @@ defineExpose({ sectionClass });
       </template>
     </BarSliders>
 
-    <div class="graph-stage-card partd-graph-card">
+    <Card class="graph-stage-card partd-graph-card"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'lg', radius: 'md' }"
+      :shadow="{ size: 'sm' }"
+      padding="lg"
+      margin="0"
+    >
       <div class="graph-stage-heading">
         <div>
           <h3>
@@ -315,7 +327,7 @@ defineExpose({ sectionClass });
         :values="values"
         :show-difference="showDifference"
       />
-    </div>
+    </Card>
   </div>
 
   <div
@@ -368,9 +380,14 @@ defineExpose({ sectionClass });
     </template>
 
     <template #answer>
-      <div
+      <Card
         class="graph-stage-card partd-graph-card stop-and-check-graph"
         aria-hidden="true"
+        :background="{ color: 'bg--surface' }"
+        :border="{ width: 'lg', radius: 'md' }"
+        :shadow="{ size: 'sm' }"
+        padding="lg"
+        margin="0"
       >
         <div class="graph-stage-heading">
           <div>
@@ -390,7 +407,7 @@ defineExpose({ sectionClass });
           >
         </div>
         <PairedBarGraph :values="FINAL_VALUES" />
-      </div>
+      </Card>
 
       <MultipleChoice
         ref="moreLess"

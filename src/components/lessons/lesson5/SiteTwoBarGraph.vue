@@ -185,7 +185,13 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
     </Card>
 
     <DragDrop ref="axes" name="partc-axes" class="partc-build-grid" strict>
-      <div class="graph-control-card partc-control-card">
+      <Card class="graph-control-card partc-control-card"
+        :background="{ color: 'bg--surface' }"
+        :border="{ width: 'lg', radius: 'md' }"
+        :shadow="{ size: 'sm' }"
+        padding="xl"
+        margin="0"
+      >
         <span class="challenge-step-label">{{ stepLabel }}</span>
 
         <div
@@ -245,9 +251,15 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
           check-label="Check my bars"
           hide-when-complete
         />
-      </div>
+      </Card>
 
-      <div class="graph-stage-card partc-graph-card">
+      <Card class="graph-stage-card partc-graph-card"
+        :background="{ color: 'bg--surface' }"
+        :border="{ width: 'lg', radius: 'md' }"
+        :shadow="{ size: 'sm' }"
+        padding="lg"
+        margin="0"
+      >
         <div class="graph-stage-heading">
           <div>
             <h3>Average animal counts from spotlight surveys at Site 2</h3>
@@ -316,7 +328,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
             </DropSlot>
           </template>
         </BarGraphFrame>
-      </div>
+      </Card>
     </DragDrop>
   </div>
 

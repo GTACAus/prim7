@@ -38,6 +38,7 @@ import {
   numberWord,
 } from "./lineGraphs.js";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
 
 const props = defineProps({
   graph: { type: Object, required: true },
@@ -802,11 +803,16 @@ defineExpose({ complete, predictionComplete });
   >
     <!-- ---------- step 1: the tables ---------- -->
     <div ref="tablesArea" :class="visibleTables.length > 1 ? 'plant-tables-grid spaced-block' : null">
-      <div
+      <Card
         v-for="{ table, index: ti } in visibleTables"
         :key="table.heading"
         class="partb-data-card linegraph-data-card"
         :class="[g.cardClass, { 'plant-condition-card': visibleTables.length > 1 }]"
+        :background="{ color: 'bg--card' }"
+        :border="{ width: 'lg', radius: 'md' }"
+        :shadow="{ size: 'sm' }"
+        padding="xl"
+        margin="0"
       >
         <p v-if="table.description" v-html="table.description"></p>
         <p v-if="!calculated[ti] && table.calculateInstruction" class="linegraph-calculate-instruction">{{ table.calculateInstruction }}</p>
@@ -864,7 +870,7 @@ defineExpose({ complete, predictionComplete });
             Back to graph ↓
           </button>
         </div>
-      </div>
+      </Card>
     </div>
 
     <!-- ---------- steps 2-4: label, plot and join ---------- -->
@@ -880,7 +886,13 @@ defineExpose({ complete, predictionComplete });
       >
         <!-- Keep the drag bank mounted for saved axis state, but remove its
              layout column once both axes are labelled. -->
-        <div v-if="!prelabelled" v-show="!axesDone" class="graph-control-card partb-control-panel">
+        <Card v-if="!prelabelled" v-show="!axesDone" class="graph-control-card partb-control-panel"
+          :background="{ color: 'bg--surface' }"
+          :border="{ width: 'lg', radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          padding="lg"
+          margin="0"
+        >
           <div v-show="!axesDone">
             <p class="linegraph-axis-instruction" v-html="g.axisIntro"></p>
             <div
@@ -911,9 +923,15 @@ defineExpose({ complete, predictionComplete });
           <div class="reset-button-container">
             <Button is-reset @click="emit('reset')" />
           </div>
-        </div>
+        </Card>
 
-        <div class="graph-stage-card partb-graph-card" :class="{ 'linegraph-expanded-card': axesDone }">
+        <Card class="graph-stage-card partb-graph-card" :class="{ 'linegraph-expanded-card': axesDone }"
+          :background="{ color: 'bg--surface' }"
+          :border="{ width: 'lg', radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          padding="lg"
+          margin="0"
+        >
           <div v-if="axesDone && plotPrompt" class="linegraph-task-meta">
               <div class="linegraph-worked-progress">
                 <strong class="linegraph-worked-step">{{ plotPrompt.title }}</strong>
@@ -1332,7 +1350,7 @@ defineExpose({ complete, predictionComplete });
               <Button is-reset @click="emit('reset')" />
             </div>
           </div>
-        </div>
+        </Card>
       </component>
     </div>
 
@@ -1359,8 +1377,8 @@ defineExpose({ complete, predictionComplete });
 .linegraph-chart text { font-family: "DM Sans", Arial, sans-serif; fill: var(--text, #30332f); }
 .linegraph-chart .graph-grid-line { stroke: rgba(48, 51, 47, .16); stroke-width: 1; }
 .linegraph-chart .graph-axis { stroke: var(--charcoal, #30332f); stroke-width: 3; stroke-linecap: round; }
-.linegraph-chart .tick-label { font-size: var(--linegraph-tick-size, 14px); font-weight: 700; }
-.linegraph-chart .axis-label { font-size: var(--linegraph-axis-size, 15px); font-weight: 700; }
+.linegraph-chart .tick-label { font-size: var(--linegraph-tick-size, 14px); font-weight: var(--font-weight--bold); }
+.linegraph-chart .axis-label { font-size: var(--linegraph-axis-size, 15px); font-weight: var(--font-weight--bold); }
 .linegraph-chart .partb-x-hit, .linegraph-chart .partb-y-hit { fill: transparent; pointer-events: all; }
 .linegraph-chart .partb-x-choice, .linegraph-chart .partb-y-choice { cursor: pointer; }
 .linegraph-chart .partb-x-choice.active .partb-x-hit,
@@ -1369,27 +1387,27 @@ defineExpose({ complete, predictionComplete });
   .linegraph-chart .partb-x-choice:hover .partb-x-hit,
   .linegraph-chart .partb-y-choice:hover .partb-y-hit { fill: rgba(255, 205, 29, .22); }
 }
-.linegraph-chart .partb-x-choice.active text, .linegraph-chart .partb-y-choice.active text { fill: var(--purple); font-weight: 800; }
-.linegraph-chart .partb-x-choice.complete text, .linegraph-chart .linegraph-tick-complete { fill: #00845d; font-weight: 800; }
+.linegraph-chart .partb-x-choice.active text, .linegraph-chart .partb-y-choice.active text { fill: var(--bg--accent--strong); font-weight: var(--font-weight--extrabold); }
+.linegraph-chart .partb-x-choice.complete text, .linegraph-chart .linegraph-tick-complete { fill: #00845d; font-weight: var(--font-weight--extrabold); }
 .linegraph-chart .partb-x-choice.try-again .partb-x-hit,
-.linegraph-chart .partb-y-choice.try-again .partb-y-hit { fill: rgba(255, 109, 58, .24); stroke: var(--orange); stroke-width: 2; }
-.linegraph-chart .partb-x-choice.try-again text, .linegraph-chart .partb-y-choice.try-again text { fill: #a34320; font-weight: 800; }
-.linegraph-chart .partb-guide { stroke: var(--purple); stroke-width: 2.5; stroke-dasharray: 8 7; opacity: .82; pointer-events: none; }
+.linegraph-chart .partb-y-choice.try-again .partb-y-hit { fill: rgba(255, 109, 58, .24); stroke: var(--line--danger); stroke-width: 2; }
+.linegraph-chart .partb-x-choice.try-again text, .linegraph-chart .partb-y-choice.try-again text { fill: #a34320; font-weight: var(--font-weight--extrabold); }
+.linegraph-chart .partb-guide { stroke: var(--line--accent); stroke-width: 2.5; stroke-dasharray: 8 7; opacity: .82; pointer-events: none; }
 .linegraph-chart .partb-guide.linegraph-worked-x-guide { stroke: #bd8611; }
-.linegraph-chart .partb-intersection-point { fill: var(--orange); stroke: var(--charcoal); stroke-width: 3; pointer-events: none; }
-.linegraph-chart .linegraph-path { fill: none; stroke: var(--purple); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.linegraph-chart .linegraph-point { fill: var(--orange); stroke: var(--charcoal); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: graphPointPop .35s ease-out; }
+.linegraph-chart .partb-intersection-point { fill: var(--bg--danger--strong); stroke: var(--line); stroke-width: 3; pointer-events: none; }
+.linegraph-chart .linegraph-path { fill: none; stroke: var(--line--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.linegraph-chart .linegraph-point { fill: var(--bg--danger--strong); stroke: var(--line); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: graphPointPop .35s ease-out; }
 .linegraph-chart .linegraph-point.connectable { cursor: pointer; }
-.linegraph-chart .linegraph-point.connectable:is(:hover, :focus-visible) { fill: var(--yellow); stroke: var(--purple); outline: none; }
-.linegraph-chart .linegraph-point.connected { fill: var(--green--soft); stroke: var(--green); stroke-width: 4; }
-.linegraph-chart .linegraph-point.connect-error { fill: var(--orange--soft); stroke: var(--orange); stroke-width: 4; }
-.linegraph-chart .plant-line-100 { stroke: var(--purple); }
-.linegraph-chart .plant-line-300 { stroke: var(--green); }
-.linegraph-chart .plant-point-100 { fill: var(--lavender); stroke: var(--purple); }
-.linegraph-chart .plant-point-300 { fill: var(--mint); stroke: var(--green); }
-.linegraph-chart .plant-point-100.connected { fill: var(--purple); stroke: var(--purple); }
-.linegraph-chart .plant-point-300.connected { fill: var(--green); stroke: var(--green); }
-.linegraph-chart .plant-point-100.connect-error, .linegraph-chart .plant-point-300.connect-error { fill: var(--soft-orange); stroke: var(--orange); }
+.linegraph-chart .linegraph-point.connectable:is(:hover, :focus-visible) { fill: var(--bg--highlight--strong); stroke: var(--line--accent); outline: none; }
+.linegraph-chart .linegraph-point.connected { fill: var(--bg--success); stroke: var(--line--success); stroke-width: 4; }
+.linegraph-chart .linegraph-point.connect-error { fill: var(--bg--danger); stroke: var(--line--danger); stroke-width: 4; }
+.linegraph-chart .plant-line-100 { stroke: var(--line--accent); }
+.linegraph-chart .plant-line-300 { stroke: var(--line--success); }
+.linegraph-chart .plant-point-100 { fill: var(--bg--accent--alt); stroke: var(--line--accent); }
+.linegraph-chart .plant-point-300 { fill: var(--bg--highlight--alt); stroke: var(--line--success); }
+.linegraph-chart .plant-point-100.connected { fill: var(--bg--accent--strong); stroke: var(--line--accent); }
+.linegraph-chart .plant-point-300.connected { fill: var(--bg--success--strong); stroke: var(--line--success); }
+.linegraph-chart .plant-point-100.connect-error, .linegraph-chart .plant-point-300.connect-error { fill: var(--soft-orange); stroke: var(--line--danger); }
 .linegraph-chart[data-phase="plot"]:not(.linegraph-worked-svg) { cursor: crosshair; touch-action: pan-y pinch-zoom; }
 @media (prefers-reduced-motion: reduce) { .linegraph-chart .linegraph-point { animation: none; } }
 /* Slots stay registered for saved progress. Keep text and drop targets centred
@@ -1401,29 +1419,29 @@ defineExpose({ complete, predictionComplete });
 .graph-svg-wrap .axis-slot-y { --translate-x: -50%; --translate-y: -50%; --rotation: -90deg; }
 
 /* Keep the table and axis bank quiet until an action actually needs feedback. */
-.linegraph-average-actions { margin-top: 14px; margin-bottom: 0; }
-.linegraph-average-done { color: #176447; font-weight: 700; font-size: 0.9rem; display: inline-block; padding: 8px 0; }
-.linegraph-action-prompt { margin-bottom: 12px; }
-.linegraph-transition-note { margin: 0 0 10px; font-size: 0.88rem; line-height: 1.45; color: var(--text); padding-bottom: 8px; border-bottom: 1px solid rgba(48,51,47,.2); }
-.linegraph-correction { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--orange); background: var(--orange--soft); border-radius: 6px; font-size: 0.9rem; line-height: 1.45; }
+.linegraph-average-actions { margin-top: var(--margin--lg); margin-bottom: 0; }
+.linegraph-average-done { color: #176447; font-weight: var(--font-weight--bold); font-size: var(--font-size--sm); display: inline-block; padding: var(--padding--sm) 0; }
+.linegraph-action-prompt { margin-bottom: var(--margin--md); }
+.linegraph-transition-note { margin: 0 0 var(--margin--md); font-size: var(--font-size--sm); line-height: 1.45; color: var(--text); padding-bottom: var(--padding--sm); border-bottom: var(--border-width--sm) solid rgba(48,51,47,.2); }
+.linegraph-correction { margin-top: var(--margin--md); padding: var(--padding--sm) var(--padding--md); border-left: var(--border-width--lg) solid var(--line--danger); background: var(--bg--danger); border-radius: 6px; font-size: var(--font-size--sm); line-height: 1.45; }
 .linegraph-correction strong { display: block; margin-bottom: 2px; }
 /* Correct placements get local visual feedback; keep the spoken confirmation
    for assistive technology without adding another instruction on screen. */
 .linegraph-axis-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .axis-slot.linegraph-slot-filled:not(.axis-complete) {
-  background: var(--green--soft);
-  border-color: var(--green);
+  background: var(--bg--success);
+  border-color: var(--line--success);
   border-style: solid;
   animation: linegraph-slot-confirm 0.55s ease-out;
 }
 .partb-final-axis-label.visible { animation: linegraph-axis-confirm 0.65s ease-out; }
 @keyframes linegraph-slot-confirm { 0%, 25% { box-shadow: 0 0 0 4px rgba(0,185,130,.28); } 100% { box-shadow: 0 0 0 0 rgba(0,185,130,0); } }
 @keyframes linegraph-axis-confirm { 0%, 30% { fill: #00845d; } 100% { fill: var(--text); } }
-.linegraph-action-prompt .linegraph-point-step { color: var(--text--muted); font-size: .85rem; letter-spacing: .015em; margin: 0 0 8px; }
-.linegraph-coordinate-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
-.linegraph-coordinate-value { min-width: 0; border: 1px solid rgba(48,51,47,.22); background: rgba(255,255,255,.7); border-radius: 8px; text-align: center; padding: 7px 5px; }
-.linegraph-coordinate-value span { display: block; font-size: .76rem; color: var(--text--muted); }
-.linegraph-coordinate-value strong { display: block; color: var(--text); font-size: 1.3rem; line-height: 1.25; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.linegraph-action-prompt .linegraph-point-step { color: var(--text--muted); font-size: var(--font-size--sm); letter-spacing: .015em; margin: 0 0 var(--margin--sm); }
+.linegraph-coordinate-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space--sm); margin: 0 0 var(--margin--md); }
+.linegraph-coordinate-value { min-width: 0; border: var(--border-width--sm) solid rgba(48,51,47,.22); background: rgba(255,255,255,.7); border-radius: var(--radius--sm); text-align: center; padding: var(--padding--sm) var(--space--xs); }
+.linegraph-coordinate-value span { display: block; font-size: var(--font-size--xs); color: var(--text--muted); }
+.linegraph-coordinate-value strong { display: block; color: var(--text); font-size: var(--font-size--xl); line-height: 1.25; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
 /* Distance and Average stay colour-linked to the graph cues. The text
    prompt names the source column; no extra letters beside the numbers. */
 .linegraph-coordinate-x, .linegraph-source-x { --source-fill: #ffe8a0; --source-active-fill: #ffdf7b; --source-edge: #bd8611; --source-ink: #684600; }
@@ -1432,7 +1450,7 @@ defineExpose({ complete, predictionComplete });
 .linegraph-coordinate-value.linegraph-coordinate-y { background: var(--source-fill); border-color: var(--source-edge); }
 .linegraph-coordinate-value.is-current-axis { box-shadow: inset 0 0 0 2px var(--source-edge); animation: linegraph-source-cue 1.25s ease-out; }
 .linegraph-coordinate-value span { color: var(--source-ink); font-weight: 650; }
-.linegraph-source-link { display: block; margin: 8px 0 0; padding: 4px 0; background: none; border: 0; color: #31545f; text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; box-shadow: none; }
+.linegraph-source-link { display: block; margin: var(--margin--sm) 0 0; padding: var(--space--xs) 0; background: none; border: 0; color: #31545f; text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: var(--font-size--sm); font-weight: 650; cursor: pointer; box-shadow: none; }
 .linegraph-source-link:hover { color: #172d34; }
 .linegraph-source-link:focus-visible { outline: 2px solid #31545f; outline-offset: 3px; border-radius: 3px; }
 .linegraph-average-actions .linegraph-source-link { margin: 0 auto; }
@@ -1440,33 +1458,33 @@ defineExpose({ complete, predictionComplete });
   0%, 100% { box-shadow: inset 0 0 0 3px var(--source-edge); }
   45% { box-shadow: inset 0 0 0 4px var(--source-edge); }
 }
-.linegraph-action-prompt .linegraph-current-action { display: block; font-weight: 700; color: var(--text); line-height: 1.45; }
+.linegraph-action-prompt .linegraph-current-action { display: block; font-weight: var(--font-weight--bold); color: var(--text); line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) {
   .axis-slot.linegraph-slot-filled:not(.axis-complete), .partb-final-axis-label.visible { animation: none; }
 }
-.linegraph-finished-note { font-weight: 500; }
+.linegraph-finished-note { font-weight: var(--font-weight--medium); }
 
 /* Trial 19: compact, aligned plotting workspace. The drag bank and slots
    remain mounted; only the post-labelling canvas gets a shallower geometry. */
 .partb-construction-grid.linegraph-expanded-grid[class] { grid-template-columns: minmax(0, 1fr); }
 .partb-construction-grid.linegraph-expanded-grid > .partb-graph-card { grid-column: 1 / -1; }
-.linegraph-expanded-card { min-width: 0; padding: 14px 20px 12px; }
+.linegraph-expanded-card { min-width: 0; padding: var(--padding--lg) var(--padding--xl) var(--padding--md); }
 .linegraph-expanded-card .graph-svg-wrap,
 .linegraph-expanded-card .graph-stage-heading,
 .linegraph-expanded-card .partd-legend,
 .linegraph-task-meta,
 .linegraph-graph-task, .linegraph-graph-footer { max-width: 960px; margin-inline: auto; }
-.linegraph-task-meta { display: flex; align-items: center; justify-content: flex-end; gap: 6px 12px; margin-block: 0 7px; }
-.linegraph-axis-instruction { margin: 0 0 12px; line-height: 1.45; font-weight: 650; }
-.linegraph-calculate-instruction { margin: 0 0 12px; }
-.linegraph-expanded-card .graph-stage-heading { margin-block: 0 8px; }
+.linegraph-task-meta { display: flex; align-items: center; justify-content: flex-end; gap: var(--space--sm) var(--space--md); margin-block: 0 var(--margin--sm); }
+.linegraph-axis-instruction { margin: 0 0 var(--margin--md); line-height: 1.45; font-weight: 650; }
+.linegraph-calculate-instruction { margin: 0 0 var(--margin--md); }
+.linegraph-expanded-card .graph-stage-heading { margin-block: 0 var(--margin--sm); }
 .linegraph-expanded-card .graph-stage-heading h3 { font-size: clamp(.95rem, 1.6vw, 1.12rem); line-height: 1.35; }
 .linegraph-expanded-card .graph-stage-heading .graph-badge { position: static; align-self: center; }
-.linegraph-expanded-card .partd-legend { justify-content: center; margin-block: 0 6px; }
-.linegraph-key-label { font-size: .9rem; color: var(--text); align-self: center; }
-.linegraph-instruction-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 2px; }
+.linegraph-expanded-card .partd-legend { justify-content: center; margin-block: 0 var(--margin--sm); }
+.linegraph-key-label { font-size: var(--font-size--sm); color: var(--text); align-self: center; }
+.linegraph-instruction-row { display: flex; align-items: stretch; gap: var(--space--md); margin-bottom: 2px; }
 .linegraph-instruction-row .linegraph-local-action { flex: 1; min-width: 0; }
-.linegraph-instruction-row .linegraph-source-link { align-self: center; flex: 0 0 auto; margin: 0; padding: 7px 2px; white-space: nowrap; }
+.linegraph-instruction-row .linegraph-source-link { align-self: center; flex: 0 0 auto; margin: 0; padding: var(--padding--sm) 2px; white-space: nowrap; }
 /* An active tick is a compact selection, not a block behind the axis title. */
 .linegraph-expanded-card .partb-x-choice.active .partb-x-hit { stroke: #bd8611; stroke-width: 1.5; }
 .linegraph-expanded-card .partb-y-choice.active .partb-y-hit { stroke: #7955d1; stroke-width: 1.5; }
@@ -1474,22 +1492,22 @@ defineExpose({ complete, predictionComplete });
 .linegraph-expanded-card .partb-y-choice:focus { outline: none; }
 .linegraph-expanded-card .partb-x-choice:focus-visible .partb-x-hit,
 .linegraph-expanded-card .partb-y-choice:focus-visible .partb-y-hit { stroke: #31545f; stroke-width: 2.5; }
-.linegraph-worked-progress { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; }
-.linegraph-worked-step { display: block; font-size: .88rem; color: var(--text); white-space: nowrap; }
-.linegraph-worked-bars { display: flex; gap: 4px; width: clamp(62px, 10vw, 112px); margin: 0; }
+.linegraph-worked-progress { display: flex; align-items: center; gap: var(--space--md); min-width: 0; margin: 0; }
+.linegraph-worked-step { display: block; font-size: var(--font-size--sm); color: var(--text); white-space: nowrap; }
+.linegraph-worked-bars { display: flex; gap: var(--space--xs); width: clamp(62px, 10vw, 112px); margin: 0; }
 .linegraph-action-copy { flex: 1; min-width: 0; }
 .linegraph-action-copy > strong { display: block; margin-bottom: 2px; }
 .linegraph-graph-footer .reset-button-container { margin: 0; padding: 0; display: flex; justify-content: center; }
 .linegraph-graph-footer .linegraph-finished-note { margin: 0; }
-.linegraph-graph-footer { display: flex; flex-direction: column; gap: 16px; }
+.linegraph-graph-footer { display: flex; flex-direction: column; gap: var(--space--lg); }
 @media (max-width: 600px) {
-  .linegraph-expanded-card { padding: 12px 10px 12px; }
-  .linegraph-task-meta { gap: 6px 8px; justify-content: flex-end; }
-  .linegraph-worked-progress { gap: 6px; }
-  .linegraph-worked-step { font-size: .8rem; }
+  .linegraph-expanded-card { padding: var(--padding--md) var(--padding--md) var(--padding--md); }
+  .linegraph-task-meta { gap: var(--space--sm) var(--space--sm); justify-content: flex-end; }
+  .linegraph-worked-progress { gap: var(--space--sm); }
+  .linegraph-worked-step { font-size: var(--font-size--sm); }
   .linegraph-worked-bars { width: 56px; }
   .linegraph-instruction-row { flex-direction: column; gap: 2px; }
-  .linegraph-instruction-row .linegraph-source-link { align-self: flex-end; font-size: .8rem; }
+  .linegraph-instruction-row .linegraph-source-link { align-self: flex-end; font-size: var(--font-size--sm); }
   .linegraph-expanded-card .graph-stage-heading { flex-wrap: wrap; }
 }
 /* One gentle target at a time; table colours remain useful as the direct
@@ -1498,10 +1516,10 @@ defineExpose({ complete, predictionComplete });
 .linegraph-worked-bars span.is-done { background: #26946e; }
 .linegraph-worked-bars span.is-current { background: #e6af26; }
 .linegraph-local-action {
-  display: flex; align-items: center; gap: 8px; min-height: 42px;
-  padding: 8px 11px; margin: 0; border-radius: 7px;
-  background: #f4f7f6; border-left: 3px solid #698378;
-  font-weight: 650; font-size: .91rem; line-height: 1.4;
+  display: flex; align-items: center; gap: var(--space--sm); min-height: 42px;
+  padding: var(--padding--sm) var(--padding--md); margin: 0; border-radius: 7px;
+  background: #f4f7f6; border-left: var(--border-width--lg) solid #698378;
+  font-weight: 650; font-size: var(--font-size--sm); line-height: 1.4;
   color: #30332f;
 }
 .linegraph-local-x { border-left-color: #bd8611; }
@@ -1523,7 +1541,7 @@ defineExpose({ complete, predictionComplete });
   50% { stroke-opacity: 1; stroke-width: 5; }
 }
 @media (max-width: 700px) {
-  .linegraph-local-action { min-height: 42px; font-size: .86rem; }
+  .linegraph-local-action { min-height: 42px; font-size: var(--font-size--sm); }
 }
 @media (prefers-reduced-motion: reduce) {
   .linegraph-target-ring { animation: none; stroke-opacity: 1; }
@@ -1537,33 +1555,33 @@ defineExpose({ complete, predictionComplete });
 }
 .graph-badge {
   flex: 0 0 auto;
-  padding: 6px 10px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
+  padding: var(--padding--sm) var(--padding--md);
+  background: var(--bg--highlight);
+  border: var(--border--md);
+  border-radius: var(--radius--pill);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--letter-spacing--sm);
 }
 .challenge-complete {
-  margin-top: 14px;
-  padding: 14px 16px;
-  background: var(--green--soft);
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  font-weight: 700;
+  margin-top: var(--margin--lg);
+  padding: var(--padding--lg);
+  background: var(--bg--success);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  font-weight: var(--font-weight--bold);
   line-height: 1.45;
 }
 
 .partc-data-table :deep(tr.partc-current-row td) {
-  background: var(--yellow--soft);
-  font-weight: 800;
+  background: var(--bg--highlight);
+  font-weight: var(--font-weight--extrabold);
 }
 /* The calculated average has its own green rule in graphs.css. The active
    row takes precedence, including that cell, throughout all four activities. */
 .linegraph-data-table tr.partc-current-row > td.partb-average-cell.calculated {
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
   animation: none;
 }
 /* The whole current row stays yellow. During the table scaffold, soften
@@ -1576,7 +1594,7 @@ defineExpose({ complete, predictionComplete });
   background: var(--source-fill);
   box-shadow: inset 0 0 0 2px var(--source-edge);
   color: var(--source-ink);
-  font-weight: 800;
+  font-weight: var(--font-weight--extrabold);
 }
 .linegraph-data-table tr.partc-current-row.linegraph-source-row > td.linegraph-source-active:is(.linegraph-source-x, .linegraph-source-y) {
   background: var(--source-active-fill);
@@ -1587,7 +1605,7 @@ defineExpose({ complete, predictionComplete });
 .plant-tables-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: var(--space--lg);
   align-items: start;
 }
 
@@ -1604,17 +1622,17 @@ defineExpose({ complete, predictionComplete });
 
 .plant-condition-card .partb-data-table :deep(th),
 .plant-condition-card .partb-data-table :deep(td) {
-  padding: 7px 5px;
-  font-size: 0.78rem;
+  padding: var(--padding--sm) var(--space--xs);
+  font-size: var(--font-size--xs);
   line-height: 1.22;
 }
 
 .partd-swatch.plant-water100 {
-  background: var(--purple);
+  background: var(--bg--accent--strong);
 }
 
 .partd-swatch.plant-water300 {
-  background: var(--green);
+  background: var(--bg--success--strong);
 }
 
 @media (max-width: 899px) {
@@ -1627,37 +1645,37 @@ defineExpose({ complete, predictionComplete });
   .linegraph-data-table tr.partc-current-row > td.linegraph-source-active:is(.linegraph-source-x, .linegraph-source-y) { animation: none; }
 }
 
-.linegraph-data-card .linegraph-table-title { text-align:center; margin:12px 0 8px; }
-.linegraph-expanded-card .graph-stage-heading { margin-top:8px; }
+.linegraph-data-card .linegraph-table-title { text-align:center; margin:var(--margin--md) 0 var(--margin--sm); }
+.linegraph-expanded-card .graph-stage-heading { margin-top:var(--margin--sm); }
 /* Optional point controls and source navigation, kept secondary to the task.
    Touch users can pan the page over the graph; a stationary tap still plots. */
-.linegraph-task-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; flex: 0 0 auto; gap: 4px 12px; }
-.linegraph-task-links .linegraph-source-link { min-height: 36px; padding: 7px 4px; align-self: flex-end; }
-.linegraph-average-actions .linegraph-source-link { min-height: 36px; padding: 7px 4px; }
+.linegraph-task-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; flex: 0 0 auto; gap: var(--space--xs) var(--space--md); }
+.linegraph-task-links .linegraph-source-link { min-height: 36px; padding: var(--padding--sm) var(--space--xs); align-self: flex-end; }
+.linegraph-average-actions .linegraph-source-link { min-height: 36px; padding: var(--padding--sm) var(--space--xs); }
 @media (max-width: 600px) {
-  .linegraph-task-links { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 4px 12px; }
+  .linegraph-task-links { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: var(--space--xs) var(--space--md); }
   .linegraph-task-links .linegraph-source-link { min-height: 40px; }
 }
 /* Keep the temporary marker visually distinct from committed data points. */
-.linegraph-adjust-link { margin-top: 4px; }
+.linegraph-adjust-link { margin-top: var(--space--xs); }
 .linegraph-fine-adjust {
-  margin: 6px 0 10px; padding: 10px 12px; border: 1px solid #bdc9c5;
-  border-radius: 8px; background: #f4f7f6; color: var(--text);
-  font-size: .88rem;
+  margin: var(--margin--sm) 0 var(--margin--md); padding: var(--padding--md); border: var(--border-width--sm) solid #bdc9c5;
+  border-radius: var(--radius--sm); background: #f4f7f6; color: var(--text);
+  font-size: var(--font-size--sm);
 }
-.linegraph-fine-adjust p { margin: 0 0 8px; }
-.linegraph-adjust-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; }
+.linegraph-fine-adjust p { margin: 0 0 var(--margin--sm); }
+.linegraph-adjust-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space--md) var(--space--xl); }
 .linegraph-adjust-axis { text-align: center; flex: 0 1 auto; min-width: 0; }
 .linegraph-adjust-axis > span { display: block; font-weight: 650; }
-.linegraph-adjust-stepper { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.linegraph-adjust-stepper { display: flex; align-items: center; justify-content: center; gap: var(--space--xs); }
 .linegraph-adjust-stepper button {
-  width: 44px; height: 44px; padding: 0; border: 1px solid #698378;
-  border-radius: 7px; background: white; color: #30332f; font: inherit;
-  font-size: 1.2rem; cursor: pointer; box-shadow: none;
+  width: 44px; height: 44px; padding: 0; border: var(--border-width--sm) solid #698378;
+  border-radius: 7px; background: var(--bg--surface); color: #30332f; font: inherit;
+  font-size: var(--font-size--lg); cursor: pointer; box-shadow: none;
 }
 .linegraph-adjust-stepper button:disabled { opacity: .4; cursor: default; }
 .linegraph-adjust-stepper strong { min-width: 2.1em; font-variant-numeric: tabular-nums; }
-.linegraph-adjust-actions { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
+.linegraph-adjust-actions { display: flex; align-items: center; justify-content: center; gap: var(--space--lg); margin-top: var(--margin--sm); }
 .linegraph-adjust-actions .linegraph-source-link { margin: 0; }
-.linegraph-adjust-marker { fill: white; stroke: #7955d1; stroke-width: 2.5; stroke-dasharray: 3 2; pointer-events: none; }
+.linegraph-adjust-marker { fill: var(--bg--surface); stroke: #7955d1; stroke-width: 2.5; stroke-dasharray: 3 2; pointer-events: none; }
 </style>

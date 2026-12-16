@@ -46,10 +46,10 @@ function checkCanvas(group, event) {
 .plant-setup {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space--md);
   width: 100%;
   max-width: 500px;
-  margin: 0 auto 16px;
+  margin: 0 auto var(--margin--lg);
 }
 .plant-setup-comparison {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -59,8 +59,8 @@ function checkCanvas(group, event) {
   margin: 0;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--line, #bfc7c2);
-  border-radius: 12px;
+  border: var(--border-width--sm) solid var(--line, #bfc7c2);
+  border-radius: var(--radius--sm);
   background: #fff;
 }
 /* Crop the same window in both full Canva pages: x 410-1490,
@@ -99,9 +99,9 @@ function checkCanvas(group, event) {
   /* The key quantities remain readable even when the artwork is scaled down. */
   .plant-setup-small-caption {
     display: block;
-    padding: 0 10px 10px;
+    padding: 0 var(--padding--md) var(--padding--md);
     color: var(--text, #30332f);
-    font-size: .9rem;
+    font-size: var(--font-size--sm);
     line-height: 1.4;
     text-align: center;
   }

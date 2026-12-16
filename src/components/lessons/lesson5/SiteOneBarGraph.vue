@@ -489,7 +489,13 @@ defineExpose({ buildActive: calculated, reset });
     @reset="reset"
   >
     <div id="partBWorkbench" class="workbench partb-workbench">
-      <div class="partb-data-card">
+      <Card class="partb-data-card"
+        :background="{ color: 'bg--card' }"
+        :border="{ width: 'lg', radius: 'md' }"
+        :shadow="{ size: 'sm' }"
+        padding="xl"
+        margin="0"
+      >
         <span class="challenge-step-label"
           >Step 1 · Get the average values</span
         >
@@ -536,7 +542,7 @@ defineExpose({ buildActive: calculated, reset });
             Calculate averages
           </Button>
         </div>
-      </div>
+      </Card>
 
       <div v-if="calculated" ref="stage" class="partb-construction-stage">
         <DragDrop
@@ -547,7 +553,13 @@ defineExpose({ buildActive: calculated, reset });
           @incorrect="onAxisIncorrect"
           @change="onAxisChange"
         >
-          <div class="graph-control-card partb-control-panel">
+          <Card class="graph-control-card partb-control-panel"
+            :background="{ color: 'bg--surface' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            padding="lg"
+            margin="0"
+          >
             <span class="challenge-step-label">{{ stepLabel }}</span>
 
             <div
@@ -631,9 +643,15 @@ defineExpose({ buildActive: calculated, reset });
               <strong>{{ feedback.title }}</strong
               >{{ feedback.text }}
             </Callout>
-          </div>
+          </Card>
 
-          <div class="graph-stage-card partb-graph-card pop-in">
+          <Card class="graph-stage-card partb-graph-card pop-in"
+            :background="{ color: 'bg--surface' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            padding="lg"
+            margin="0"
+          >
             <div class="graph-stage-heading">
               <div>
                 <h3>Average animal counts from spotlight surveys at Site 1</h3>
@@ -781,7 +799,7 @@ defineExpose({ buildActive: calculated, reset });
                 </DropSlot>
               </template>
             </BarGraphFrame>
-          </div>
+          </Card>
         </DragDrop>
 
         <SelectItems
