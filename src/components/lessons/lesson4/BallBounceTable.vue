@@ -24,6 +24,7 @@ import Button from "@/components/ui/Button.vue";
 import Card from "@/components/ui/Card.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 import { openVideo } from "@/composables/useModal.js";
+import Callout from "@/components/ui/Callout.vue";
 
 /* ---------- videos ---------- */
 
@@ -205,8 +206,21 @@ defineExpose({ reset });
       </video>
     </Card>
 
-    <div class="data-table-card bounce-table-card">
-      <div class="custom-table-note">
+    <Card
+      class="data-table-card bounce-table-card"
+      :border="{ width: 'lg', radius: 'lg' }"
+      :shadow="{ size: 'sm' }"
+      margin="0"
+    >
+      <Callout
+        margin="0 0 sm"
+        padding="0 md"
+        :text="{ color: 'text', size: 'xs', weight: 'bold' }"
+        :background="{ color: 'bg--danger' }"
+        :border="{ color: 'line--danger', radius: 'sm' }"
+        :accent="{ color: 'line--danger', left: 'xl--bold' }"
+        class="custom-table-note"
+      >
         <p>How to fill in the table</p>
         <p class="custom-table-note-detail">
           1. Type the <strong>independent variable</strong> (what is being
@@ -220,7 +234,7 @@ defineExpose({ reset });
           3. Write what you changed in each row. Then type the results from each
           test. The number boxes only take numbers.
         </p>
-      </div>
+      </Callout>
 
       <div class="experiment-table-scroll">
         <table
@@ -336,15 +350,20 @@ defineExpose({ reset });
       <div class="reset-button-container">
         <Button :is-reset="true" @click="reset" />
       </div>
-    </div>
+    </Card>
 
-    <div
+    <Card
       v-if="averageError"
       class="activity-feedback table-activity-feedback feedback-try-again"
+      :background="{ color: 'bg--card' }"
+      :border="{ radius: 'md' }"
+      :shadow="{ size: 'soft', color: 'line--soft' }"
+      padding="lg"
+      margin="lg auto 0"
     >
       <strong>Add all three results first.</strong>
       <span>The average can be calculated once each test has a number.</span>
-    </div>
+    </Card>
 
     <PredictionCheck
       v-if="allCalculated"
@@ -549,7 +568,7 @@ defineExpose({ reset });
 }
 
 .bounce-table-card .custom-table-note {
-  background-color: var(--bg--card);
+  /* background-color: var(--bg--card); */
 }
 
 .bounce-table-card .reset-button-container {
@@ -610,18 +629,8 @@ defineExpose({ reset });
 
 <style scoped>
 .custom-table-note {
-  margin: 0 0 var(--margin--sm) !important;
-  padding: 0 var(--padding--md);
   align-self: flex-end;
 
-  color: var(--text);
-  background-color: var(--bg--danger);
-  border: var(--border-width--md) solid var(--line--danger);
-  border-left: var(--border-width--xl--bold) solid var(--line--danger);
-  border-radius: var(--radius--sm);
-
-  font-size: var(--font-size--xs);
-  font-weight: var(--font-weight--bold);
   letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }

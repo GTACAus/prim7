@@ -70,11 +70,11 @@
     }
 
     .table-key-card.key-dependent {
-      border-top: var(--border-width--xl--bold) solid var(--line--accent);
+      border-top: var(--border-width--xl--bold) solid var(--variable--dependent);
     }
 
     .table-key-card.key-units {
-      border-top: var(--border-width--xl--bold) solid var(--line--info);
+      border-top: var(--border-width--xl--bold) solid var(--line--accent);
     }
 
     .table-key-card p {

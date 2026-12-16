@@ -406,7 +406,12 @@ const choices = [
           </DragItem>
         </div>
 
-        <div class="data-table-card yeast-table-card">
+        <Card
+          class="data-table-card yeast-table-card"
+          :border="{ width: 'lg', radius: 'lg' }"
+          :shadow="{ size: 'sm' }"
+          margin="0"
+        >
           <div class="experiment-table-scroll">
             <table
               class="experiment-table yeast-table"
@@ -506,16 +511,21 @@ const choices = [
             </table>
           </div>
 
-          <div
+          <Card
             v-if="feedback"
             id="yeastLabelFeedback"
             class="yeast-label-feedback activity-feedback table-activity-feedback pdf-exclude"
             :class="feedback.variant"
+            :background="{ color: 'bg--card' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'soft', color: 'line--soft' }"
+            padding="lg"
+            margin="lg auto 0"
           >
             <strong>{{ feedback.title }}</strong>
             <span>{{ feedback.text }}</span>
-          </div>
-        </div>
+          </Card>
+        </Card>
       </DragDrop>
     </Card>
 
@@ -899,10 +909,10 @@ const choices = [
 .dependent-heading .label-drop-zone {
   min-height: 48px;
 
-  background: rgba(255, 255, 255, 0.18);
-  color: var(--text--on-accent);
+  background: color-mix(in srgb, var(--bg--card) 35%, transparent);
+  color: var(--text);
 
-  border-color: rgba(255, 255, 255, 0.78);
+  border-color: var(--line);
 }
 
 /* ---------- Completion feedback ---------- */

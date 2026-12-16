@@ -296,7 +296,12 @@ const labelsSection = ref(null);
           </p>
         </Card>
 
-        <div class="data-table-card reference-table-card">
+        <Card
+          class="data-table-card reference-table-card"
+          :border="{ width: 'lg', radius: 'lg' }"
+          :shadow="{ size: 'sm' }"
+          margin="0"
+        >
           <div class="table-key-grid" aria-label="Parts of a data table">
             <Card
               v-for="key in tableKeys"
@@ -399,7 +404,7 @@ const labelsSection = ref(null);
               </tbody>
             </table>
           </div>
-        </div>
+        </Card>
       </Section>
 
       <!-- ==================================================
