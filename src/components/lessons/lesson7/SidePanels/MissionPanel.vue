@@ -215,7 +215,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   /* ---------- Left mission log ---------- */
 
   .mission-nav {
-    --mission-nav-bg: color-mix(in srgb, var(--mission-bg) 85%, transparent);
+    --mission-nav-bg: color-mix(in srgb, var(--bg--card--alt) 85%, transparent);
 
     position: relative;
     display: flex;
@@ -292,7 +292,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     width: auto;
     height: min(90cqh, 110cqw);
     filter: drop-shadow(
-      -1px -1px 0 color-mix(in srgb, var(--exp-white) 50%, transparent)
+      -1px -1px 0 color-mix(in srgb, var(--text) 50%, transparent)
     );
   }
 
@@ -353,7 +353,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     border: var(--border-width--md) solid transparent;
     border-radius: var(--radius--sm);
     background: rgba(255, 255, 255, 0.04);
-    color: var(--exp-muted);
+    color: var(--text--muted);
     font-family: inherit;
     text-align: left;
     cursor: pointer;
@@ -437,7 +437,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     column-gap: var(--space--sm);
     margin-left: auto;
     padding: var(--padding--md) var(--padding--lg);
-    color: var(--exp-muted);
+    color: var(--text--muted);
     font-size: var(--font-size--xs);
     line-height: 1.45;
     border-top: var(--border-width--md) solid rgba(117, 221, 232, 0.18);
@@ -466,7 +466,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     width: 10px;
     height: 100%;
     overflow: hidden;
-    border: var(--border-width--sm) solid var(--exp-white);
+    border: var(--border-width--sm) solid var(--text);
     border-radius: var(--radius--pill);
     background: rgba(255, 255, 255, 0.08);
   }
@@ -474,7 +474,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   .depth-value {
     background: var(--mission-nav-bg);
     padding: var(--space--xs);
-    border: var(--border-width--sm) solid var(--exp-white);
+    border: var(--border-width--sm) solid var(--text);
     color: var(--text--on-accent);
     font-weight: var(--font-weight--extrabold);
     border-radius: var(--radius--lg);
@@ -560,7 +560,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   .substage-nav-title {
     font-family: "Share Tech Mono", monospace;
     margin: 0 0 var(--space--xs);
-    color: var(--exp-cyan);
+    color: var(--text--accent);
     font-size: var(--font-size--2xs);
     font-weight: var(--font-weight--extrabold);
     letter-spacing: var(--letter-spacing--sm);
@@ -576,7 +576,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     border: 0;
     border-radius: var(--radius--sm);
     background: transparent;
-    color: var(--exp-muted);
+    color: var(--text--muted);
     font: inherit;
     font-size: var(--font-size--xs);
     line-height: 1.25;

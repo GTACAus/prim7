@@ -390,11 +390,11 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .m5-panel {
-  --ui-bg: var(--mission-bg-alt);
-  --ui-border-color: var(--mission-border);
+  --ui-bg: var(--bg--card--alt);
+  --ui-border-color: var(--line);
   --ui-border-width: var(--border-width--lg);
   --ui-radius: var(--radius--md);
-  --ui-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
+  --ui-shadow: 0 var(--shadow--size--md) 0 var(--line--soft);
   --ui-padding: var(--padding--lg);
   --ui-margin: var(--margin--lg) 0 0;
 }
@@ -441,7 +441,7 @@ defineExpose({ clearTimers, resetSonar });
   aspect-ratio: 1;
   margin: 0 auto;
   overflow: hidden;
-  border: var(--border-width--xl) solid var(--exp-cyan);
+  border: var(--border-width--xl) solid var(--line);
   border-radius: var(--radius--round);
   background:
     linear-gradient(rgba(57, 211, 255, 0.08) 1px, transparent 1px),
@@ -520,8 +520,8 @@ defineExpose({ clearTimers, resetSonar });
   height: 10px;
   translate: -50% -50%;
   border-radius: var(--radius--round);
-  background: var(--exp-cyan);
-  box-shadow: 0 0 16px var(--exp-cyan);
+  background: var(--bg--highlight--strong);
+  box-shadow: 0 0 16px var(--line);
   pointer-events: none;
 }
 
@@ -640,7 +640,7 @@ defineExpose({ clearTimers, resetSonar });
   width: 92px;
   height: 92px;
   border: var(--border-width--xl--bold) solid rgba(117, 221, 232, 0.16);
-  border-top-color: var(--exp-cyan);
+  border-top-color: var(--line);
   border-radius: var(--radius--round);
   animation: mission5-spin 0.85s linear infinite;
 }
@@ -651,7 +651,7 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .tracking-card :deep(p) {
-  color: var(--exp-muted);
+  color: var(--text--muted);
 }
 
 .creature-console {
@@ -667,7 +667,7 @@ defineExpose({ clearTimers, resetSonar });
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: var(--border-width--xl) solid var(--exp-cyan);
+  border: var(--border-width--xl) solid var(--line);
   border-radius: var(--radius--md);
   background:
     radial-gradient(
@@ -727,14 +727,14 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .camera-side-card {
-  --ui-bg: var(--mission-bg-alt);
-  --ui-border-color: var(--mission-border);
+  --ui-bg: var(--bg--card--alt);
+  --ui-border-color: var(--line);
   --ui-border-width: var(--border-width--lg);
   --ui-radius: var(--radius--md);
   --ui-shadow: none;
   --ui-padding: var(--padding--xl);
   --ui-margin: 0;
-  --ui-color: var(--mission-text);
+  --ui-color: var(--text);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -756,7 +756,7 @@ defineExpose({ clearTimers, resetSonar });
 
 .camera-side-card :deep(p) {
   margin: 0 0 var(--margin--lg);
-  color: var(--mission-muted);
+  color: var(--text--muted);
   line-height: 1.55;
 }
 
@@ -816,10 +816,10 @@ defineExpose({ clearTimers, resetSonar });
   align-items: center;
   margin-top: var(--margin--lg);
   padding: var(--padding--md) var(--padding--lg);
-  border: var(--border-width--md) solid var(--mission-border);
+  border: var(--border-width--md) solid var(--line);
   border-radius: var(--radius--sm);
-  background: var(--mission-bg-alt);
-  color: var(--mission-text);
+  background: var(--bg--card--alt);
+  color: var(--text);
   font-weight: var(--font-weight--bold);
   cursor: pointer;
 }
@@ -841,7 +841,7 @@ defineExpose({ clearTimers, resetSonar });
   position: absolute;
   z-index: 4;
   inset: 16%;
-  border: var(--border-width--lg) solid var(--exp-cyan);
+  border: var(--border-width--lg) solid var(--line);
   border-radius: var(--radius--round);
   pointer-events: none;
 }
@@ -902,6 +902,8 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .sonar-ping-button {
+  /* in a light box, where the default (highlight) would be yellow */
+  --background-colour: var(--bg--info--strong);
   width: 100%;
   min-width: 0;
   font-size: var(--font-size--sm);

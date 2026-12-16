@@ -76,15 +76,15 @@ defineProps({
    src/styles/themes.css (--exp-* variables). */
 
 .mission-window {
-  --border-colour: var(--mission-border);
+  --border-colour: var(--line);
 
   width: 100%;
   margin: 0 auto;
   overflow: hidden;
-  border: var(--border-width--lg) solid var(--mission-border);
+  border: var(--border-width--lg) solid var(--line);
   border-radius: var(--radius--md);
-  background: var(--mission-bg);
-  color: var(--mission-text);
+  background: var(--bg--card--alt);
+  color: var(--text);
   box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
   animation: border-pulse 3s ease-in-out infinite;
 }
@@ -97,7 +97,7 @@ defineProps({
   margin: 0 0 var(--margin--sm);
   font-family: "Press Start 2P", sans-serif;
   font-weight: var(--font-weight--bold);
-  color: var(--mission-text);
+  color: var(--text);
   font-size: clamp(1.55rem, 3vw, 2.3rem);
 }
 

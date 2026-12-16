@@ -59,26 +59,11 @@
     --shadow--md: 0 var(--shadow--size--md) 0 var(--cyan--soft);
     --shadow--lift: 0 8px 0 rgba(0, 0, 0, 0.32);
 
-    /* ----- Old names (step 2 of docs/THEME_TOKEN_MAP.md replaces
-       their uses with the roles above, then deletes them) ----- */
+    /* ----- Old names, still read by themes.css rules that step 3 of
+       docs/THEME_TOKEN_MAP.md deletes (and --paper until step 4) ----- */
     --paper: var(--bg--overlay);
-    --exp-navy: var(--bg--card);
-    --exp-navy-dark: var(--bg--overlay);
-    --exp-panel: var(--bg--panel);
-    --exp-cyan: var(--cyan);
     --exp-cyan-soft: var(--cyan--soft);
     --exp-sea: #0aaed9;
-    --exp-white: var(--text);
-    --exp-muted: var(--text--muted);
-    --exp-shadow: var(--shadow--lift);
-    --exp-teal: var(--bg--tint);
-
-    --mission-bg: #0a1f38;
-    --mission-bg-alt: var(--bg--card--alt);
-    --mission-border: #6ee2ff;
-    --mission-text: var(--text);
-    --mission-muted: var(--text--muted);
-    --mission-shadow: var(--line--soft);
   }
 }
 
@@ -153,19 +138,19 @@
 
   /* header buttons */
   :root[data-theme="dark"] :is(.home-button, .glossary-button) {
-    --ui-bg: var(--exp-navy);
-    --ui-color: var(--exp-white);
+    --ui-bg: var(--bg--card);
+    --ui-color: var(--text);
     --button-bg-hover: var(--exp-cyan-soft);
-    --button-color-hover: var(--exp-navy);
+    --button-color-hover: var(--text--on-highlight);
     border-color: var(--exp-cyan-soft);
-    border-top: var(--border-width--lg--bold) solid var(--exp-white);
+    border-top: var(--border-width--lg--bold) solid var(--text);
   }
 
   /* lesson intro */
   :root[data-theme="dark"] .intro-card {
     border: var(--border--lg);
-    box-shadow: var(--exp-shadow);
-    background: var(--exp-navy);
+    box-shadow: var(--shadow--lift);
+    background: var(--bg--card);
   }
 
   :root[data-theme="dark"] .intro-card::before {
@@ -182,23 +167,23 @@
   }
 
   :root[data-theme="dark"] .learning-objective-text {
-    background: var(--exp-teal);
+    background: var(--bg--tint);
   }
 
   :root[data-theme="dark"] .formula-step {
-    background: var(--exp-teal);
+    background: var(--bg--tint);
     box-shadow: none;
   }
 
   /* modals */
   :root[data-theme="dark"] .modal-content {
-    box-shadow: var(--exp-shadow);
+    box-shadow: var(--shadow--lift);
   }
 
   :root[data-theme="dark"] :is(.close-button, .teacher-close) {
-    --ui-bg: var(--exp-panel);
-    --ui-color: var(--exp-cyan-soft);
-    --button-bg-hover: color-mix(in srgb, var(--exp-panel) 80%, var(--bg--surface) 20%);
+    --ui-bg: var(--bg--panel);
+    --ui-color: var(--text--on-accent);
+    --button-bg-hover: color-mix(in srgb, var(--bg--panel) 80%, var(--bg--surface) 20%);
     --button-color-hover: var(--exp-cyan-soft);
   }
 
@@ -207,7 +192,7 @@
   }
 
   :root[data-theme="dark"] .vocab-card h3 {
-    color: var(--exp-cyan);
+    color: var(--text--accent);
   }
 
   :root[data-theme="dark"] .teacher-section-list button:hover {
@@ -215,14 +200,14 @@
   }
 
   :root[data-theme="dark"] .teacher-secondary-button {
-    background: var(--exp-panel);
-    color: var(--exp-white);
+    background: var(--bg--panel);
+    color: var(--text);
     --button-bg-hover: rgba(57, 211, 255, 0.25);
   }
 
   :root[data-theme="dark"] .pdf-modal-actions .ui-button {
-    --ui-bg: var(--exp-cyan);
-    --ui-color: var(--exp-navy);
+    --ui-bg: var(--bg--highlight--strong);
+    --ui-color: var(--text--on-highlight);
   }
 
   /* ---------- Plant Experiment Theme (simple styling) ---------- */

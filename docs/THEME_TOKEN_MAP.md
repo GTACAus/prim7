@@ -130,6 +130,27 @@ Dropped without replacement: `--exp-cyan` (use `--line`, `--text--accent` or
 - C: Lesson 7's one-off decorative colours become roles.
 - D: any page should be able to use the dark theme (only Lesson 7 does now),
   so the dark token set must be complete.
+- E (after step 1): where section 3 differs from today's dark theme, keep
+  today's values: `--bg--accent--strong` = `--bg--panel` (`#0d3157`, not
+  cyan), `--text--on-accent` = cyan-soft (not navy; every Button reads it),
+  `--bg--highlight--strong` and `--bg--highlight--alt` = cyan (not yellow /
+  mint).
+
+## Progress
+
+- Step 1 done 2026-12-17: roles from section 4 added, the dark block sets
+  every role, old names are aliases. Visible changes: dark `--line--accent`
+  purple → cyan, soft shadows → white 16%.
+- Step 2 done 2026-12-17 (Lesson 7 and the draft): every `--exp-*` /
+  `--mission-*` use is a role (`--exp-cyan` by property: borders `--line`,
+  text `--text--accent`, fills `--bg--highlight--strong`). Aliases deleted
+  except `--exp-cyan-soft`, `--exp-sea` (read by the `themes.css` rules step 3
+  deletes) and dark `--paper` (step 4). Visible changes: `--mission-border`
+  snapped to cyan, `--mission-bg` merged into `--bg--card--alt`; the frames
+  of the light boxes `.damage-option`, `.diagram-label-board` (and its slots)
+  and `.frogfish-image-stage` use `--line--info` to stay cyan-ish, and their
+  outer shadows are now the light `--line--soft`; `.sonar-ping-button` (in a
+  light box) uses `--bg--info--strong` so it does not turn yellow.
 
 ## Original questions
 

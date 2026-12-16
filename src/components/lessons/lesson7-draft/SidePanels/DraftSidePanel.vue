@@ -213,9 +213,9 @@ onBeforeUnmount(() => listen(false));
   z-index: 20;
   width: min(340px, 85%);
   background-color: #03101f;
-  border: var(--border-width--lg) solid var(--exp-cyan);
+  border: var(--border-width--lg) solid var(--line);
   border-radius: var(--radius--md);
-  box-shadow: var(--exp-shadow);
+  box-shadow: var(--shadow--lift);
   overflow: hidden;
   visibility: hidden;
   transition:
@@ -263,7 +263,7 @@ onBeforeUnmount(() => listen(false));
   height: 32px;
   margin-left: auto;
   padding: 0;
-  border: var(--border-width--md) solid var(--exp-cyan);
+  border: var(--border-width--md) solid var(--line);
   border-radius: var(--radius--round);
   background: transparent;
   color: var(--text--on-accent);
@@ -272,7 +272,7 @@ onBeforeUnmount(() => listen(false));
 }
 
 .side-panel-close:hover {
-  background: color-mix(in srgb, var(--exp-cyan) 25%, transparent);
+  background: color-mix(in srgb, var(--bg--highlight--strong) 25%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -294,9 +294,9 @@ onBeforeUnmount(() => listen(false));
   align-items: center;
   gap: var(--space--sm);
   padding: var(--padding--sm) var(--padding--lg);
-  border: var(--border-width--md) solid var(--exp-cyan);
+  border: var(--border-width--md) solid var(--line);
   border-radius: var(--radius--pill);
-  background: var(--exp-navy-dark);
+  background: var(--bg--overlay);
   color: var(--text--on-accent);
   font: inherit;
   font-size: var(--font-size--xs);
@@ -307,6 +307,6 @@ onBeforeUnmount(() => listen(false));
 }
 
 [data-page="lesson7-draft"] .drawer-toggle:hover {
-  background: color-mix(in srgb, var(--exp-cyan) 25%, transparent);
+  background: color-mix(in srgb, var(--bg--highlight--strong) 25%, transparent);
 }
 </style>

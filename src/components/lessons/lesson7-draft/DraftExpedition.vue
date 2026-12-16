@@ -2088,8 +2088,8 @@ onBeforeUnmount(() => {
   /* Mission 1: readable ocean-depth sequence and camera-problem bridge. */
   .draft-depth-list { display: grid; gap: 10px; }
   .draft-depth-list > div { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 9px; background: rgba(119, 200, 223, .13); }
-  .draft-depth-list strong { min-width: 125px; color: var(--mission-text); }
-  .draft-depth-list span { color: var(--mission-muted); }
+  .draft-depth-list strong { min-width: 125px; color: var(--text); }
+  .draft-depth-list span { color: var(--text--muted); }
   .draft-camera-compare { align-items: stretch; }
   .draft-camera-compare .media-card { margin: 0; overflow: hidden; border-radius: 14px; }
   .draft-camera-compare .media-card img { display: block; width: 100%; height: 240px; object-fit: contain; background: #0b2537; }
@@ -2129,7 +2129,7 @@ onBeforeUnmount(() => {
   .dd-activity {
     --dd-item-size: 68px;
     --dd-ink: var(--charcoal, #30332f);
-    --dd-accent: var(--exp-cyan, #39d3ff);
+    --dd-accent: var(--line, #39d3ff);
     margin-top: var(--margin--lg);
   }
 
@@ -2418,9 +2418,9 @@ onBeforeUnmount(() => {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    border: var(--border-width--lg) solid var(--exp-cyan);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--lg);
-    box-shadow: var(--exp-shadow);
+    box-shadow: var(--shadow--lift);
     color: var(--text--on-accent);
   }
 
@@ -2504,7 +2504,7 @@ onBeforeUnmount(() => {
 
   .expedition-banner h2 {
     margin: var(--margin--sm) 0 0;
-    color: var(--exp-cyan);
+    color: var(--text--accent);
     font-size: clamp(0.5rem, 2vw, 1.55rem);
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -2512,7 +2512,7 @@ onBeforeUnmount(() => {
 
   .field-guide-button {
     --background-colour: var(--yellow);
-    color: var(--exp-navy-dark) !important;
+    color: var(--text--on-highlight) !important;
   }
 
   /* ---------- teacher stage overview ---------- */
@@ -2524,7 +2524,7 @@ onBeforeUnmount(() => {
   .stage-overview {
     min-height: 600px;
     padding: var(--padding--xl);
-    color: var(--exp-white);
+    color: var(--text);
     animation: pop-fade-in 0.35s ease;
   }
 
@@ -2541,7 +2541,7 @@ onBeforeUnmount(() => {
 
   .stage-overview-header p:last-child {
     margin: 0;
-    color: var(--exp-muted);
+    color: var(--text--muted);
   }
 
   .stage-overview-grid {
@@ -2559,11 +2559,11 @@ onBeforeUnmount(() => {
     align-items: flex-start;
     gap: var(--space--md);
     padding: var(--padding--md);
-    background: var(--mission-bg);
+    background: var(--bg--card--alt);
     border: var(--border-width--lg) solid rgba(117, 221, 232, 0.35);
     border-radius: var(--radius--md);
     box-shadow: 0 var(--shadow--size--md) 0 rgba(0, 0, 0, 0.3);
-    color: var(--exp-white);
+    color: var(--text);
     font: inherit;
     text-align: left;
     cursor: pointer;
@@ -2575,7 +2575,7 @@ onBeforeUnmount(() => {
   .stage-overview-card:hover,
   .stage-overview-card:focus-visible {
     transform: translateY(-3px);
-    border-color: var(--exp-cyan);
+    border-color: var(--line);
   }
 
   .stage-overview-card.current {
@@ -2601,14 +2601,14 @@ onBeforeUnmount(() => {
         rgba(255, 255, 255, 0) 45%,
         rgba(0, 0, 0, 0.12) 100%
       ),
-      var(--background-colour, var(--exp-cyan));
+      var(--background-colour, var(--bg--highlight--strong));
     border: none;
     border-radius: var(--radius--lg);
     box-shadow:
       0 4px 0 color-mix(in srgb, var(--background-colour) 55%, black 45%),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -4px 6px rgba(0, 0, 0, 0.18);
-    color: var(--exp-navy);
+    color: var(--text--on-highlight);
     font-size: small;
     font-weight: var(--font-weight--bold);
     animation: glow-pulse 3s ease-in-out infinite;
@@ -2643,7 +2643,7 @@ onBeforeUnmount(() => {
   .stage-overview-media.is-empty {
     display: grid;
     place-items: center;
-    color: var(--exp-cyan);
+    color: var(--text--accent);
     font-family: "Share Tech Mono", monospace;
     font-size: 2.4rem;
   }
@@ -2732,10 +2732,10 @@ onBeforeUnmount(() => {
   .console-panel {
     position: relative;
     min-width: 0;
-    background: var(--exp-navy-dark);
-    border: var(--border-width--lg) solid var(--exp-cyan);
+    background: var(--bg--overlay);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
-    box-shadow: var(--exp-shadow);
+    box-shadow: var(--shadow--lift);
     color: var(--text--on-accent);
     overflow: hidden;
   }
@@ -2805,7 +2805,7 @@ onBeforeUnmount(() => {
 
   .start-card {
     --ui-bg: linear-gradient(145deg, rgba(10, 174, 217, 0.96), rgba(78, 50, 232, 0.88));
-    --ui-border-color: var(--exp-cyan);
+    --ui-border-color: var(--line);
     --ui-border-width: var(--border-width--lg);
     --ui-radius: var(--radius--lg);
     --ui-shadow: 0 10px 0 rgba(0, 0, 0, 0.34);
@@ -2925,9 +2925,9 @@ onBeforeUnmount(() => {
     height: 120px;
     padding: 0;
     overflow: hidden;
-    border: var(--border-width--md) solid var(--mission-border);
+    border: var(--border-width--md) solid var(--line);
     border-radius: var(--radius--sm);
-    background: var(--mission-bg-alt);
+    background: var(--bg--card--alt);
     cursor: zoom-in;
   }
 
@@ -2940,28 +2940,28 @@ onBeforeUnmount(() => {
 
   .mission-subtitle {
     margin: 0 0 var(--margin--xl);
-    color: var(--mission-muted);
+    color: var(--text--muted);
     line-height: 1.55;
   }
 
   .choice-card {
     position: relative;
     padding: var(--padding--lg);
-    border: var(--border-width--lg) solid var(--mission-border);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
-    background: var(--mission-bg-alt);
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    background: var(--bg--card--alt);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
   }
 
   .choice-card h4 {
     margin: 0 0 var(--margin--sm);
     font-size: var(--font-size--base);
-    color: var(--mission-text);
+    color: var(--text);
   }
 
   .choice-card p {
     margin: 0;
-    color: var(--mission-muted);
+    color: var(--text--muted);
     line-height: 1.5;
     font-size: 0.92rem;
   }
@@ -2987,7 +2987,7 @@ onBeforeUnmount(() => {
 
   .choice-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--md) 0 var(--line--soft);
   }
 
   .choice-card.selected,
@@ -3036,7 +3036,7 @@ onBeforeUnmount(() => {
       ),
       color-mix(
         in srgb,
-        var(--background-colour, var(--exp-cyan)) 70%,
+        var(--background-colour, var(--bg--highlight--strong)) 70%,
         transparent
       ) !important;
     color: var(--text--on-accent);
@@ -3048,7 +3048,7 @@ onBeforeUnmount(() => {
       0 4px 0
         color-mix(
           in srgb,
-          var(--background-colour, var(--exp-cyan)) 55%,
+          var(--background-colour, var(--line)) 55%,
           black 45%
         ),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
@@ -3076,7 +3076,7 @@ onBeforeUnmount(() => {
         rgba(255, 255, 255, 0) 45%,
         rgba(0, 0, 0, 0.12) 100%
       ),
-      var(--background-colour, var(--exp-cyan)) !important;
+      var(--background-colour, var(--bg--highlight--strong)) !important;
     animation: glow-pulse 1.8s ease-in-out infinite;
     cursor: pointer;
   }
@@ -3218,23 +3218,23 @@ onBeforeUnmount(() => {
   }
 
   .story-copy {
-    --ui-bg: var(--mission-bg-alt);
-    --ui-border-color: var(--mission-border);
+    --ui-bg: var(--bg--card--alt);
+    --ui-border-color: var(--line);
     --ui-border-width: var(--border-width--lg);
     --ui-radius: var(--radius--md);
-    --ui-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    --ui-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
     --ui-padding: var(--padding--lg);
     --ui-margin: 0;
   }
 
   .story-copy h4 {
     margin: 0 0 var(--margin--sm);
-    color: var(--mission-text);
+    color: var(--text);
   }
 
   .story-copy p {
     margin: 0;
-    color: var(--mission-muted);
+    color: var(--text--muted);
     line-height: 1.55;
   }
 
@@ -3311,8 +3311,8 @@ onBeforeUnmount(() => {
   }
 
   .damage-question {
-    --ui-bg: var(--exp-panel);
-    --ui-border-color: var(--mission-border);
+    --ui-bg: var(--bg--panel);
+    --ui-border-color: var(--line);
     --ui-border-width: var(--border-width--lg);
     --ui-radius: var(--radius--md);
     --ui-shadow: none;
@@ -3346,7 +3346,7 @@ onBeforeUnmount(() => {
     gap: var(--space--md);
     width: 100%;
     padding: var(--padding--sm) var(--padding--md);
-    border: var(--border-width--md) solid var(--mission-border);
+    border: var(--border-width--md) solid var(--line);
     border-radius: var(--radius--sm);
     background: white;
     color: var(--text);
@@ -3480,11 +3480,11 @@ onBeforeUnmount(() => {
     max-height: 90vh;
     overflow: auto;
     padding: var(--padding--xl);
-    border: var(--border-width--lg) solid var(--exp-cyan);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
-    background: var(--exp-navy);
-    color: var(--exp-white);
-    box-shadow: var(--exp-shadow);
+    background: var(--bg--card);
+    color: var(--text);
+    box-shadow: var(--shadow--lift);
     animation: border-pulse 3s ease-in-out infinite;
   }
 
@@ -3519,10 +3519,10 @@ onBeforeUnmount(() => {
   .media-card {
     margin: 0;
     overflow: hidden;
-    border: var(--border-width--lg) solid var(--mission-border);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
-    background: var(--mission-bg-alt);
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    background: var(--bg--card--alt);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
   }
 
   .media-card img {
@@ -3573,7 +3573,7 @@ onBeforeUnmount(() => {
 
   .media-card figcaption {
     padding: var(--padding--md);
-    color: var(--mission-text);
+    color: var(--text);
     font-size: var(--font-size--sm);
     font-weight: var(--font-weight--bold);
     text-align: center;
@@ -3586,10 +3586,10 @@ onBeforeUnmount(() => {
     overflow: hidden;
     position: relative;
 
-    border: var(--border-width--lg) solid var(--mission-border);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
     background: #071a30;
-    box-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--md) 0 var(--line--soft);
   }
 
   .shallow-waters-media[hidden] {
@@ -3643,9 +3643,9 @@ onBeforeUnmount(() => {
     width: min(760px, 100%);
     margin: var(--margin--lg) auto;
     padding: var(--padding--md);
-    border: var(--border-width--lg) solid var(--mission-border);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
-    background: var(--mission-bg-alt);
+    background: var(--bg--card--alt);
     text-align: center;
   }
 
@@ -3676,7 +3676,7 @@ onBeforeUnmount(() => {
     height: 260px;
     object-fit: contain;
     margin-bottom: var(--margin--md);
-    border: var(--border-width--md) solid var(--mission-border);
+    border: var(--border-width--md) solid var(--line);
     border-radius: var(--radius--sm);
     background: white;
   }
@@ -3746,32 +3746,32 @@ onBeforeUnmount(() => {
 
   .m4-feature-cues span {
     padding: var(--padding--sm) var(--padding--md);
-    border: var(--border-width--md) solid var(--mission-border);
+    border: var(--border-width--md) solid var(--line);
     border-radius: var(--radius--pill);
-    background: var(--mission-bg-alt);
-    color: var(--mission-text);
+    background: var(--bg--card--alt);
+    color: var(--text);
     font-size: var(--font-size--xs);
     font-weight: var(--font-weight--extrabold);
   }
 
   .shallow-fish-question {
-    --ui-bg: var(--mission-bg-alt);
-    --ui-border-color: var(--mission-border);
+    --ui-bg: var(--bg--card--alt);
+    --ui-border-color: var(--line);
     --ui-border-width: var(--border-width--lg);
     --ui-radius: var(--radius--md);
-    --ui-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    --ui-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
     --ui-padding: var(--padding--lg);
     --ui-margin: var(--margin--lg) 0 0;
   }
 
   .shallow-fish-question > h4 {
     margin: 0 0 var(--space--xs);
-    color: var(--mission-text);
+    color: var(--text);
   }
 
   .shallow-fish-question > p {
     margin: 0;
-    color: var(--mission-muted);
+    color: var(--text--muted);
   }
 
   .m4-clownfish-choice svg {
@@ -3890,11 +3890,11 @@ onBeforeUnmount(() => {
     max-height: 420px;
     margin: 0 auto;
     aspect-ratio: 480 / 440;
-    border: var(--border-width--lg) solid var(--mission-border);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
     overflow: hidden;
     background: white;
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
     container-type: inline-size;
   }
 
@@ -3943,7 +3943,7 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: center;
     padding: var(--space--xs) !important;
-    border: var(--border-width--lg) solid var(--mission-border) !important;
+    border: var(--border-width--lg) solid var(--line) !important;
     border-radius: var(--radius--pill) !important;
     background: rgba(255, 255, 255, 0.92) !important;
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.12) !important;
@@ -3963,7 +3963,7 @@ onBeforeUnmount(() => {
   }
 
   .diagram-label-board [data-dd-slot].dd-filled {
-    border-color: var(--mission-border) !important;
+    border-color: var(--line) !important;
     background: rgba(255, 255, 255, 0.92) !important;
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.18) !important;
   }
@@ -3980,10 +3980,10 @@ onBeforeUnmount(() => {
     min-height: 84px;
     margin-top: var(--margin--lg);
     padding: var(--padding--xl) var(--padding--lg) var(--padding--lg);
-    border: var(--border-width--lg) solid var(--mission-border);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
     background: #12304a;
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
   }
 
   .label-tray::before {
@@ -4076,10 +4076,10 @@ onBeforeUnmount(() => {
     width: 100%;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border: var(--border-width--lg) solid var(--mission-border);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
     background: #fbfbf8;
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
   }
 
   .frogfish-image-stage > img {
@@ -4222,11 +4222,11 @@ onBeforeUnmount(() => {
     max-height: 90vh;
     overflow: auto;
     padding: var(--padding--xl);
-    border: var(--border-width--lg) solid var(--exp-cyan);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
-    background: var(--exp-navy);
-    color: var(--exp-white);
-    box-shadow: var(--exp-shadow);
+    background: var(--bg--card);
+    color: var(--text);
+    box-shadow: var(--shadow--lift);
   }
 
   .frogfish-example-header {
@@ -4245,7 +4245,7 @@ onBeforeUnmount(() => {
 
   .frogfish-example-header p {
     margin: var(--space--xs) 0 0;
-    color: var(--exp-muted);
+    color: var(--text--muted);
     line-height: 1.5;
   }
 
@@ -4253,9 +4253,9 @@ onBeforeUnmount(() => {
     flex: 0 0 auto;
     width: 42px;
     height: 42px;
-    border: var(--border-width--md) solid var(--exp-cyan);
+    border: var(--border-width--md) solid var(--line);
     border-radius: var(--radius--round);
-    background: var(--exp-panel);
+    background: var(--bg--panel);
     color: var(--text--on-accent);
     font-size: var(--font-size--xl);
     font-weight: var(--font-weight--black);
@@ -4332,10 +4332,10 @@ onBeforeUnmount(() => {
     max-width: 100%;
     margin: 0 auto var(--margin--sm);
     padding: var(--padding--sm) var(--padding--md);
-    border: var(--border-width--md) solid var(--mission-border);
+    border: var(--border-width--md) solid var(--line);
     border-radius: var(--radius--sm);
-    background: var(--mission-bg-alt);
-    color: var(--mission-text);
+    background: var(--bg--card--alt);
+    color: var(--text);
     font-size: var(--font-size--sm);
     font-weight: var(--font-weight--extrabold);
   }
@@ -4345,10 +4345,10 @@ onBeforeUnmount(() => {
 
 @keyframes shallow-water-invite {
   0%, 100% {
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
   }
   50% {
-    box-shadow: 0 0 0 7px rgba(57, 211, 255, 0.18), 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    box-shadow: 0 0 0 7px rgba(57, 211, 255, 0.18), 0 var(--shadow--size--sm) 0 var(--line--soft);
   }
 }
 
@@ -4375,17 +4375,17 @@ onBeforeUnmount(() => {
   0%,
   100% {
     box-shadow:
-      0 4px 0 color-mix(in srgb, var(--mission-border) 55%, black 45%),
+      0 4px 0 color-mix(in srgb, var(--line) 55%, black 45%),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -4px 6px rgba(0, 0, 0, 0.18),
-      0 0 6px 1px color-mix(in srgb, var(--mission-border) 60%, transparent);
+      0 0 6px 1px color-mix(in srgb, var(--line) 60%, transparent);
   }
   50% {
     box-shadow:
-      0 4px 0 color-mix(in srgb, var(--mission-border) 55%, black 45%),
+      0 4px 0 color-mix(in srgb, var(--line) 55%, black 45%),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -4px 6px rgba(0, 0, 0, 0.18),
-      0 0 8px 3px color-mix(in srgb, var(--mission-border) 75%, transparent);
+      0 0 8px 3px color-mix(in srgb, var(--line) 75%, transparent);
   }
 }
 
@@ -4396,7 +4396,7 @@ onBeforeUnmount(() => {
       0 4px 0
         color-mix(
           in srgb,
-          var(--background-colour, var(--exp-cyan)) 55%,
+          var(--background-colour, var(--line)) 55%,
           black 45%
         ),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
@@ -4404,7 +4404,7 @@ onBeforeUnmount(() => {
       0 0 6px 1px
         color-mix(
           in srgb,
-          var(--background-colour, var(--exp-cyan)) 60%,
+          var(--background-colour, var(--line)) 60%,
           transparent
         );
   }
@@ -4413,7 +4413,7 @@ onBeforeUnmount(() => {
       0 4px 0
         color-mix(
           in srgb,
-          var(--background-colour, var(--exp-cyan)) 55%,
+          var(--background-colour, var(--line)) 55%,
           black 45%
         ),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
@@ -4421,7 +4421,7 @@ onBeforeUnmount(() => {
       0 0 20px 7px
         color-mix(
           in srgb,
-          var(--background-colour, var(--exp-cyan)) 75%,
+          var(--background-colour, var(--line)) 75%,
           transparent
         );
   }

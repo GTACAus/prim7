@@ -36,8 +36,8 @@ defineProps({
   justify-content: space-between;
   gap: var(--space--lg);
   padding: var(--padding--md);
-  background: var(--mission-bg-alt);
-  border-bottom: var(--border-width--lg) solid var(--mission-border);
+  background: var(--bg--card--alt);
+  border-bottom: var(--border-width--lg) solid var(--line);
 }
 
 .mission-window-bar strong {
@@ -76,7 +76,7 @@ defineProps({
 .window-dots span {
   width: 12px;
   height: 12px;
-  border: var(--border-width--md) solid var(--mission-border);
+  border: var(--border-width--md) solid var(--line);
   border-radius: var(--radius--round);
   background: var(--orange);
 }

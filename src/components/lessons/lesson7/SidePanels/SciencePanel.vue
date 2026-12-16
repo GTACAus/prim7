@@ -193,7 +193,7 @@ watch(
 
   .science-lock p {
     margin: 0;
-    color: var(--exp-muted);
+    color: var(--text--muted);
     line-height: 1.5;
   }
 
@@ -250,7 +250,7 @@ watch(
     gap: var(--space--md);
     margin-top: auto;
     padding: var(--padding--lg);
-    border-top: var(--border-width--lg) solid var(--exp-cyan);
+    border-top: var(--border-width--lg) solid var(--line);
     background: #03101f;
   }
 
@@ -267,7 +267,7 @@ watch(
     grid-row: 2;
     grid-column: 1 / -1;
     min-width: 0;
-    color: var(--exp-muted);
+    color: var(--text--muted);
     font-size: var(--font-size--sm);
     line-height: 1.4;
   }
@@ -344,9 +344,9 @@ watch(
       align-content: start;
       align-items: start;
       margin-top: 0;
-      border: var(--border-width--lg) solid var(--exp-cyan);
+      border: var(--border-width--lg) solid var(--line);
       border-radius: var(--radius--md);
-      box-shadow: var(--exp-shadow);
+      box-shadow: var(--shadow--lift);
     }
     .stage-controls .control-status {
       grid-row: 2;
@@ -371,8 +371,8 @@ watch(
       /* the console's navy over a solid base, so the stage doesn't show
          through the drawer */
       background-image: linear-gradient(
-        var(--exp-navy-dark),
-        var(--exp-navy-dark)
+        var(--bg--overlay),
+        var(--bg--overlay)
       );
     }
     .science-drawer .science-body {
