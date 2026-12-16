@@ -57,7 +57,7 @@ onBeforeUnmount(() => clearInterval(timer));
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--space--md);
 
   animation: pop-fade-in 0.5s ease;
 }
@@ -72,7 +72,7 @@ onBeforeUnmount(() => clearInterval(timer));
 
   background: var(--bg--surface);
   border: var(--border--md);
-  border-radius: 50%;
+  border-radius: var(--radius--round);
   box-shadow: var(--shadow--sm);
 }
 
@@ -82,8 +82,8 @@ onBeforeUnmount(() => clearInterval(timer));
   height: 72%;
 
   border: var(--ring-width) solid;
-  border-color: var(--bg--highlight--strong) var(--orange) var(--bg--accent--strong) var(--bg--highlight--alt);
-  border-radius: 50%;
+  border-color: var(--bg--highlight--strong) var(--line--danger) var(--bg--accent--strong) var(--bg--highlight--alt);
+  border-radius: var(--radius--round);
 
   animation: load-spinner-turn 0.9s cubic-bezier(0.55, 0.15, 0.45, 0.85)
     infinite;
@@ -94,9 +94,9 @@ onBeforeUnmount(() => clearInterval(timer));
 
   color: var(--text--accent);
 
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 

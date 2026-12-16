@@ -76,7 +76,7 @@ const tag = computed(() => {
    zero-specificity defaults whatever order the two style tags load in, and
    below any caller's scoped class (0,2,0), so callers still override them. */
 :global(.ui-button) {
-  --ui-color: white;
+  --ui-color: var(--text--on-accent);
   --ui-font-weight: 700;
   --ui-bg: var(--button);
   --ui-radius: var(--radius--sm);
@@ -92,7 +92,7 @@ const tag = computed(() => {
     calc(var(--button-shadow-size) + abs(var(--button-translate-hover))) 0
     var(--line);
 
-  --button-bg-active: var(--mint);
+  --button-bg-active: var(--bg--highlight--alt);
   --button-color-active: var(--ui-color);
   --button-translate-active: 3px;
   --button-shadow-active: none;
@@ -113,14 +113,14 @@ const tag = computed(() => {
 }
 
 .delete-answer {
-  --ui-bg: var(--orange--soft);
+  --ui-bg: var(--bg--danger);
   --ui-color: var(--text);
   --ui-shadow: none;
   --ui-radius: var(--radius--round);
   --ui-padding: 0;
 
-  --button-bg-hover: var(--orange);
-  --button-color-hover: var(--paper);
+  --button-bg-hover: var(--bg--danger--strong);
+  --button-color-hover: var(--bg--card);
 
   display: grid;
   place-items: center;
@@ -138,10 +138,10 @@ const tag = computed(() => {
 
 .watch-video-button {
   --ui-color: var(--text);
-  --ui-bg: var(--green--soft);
+  --ui-bg: var(--bg--success);
   --ui-padding: var(--padding--sm);
 
-  --button-bg-hover: var(--yellow--soft);
+  --button-bg-hover: var(--bg--highlight);
   --button-color-hover: var(--text);
 
   display: flex;
@@ -197,7 +197,7 @@ const tag = computed(() => {
 }
 
 :is(button, a):focus-visible {
-  border: 4px solid var(--purple);
+  border: var(--border-width--xl) solid var(--line--accent);
 }
 
 .reset-btn {

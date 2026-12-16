@@ -810,9 +810,6 @@ defineExpose({ reset, isComplete });
   font-weight: var(--font-weight--bold);
   white-space: nowrap;
 }
-.pk-text-button:hover {
-  text-decoration: underline;
-}
 
 /* ---------- Step 1: change ---------- */
 .pk-options {
