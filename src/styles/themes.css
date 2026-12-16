@@ -21,45 +21,64 @@
 
 @layer tokens {
   :root[data-theme="dark"] {
-    /* theme palette */
-    --exp-navy: #06182e;
-    --exp-navy-2: #0a2747;
-    --exp-navy-dark: rgba(3, 16, 30, 0.95);
-    --exp-panel: #0d3157;
-    --exp-cyan: #39d3ff;
-    --exp-cyan-soft: #d8f7ff;
-    --exp-sea: #0aaed9;
-    --exp-white: #f8fdff;
-    --exp-muted: #aac6d8;
-    --exp-line: #75dde8;
-    --exp-shadow: 0 8px 0 rgba(0, 0, 0, 0.32);
-    --exp-teal: rgba(57, 211, 255, 0.12);
-
-    /* mission window dark theme */
-    --mission-bg: #0a1f38;
-    --mission-bg-alt: #091a2c;
-    --mission-border: #6ee2ff;
-    --mission-text: #f8fdff;
-    --mission-muted: #aac6d8;
-    --mission-shadow: rgba(255, 255, 255, 0.16);
-
-    /* shared theme tokens */
-    --text: var(--exp-white);
-    --text--muted: var(--exp-muted);
-    --line: var(--exp-cyan);
-    --paper: var(--exp-navy-dark);
-    --bg--card: var(--exp-navy);
+    /* ----- Role values -----
+       Every role has one base colour; its soft tint is derived from it
+       (base 18% on the card), so changing a base recolours the whole role. */
+    --bg--card: var(--navy);
+    --bg--card--alt: #091a2c;
     --bg--surface: rgba(255, 255, 255, 0.05);
-    --line--soft: rgba(0, 0, 0, 0.3);
-    --bg--accent--strong: var(--exp-panel);
-    --text--on-accent: var(--exp-cyan-soft);
-    --text--accent: var(--exp-cyan);
-    --bg--highlight--strong: var(--exp-cyan);
-    --text--on-highlight: var(--exp-navy);
-    --bg--highlight--alt: var(--exp-cyan);
+    --bg--panel: #0d3157;
+    --bg--overlay: rgba(3, 16, 30, 0.95);
+    --bg--tint: color-mix(in srgb, var(--cyan) 12%, transparent);
+    --text: #f8fdff;
+    --text--muted: #aac6d8;
+    --line: var(--cyan);
+    --line--soft: rgba(255, 255, 255, 0.16);
 
-    --shadow--sm: 0 4px 0 var(--exp-cyan-soft);
-    --shadow--md: 0 6px 0 var(--exp-cyan-soft);
+    /* accent: cyan (purple is too dark on navy) */
+    --bg--accent: color-mix(in srgb, var(--cyan) 18%, var(--bg--card));
+    --bg--accent--strong: var(--bg--panel);
+    --line--accent: var(--cyan);
+    --text--accent: var(--cyan);
+    --text--on-accent: var(--cyan--soft);
+
+    --bg--success: color-mix(in srgb, var(--green) 18%, var(--bg--card));
+    --bg--danger: color-mix(in srgb, var(--orange) 18%, var(--bg--card));
+    --bg--info: color-mix(in srgb, var(--blue) 18%, var(--bg--card));
+
+    --bg--highlight: color-mix(in srgb, var(--yellow) 18%, var(--bg--card));
+    --bg--highlight--strong: var(--cyan);
+    --bg--highlight--alt: var(--cyan);
+    --text--on-highlight: var(--navy);
+
+    --variable--independent--soft: color-mix(in srgb, var(--variable--independent) 18%, var(--bg--card));
+    --variable--dependent--soft: color-mix(in srgb, var(--variable--dependent) 18%, var(--bg--card));
+    --variable--controlled--soft: color-mix(in srgb, var(--variable--controlled) 18%, var(--bg--card));
+
+    --shadow--sm: 0 var(--shadow--size--sm) 0 var(--cyan--soft);
+    --shadow--md: 0 var(--shadow--size--md) 0 var(--cyan--soft);
+    --shadow--lift: 0 8px 0 rgba(0, 0, 0, 0.32);
+
+    /* ----- Old names (step 2 of docs/THEME_TOKEN_MAP.md replaces
+       their uses with the roles above, then deletes them) ----- */
+    --paper: var(--bg--overlay);
+    --exp-navy: var(--bg--card);
+    --exp-navy-dark: var(--bg--overlay);
+    --exp-panel: var(--bg--panel);
+    --exp-cyan: var(--cyan);
+    --exp-cyan-soft: var(--cyan--soft);
+    --exp-sea: #0aaed9;
+    --exp-white: var(--text);
+    --exp-muted: var(--text--muted);
+    --exp-shadow: var(--shadow--lift);
+    --exp-teal: var(--bg--tint);
+
+    --mission-bg: #0a1f38;
+    --mission-bg-alt: var(--bg--card--alt);
+    --mission-border: #6ee2ff;
+    --mission-text: var(--text);
+    --mission-muted: var(--text--muted);
+    --mission-shadow: var(--line--soft);
   }
 }
 

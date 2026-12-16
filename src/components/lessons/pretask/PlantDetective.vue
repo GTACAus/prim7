@@ -285,7 +285,7 @@ onBeforeUnmount(() => {
   background: var(--bg--card);
   color: var(--text);
 
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: var(--font-family);
 }
 
 .detective-header {

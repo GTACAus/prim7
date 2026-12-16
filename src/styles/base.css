@@ -62,12 +62,21 @@
     --purple--soft: #ded7ff;
     --blue--soft: #d7f2f4;
 
+    /* Dark theme palette (only the dark role values in themes.css use these) */
+    --navy: #06182e;
+    --cyan: #39d3ff;
+    --cyan--soft: #d8f7ff;
+
     /* ----- Role tokens -----
        Components use these, never the palette above. Names are
        --<part>--<role>[--strong]: part is bg, line or text.
        A theme overrides them in src/styles/themes.css. */
     --bg--card: var(--paper);
     --bg--surface: white; /* inset cards on a card */
+    --bg--card--alt: var(--bg--surface); /* second-level panels in a window */
+    --bg--panel: var(--bg--accent); /* strong-coloured panels and headers */
+    --bg--overlay: var(--paper); /* full-screen covers, modal backdrops */
+    --bg--tint: var(--bg--surface); /* faint fill to set a block apart */
     --text: var(--charcoal);
     --text--muted: #62655f;
     --line: var(--charcoal);
@@ -75,6 +84,9 @@
 
     --button: var(--green);
     --button--hover: var(--purple);
+    --button--text: var(--text--on-accent);
+    --button--text--hover: var(--button--text);
+    --button--line: var(--line);
 
     /* accent: labels, eyebrows, small headings */
     --bg--accent: var(--purple--soft);
@@ -131,6 +143,7 @@
     --shadow--sm: 0 var(--shadow--size--sm) 0 var(--line);
     --shadow--md: 0 var(--shadow--size--md) 0 var(--line);
     --shadow--soft: 0 var(--shadow--size--soft) 0 var(--line--soft);
+    --shadow--lift: var(--shadow--md); /* raised boxes: modals, intro card */
 
     --border-width--sm: 1px;
     --border-width--md: 2px;
@@ -156,6 +169,8 @@
     --opacity--strong: 0.8;
 
     /*----- Font Styling -----*/
+    --font-family: "DM Sans", Arial, sans-serif;
+
     --font-size--2xs: 0.625rem; /* small screens only: dense tables */
     --font-size--xs: 0.75rem;
     --font-size--sm: 0.85rem;
@@ -238,13 +253,18 @@
 
     color: var(--text);
 
-    font-family: "DM Sans", Arial, sans-serif;
+    font-family: var(--font-family);
 
     background-image: url("@/assets/homepage/background.png");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+  }
+
+  /* Form controls do not inherit the font by default (they fall back to the system font). */
+  :where(button, input, select, textarea) {
+    font-family: inherit;
   }
 
   textarea {

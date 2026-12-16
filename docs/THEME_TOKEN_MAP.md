@@ -1,0 +1,142 @@
+# Theme token map (proposal, nothing implemented yet)
+
+Goal: a theme is only a set of values for the **role tokens**. Change one role
+token (for example `--bg--surface`) and everything using that role changes.
+No selector in `themes.css` should be needed to recolour a component.
+
+## 1. Three tiers
+
+| Tier | Examples | Themed? | Who reads it |
+|---|---|---|---|
+| Palette | `--purple`, `--yellow--soft`, `--charcoal` | never | role tokens only |
+| Role | `--bg--card`, `--line--success`, `--text--muted` | yes, this is what a theme sets | components |
+| Component | `--ui-bg`, `--button-bg-hover`, `--pill-bg` | no (set from roles) | one component |
+
+Rule: **a component never uses a palette token or a hex/rgba colour.** Today
+about 200 palette uses are still in components (`--charcoal` 33, `--yellow` 31,
+`--yellow--soft` 22, `--mint` 19, `--purple` 17, `--green` 16, `--orange` 14,
+`--paper` 11, `--blue` 10). Those do not respond to a theme and need to move
+to roles (section 5).
+
+## 2. Scope: where a theme applies
+
+Today: `:root[data-theme="dark"]`, so only a whole page. Proposed: plain
+`[data-theme="dark"]`, so any element can be themed.
+
+- The route sets `data-theme` on `<html>` as now.
+- `.surface--light` becomes `data-theme="light"` on the box. It needs no special
+  rule: the light values are `:root, [data-theme="light"]`.
+- Theme blocks only contain tokens. Decoration (page gradient, dot grid,
+  scrollbars, `color-scheme`) stays in a short "theme decoration" block.
+
+The `simple` theme (Plant Experiment) is not a colour theme, it is a layout
+variant (left-aligned heading, hidden next button). It should stop being called
+a theme: a `data-layout="simple"` attribute or a prop on the page. Its colours
+already come from the light roles. (Separate small job, see section 6.)
+
+## 3. Dark role values
+
+Rule: every role has one base colour. Soft tints are derived, not typed:
+`--bg--X` = `color-mix(in srgb, BASE 18%, var(--bg--card))`. Change a base and
+its tint, strong, line and text follow. Contrast was calculated for each pair
+(text `#f8fdff` on the tint, navy on the strong colour).
+
+| Role | Light value | Dark base | `--bg--X` (tint) | text on tint | `--bg--X--strong` | text on strong | `--line--X` / `--text--X` on card |
+|---|---|---|---|---|---|---|---|
+| accent | purple | cyan `#39d3ff` | cyan 18% = `#0f3a54` | 11.7 | cyan | navy 10.1 | 10.1 |
+| accent--alt | lavender | lavender `#c0adff` | lavender 18% = `#273354` | 12.1 | lavender | navy 9.1 | 9.1 |
+| success | green | green `#00c77a` | 18% = `#05383c` | 12.5 | green | navy 8.0 | 8.0 |
+| danger | orange | orange `#ff6d3a` | 18% = `#332730` | 13.9 | orange | navy 6.4 | 6.4 |
+| highlight | yellow | yellow `#ffcd1d` | 18% = `#33392b` | 11.6 | yellow | navy 11.9 | 11.9 |
+| highlight--alt | mint | mint `#67e5c1` | | | mint | navy 11.5 | 11.5 |
+| info | blue | blue `#75dde8` | 18% = `#1a3b4f` | 11.5 | blue | navy 11.3 | 11.3 |
+
+All pass 4.5:1 (lowest is `--text--muted` `#aac6d8` on the cyan tint, 6.7).
+One catch: purple as a dark-mode base fails (2.5:1 on the card, white on it
+7.0), so dark accent uses cyan, as the current theme already does.
+
+Surfaces and text:
+
+| Token | Light | Dark (today) | Dark (proposed) |
+|---|---|---|---|
+| `--bg--card` | paper | `--exp-navy` `#06182e` | same |
+| `--bg--surface` | white | `rgba(255,255,255,.05)` | same |
+| `--text` | charcoal | `--exp-white` | same |
+| `--text--muted` | `#62655f` | `--exp-muted` `#aac6d8` | same |
+| `--line` | charcoal | cyan | same |
+| `--line--soft` | charcoal 16% | `rgba(0,0,0,.3)` | decision A below |
+| `--text--on-accent` | white | `--exp-cyan-soft` | navy (on cyan) |
+| `--text--on-highlight` | `--text` | navy | navy |
+
+Decision A: `--mission-shadow` is `rgba(255,255,255,.16)` while `--line--soft`
+is black 30% in dark, so soft shadows on dark are nearly invisible. Pick one
+value for dark `--line--soft` and drop the other (recommended: the white 16%).
+
+## 4. Role tokens the dark theme needs that do not exist yet
+
+| New token | Replaces | Light | Dark |
+|---|---|---|---|
+| `--bg--panel` | `--exp-panel` `#0d3157` | `--bg--accent` | `#0d3157` |
+| `--bg--card--alt` | `--mission-bg-alt` `#091a2c`, `--mission-bg` `#0a1f38` | `--bg--surface` | `#091a2c` (merge the two) |
+| `--bg--overlay` | `--exp-navy-dark`, `--paper` used as an overlay (11 uses) | paper | `rgba(3,16,30,.95)` |
+| `--bg--tint` | `--exp-teal` | `--bg--surface` | cyan 12% |
+| `--line--highlight--glow` / `--shadow--lift` | `--exp-shadow`, `--exp-sea` shadows | `--shadow--md` | `0 8px 0 rgba(0,0,0,.32)` |
+| `--button--*` set (bg, text, bg-hover, text-hover, line) | the header and close button overrides in `themes.css` | green / purple | navy / cyan-soft |
+
+Dropped without replacement: `--exp-cyan` (use `--line`, `--text--accent` or
+`--bg--accent--strong` by use), `--exp-white` (`--text`), `--exp-muted`
+(`--text--muted`), `--exp-navy` (`--bg--card`), `--mission-text`,
+`--mission-muted`, `--mission-border` (`#6ee2ff` is 1 step from `--line`, snap),
+`--mission-nav-bg`. Current use counts: `--exp-cyan` 39, `--mission-border` 28,
+`--mission-shadow` 12, `--mission-bg-alt` 12, `--exp-white` 12, `--mission-text`
+10, `--exp-navy` 9, `--exp-muted` 9, `--exp-shadow` 8, `--exp-cyan-soft` 8,
+`--exp-panel` 6, `--exp-navy-dark` 6, `--mission-muted` 5, `--mission-bg` 3,
+`--exp-teal` 2, `--exp-sea` 2.
+
+## 5. The `themes.css` selector rules (about 36) and what happens to each
+
+| Rule group | Becomes |
+|---|---|
+| `:root` / `body` background, `body::before` dot grid, scrollbars, `color-scheme` | stays: "theme decoration" block, tokens where possible (`--bg--page`) |
+| Header buttons (`.home-button`, `.glossary-button`), `.close-button`, `.teacher-*` buttons, `.pdf-modal-actions .ui-button` | `--button--*` role tokens (section 4), rules deleted |
+| `.intro-card` background/border/shadow | Card already reads `--bg--card`, `--shadow--*`: rule deleted |
+| `.lesson-label`, `.worksheet-button` shadow | read `--shadow--lift` token: rules deleted |
+| `.learning-objective-text`, `.formula-step` | `--bg--tint`; `.formula-step` is already dead (class is on the component now) |
+| `.modal-content` shadow, `.vocab-card` border width and heading colour | `--shadow--lift`, `--text--accent`; rules deleted |
+| `.teacher-section-list button:hover` | `--bg--tint` |
+| `LessonEndCard.vue` dark-theme block | its `--banner-bg`/`--pill-bg` read roles, block deleted |
+| `[data-theme="simple"]` (about 18 rules) | layout variant, not colours (section 2) |
+
+## 6. Order of work
+
+1. Add the missing role tokens (section 4) and dark values for all roles
+   (section 3), keep the old `--exp-*` / `--mission-*` as aliases to them.
+   No visual change expected; snapshot-compare Lesson 7.
+2. Replace `--exp-*` / `--mission-*` uses in components with roles; delete the
+   aliases.
+3. Delete `themes.css` selector rules one group at a time (section 5).
+4. Move the ~200 remaining palette uses in components to roles.
+5. Switch the scope selector to `[data-theme]`; `.surface--light` becomes
+   `data-theme="light"`.
+6. Lesson 7 draft: its files are the old copies, so repeat steps 2 and 4 there
+   (about 450 hard-coded colours).
+7. `simple` becomes a layout attribute.
+8. W6 docs.
+
+## Decisions (user, 2026-12-17)
+
+- A: dark `--line--soft` = white 16%; `--mission-shadow` is dropped.
+- B: dark accent base = cyan.
+- C: Lesson 7's one-off decorative colours become roles.
+- D: any page should be able to use the dark theme (only Lesson 7 does now),
+  so the dark token set must be complete.
+
+## Original questions
+
+- A: dark `--line--soft` value (section 3).
+- B: dark accent base: cyan (as today) or lavender (softer; 9.1:1).
+- C: is Lesson 7's decorative colour (`#d64545`, `#1d7a45`, `#16476a` ...,
+  about 40 one-off values) turned into roles, or kept local as component
+  variables?
+- D: do you want a second dark-capable theme in future (so tokens must stay
+  complete), or only Lesson 7?

@@ -52,7 +52,7 @@
       height: auto;
     }
     .graph-svg text {
-      font-family: "DM Sans", Arial, sans-serif;
+      font-family: var(--font-family);
       fill: var(--text);
     }
     .graph-grid-line {

@@ -1776,7 +1776,7 @@ defineExpose({ complete, predictionComplete });
   max-width: 100%;
 }
 .linegraph-chart text {
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: var(--font-family);
   fill: var(--text, #30332f);
 }
 .linegraph-chart .graph-grid-line {
