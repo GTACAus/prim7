@@ -44,6 +44,7 @@ const ROUTES = {
   lesson5: "/lesson5",
   lesson6: "/lesson6",
   lesson7: "/lesson7",
+  "lesson7-draft": "/lesson7-draft",
   lesson8: "/lesson8",
 };
 // desktop / tablet (between the 900px and 800px breakpoints) / phone

@@ -12,6 +12,7 @@ import Page from "@/components/layout/Page.vue";
 import Section from "@/components/layout/Section.vue";
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import Button from "@/components/ui/Button.vue";
+import Callout from "@/components/ui/Callout.vue";
 import Activity from "@/components/activities/Activity.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
 import PredictionTable from "@/components/activities/PredictionTable.vue";
@@ -182,10 +183,16 @@ watch(questionMatchesPlan, (valid, wasValid) => {
           />
           <!-- Counts towards the section: the question must match the plan -->
           <Activity name="question-check" :complete="questionMatchesPlan">
-            <p
+            <Callout
               v-if="question.text"
               class="pk-writing-feedback"
-              :class="{ 'is-success': questionMatchesPlan }"
+              :background="{
+                color: questionMatchesPlan ? 'bg--success' : 'bg--danger',
+              }"
+              :border="{ width: 'md', radius: 'sm' }"
+              :shadow="{ size: 'none' }"
+              padding="md lg"
+              margin="0 0 md"
               role="status"
               aria-live="polite"
             >
@@ -194,7 +201,7 @@ watch(questionMatchesPlan, (valid, wasValid) => {
                   ? "Your question matches the variables in your plant experiment."
                   : "Check your question. Choose the change and measurement from your experiment plan."
               }}
-            </p>
+            </Callout>
           </Activity>
         </div>
       </Section>
@@ -218,7 +225,7 @@ watch(questionMatchesPlan, (valid, wasValid) => {
           />
         </div>
         <div class="reset-button-container">
-          <Button :is-reset="true" @click="clearWriting" />
+          <Button :is-reset @click="clearWriting" />
         </div>
       </Section>
     </template>
@@ -227,26 +234,17 @@ watch(questionMatchesPlan, (valid, wasValid) => {
 
 <style scoped>
 .pk-writing-wait {
-  padding: 16px 18px;
-  background: var(--blue--soft);
-  border: 2px dashed var(--line);
-  border-radius: 14px;
+  padding: var(--padding--lg);
+  background: var(--bg--info);
+  border: var(--border-width--md) dashed var(--line);
+  border-radius: var(--radius--sm);
   color: var(--text);
   text-align: center;
 }
 
 .pk-writing-feedback {
-  margin: 0 0 12px;
-  padding: 11px 14px;
-  background: var(--orange--soft);
-  border: 2px solid var(--line);
-  border-radius: 12px;
   color: var(--text);
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.pk-writing-feedback.is-success {
-  background: var(--green--soft);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 </style>

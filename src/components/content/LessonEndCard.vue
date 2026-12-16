@@ -216,15 +216,15 @@ defineProps({
 }
 
 .lesson-completion-actions :deep(.home-button) {
-  --background: var(--bg--card);
-  --color: var(--text);
+  --ui-bg: var(--bg--card);
+  --ui-color: var(--text);
 }
 
 /* Same look as the header's buttons (PageHeader.vue). Kept light (no
    .lesson-completion-actions) so the colour theme's header-button rules still win. */
 :deep(.home-button) {
-  --background-hover: var(--bg--highlight);
-  --background-active: var(--bg--highlight--strong);
+  --button-bg-hover: var(--bg--highlight);
+  --button-bg-active: var(--bg--highlight--strong);
 
   border-top: var(--border-width--lg--bold) solid var(--line--highlight);
 }

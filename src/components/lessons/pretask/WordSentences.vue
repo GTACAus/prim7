@@ -3,6 +3,7 @@
 import DragDrop from "@/components/activities/DragDrop.vue";
 import DropSlot from "@/components/activities/DropSlot.vue";
 import DragItem from "@/components/activities/DragItem.vue";
+import Button from "@/components/ui/Button.vue";
 </script>
 
 <template>
@@ -123,13 +124,7 @@ import DragItem from "@/components/activities/DragItem.vue";
     </div>
 
     <div class="wd-actions">
-      <button
-        type="button"
-        class="general-button reset-btn"
-        @click="reset"
-      >
-        Reset
-      </button>
+      <Button :is-reset="true" @click="reset" />
     </div>
 
     <div id="wordSentencesCelebration" class="word-sentences-celebration" v-if="done">Well done!</div>
@@ -139,48 +134,48 @@ import DragItem from "@/components/activities/DragItem.vue";
 <style scoped>
 
 .word-sentences-activity {
-  --dd-accent: #22c55e;
-  --dd-slot-hover-bg: #dcfce7;
+  --dd-accent: var(--line--success);
+  --dd-slot-hover-bg: var(--bg--success);
   --dd-slot-hover-scale: 1.05;
-  --dd-reject: #ef4444;
+  --dd-reject: var(--line--danger);
 }
 
 .word-sentences-activity .wd-header {
-  margin-bottom: 1rem;
+  margin-bottom: var(--margin--lg);
   text-align: center;
 }
 
 .word-sentences-activity .wd-word-bank {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--margin--xl);
 }
 
 .word-sentences-activity .wd-actions {
   display: flex;
   justify-content: center;
-  gap: 0.75rem;
+  gap: var(--space--md);
 }
 
 .word-sentences-activity .wd-title {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--margin--sm);
   line-height: 2.25rem;
-  color: rgb(6, 78, 59);
-  font-size: 32px;
-  font-weight: 700;
+  color: var(--text);
+  font-size: var(--font-size--xl);
+  font-weight: var(--font-weight--bold);
   font-style: normal;
 }
 
 .word-sentences-activity .wd-subtitle {
-  color: rgb(6, 95, 70);
-  font-size: 16px;
-  font-weight: 400;
+  color: var(--text);
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--regular);
   font-style: normal;
 }
 
 .word-sentences-activity .wd-word-bank-label {
-  margin-bottom: 0.75rem;
-  color: rgb(6, 78, 59);
-  font-size: 18px;
-  font-weight: 700;
+  margin-bottom: var(--margin--md);
+  color: var(--text);
+  font-size: var(--font-size--lg);
+  font-weight: var(--font-weight--bold);
   font-style: normal;
 }
 
@@ -201,15 +196,15 @@ import DragItem from "@/components/activities/DragItem.vue";
   justify-content: center;
   min-width: 120px;
   height: 36px;
-  border: 2px dashed #86efac;
-  border-radius: 8px;
-  margin: 0 4px;
+  border: var(--border-width--md) dashed var(--line--success);
+  border-radius: var(--radius--sm);
+  margin: 0 var(--space--xs);
   vertical-align: middle;
   background: rgba(255, 255, 255, 0.6);
 }
 
 .word-sentences-activity :deep([data-dd-slot].dd-filled) {
-  border: 2px solid var(--green);
+  border: var(--border-width--md) solid var(--line--success);
   background: transparent;
 }
 
@@ -224,7 +219,7 @@ import DragItem from "@/components/activities/DragItem.vue";
 /* strictSlots: brief red flash when a dropped word doesn't belong here. */
 .word-sentences-activity :deep([data-dd-slot].dd-rejected) {
   border-color: var(--dd-reject);
-  background: #fee2e2;
+  background: var(--bg--danger);
 }
 
 /* ---------- word bank (data-dd-tray / data-dd-item) ---------- */
@@ -232,7 +227,7 @@ import DragItem from "@/components/activities/DragItem.vue";
 .word-sentences-activity :deep([data-dd-tray]) {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: var(--space--xs);
   width: 100%;
   max-width: 800px;
   box-sizing: border-box;
@@ -249,10 +244,10 @@ import DragItem from "@/components/activities/DragItem.vue";
 
 
 :global([data-page="pretask"] [data-dd-item].dd-ghost) {
-  --background: white;
-  --border: 2px solid #065f46;
-  --border-radius: 8px;
-  --padding: 8px 16px;
+  --background: var(--bg--surface);
+  --border: var(--border--md);
+  --border-radius: var(--radius--sm);
+  --padding: var(--padding--sm) var(--padding--lg);
   display: inline-block;
   width: auto;
   height: auto;
@@ -261,7 +256,7 @@ import DragItem from "@/components/activities/DragItem.vue";
   border: var(--border);
   color: var(--text);
   border-radius: var(--border-radius);
-  font-weight: 500;
+  font-weight: var(--font-weight--medium);
   transition: transform 0.15s, opacity 0.15s, background 0.15s;
 }
 
@@ -270,23 +265,23 @@ import DragItem from "@/components/activities/DragItem.vue";
 }
 
 .word-sentences-activity :deep([data-dd-item]:not(.dd-placed):hover) {
-  background: var(--green--soft);
+  background: var(--bg--success);
   transform: scale(1.05);
 }
 
 /* A word sitting in a blank reads like filled-in text, not a loose chip. */
 .word-sentences-activity :deep([data-dd-item].dd-placed) {
   background: transparent;
-  color: #065f46;
+  color: var(--text);
   border: none;
-  font-size: 14px;
+  font-size: var(--font-size--sm);
   box-shadow: none;
 }
 
 /* The drag ghost is a copy of the item on <body>, outside this component, so
    it can't be scoped to it: it is matched on the pre-task page instead. */
 :global([data-page="pretask"] .word-chip.dd-ghost) {
-  background: var(--green--soft);
+  background: var(--bg--success);
 }
 
 @keyframes bounce-once {
@@ -296,10 +291,10 @@ import DragItem from "@/components/activities/DragItem.vue";
 }
 
 .word-sentences-celebration {
-  margin-top: 1.5rem;
+  margin-top: var(--margin--xl);
   text-align: center;
-  font-size: 2.25rem;
-  line-height: 2.5rem;
+  font-size: var(--font-size--2xl);
+  line-height: 1.1;
 }
 
 .word-sentences-celebration:not([hidden]) {

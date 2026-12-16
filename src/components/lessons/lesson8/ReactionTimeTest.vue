@@ -23,6 +23,7 @@
 */
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import Activity from "@/components/activities/Activity.vue";
+import Card from "@/components/ui/Card.vue";
 import { CONDITIONS, TESTS, average, emptyResults } from "./reactionTime.js";
 
 const emit = defineEmits(["change"]);
@@ -226,7 +227,15 @@ defineExpose({ reset, complete, results });
     @reset="reset"
     @restore="onRestore"
   >
-    <section class="rtt-card pdf-exclude">
+    <Card
+      tag="section"
+      class="rtt-card pdf-exclude"
+      padding="lg"
+      margin="0 0 xl"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'sm', radius: 'md' }"
+      :accent="{ color: 'line--accent', top: 'xl' }"
+    >
       <div class="rtt-dash"></div>
       <p class="rtt-label">Instructions</p>
       <h3>Reaction Time Experiment</h3>
@@ -236,10 +245,18 @@ defineExpose({ reset, complete, results });
         <li>When it turns green, click the button as quickly as you can!</li>
         <li>Repeat this for 3 different conditions.</li>
       </ol>
-    </section>
+    </Card>
 
     <div class="rtt-split">
-      <section class="rtt-card rtt-main rtt-results">
+      <Card
+      tag="section"
+      class="rtt-card rtt-main rtt-results"
+      padding="lg"
+      margin="0 0 xl"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'sm', radius: 'md' }"
+      :accent="{ color: 'line--danger', top: 'xl' }"
+    >
         <h3>Your Data</h3>
         <table class="rtt-table" aria-label="Reaction time results">
           <colgroup>
@@ -273,12 +290,30 @@ defineExpose({ reset, complete, results });
             </tr>
           </tbody>
         </table>
-      </section>
+      </Card>
 
-      <section class="rtt-card rtt-main rtt-play pdf-exclude">
-        <div
+      <Card
+      tag="section"
+      class="rtt-card rtt-main rtt-play pdf-exclude"
+      padding="lg"
+      margin="0 0 xl"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'sm', radius: 'md' }"
+      :accent="{ color: 'line--danger', top: 'xl' }"
+    >
+        <Card
           class="rtt-stage"
           :class="{ 'rtt-practice': practice, 'rtt-oneline': stage.oneLine }"
+          padding="md"
+          :margin="practice ? 'xs xs lg' : '0 0 lg'"
+          :background="{ color: practice ? 'bg--accent--strong' : 'bg--accent' }"
+          :text="{ color: practice ? 'text--on-accent' : 'text' }"
+          :border="{
+            color: practice ? 'white' : 'line--accent',
+            width: practice ? 'lg' : 'md',
+            radius: 'sm',
+          }"
+          :shadow="{ size: 'none' }"
           aria-live="polite"
         >
           <strong>{{ stage.title }}</strong>
@@ -289,7 +324,7 @@ defineExpose({ reset, complete, results });
             :alt="stage.condition.alt"
           />
           <span>{{ stage.text }}</span>
-        </div>
+        </Card>
 
         <div class="rtt-grid">
           <div class="rtt-col">
@@ -440,10 +475,18 @@ defineExpose({ reset, complete, results });
           </div>
         </div>
         <p class="rtt-message" aria-live="polite">{{ message }}</p>
-      </section>
+      </Card>
     </div>
 
-    <section class="rtt-card pdf-exclude">
+    <Card
+      tag="section"
+      class="rtt-card pdf-exclude"
+      padding="lg"
+      margin="0 0 xl"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'sm', radius: 'md' }"
+      :accent="{ color: 'line--accent', top: 'xl' }"
+    >
       <div class="rtt-dash"></div>
       <p class="rtt-label">Hints</p>
       <ul>
@@ -454,7 +497,7 @@ defineExpose({ reset, complete, results });
           Each condition has three tests, and its average is calculated for you.
         </li>
       </ul>
-    </section>
+    </Card>
   </Activity>
 </template>
 
@@ -465,58 +508,43 @@ defineExpose({ reset, complete, results });
 
 /* ---------- Cards ---------- */
 
-.rtt-card {
-  margin: 0 0 22px;
-  padding: 18px;
-
-  background: white;
-  border: 1px solid var(--line);
-  border-top: 8px solid var(--purple);
-  border-radius: 20px;
-  box-shadow: 0 5px 0 var(--line);
-}
-
-.rtt-main {
-  border-top-color: var(--orange);
-}
-
 .rtt-dash {
   width: 100%;
-  margin-bottom: 14px;
-  border-top: 2px dashed var(--mint);
+  margin-bottom: var(--margin--lg);
+  border-top: var(--border-width--md) dashed var(--mint);
 }
 
 .rtt-card h3 {
-  margin: 0 0 12px;
-  font-size: 1.35rem;
+  margin: 0 0 var(--margin--md);
+  font-size: var(--font-size--xl);
   line-height: 1.25;
 }
 
 .rtt-label {
-  margin: 0 0 6px;
-  color: var(--purple);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  margin: 0 0 var(--margin--sm);
+  color: var(--text--accent);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .rtt-card ol,
 .rtt-card ul {
   margin: 0;
-  padding-left: 22px;
+  padding-left: var(--padding--xl);
 }
 
 .rtt-card li {
-  margin: 4px 0;
+  margin: var(--space--xs) 0;
 }
 
 /* Two boxes side by side; they stack only when there isn't room */
 .rtt-split {
   display: flex;
   flex-wrap: wrap-reverse;
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: var(--space--lg);
+  margin-bottom: var(--margin--xl);
 }
 
 .rtt-split .rtt-card {
@@ -524,7 +552,6 @@ defineExpose({ reset, complete, results });
   flex-direction: column;
   min-width: 0;
   margin: 0;
-  padding: 16px 14px;
 }
 
 .rtt-results {
@@ -543,19 +570,19 @@ defineExpose({ reset, complete, results });
   margin: 0;
   table-layout: fixed;
   border-collapse: collapse;
-  background: var(--paper);
+  background: var(--bg--card);
 }
 
 .rtt-table th,
 .rtt-table td {
   height: 64px;
-  padding: 6px 2px;
+  padding: var(--padding--sm) 2px;
 
-  border: 1px solid var(--line);
+  border: var(--border--sm);
   color: var(--text);
 
   font-size: clamp(9px, 2.7cqw, 14px);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   line-height: 1.25;
   text-align: center;
   text-transform: uppercase;
@@ -567,71 +594,59 @@ defineExpose({ reset, complete, results });
 }
 
 .rtt-iv {
-  background: var(--yellow);
+  background: var(--bg--highlight--strong);
 }
 
 .rtt-table .rtt-dv {
-  background: var(--purple);
-  color: white;
+  background: var(--bg--accent--strong);
+  color: var(--text--on-accent);
 }
 
 .rtt-sub {
-  background: var(--lavender);
+  background: var(--bg--accent--alt);
 }
 
 .rtt-table tbody th {
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
 }
 
 .rtt-table td {
-  background: var(--paper);
+  background: var(--bg--card);
   font-size: clamp(13px, 4cqw, 19px);
   text-transform: none;
 }
 
 .rtt-table td.rtt-average {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
 }
 
 /* ---------- Condition banner ---------- */
 
 .rtt-stage {
-  margin: 0 0 14px;
-  padding: 10px;
-
-  background: var(--purple--soft);
-  border: 2px solid var(--purple);
-  border-radius: 12px;
-
   text-align: center;
   container-type: inline-size;
 }
 
 .rtt-stage strong {
   display: block;
-  font-size: 20px;
+  font-size: var(--font-size--lg);
   line-height: 1.25;
   white-space: pre-line;
 }
 
 .rtt-stage span {
   display: block;
-  margin-top: 3px;
-  font-size: 15px;
+  margin-top: var(--space--xs);
+  font-size: var(--font-size--base);
 }
 
 .rtt-stage.rtt-practice {
-  margin: 3px 3px 17px;
-
-  background: var(--purple);
-  border: 3px solid white;
-  outline: 3px solid var(--purple);
-  color: white;
+  outline: 3px solid var(--line--accent);
 }
 
 .rtt-stage.rtt-practice strong {
-  font-size: 24px;
-  letter-spacing: 0.04em;
+  font-size: var(--font-size--xl);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -646,7 +661,7 @@ defineExpose({ reset, complete, results });
   width: 100%;
   max-width: 170px;
   height: auto;
-  margin: 8px auto 4px;
+  margin: var(--margin--sm) auto var(--space--xs);
 }
 
 /* ---------- Light and button ---------- */
@@ -657,7 +672,7 @@ defineExpose({ reset, complete, results });
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: var(--space--lg);
 }
 
 .rtt-col {
@@ -669,8 +684,8 @@ defineExpose({ reset, complete, results });
 }
 
 .rtt-head {
-  margin-bottom: 14px;
-  font-size: 20px;
+  margin-bottom: var(--margin--lg);
+  font-size: var(--font-size--lg);
   font-weight: 300;
   line-height: 1.15;
   text-align: center;
@@ -756,7 +771,7 @@ defineExpose({ reset, complete, results });
 
   background: linear-gradient(145deg, #ffffff 15%, #e4e4e4 50%, #bdbdbd 90%);
   border: 0;
-  border-radius: 22px;
+  border-radius: var(--radius--md);
   box-shadow:
     0 12px 20px rgba(0, 0, 0, 0.28),
     0 3px 6px rgba(0, 0, 0, 0.18),
@@ -776,7 +791,7 @@ defineExpose({ reset, complete, results });
   inset: 8px;
 
   background: linear-gradient(145deg, #8f8f8f, #d8d8d8 50%, #ffffff);
-  border-radius: 16px;
+  border-radius: var(--radius--md);
   box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
 }
 
@@ -789,14 +804,14 @@ defineExpose({ reset, complete, results });
   justify-content: center;
 
   background: linear-gradient(145deg, #f4f4f4, #e6e6e6 55%, #dcdcdc);
-  border-radius: 12px;
+  border-radius: var(--radius--sm);
   box-shadow:
     0 7px 9px rgba(0, 0, 0, 0.28),
     inset 0 2px 2px #fff,
     inset 0 -2px 3px rgba(0, 0, 0, 0.1);
   color: var(--text);
 
-  font-size: 30px;
+  font-size: var(--font-size--xl);
   font-weight: 300;
   line-height: 1;
   white-space: nowrap;
@@ -821,14 +836,14 @@ defineExpose({ reset, complete, results });
 }
 
 .rtt-button:focus-visible {
-  outline: 3px solid var(--purple);
+  outline: 3px solid var(--line--accent);
   outline-offset: 3px;
 }
 
 .rtt-message {
   min-height: 24px;
-  margin: 18px 0 12px;
-  font-weight: 500;
+  margin: var(--margin--lg) 0 var(--margin--md);
+  font-weight: var(--font-weight--medium);
   text-align: center;
 }
 

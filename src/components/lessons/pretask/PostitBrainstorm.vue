@@ -50,11 +50,11 @@ defineProps({
   background-position: center;
   background-repeat: no-repeat;
 
-  border: 3px solid var(--line);
-  border-radius: 22px;
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
   overflow: hidden;
 
-  box-shadow: 0 6px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 .postit-answer {
@@ -66,26 +66,26 @@ defineProps({
   align-items: center;
   justify-content: center;
 
-  padding: 8px;
+  padding: var(--padding--sm);
 }
 
 .postit-answer :deep(input) {
   width: 100%;
   height: 100%;
 
-  border: 2px solid rgba(48, 51, 47, 0.75);
-  border-radius: 12px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   background: rgba(255, 253, 244, 0.86);
   color: var(--text);
 
-  padding: 8px 10px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  box-shadow: 0 3px 0 rgba(48, 51, 47, 0.18);
+  box-shadow: var(--shadow--soft);
 
   font-family: inherit;
   font-size: clamp(0.72rem, 1.3vw, 0.95rem);
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   text-align: center;
 
   outline: none;
@@ -102,18 +102,18 @@ defineProps({
 
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space--sm);
 
-  padding: 8px 10px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   background: rgba(255, 253, 244, 0.92);
-  box-shadow: 0 3px 0 rgba(48, 51, 47, 0.22);
+  box-shadow: var(--shadow--soft);
 
   color: var(--text);
   font-size: clamp(0.72rem, 1.3vw, 0.95rem);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   text-align: center;
   line-height: 1.25;
 }

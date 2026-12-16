@@ -177,18 +177,18 @@ watch(
   }
 
   .science-body {
-    padding: 14px;
+    padding: var(--padding--lg);
     overflow-y: auto;
   }
 
   .science-lock {
-    padding: 18px 0;
+    padding: var(--padding--lg) 0;
     display: grid;
     place-items: center;
     align-content: center;
-    gap: 10px;
+    gap: var(--space--md);
     text-align: center;
-    color: white;
+    color: var(--text--on-accent);
   }
 
   .lock-icon {
@@ -196,8 +196,8 @@ watch(
     height: 82px;
     display: grid;
     place-items: center;
-    border: 3px solid white;
-    border-radius: 20px;
+    border: var(--border-width--lg) solid white;
+    border-radius: var(--radius--md);
     font-size: 2.6rem;
   }
 
@@ -209,7 +209,7 @@ watch(
 
   .checkpoint-list {
     display: none;
-    gap: 11px;
+    gap: var(--space--md);
   }
   .checklist-heading {
     margin: 2px 0 8px;
@@ -229,14 +229,14 @@ watch(
   .checkpoint {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 11px;
+    gap: var(--space--md);
     align-items: center;
-    padding: 12px;
-    border-radius: 12px;
+    padding: var(--padding--md);
+    border-radius: var(--radius--sm);
     background: rgba(255, 255, 255, 0.08);
-    color: white;
-    font-size: 1rem;
-    font-weight: 600;
+    color: var(--text--on-accent);
+    font-size: var(--font-size--base);
+    font-weight: var(--font-weight--semibold);
     line-height: 1.3;
     cursor: pointer;
   }
@@ -263,16 +263,16 @@ watch(
   .stage-controls {
     display: grid;
 
-    gap: 12px;
+    gap: var(--space--md);
     margin-top: auto;
-    padding: 14px;
-    border-top: 3px solid var(--exp-cyan);
+    padding: var(--padding--lg);
+    border-top: var(--border-width--lg) solid var(--exp-cyan);
     background: #03101f;
   }
 
   .control-buttons {
     display: grid;
-    gap: 12px;
+    gap: var(--space--md);
   }
 
   .control-buttons .control-button {
@@ -284,12 +284,12 @@ watch(
     grid-column: 1 / -1;
     min-width: 0;
     color: var(--exp-muted);
-    font-size: 0.85rem;
+    font-size: var(--font-size--sm);
     line-height: 1.4;
   }
 
   .control-status strong {
-    color: white;
+    color: var(--text--on-accent);
   }
 
   .control-button {
@@ -297,7 +297,7 @@ watch(
   }
 
   #checkButton {
-    --background-colour: var(--green);
+    --background-colour: var(--bg--success--strong);
   }
 
   #checkButton::before {
@@ -305,7 +305,7 @@ watch(
   }
 
   #resetButton {
-    --background-colour: var(--orange);
+    --background-colour: var(--bg--danger--strong);
   }
 
   #resetButton::before {
@@ -313,13 +313,13 @@ watch(
   }
 
   #nextButton {
-    --background-colour: var(--blue);
-    /* color: var(--charcoal) !important; */
+    --background-colour: var(--bg--info--strong);
+    /* color: var(--text) !important; */
   }
 
   #nextButton::before {
     content: ">>";
-    /* color: white; */
+    /* color: var(--text--on-accent); */
   }
 
   .stage-controls .expedition-button:disabled {
@@ -327,7 +327,7 @@ watch(
     filter: grayscale(1);
     cursor: not-allowed;
     transform: none;
-    box-shadow: 0 4px 0 var(--charcoal);
+    box-shadow: var(--shadow--sm);
   }
 
   .control-button:not(:disabled):hover::before {
@@ -360,8 +360,8 @@ watch(
       align-content: start;
       align-items: start;
       margin-top: 0;
-      border: 3px solid var(--exp-cyan);
-      border-radius: 22px;
+      border: var(--border-width--lg) solid var(--exp-cyan);
+      border-radius: var(--radius--md);
       box-shadow: var(--exp-shadow);
     }
     .stage-controls .control-status {
@@ -375,7 +375,7 @@ watch(
     }
     .stage-controls .control-buttons .control-button {
       min-width: 0;
-      padding-inline: 10px;
+      padding-inline: var(--padding--md);
     }
     /* SidePanel's "Checklist" button, top right */
     .stage-controls .drawer-toggle {

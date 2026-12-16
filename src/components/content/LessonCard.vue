@@ -4,7 +4,7 @@ import Card from "@/components/ui/Card.vue";
 // LessonCard's own look. Whatever the parent passes is spread on top, key by
 // key, so :accent="{ color: 'orange' }" keeps top: 'xl' and only adds the colour.
 const DEFAULTS = {
-  background: { color: "paper" },
+  background: { color: "bg--card" },
   accent: { top: "xl" },
   // no eyebrow colour: Card's default (--text--accent) follows the theme
   eyebrow: { size: "sm" },

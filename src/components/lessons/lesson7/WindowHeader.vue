@@ -34,16 +34,16 @@ defineProps({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 10px 13px;
+  gap: var(--space--lg);
+  padding: var(--padding--md);
   background: var(--mission-bg-alt);
-  border-bottom: 3px solid var(--mission-border);
+  border-bottom: var(--border-width--lg) solid var(--mission-border);
 }
 
 .mission-window-bar strong {
-  font-size: 0.8rem;
+  font-size: var(--font-size--sm);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing--sm);
 }
 
 /* the title sits in the middle of the whole bar, whatever the dots take up */
@@ -55,29 +55,29 @@ defineProps({
 }
 
 .mission-window-bar.light {
-  padding: 7px 12px;
+  padding: var(--padding--sm) var(--padding--md);
   background: #aee0f7;
-  border-bottom: 3px solid var(--line);
+  border-bottom: var(--border--lg);
   color: var(--text);
 }
 
 .mission-window-bar.light strong {
   font-family: "Share Tech Mono", "Courier New", monospace;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
 }
 
 .window-dots {
   display: flex;
-  gap: 5px;
+  gap: var(--space--xs);
 }
 
 .window-dots span {
   width: 12px;
   height: 12px;
-  border: 2px solid var(--mission-border);
-  border-radius: 50%;
+  border: var(--border-width--md) solid var(--mission-border);
+  border-radius: var(--radius--round);
   background: var(--orange);
 }
 

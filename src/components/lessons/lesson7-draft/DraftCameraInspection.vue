@@ -43,14 +43,14 @@ defineEmits(["update:modelValue"]);
 </template>
 
 <style scoped>
-.inspection { padding: 13px; border: 2px solid #4a7187; border-radius: 14px; background: #edf8ff; color: #163146; }
-.inspection h4 { margin: 0 0 9px; font-weight: 800; font-size: 1rem; }
-.reference-diagram { margin: 0 0 9px; padding: 3px; background: #fff; border-radius: 9px; }
+.inspection { padding: var(--padding--md); border: var(--border-width--md) solid #4a7187; border-radius: var(--radius--sm); background: #edf8ff; color: #163146; }
+.inspection h4 { margin: 0 0 var(--margin--sm); font-weight: var(--font-weight--extrabold); font-size: var(--font-size--base); }
+.reference-diagram { margin: 0 0 var(--margin--sm); padding: var(--space--xs); background: #fff; border-radius: var(--radius--sm); }
 .reference-diagram svg { display: block; width: 100%; max-height: 165px; }
-.inspection-label { display: block; margin: 9px 0; font-weight: 800; }
-.inspection textarea { width: 100%; min-height: 86px; box-sizing: border-box; padding: 10px; border: 2px solid #507c92; border-radius: 8px; background: #fff; color: #172c3d; font: inherit; resize: vertical; }
+.inspection-label { display: block; margin: var(--margin--sm) 0; font-weight: var(--font-weight--extrabold); }
+.inspection textarea { width: 100%; min-height: 86px; box-sizing: border-box; padding: var(--padding--md); border: var(--border-width--md) solid #507c92; border-radius: var(--radius--sm); background: #fff; color: #172c3d; font: inherit; resize: vertical; }
 .inspection textarea:focus-visible { outline: 3px solid #007d94; outline-offset: 2px; }
-.inspection-hints { margin-top: 10px; }
-.inspection-hints summary { cursor: pointer; font-weight: 700; }
-.inspection-hints p { margin: 7px 0 0; font-size: 0.9rem; }
+.inspection-hints { margin-top: var(--margin--md); }
+.inspection-hints summary { cursor: pointer; font-weight: var(--font-weight--bold); }
+.inspection-hints p { margin: var(--margin--sm) 0 0; font-size: var(--font-size--sm); }
 </style>

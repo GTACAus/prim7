@@ -12,6 +12,7 @@ import {
 import { modal, openModal, closeModal } from "@/composables/useModal.js";
 import Button from "./Button.vue";
 import Media from "./Media.vue";
+import Card from "./Card.vue";
 
 const props = defineProps({
   label: { type: String, default: "" },
@@ -83,7 +84,7 @@ function close() {
 }
 
 function grow() {
-  const box = panel.value;
+  const box = panel.value?.$el; // panel is the Card component
 
   if (!box) return;
 
@@ -196,17 +197,15 @@ defineExpose({ open: show, close });
     :aria-label="modalTitle"
     @click.self="close"
   >
-    <div
+    <Card
       ref="panel"
       class="modal-content"
       :class="`${modal.type}-modal-content`"
     >
+      <template #eyebrow>{{ modalLabel }}</template>
       <!-- Shared header -->
       <div class="modal-header">
         <div>
-          <p v-if="modalLabel" class="modal-label">
-            {{ modalLabel }}
-          </p>
           <h2>{{ modalTitle }}</h2>
         </div>
 
@@ -284,9 +283,7 @@ defineExpose({ open: show, close });
           ></iframe>
 
           <div class="pdf-modal-actions">
-            <a class="general-button" :href="modal.options.src" download>
-              Download PDF
-            </a>
+            <Button :href="modal.options.src" download>Download PDF</Button>
           </div>
         </template>
 
@@ -298,7 +295,7 @@ defineExpose({ open: show, close });
           :alt="modal.options.alt || modalTitle"
         />
       </div>
-    </div>
+    </Card>
   </div>
 </template>
 
@@ -311,7 +308,7 @@ defineExpose({ open: show, close });
 
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: var(--padding--xl);
   background: rgba(39, 42, 36, 0.4);
 }
 
@@ -322,11 +319,6 @@ defineExpose({ open: show, close });
   width: min(720px, 100%);
   max-height: calc(100dvh - 48px);
   overflow: hidden;
-
-  background: var(--bg--card);
-  border: 3px solid var(--line);
-  border-radius: 24px;
-  box-shadow: 0 8px 0 var(--line);
 }
 
 .modal-header {
@@ -334,72 +326,62 @@ defineExpose({ open: show, close });
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 24px 28px 16px;
+  gap: var(--space--lg);
+  padding: var(--padding--lg) var(--padding--lg) var(--padding--lg);
 }
 
 .modal-body {
   min-height: 0;
   overflow-y: auto;
-  padding: 4px 28px 28px;
+  padding: var(--padding--xs) var(--padding--sm) var(--padding--xl);
 }
 
 .modal-header :deep(h2) {
   margin: 0;
   color: var(--text);
-  font-size: 1.55rem;
-  font-weight: 600;
+  font-size: var(--font-size--xl);
+  font-weight: var(--font-weight--extrabold);
 }
 
 .close-button {
-  --radius: 40px;
-  --display: flex;
+  display: flex;
+  --diameter: var(--space--2xl);
 
   align-items: center;
   justify-content: center;
-  --width: var(--radius);
-  --height: var(--radius);
+  width: var(--diameter);
+  height: var(--diameter);
 
-  --border-radius: 50%;
-  --background: var(--orange--soft);
-  --border: var(--border--md);
-  --box-shadow: none;
-  --color: var(--text);
-  --font-size: 1.4rem;
+  --ui-radius: var(--radius--round);
+  --ui-bg: var(--bg--danger);
+  --ui-shadow: none;
+  --ui-color: var(--text);
+  --ui-font-size: var(--font-size--lg);
 
-  --background-hover: var(--orange);
-  --color-hover: var(--paper);
-  --background-active: var(--orange);
-}
-
-.modal-label {
-  margin: 0 0 5px;
-  color: var(--text--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  --button-bg-hover: var(--bg--danger--strong);
+  --button-color-hover: var(--bg--card);
+  --button-bg-active: var(--bg--danger--strong);
 }
 
 /* Glossary cards and teacher navigation share the same card treatment */
 .vocab-list {
   display: grid;
-  gap: 14px;
+  gap: var(--space--lg);
 }
 
 .vocab-card,
 .teacher-section-list :deep(button) {
-  padding: 16px;
+  padding: var(--padding--lg);
   background: var(--bg--surface);
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 3px 0 var(--line--soft);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  box-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
 }
 
 .vocab-card :deep(h3) {
-  margin: 0 0 6px;
+  margin: 0 0 var(--margin--sm);
   color: #3f463f;
-  font-size: 1.05rem;
+  font-size: var(--font-size--base);
 }
 
 .vocab-card :deep(p) {
@@ -409,56 +391,56 @@ defineExpose({ open: show, close });
 }
 
 .vocab-card:nth-child(4n + 1) {
-  border-left: 10px solid var(--yellow);
+  border-left: var(--border-width--xl--bold) solid var(--line--highlight);
 }
 .vocab-card:nth-child(4n + 2) {
-  border-left: 10px solid var(--orange);
+  border-left: var(--border-width--xl--bold) solid var(--line--danger);
 }
 .vocab-card:nth-child(4n + 3) {
-  border-left: 10px solid var(--green);
+  border-left: var(--border-width--xl--bold) solid var(--line--success);
 }
 .vocab-card:nth-child(4n + 4) {
-  border-left: 10px solid var(--purple);
+  border-left: var(--border-width--xl--bold) solid var(--line--accent);
 }
 
 .teacher-section-list {
   display: grid;
-  gap: 10px;
+  gap: var(--space--md);
 }
 .teacher-select-button {
   width: 100%;
   color: var(--text);
   text-align: left;
-  font-size: 0.98rem;
-  font-weight: 600;
-  --box-shadow-hover: none;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--semibold);
+  --button-shadow-hover: none;
 }
 .teacher-section-list :deep(button:hover) {
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
   transform: translateX(3px);
 }
 
 .teacher-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 18px;
+  gap: var(--space--md);
+  margin-top: var(--margin--lg);
 }
 .teacher-secondary-button {
-  padding: 11px 14px;
-  background: var(--purple--soft);
+  padding: var(--padding--md) var(--padding--lg);
+  background: var(--bg--accent);
   color: var(--text);
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  font-weight: 600;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  font-weight: var(--font-weight--semibold);
 
-  --background-hover: var(--green--soft);
+  --button-bg-hover: var(--bg--success);
 }
 
 .teacher-note {
-  margin: 16px 0 0;
+  margin: var(--margin--lg) 0 0;
   color: var(--text--muted);
-  font-size: 0.85rem;
+  font-size: var(--font-size--sm);
   line-height: 1.5;
 }
 
@@ -477,8 +459,8 @@ defineExpose({ open: show, close });
 .image-zoom-modal-image {
   display: block;
   background: #fff;
-  border: 3px solid var(--line);
-  border-radius: 16px;
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
 }
 
 .video-modal-player,
@@ -512,7 +494,7 @@ defineExpose({ open: show, close });
 .pdf-modal-actions {
   display: flex;
   justify-content: center;
-  margin-top: 16px;
+  margin-top: var(--margin--lg);
 }
 
 /* Modal grows from the trigger when one is supplied */
@@ -536,16 +518,16 @@ defineExpose({ open: show, close });
     grid-template-columns: 1fr;
   }
   .modal {
-    padding: 12px;
+    padding: var(--padding--md);
   }
   .modal-content {
     max-height: calc(100dvh - 24px);
   }
   .modal-header {
-    padding: 18px 18px 12px;
+    padding: var(--padding--lg) var(--padding--lg) var(--padding--md);
   }
   .modal-body {
-    padding: 4px 18px 18px;
+    padding: var(--space--xs) var(--padding--lg) var(--padding--lg);
   }
   .pdf-modal-frame {
     width: 100%;

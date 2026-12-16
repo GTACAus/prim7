@@ -239,7 +239,7 @@ const labelsSection = ref(null);
           />
         </div>
 
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Identify all the variables in the yeast fair test:
           </p>
@@ -258,7 +258,7 @@ const labelsSection = ref(null);
               everything kept the same.
             </li>
           </ol>
-        </div>
+        </Card>
 
         <VariableSort
           ref="variableSort"
@@ -288,21 +288,30 @@ const labelsSection = ref(null);
            3. PARENT / REFERENCE TABLE
            ================================================== -->
       <Section name="data-table-template">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Scientists have a format they use to make a scientific
             <strong>table</strong> to record <strong>data</strong>. Watch the
             videos below to learn how they do this.
           </p>
-        </div>
+        </Card>
 
-        <div class="data-table-card reference-table-card">
+        <Card
+          class="data-table-card reference-table-card"
+          :border="{ width: 'lg', radius: 'lg' }"
+          :shadow="{ size: 'sm' }"
+          margin="0"
+        >
           <div class="table-key-grid" aria-label="Parts of a data table">
-            <div
+            <Card
               v-for="key in tableKeys"
               :key="key.title"
               class="table-key-card"
               :class="key.class"
+              :background="{ color: 'bg--surface' }"
+              :border="{ radius: 'md' }"
+              :shadow="{ size: 'sm' }"
+              margin="0"
             >
               <h3>{{ key.title }}</h3>
               <p v-html="key.text"></p>
@@ -320,7 +329,7 @@ const labelsSection = ref(null);
               >
                 {{ key.pdfTitle }}
               </Button>
-            </div>
+            </Card>
           </div>
 
           <div class="reference-callout-row" aria-hidden="true">
@@ -345,7 +354,7 @@ const labelsSection = ref(null);
               margin="0"
             >
               <template #badge>
-                <NumberBadge size="sm" :background="{ color: 'lavender' }"
+                <NumberBadge size="sm" :background="{ color: 'bg--accent--alt' }"
                   >2</NumberBadge
                 >
               </template>
@@ -395,7 +404,7 @@ const labelsSection = ref(null);
               </tbody>
             </table>
           </div>
-        </div>
+        </Card>
       </Section>
 
       <!-- ==================================================
@@ -403,12 +412,9 @@ const labelsSection = ref(null);
            ================================================== -->
       <Section ref="labelsSection" name="yeast-labels">
         <!-- Remind students of the testable question -->
-        <div class="diagram-box diagram-activity">
-          <div class="variable-question floating-title">
-            How does changing temperature affect the amount of gas made by
-            yeast?
-          </div>
-        </div>
+        <FloatingTitleBox title="Testable Question" color="info">
+          How does changing temperature affect the amount of gas made by yeast?
+        </FloatingTitleBox>
 
         <YeastResultsTable @reset="labelsSection?.reset()" />
       </Section>

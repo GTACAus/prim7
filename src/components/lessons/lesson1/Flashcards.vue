@@ -127,25 +127,30 @@ defineExpose({ reset });
 
 <template>
   <Activity
-    class="flashcard-box"
     :state="state"
     :complete="isComplete"
     @reset="reset"
     @restore="onRestore"
   >
-    <div class="flashcard-content">
+    <Card :background="{ color: 'bg--info' }" class="flashcard-content">
       <div class="layout">
         <div class="pile-section">
           <h2>{{ labels.left }}</h2>
           <div class="pile-container left-pile">
-            <div
+            <Card
               v-for="(text, i) in piles.left"
               :key="i"
               class="pile-card pop-in"
+              :background="{ color: 'bg--surface' }"
+              :text="{ size: 'xs' }"
+              :border="{ radius: 'sm' }"
+              :shadow="{ size: 'sm' }"
+              padding="sm"
+              margin="0"
             >
               <span class="pdf-exclude">{{ shortText(text) }}</span>
               <span class="pdf-only">{{ text }}</span>
-            </div>
+            </Card>
           </div>
           <p class="card-count left-count">{{ piles.left.length }}</p>
         </div>
@@ -155,7 +160,7 @@ defineExpose({ reset });
             <Card
               v-if="!done"
               class="current-card"
-              :accent="{ top: 'xl', color: 'green' }"
+              :accent="{ top: 'xl', color: 'line--success' }"
               :border="{ width: 'md', radius: 'sm' }"
               :shadow="{ size: 'sm' }"
               :class="{
@@ -202,6 +207,12 @@ defineExpose({ reset });
               v-for="(text, i) in piles.right"
               :key="i"
               class="pile-card pop-in"
+              :background="{ color: 'bg--surface' }"
+              :text="{ size: 'xs' }"
+              :border="{ radius: 'sm' }"
+              :shadow="{ size: 'sm' }"
+              padding="sm"
+              margin="0"
             >
               <span class="pdf-exclude">{{ shortText(text) }}</span>
               <span class="pdf-only">{{ text }}</span>
@@ -210,29 +221,11 @@ defineExpose({ reset });
           <p class="card-count right-count">{{ piles.right.length }}</p>
         </div>
       </div>
-    </div>
+    </Card>
   </Activity>
 </template>
 
 <style scoped>
-.flashcard-box {
-  padding: 12px;
-  background: var(--blue--soft);
-  border: 3px solid var(--line);
-  border-radius: 22px;
-  box-shadow: 0 5px 0 var(--line);
-}
-
-.flashcard-content {
-  background-color: var(--blue--soft);
-  padding: 50px 0;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
 .layout {
   width: 100%;
   max-width: 72rem;
@@ -264,27 +257,27 @@ defineExpose({ reset });
 }
 
 .left-pile {
-  border-color: var(--mint);
-  background: var(--green--soft);
+  border-color: var(--line--highlight--alt);
+  background: var(--bg--success);
 }
 
 .right-pile {
-  border-color: var(--yellow);
-  background: var(--yellow--soft);
+  border-color: var(--line--highlight);
+  background: var(--bg--highlight);
 }
 
 .card-count {
   font-size: var(--font-size--sm);
   margin-top: var(--margin--md);
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
 }
 
 .left-count {
-  color: var(--green);
+  color: var(--text--success);
 }
 
 .right-count {
-  color: var(--orange);
+  color: var(--text--danger);
 }
 
 .center-section {
@@ -294,7 +287,7 @@ defineExpose({ reset });
   flex: 1;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .left-count,
   .right-count {
     display: none;
@@ -330,7 +323,7 @@ defineExpose({ reset });
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   font-size: var(--font-size--lg);
   line-height: 1.6;
 }
@@ -351,14 +344,14 @@ defineExpose({ reset });
 
 .done-message p {
   font-size: var(--font-size--xl);
-  font-weight: 700;
-  color: var(--green);
+  font-weight: var(--font-weight--bold);
+  color: var(--text--success);
 }
 
 .flashcard-progress {
   font-size: var(--font-size--base);
   margin-bottom: var(--margin--md);
-  font-weight: 500;
+  font-weight: var(--font-weight--medium);
 }
 
 .btn-row {
@@ -368,18 +361,18 @@ defineExpose({ reset });
 }
 
 .btn-investigable {
-  --background: var(--green);
+  --ui-bg: var(--bg--success--strong);
 }
 
 .btn-uninvestigable {
-  --color: var(--text);
-  --background: var(--yellow);
+  --ui-color: var(--text);
+  --ui-bg: var(--bg--highlight--strong);
 }
 
 .btn-investigable,
 .btn-uninvestigable {
-  --background-hover: var(--button--hover);
-  --color-hover: var(--paper);
+  --button-bg-hover: var(--button--hover);
+  --button-color-hover: var(--bg--card);
 }
 
 .card-fly-left {
@@ -416,18 +409,11 @@ defineExpose({ reset });
 }
 
 .pile-card {
-  box-shadow: var(--shadow--sm);
-  background: var(--bg--surface);
-  border-radius: var(--radius--sm);
-  padding: var(--padding--sm);
-  font-size: var(--font-size--xs);
-  border: var(--border--md);
   flex-shrink: 0;
 }
 
 /* ---------- Save my work (PDF) ----------
    just the two piles, side by side, with each card's full text */
-.pdf-export .flashcard-box,
 .pdf-export .flashcard-content {
   height: auto;
   min-height: 0;
@@ -470,7 +456,7 @@ defineExpose({ reset });
   display: none;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .layout {
     flex-direction: column;
     gap: 1vw;

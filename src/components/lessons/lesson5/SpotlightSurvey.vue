@@ -17,7 +17,9 @@ import { asset } from "@/utils/asset.js";
 import { computed, nextTick, onMounted, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 import Button from "@/components/ui/Button.vue";
+import { feedbackRole } from "@/utils/feedbackRole";
 
 const IMG = asset("images/lesson5/");
 
@@ -178,7 +180,7 @@ const feedback = computed(() => {
   }
   if (countsCorrect.value) {
     return {
-      variant: "success",
+      color: "success",
       title: "All counts match!",
       text: " You found and counted every animal correctly.",
     };
@@ -347,15 +349,24 @@ defineExpose({ countsCorrect, reset });
       </div>
     </template>
 
-    <div
-      class="challenge-feedback"
+    <Callout
+      padding="xl md"
+      margin="md 0"
+      :background="{
+        color: `bg--${feedbackRole(feedback.variant)}`,
+      }"
+      :border="{ color: 'md', radius: 'sm' }"
+      :accent="{
+        color: `line--${feedbackRole(feedback.variant)}`,
+        left: 'xl--bold',
+      }"
       :class="feedback.variant"
       role="status"
       aria-live="polite"
     >
       <strong>{{ feedback.title }}</strong
       >{{ feedback.text }}
-    </div>
+    </Callout>
 
     <template v-if="countsCorrect">
       <Card ref="intro">
@@ -431,13 +442,13 @@ defineExpose({ countsCorrect, reset });
 
 <style scoped>
 .challenge-spotlight-game {
-  margin: 0 0 20px;
+  margin: 0 0 var(--margin--xl);
   width: 100%;
   /* height: 100%; */
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--paper);
+  color: var(--text--on-accent);
 }
 
 /* ---------- Spotlight game (moved from styles/lesson4_styles/spotlight-game.css) ---------- */
@@ -446,9 +457,9 @@ defineExpose({ countsCorrect, reset });
   width: 100%;
   background: black;
   text-align: center;
-  border-radius: 10px;
+  border-radius: var(--radius--sm);
   overflow: hidden;
-  border: 2px solid var(--line);
+  border: var(--border--md);
 }
 .stage {
   position: relative;
@@ -553,8 +564,8 @@ defineExpose({ countsCorrect, reset });
 }
 .wait-for-night-button {
   background: rgb(0, 0, 90);
-  border: 2px solid var(--paper);
-  box-shadow: 0 3px 0 var(--paper);
+  border: var(--border-width--md) solid var(--paper);
+  box-shadow: 0 var(--shadow--size--sm) 0 var(--paper);
 }
 .wait-for-night-button:hover {
   background: rgb(0, 0, 119);
@@ -663,7 +674,7 @@ defineExpose({ countsCorrect, reset });
     drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 white);
 }
 .animal-hotspot:focus-visible {
-  outline: 3px solid #ffd166;
+  outline: var(--border-width--lg) solid var(--line--highlight);
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -728,8 +739,8 @@ defineExpose({ countsCorrect, reset });
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 18px;
-  margin-top: 20px;
+  gap: var(--space--lg);
+  margin-top: var(--margin--xl);
 }
 
 .animal-counter {
@@ -737,21 +748,21 @@ defineExpose({ countsCorrect, reset });
   flex-direction: column;
   align-items: center;
   width: 165px;
-  padding: 16px 14px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 3px 0 rgba(48, 51, 47, 0.2);
+  padding: var(--padding--lg);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
+  box-shadow: var(--shadow--soft);
   transition:
     background 0.25s ease,
     border-color 0.25s ease;
 }
 
 .animal-counter-label {
-  margin: 0 0 10px;
-  font-weight: 700;
+  margin: 0 0 var(--margin--md);
+  font-weight: var(--font-weight--bold);
   text-align: center;
-  font-size: 0.86rem;
+  font-size: var(--font-size--sm);
 }
 
 .counter-circle {
@@ -760,13 +771,13 @@ defineExpose({ countsCorrect, reset });
   flex-wrap: wrap;
   align-content: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space--xs);
   width: 112px;
   height: 112px;
-  padding: 8px;
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 50%;
+  padding: var(--padding--sm);
+  background: var(--bg--card);
+  border: var(--border--lg);
+  border-radius: var(--radius--round);
   overflow: hidden;
 }
 
@@ -784,30 +795,30 @@ defineExpose({ countsCorrect, reset });
   z-index: 1;
   width: 18px;
   height: 18px;
-  background: var(--orange);
-  border: 2px solid var(--line);
-  border-radius: 50%;
+  background: var(--bg--danger--strong);
+  border: var(--border--md);
+  border-radius: var(--radius--round);
   animation: graphPointPop 0.3s ease-out;
 }
 
 .counter-value-text {
-  margin: 10px 0 0;
-  font-weight: 700;
-  font-size: 1.35rem;
+  margin: var(--margin--md) 0 0;
+  font-weight: var(--font-weight--bold);
+  font-size: var(--font-size--xl);
 }
 
 .animal-counter.counter-correct {
-  background: var(--green--soft);
-  border-color: var(--green);
+  background: var(--bg--success);
+  border-color: var(--line--success);
 }
 
 .animal-counter.counter-correct .counter-circle {
-  border-color: var(--green);
+  border-color: var(--line--success);
 }
 
 .animal-counter.counter-incorrect {
-  background: var(--orange--soft);
-  border-color: var(--orange);
+  background: var(--bg--danger);
+  border-color: var(--line--danger);
   animation: choice-buzz 0.28s ease;
 }
 
@@ -834,34 +845,34 @@ defineExpose({ countsCorrect, reset });
 .stack-buttons-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space--md);
   justify-content: center;
-  margin-top: 4px;
+  margin-top: var(--space--xs);
 }
 
 .stack-toggle-button {
   flex: 1 1 180px;
-  background: var(--purple--soft);
-  --color: var(--text);
+  background: var(--bg--accent);
+  --ui-color: var(--text);
 
-  --color-hover: var(--paper);
-  --background-active: var(--green);
-  /* --color-active: var(--paper); */
+  --button-color-hover: var(--bg--card);
+  --button-bg-active: var(--bg--success--strong);
+  /* --color-active: var(--bg--card); */
 }
 
 .animal-stack-visual {
-  margin-top: 18px;
-  padding: 20px 16px 16px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 18px;
+  margin-top: var(--margin--lg);
+  padding: var(--padding--xl) var(--padding--lg) var(--padding--lg);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
   box-shadow: var(--shadow--sm);
 }
 
 .stack-visual-title {
-  margin: 0 0 16px;
+  margin: 0 0 var(--margin--lg);
   text-align: center;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   color: var(--text);
 }
 
@@ -871,10 +882,10 @@ defineExpose({ countsCorrect, reset });
   flex-direction: row;
   align-items: flex-end;
   justify-content: center;
-  gap: 28px;
+  gap: var(--space--xl);
   min-height: 220px;
-  padding: 0 10px;
-  border-bottom: 3px solid var(--line);
+  padding: 0 var(--padding--md);
+  border-bottom: var(--border--lg);
   transition:
     flex-direction 0s 0.2s,
     border 0.4s ease,
@@ -886,9 +897,10 @@ defineExpose({ countsCorrect, reset });
   flex-direction: row;
   align-items: flex-end;
   justify-content: center;
-  gap: 16px;
+  gap: var(--space--lg);
   min-height: 0;
-  padding: 14px 10px 14px 18px;
+  padding: var(--padding--lg) var(--padding--md) var(--padding--lg)
+    var(--padding--lg);
 }
 
 /* ---- One group = column/row of units + its label ---- */
@@ -896,14 +908,14 @@ defineExpose({ countsCorrect, reset });
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--space--sm);
   transition: flex-direction 0s 0.2s;
 }
 
 .bar-stack-row.circle-mode .stack-group {
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--space--md);
 }
 
 /* ---- Individual unit: cylinder <-> circle ---- */
@@ -956,8 +968,8 @@ defineExpose({ countsCorrect, reset });
 
   box-sizing: border-box;
 
-  border-top: 2px solid var(--line);
-  border-bottom: 2px solid var(--line);
+  border-top: var(--border--md);
+  border-bottom: var(--border--md);
 
   transform-style: preserve-3d;
   backface-visibility: visible;
@@ -977,8 +989,8 @@ defineExpose({ countsCorrect, reset });
 
   box-sizing: border-box;
 
-  border: 2px solid var(--line);
-  border-radius: 50%;
+  border: var(--border--md);
+  border-radius: var(--radius--round);
 
   /*
     Cylinder runs along the Y axis, so the cap
@@ -1027,8 +1039,8 @@ defineExpose({ countsCorrect, reset });
 .bar-stack-label {
   width: fit-content;
   text-align: center;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
   transition:
     width 0.4s ease,
     text-align 0s 0.2s;
@@ -1042,13 +1054,13 @@ defineExpose({ countsCorrect, reset });
   display: block;
   margin-top: 2px;
   color: var(--text--muted);
-  font-weight: 500;
-  font-size: 0.76rem;
+  font-weight: var(--font-weight--medium);
+  font-size: var(--font-size--xs);
 }
 
 @media (max-width: 520px) {
   .bar-stack-row {
-    gap: 16px;
+    gap: var(--space--lg);
   }
   .bar-stack-label {
     width: 36px;

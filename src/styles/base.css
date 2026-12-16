@@ -102,6 +102,7 @@
     --bg--highlight--strong: var(--yellow);
     --bg--highlight--alt: var(--mint);
     --line--highlight: var(--yellow);
+    --line--highlight--alt: var(--mint);
     --text--on-highlight: var(--text);
 
     /* info: explanations, worked examples */
@@ -183,15 +184,19 @@
     --space--2xl: 32px;
 
     /* common component padding and margin */
+    --padding--xs: var(--space--xs);
     --padding--sm: var(--space--sm);
     --padding--md: var(--space--md);
     --padding--lg: var(--space--lg);
     --padding--xl: var(--space--xl);
+    --padding--2xl: var(--space--2xl);
 
+    --margin--xs: var(--space--xs);
     --margin--sm: var(--space--sm);
     --margin--md: var(--space--md);
     --margin--lg: var(--space--lg);
     --margin--xl: var(--space--xl);
+    --margin--2xl: var(--space--2xl);
 
     /* page dimensions */
     --page--sm: 900px;
@@ -204,6 +209,12 @@
     --z--drag-ghost: 300;
 
     --animation--pop-in: pop-fade-in 0.5s ease;
+    --transition--timing: 0.15s;
+    --transition--smooth:
+      color var(--transition--timing) ease,
+      transform var(--transition--timing) ease,
+      box-shadow var(--transition--timing) ease,
+      background var(--transition--timing) ease;
   }
 
   :root {
@@ -251,15 +262,8 @@
   .noselect {
     -webkit-touch-callout: none; /* iOS Safari */
     -webkit-user-select: none; /* Safari */
-    -khtml-user-select: none; /* Konqueror HTML */
-    -moz-user-select: none; /* Old versions of Firefox */
-    -ms-user-select: none; /* Internet Explorer/Edge */
-    user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
-
-    user-drag: none;
-    -webkit-user-drag: none; /* for Safari */
-    -moz-user-drag: none; /* for Firefox */
-    -ms-user-drag: none; /* for Internet Explorer */
+    user-select: none;
+    -webkit-user-drag: none; /* Safari, Chrome */
   }
 
   /* ---------- Scrollbar ----------*/
@@ -338,7 +342,7 @@
   input[type="checkbox"]:checked::before {
     opacity: 1;
     transform: scale(1);
-    animation: pop-fade-in 0.5s ease-out;
+    animation: var(--animation--pop-in);
   }
 
   /* Optional click animation */
@@ -370,28 +374,9 @@
     }
   }
 
-  .locked {
-    display: none !important;
-  }
-
-  /*
-    Shared activity framework (scripts/activities/). An activity whose
-    data-activity-depends-on hasn't been met yet gets this instead of
-    being hidden outright, so a page can still show it as "locked" in
-    place rather than making it disappear.
-  */
-  [data-activity-hidden][hidden] {
-    display: none !important;
-  }
-
-  .diagram-box {
-    border-radius: 20px;
-    color: var(--text--muted);
-  }
-
   /* Class for making something pop and fade into the screen */
   .pop-in {
-    animation: pop-fade-in 0.5s ease;
+    animation: var(--animation--pop-in);
   }
 
   @keyframes pop-fade-in {
@@ -411,216 +396,10 @@
     }
   }
 
-  .floating-title::before {
-    position: absolute;
-    top: -16px;
-    left: 18px;
-
-    padding: 4px 12px;
-
-    background: var(--blue);
-
-    border: 2px solid var(--line);
-    border-radius: 999px;
-
-    color: var(--text);
-
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-  }
-
-  .diagram-activity {
-    display: block;
-    padding: 18px;
-    margin-bottom: 20px;
-    background: #ffffff;
-    border: 3px solid var(--line);
-    box-shadow: 0 5px 0 var(--line);
-  }
-
-  .part {
-    cursor: grab;
-    transition:
-      transform 0.2s,
-      box-shadow 0.2s;
-    user-select: none;
-    max-width: 150px;
-    max-height: 150px;
-  }
-
-  .part img {
-    max-width: 100%;
-    max-height: 100%;
-  }
-
-  @media (max-width: 1024px) {
-    .part {
-      max-width: 15vw;
-      max-height: 15vw;
-    }
-  }
-
-  .part:active {
-    cursor: grabbing;
-  }
-
-  .part:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  }
-
-  .part.placed {
-    opacity: 0.4;
-    pointer-events: none;
-  }
-
-  .tab:not(.active) {
-    background: var(--green--soft);
-    color: #30332f;
-  }
-
   .reset-button-container {
     display: flex;
     justify-content: center;
     margin-top: 18px;
-  }
-
-  /* ---------- Download and navigation buttons ---------- */
-
-  .general-button {
-    position: relative;
-    padding: 12px 22px;
-
-    background: var(--button);
-    color: white;
-
-    border: 2px solid var(--line);
-    border-radius: 12px;
-
-    box-shadow: 0 4px 0 var(--line);
-
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-
-    animation: pop-fade-in 0.5s ease-out;
-
-    transition:
-      color 0.15s ease,
-      transform 0.15s ease,
-      box-shadow 0.15s ease,
-      background 0.15s ease;
-  }
-
-  .general-button p {
-    display: inline-block;
-    margin: 0px;
-  }
-
-  .general-button a {
-    text-decoration: none;
-    display: inline-block;
-    margin: 0px;
-    color: inherit;
-    width: 100%;
-    height: 100%;
-  }
-
-  .general-button:hover {
-    background: var(--button--hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow--md);
-  }
-
-  .general-button:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 var(--line);
-  }
-
-  @keyframes bounce-in {
-    0% {
-      transform: scale(0);
-    }
-    50% {
-      transform: scale(1.2);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-
-  @keyframes confetti {
-    0% {
-      transform: translateY(0) rotate(0);
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(-60px) rotate(360deg);
-      opacity: 0;
-    }
-  }
-
-  /* ----- Prediction buttons (PredictionCheck, the yeast results table, VariableSort) -----*/
-
-  .prediction-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .prediction-button.buzz {
-    box-shadow: none;
-    background: var(--orange);
-    transform: translateY(3px);
-    animation: predictionCheckBuzz 0.2s ease;
-  }
-
-  .prediction-button.buzz:hover {
-    background: var(--orange);
-    transform: translateY(3px);
-  }
-
-  .prediction-button {
-    color: var(--text);
-    background: var(--green--soft);
-    min-width: 150px;
-  }
-
-  .prediction-button:hover {
-    background: var(--green);
-  }
-
-  .prediction-button.selected-answer {
-    color: var(--paper);
-    background: var(--button--hover);
-    box-shadow: none;
-    transform: translateY(3px);
-  }
-
-  .prediction-button.selected-answer:hover {
-    cursor: default;
-  }
-
-  @keyframes predictionCheckBuzz {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-
-    25% {
-      transform: translateX(-6px);
-    }
-
-    50% {
-      transform: translateX(6px);
-    }
-
-    75% {
-      transform: translateX(-3px);
-    }
   }
 
   /* ---------- Numbered formula / step cards (shared by lessons 2-7) ---------- */

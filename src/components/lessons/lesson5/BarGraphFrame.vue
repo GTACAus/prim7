@@ -19,7 +19,7 @@
     { x, y } sets each title separately.
   - scale-class + scale-visible: class on the group holding the grid, numbers
     and categories, plus "visible" (Part C hides its scale until set up).
-  - choices: a class prefix (e.g. "partb") to make the y-axis numbers and the
+  - choices: makes the y-axis numbers and the
     categories clickable: emits choose-x(index) / choose-y(value). active-x,
     active-y, flash-y, complete-x and highlight-x style them.
   - category-class / category-attrs(index): for plain (non-clickable)
@@ -41,7 +41,7 @@ const props = defineProps({
   labelsVisible: { type: [Boolean, Object], default: true },
   scaleClass: { type: String, default: "" },
   scaleVisible: { type: Boolean, default: true },
-  choices: { type: String, default: "" },
+  choices: { type: Boolean, default: false },
   activeX: { type: Number, default: null },
   activeY: { type: Number, default: null },
   flashY: { type: Number, default: null },
@@ -93,7 +93,7 @@ function onKey(event, handler) {
 
 // a click in SVG units, ignoring clicks on the axis choices
 function onClick(event) {
-  if (props.choices && event.target.closest?.(`.${props.choices}-x-choice, .${props.choices}-y-choice`)) return;
+  if (props.choices && event.target.closest?.(".graph-x-choice, .graph-y-choice")) return;
   const el = svg.value;
   const matrix = el?.getScreenCTM();
   if (!matrix) return;
@@ -116,7 +116,7 @@ function onClick(event) {
       :aria-label="ariaLabel"
       @click="onClick"
     >
-      <rect x="0" y="0" width="760" height="500" rx="18" fill="white" />
+      <rect x="0" y="0" width="760" height="500" rx="18" style="fill: var(--bg--surface)" />
 
       <g :class="[scaleClass, { visible: scaleVisible }]" aria-hidden="true">
         <!-- grid -->
@@ -135,7 +135,7 @@ function onClick(event) {
           <g
             v-if="choices"
             :class="[
-              `${choices}-y-choice`,
+              'graph-y-choice',
               { active: activeY === tick.value, 'try-again': flashY === tick.value },
             ]"
             tabindex="0"
@@ -144,7 +144,7 @@ function onClick(event) {
             @click="emit('choose-y', tick.value)"
             @keydown="onKey($event, () => emit('choose-y', tick.value))"
           >
-            <rect :class="`${choices}-y-hit`" x="68" :y="tick.y - 14" width="48" height="28" rx="6" />
+            <rect :class="'graph-y-hit'" x="68" :y="tick.y - 14" width="48" height="28" rx="6" />
             <text class="tick-label" x="103" :y="tick.y + 4" text-anchor="end">{{ tick.value }}</text>
           </g>
           <text v-else class="tick-label" x="103" :y="tick.y + 4" text-anchor="end">
@@ -157,7 +157,7 @@ function onClick(event) {
           <g
             v-if="choices"
             :class="[
-              `${choices}-x-choice`,
+              'graph-x-choice',
               {
                 active: activeX === index,
                 complete: completeX.includes(index),
@@ -170,7 +170,7 @@ function onClick(event) {
             @click="emit('choose-x', index)"
             @keydown="onKey($event, () => emit('choose-x', index))"
           >
-            <rect :class="`${choices}-x-hit`" :x="plot.centres[index] - 52" y="373" width="104" height="55" rx="6" />
+            <rect :class="'graph-x-hit'" :x="plot.centres[index] - 52" y="373" width="104" height="55" rx="6" />
             <text class="tick-label" :x="plot.centres[index]" y="394" text-anchor="middle">
               <tspan :x="plot.centres[index]" dy="0">{{ item.short[0] }}</tspan>
               <tspan :x="plot.centres[index]" dy="14">{{ item.short[1] }}</tspan>

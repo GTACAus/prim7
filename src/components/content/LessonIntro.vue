@@ -100,9 +100,9 @@ defineProps({
               :shadow="{ size: 'soft', color: 'line--soft' }"
               margin="0 0 md"
             >
-              <NumberBadge size="sm" class="objective-number">{{
-                i + 1
-              }}</NumberBadge>
+              <NumberBadge size="sm" class="objective-number">
+                {{ i + 1 }}
+              </NumberBadge>
               <div v-html="item"></div>
             </Card>
           </ol>
@@ -267,11 +267,11 @@ defineProps({
 
 .worksheet-button {
   display: inline-block;
-  --background: var(--bg--highlight--strong);
-  --color: var(--text--on-highlight);
-  --padding: var(--padding--sm);
-  --background-hover: var(--bg--highlight--alt);
-  --color-hover: var(--text--on-highlight);
+  --ui-bg: var(--bg--highlight--strong);
+  --ui-color: var(--text--on-highlight);
+  --ui-padding: var(--padding--sm);
+  --button-bg-hover: var(--bg--highlight--alt);
+  --button-color-hover: var(--text--on-highlight);
 
   z-index: inherit;
 }

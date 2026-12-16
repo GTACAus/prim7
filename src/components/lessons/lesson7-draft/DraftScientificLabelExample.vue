@@ -20,11 +20,11 @@
 </template>
 
 <style scoped>
-.label-example { margin: 12px 0 17px; padding: 10px 14px; border: 2px solid #81b7ca; border-radius: 11px; background: #f0faff; color: #183b4d; }
-.label-example h4 { margin: 0 0 7px; font-size: 1rem; font-weight: 800; }
-.label-example-pair { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.label-example { margin: var(--margin--md) 0 var(--margin--lg); padding: var(--padding--md) var(--padding--lg); border: var(--border-width--md) solid #81b7ca; border-radius: var(--radius--sm); background: #f0faff; color: #183b4d; }
+.label-example h4 { margin: 0 0 var(--margin--sm); font-size: var(--font-size--base); font-weight: var(--font-weight--extrabold); }
+.label-example-pair { display: flex; justify-content: center; gap: var(--space--md); flex-wrap: wrap; }
 .label-example figure { margin: 0; width: min(138px, 43%); text-align: center; }
 .label-example svg { display: block; width: 100%; height: 100px; }
-.label-example figcaption { font-size: .9rem; font-weight: 800; }
-.label-example p { margin: 8px 0 0; font-size: .88rem; text-align: center; }
+.label-example figcaption { font-size: var(--font-size--sm); font-weight: var(--font-weight--extrabold); }
+.label-example p { margin: var(--margin--sm) 0 0; font-size: var(--font-size--sm); text-align: center; }
 </style>

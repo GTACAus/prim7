@@ -263,30 +263,30 @@ defineExpose({ reset, focus: () => inputEl.value?.focus() });
   /* fits the placeholder; ch grows with font-size, so this tracks the viewport too */
   width: calc(var(--fit-ch, 12) * 1ch + 2.5em);
   max-width: var(--entry-max-width, min(100%, 80vw));
-  padding: var(--padding, 10px);
+  padding: var(--padding, var(--padding--md));
   border: var(--border, var(--border--md));
   border-radius: var(--border-radius, var(--radius--sm));
-  background: var(--background, white);
+  background: var(--background, var(--bg--surface));
   font-size: var(--entry-font-size, clamp(12px, 1.6vw, 18px));
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   text-align: center;
 }
 
 :where(.student-entry-single) {
-  --background: var(--green--soft);
+  --background: var(--bg--success);
 
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: var(--space--sm);
   width: calc(var(--fit-ch, 12) * 1ch + 2.5em);
   max-width: var(--entry-max-width, min(100%, 80vw));
-  padding: 5px 10px;
+  padding: var(--space--xs) var(--padding--md);
   border: var(--border--md);
   border-radius: var(--radius--sm);
   background: var(--background);
   font-size: var(--entry-font-size, clamp(12px, 1.6vw, 18px));
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   vertical-align: middle;
 }
 

@@ -2,6 +2,8 @@
 import { computed, nextTick, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import Pill from "@/components/ui/Pill.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 
 const props = defineProps({
@@ -62,27 +64,51 @@ defineExpose({ reset, isComplete });
     @reset="reset"
   >
     <div class="prediction-test-list">
-      <article
+      <Card
         v-for="(test, i) in tests"
         :key="i"
+        tag="article"
         class="prediction-test-card"
         :class="{ 'prediction-completed': correctEver[i] }"
+        padding="0"
+        margin="0"
       >
         <div class="prediction-test-heading">
-          <span class="prediction-test-number">Example {{ i + 1 }}</span>
+          <Pill
+            tag="span"
+            class="prediction-test-number"
+            :text="{ size: 'xs' }"
+            :border="{ radius: 'sm' }"
+            padding="sm md"
+            >Example {{ i + 1 }}</Pill
+          >
           <h3>{{ test.title }}</h3>
         </div>
 
         <div class="prediction-statement-grid">
-          <div class="prediction-statement">
+          <Card
+            class="prediction-statement"
+            :background="{ color: 'bg--highlight' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'soft', color: 'line--soft' }"
+            padding="lg"
+            margin="0"
+          >
             <span class="prediction-statement-label">Testable question</span>
             <p v-html="test.question"></p>
-          </div>
+          </Card>
 
-          <div class="prediction-statement">
+          <Card
+            class="prediction-statement"
+            :background="{ color: 'bg--accent' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'soft', color: 'line--soft' }"
+            padding="lg"
+            margin="0"
+          >
             <span class="prediction-statement-label">Reasoned prediction</span>
             <p v-html="test.prediction"></p>
-          </div>
+          </Card>
         </div>
 
         <h4 class="prediction-results-heading">Experiment results</h4>
@@ -91,7 +117,14 @@ defineExpose({ reset, isComplete });
           <img :src="test.image" alt="Experiment results" />
         </div>
 
-        <div class="prediction-choice-area">
+        <Card
+          class="prediction-choice-area"
+          :background="{ color: 'bg--surface' }"
+          :border="{ radius: 'md' }"
+          :shadow="{ size: 'none' }"
+          padding="lg"
+          margin="xl"
+        >
           <p class="prediction-choice-question">
             Do the results support the reasoned prediction?
           </p>
@@ -124,17 +157,22 @@ defineExpose({ reset, isComplete });
             </Button>
           </div>
 
-          <div
+          <Card
             v-if="answers[i] !== undefined"
             class="prediction-feedback"
             :class="correct(i) ? 'feedback-correct' : 'feedback-incorrect'"
+            :background="{ color: correct(i) ? 'bg--success' : 'bg--danger' }"
+            :border="{ radius: 'sm' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="lg 0 0"
             role="status"
             aria-live="polite"
           >
             {{ correct(i) ? test.correct : test.incorrect }}
-          </div>
-        </div>
-      </article>
+          </Card>
+        </Card>
+      </Card>
     </div>
 
     <div ref="completion" v-show="isComplete">
@@ -154,17 +192,11 @@ defineExpose({ reset, isComplete });
 <style scoped>
 .prediction-test-list {
   display: grid;
-  gap: 28px;
+  gap: var(--space--xl);
 }
 
 .prediction-test-card {
   overflow: hidden;
-
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 22px;
-
-  box-shadow: 0 5px 0 var(--line);
 
   transition:
     border-color 0.2s ease,
@@ -173,19 +205,19 @@ defineExpose({ reset, isComplete });
 }
 
 .prediction-test-card.prediction-completed {
-  border-color: var(--green);
-  box-shadow: 0 5px 0 var(--green);
+  border-color: var(--line--success);
+  box-shadow: 0 var(--shadow--size--md) 0 var(--line--success);
 }
 
 .prediction-test-heading {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space--lg);
 
-  padding: 18px 20px;
+  padding: var(--padding--lg) var(--padding--xl);
 
-  background: var(--blue--soft);
-  border-bottom: 3px solid var(--line);
+  background: var(--bg--info);
+  border-bottom: var(--border--lg);
 }
 
 .prediction-test-heading :deep(h3) {
@@ -193,64 +225,31 @@ defineExpose({ reset, isComplete });
 
   color: var(--text);
 
-  font-size: 1.25rem;
+  font-size: var(--font-size--lg);
 }
 
 .prediction-test-number {
   flex: 0 0 auto;
-
-  padding: 7px 11px;
-
-  background: var(--purple);
-  color: white;
-
-  border: 2px solid var(--line);
-  border-radius: 10px;
-
-  box-shadow: 0 2px 0 var(--line);
-
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .prediction-statement-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: var(--space--lg);
 
-  padding: 20px;
-}
-
-.prediction-statement {
-  padding: 17px;
-
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 16px;
-
-  box-shadow: 0 3px 0 rgba(48, 51, 47, 0.18);
-}
-
-.prediction-statement:first-child {
-  background: var(--yellow--soft);
-}
-
-.prediction-statement:last-child {
-  background: var(--purple--soft);
+  padding: var(--padding--xl);
 }
 
 .prediction-statement-label {
   display: block;
 
-  margin-bottom: 8px;
+  margin-bottom: var(--margin--sm);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -263,23 +262,23 @@ defineExpose({ reset, isComplete });
 }
 
 .prediction-results-heading {
-  margin: 22px 20px 10px;
+  margin: var(--margin--xl) var(--margin--xl) var(--margin--md);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
 }
 
 .prediction-result-image {
   width: 100%;
-  margin-bottom: 20px;
-  padding: 18px;
+  margin-bottom: var(--margin--xl);
+  padding: var(--padding--lg);
 
-  background: var(--green--soft);
+  background: var(--bg--success);
 
-  border: 2px dashed var(--green);
-  border-radius: 18px;
+  border: var(--border-width--md) dashed var(--line--success);
+  border-radius: var(--radius--md);
 }
 
 .prediction-result-image :deep(img) {
@@ -291,28 +290,19 @@ defineExpose({ reset, isComplete });
 
   margin: 0 auto;
 
-  background: white;
+  background: var(--bg--surface);
 
-  border: 2px solid var(--line);
-  border-radius: 14px;
-}
-
-.prediction-choice-area {
-  margin: 20px;
-  padding: 18px;
-
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 18px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
 .prediction-choice-question {
-  margin: 0 0 14px;
+  margin: 0 0 var(--margin--lg);
 
   color: var(--text);
 
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
   text-align: center;
 }
 
@@ -320,7 +310,7 @@ defineExpose({ reset, isComplete });
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space--md);
 }
 
 .prediction-choice-button {
@@ -329,28 +319,20 @@ defineExpose({ reset, isComplete });
 
 .prediction-choice-button.selected {
   transform: translateY(2px);
-  --box-shadow: none;
+  --ui-shadow: none;
 }
 
 .prediction-choice-button.correct {
-  --background: var(--mint) !important;
-  --color: var(--text);
+  --ui-bg: var(--bg--highlight--alt) !important;
+  --ui-color: var(--text);
 }
 
 .prediction-choice-button.incorrect {
-  background: var(--orange) !important;
+  background: var(--bg--danger--strong) !important;
 }
 
 .prediction-feedback {
-  margin-top: 16px;
-  padding: 14px 16px;
-
-  border: 2px solid var(--line);
-  border-radius: 14px;
-
-  color: var(--text);
-
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   line-height: 1.55;
 }
 
@@ -378,21 +360,13 @@ defineExpose({ reset, isComplete });
   }
 }
 
-.feedback-correct {
-  background: var(--green--soft);
-}
-
 .feedback-correct::before {
   content: "✓ ";
-  font-weight: 700;
-}
-
-.feedback-incorrect {
-  background: var(--orange--soft);
+  font-weight: var(--font-weight--bold);
 }
 
 .feedback-incorrect::before {
   content: "↻ ";
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 </style>

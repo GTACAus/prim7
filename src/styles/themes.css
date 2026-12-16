@@ -122,8 +122,8 @@
 
   :root[data-theme="dark"] *::-webkit-scrollbar-thumb {
     background: rgba(117, 221, 232, 0.4);
-    border-radius: 99px;
-    border: 2px solid transparent;
+    border-radius: var(--radius--lg);
+    border: var(--border-width--md) solid transparent;
     background-clip: padding-box;
   }
 
@@ -134,17 +134,17 @@
 
   /* header buttons */
   :root[data-theme="dark"] :is(.home-button, .glossary-button) {
-    --background: var(--exp-navy);
-    --color: var(--exp-white);
-    --background-hover: var(--exp-cyan-soft);
-    --color-hover: var(--exp-navy);
+    --ui-bg: var(--exp-navy);
+    --ui-color: var(--exp-white);
+    --button-bg-hover: var(--exp-cyan-soft);
+    --button-color-hover: var(--exp-navy);
     border-color: var(--exp-cyan-soft);
-    border-top: 5px solid var(--exp-white);
+    border-top: var(--border-width--lg--bold) solid var(--exp-white);
   }
 
   /* lesson intro */
   :root[data-theme="dark"] .intro-card {
-    border: 3px solid var(--line);
+    border: var(--border--lg);
     box-shadow: var(--exp-shadow);
     background: var(--exp-navy);
   }
@@ -154,12 +154,12 @@
   }
 
   :root[data-theme="dark"] .lesson-label {
-    box-shadow: 0 3px 0 var(--exp-sea);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--exp-sea);
   }
 
   :root[data-theme="dark"] .worksheet-button {
-    --background-hover: var(--exp-cyan-soft);
-    box-shadow: 0 4px 0 var(--exp-sea);
+    --button-bg-hover: var(--exp-cyan-soft);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--exp-sea);
   }
 
   :root[data-theme="dark"] .learning-objective-text {
@@ -177,14 +177,14 @@
   }
 
   :root[data-theme="dark"] :is(.close-button, .teacher-close) {
-    --background: var(--exp-panel);
-    --color: var(--exp-cyan-soft);
-    --background-hover: color-mix(in srgb, var(--exp-panel) 80%, white 20%);
-    --color-hover: var(--exp-cyan-soft);
+    --ui-bg: var(--exp-panel);
+    --ui-color: var(--exp-cyan-soft);
+    --button-bg-hover: color-mix(in srgb, var(--exp-panel) 80%, var(--bg--surface) 20%);
+    --button-color-hover: var(--exp-cyan-soft);
   }
 
   :root[data-theme="dark"] .vocab-card {
-    border-width: 1px;
+    border-width: var(--border-width--sm);
   }
 
   :root[data-theme="dark"] .vocab-card h3 {
@@ -198,12 +198,12 @@
   :root[data-theme="dark"] .teacher-secondary-button {
     background: var(--exp-panel);
     color: var(--exp-white);
-    --background-hover: rgba(57, 211, 255, 0.25);
+    --button-bg-hover: rgba(57, 211, 255, 0.25);
   }
 
-  :root[data-theme="dark"] .pdf-modal-actions .general-button {
-    --background: var(--exp-cyan);
-    --color: var(--exp-navy);
+  :root[data-theme="dark"] .pdf-modal-actions .ui-button {
+    --ui-bg: var(--exp-cyan);
+    --ui-color: var(--exp-navy);
   }
 
   /* ---------- Plant Experiment Theme (simple styling) ---------- */
@@ -216,31 +216,31 @@
   }
   :root[data-theme="simple"] .lesson-heading {
     max-width: none;
-    margin: 0 0 18px;
+    margin: 0 0 var(--margin--lg);
     text-align: left;
   }
   :root[data-theme="simple"] .lesson-label {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin: 0 0 7px;
+    gap: var(--space--sm);
+    margin: 0 0 var(--margin--sm);
     padding: 0;
     background: none;
-    color: var(--purple);
+    color: var(--text--accent);
     border: none;
     border-radius: 0;
     box-shadow: none;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-size: var(--font-size--xs);
+    font-weight: var(--font-weight--extrabold);
+    letter-spacing: var(--letter-spacing--sm);
   }
   :root[data-theme="simple"] .lesson-label::before {
     content: "";
     flex: 0 0 10px;
     width: 10px;
     height: 10px;
-    border-radius: 50%;
-    background: var(--green);
+    border-radius: var(--radius--round);
+    background: var(--bg--success--strong);
   }
   :root[data-theme="simple"] .lesson-heading h1 {
     margin: 0;
@@ -254,16 +254,16 @@
   }
   :root[data-theme="simple"] .lesson-summary {
     max-width: fit-content;
-    margin: 10px 0 0;
-    padding: 5px;
+    margin: var(--margin--md) 0 0;
+    padding: var(--space--xs);
 
     color: var(--text);
-    font-size: 1rem;
-    font-weight: 700;
+    font-size: var(--font-size--base);
+    font-weight: var(--font-weight--bold);
 
-    background: var(--yellow--soft);
-    border: 2px solid var(--line);
-    border-radius: 99px;
+    background: var(--bg--highlight);
+    border: var(--border--md);
+    border-radius: var(--radius--lg);
   }
   @media (max-width: 800px) {
     :root[data-theme="simple"] .lesson-intro {
@@ -272,18 +272,18 @@
   }
   @media (max-width: 560px) {
     :root[data-theme="simple"] .lesson-summary {
-      font-size: 0.94rem;
+      font-size: var(--font-size--base);
     }
   }
 
   :root[data-theme="simple"] .section-title {
-    background: var(--paper);
-    padding: 5px 15px;
-    border: 2px solid var(--line);
-    border-left: 6px solid var(--bg--accent--strong);
+    background: var(--bg--card);
+    padding: var(--space--xs) var(--padding--lg);
+    border: var(--border--md);
+    border-left: var(--border-width--lg--bold) solid var(--bg--accent--strong);
     box-shadow: none;
-    margin: 0 0 10px 0;
-    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    margin: 0 0 var(--margin--md) 0;
+-    font-size: clamp(1.3rem, 2vw, 1.7rem);
     letter-spacing: -0.025em;
   }
 

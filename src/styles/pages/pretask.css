@@ -18,16 +18,7 @@
       display: grid;
       grid-template-columns: 140px 1fr;
       align-items: center;
-      gap: 24px;
-
-      margin: 0 0 36px;
-      padding: 26px 30px;
-
-      background: var(--yellow);
-      border: 3px solid var(--line);
-      border-radius: 26px;
-
-      box-shadow: var(--shadow--md);
+      gap: var(--space--xl);
     }
 
     .mission-icon {
@@ -36,11 +27,11 @@
 
       overflow: hidden;
 
-      background: var(--paper);
-      border: 3px solid var(--line);
-      border-radius: 20px;
+      background: var(--bg--card);
+      border: var(--border--lg);
+      border-radius: var(--radius--md);
 
-      box-shadow: 0 4px 0 rgba(48, 51, 47, 0.28);
+      box-shadow: var(--shadow--soft);
     }
 
     .mission-icon img {
@@ -51,12 +42,12 @@
     }
 
     .botanist-mission h2 {
-      margin: 0 0 9px;
+      margin: 0 0 var(--margin--sm);
 
-      color: var(--purple);
+      color: var(--text--accent);
 
-      font-size: 1.55rem;
-      font-weight: 700;
+      font-size: var(--font-size--xl);
+      font-weight: var(--font-weight--bold);
     }
 
     .botanist-mission p {
@@ -64,15 +55,14 @@
 
       color: var(--text);
 
-      font-weight: 500;
+      font-weight: var(--font-weight--medium);
       line-height: 1.6;
     }
 
     .video-row,
-    .plant-game,
     .learning-row {
       display: grid;
-      gap: 18px;
+      gap: var(--space--lg);
     }
 
     .video-row {
@@ -88,10 +78,10 @@
     .video-box {
       height: 500px;
       background: #101110;
-      border: 3px solid var(--line);
-      border-radius: 20px;
+      border: var(--border--lg);
+      border-radius: var(--radius--md);
       overflow: hidden;
-      box-shadow: 0 5px 0 var(--line);
+      box-shadow: var(--shadow--md);
     }
 
     .video-box iframe {
@@ -103,52 +93,52 @@
     .stw-input-row,
     .final-input-row {
       display: flex;
-      gap: 8px;
+      gap: var(--space--sm);
     }
 
     .stw-input-row input,
     .final-input-row input {
       flex: 1;
       width: 100%;
-      margin-bottom: 10px;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: white;
+      margin-bottom: var(--margin--md);
+      border: var(--border--md);
+      border-radius: var(--radius--sm);
+      padding: var(--padding--md);
+      background: var(--bg--surface);
       color: var(--text);
       box-shadow: inset 0 -2px 0 rgba(48, 51, 47, 0.09);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: var(--font-size--base);
     }
 
     .stw-input-row input:focus,
     .final-input-row input:focus {
       outline: 3px solid rgba(78, 50, 232, 0.18);
-      border-color: var(--purple);
+      border-color: var(--line--accent);
     }
 
     .stw-input-row button,
     .final-input-row button {
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: var(--green);
-      color: white;
-      box-shadow: 0 3px 0 var(--line);
+      border: var(--border--md);
+      border-radius: var(--radius--sm);
+      padding: var(--padding--md);
+      background: var(--bg--success--strong);
+      color: var(--text--on-accent);
+      box-shadow: var(--shadow--sm);
       font-family: inherit;
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
       cursor: pointer;
     }
 
     .stw-input-row button:hover,
     .final-input-row button:hover {
-      background: var(--purple);
+      background: var(--bg--accent--strong);
       transform: translateY(-1px);
     }
 
     .stw-list,
     .final-answer-list {
-      margin: 12px 0 0;
+      margin: var(--margin--md) 0 0;
       padding-left: 0;
       list-style: none;
     }
@@ -158,14 +148,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: var(--space--md);
 
-      background: white;
-      border: 2px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 10px 8px 14px;
-      margin-bottom: 8px;
-      box-shadow: 0 2px 0 rgba(48, 51, 47, 0.2);
+      background: var(--bg--surface);
+      border: var(--border--md);
+      border-radius: var(--radius--sm);
+      padding: var(--padding--sm) var(--padding--md) var(--padding--sm)
+        var(--padding--lg);
+      margin-bottom: var(--margin--sm);
+      box-shadow: var(--shadow--soft);
     }
 
     /* font: PostitBrainstorm.vue */
@@ -174,13 +165,9 @@
       color: var(--text);
     }
 
-    /*
-      The border comes from the shared ".diagram-activity, .thinglink-box"
-      rule in build_style.css.
-    */
     .thinglink-box {
-      background: #ffffff;
-      border-radius: 20px;
+      background: var(--bg--surface);
+      border-radius: var(--radius--md);
       overflow: hidden;
     }
 
@@ -201,12 +188,7 @@
     }
 
     .detective-embed-box {
-      background: var(--blue--soft);
-      border: 3px solid var(--line);
-      border-radius: 22px;
-      padding: 12px;
       height: 720px;
-      box-shadow: 0 6px 0 var(--line);
     }
 
     /*
@@ -221,9 +203,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px dashed var(--mint);
-      border-radius: 8px;
-      background: white;
+      border: var(--border-width--md) dashed var(--line--highlight--alt);
+      border-radius: var(--radius--sm);
+      background: var(--bg--surface);
+    }
+
+    /* Plant Game items (DragItem class="part"). Matched on the page, not in
+       PlantGame.vue, because placed items teleport into their slot and the
+       drag ghost is a clone on <body>. Before the item rules below, so the
+       label chips keep their own shadow on hover. */
+    .part {
+      max-width: 150px;
+      max-height: 150px;
+      transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+    }
+
+    .part:hover {
+      transform: scale(1.05);
+      box-shadow: 0 var(--shadow--size--md) var(--shadow--size--md)
+        var(--charcoal);
+    }
+
+    @media (max-width: 1024px) {
+      .part {
+        max-width: 15vw;
+        max-height: 15vw;
+      }
     }
 
     /* The drag ghost lives on <body>, outside the activity roots, so its variables
@@ -265,14 +272,14 @@
     .plant-parts-activity [data-dd-item],
     .plant-labels-activity [data-dd-item],
     .part.dd-ghost {
-      --item-border-radius: 12px;
+      --item-border-radius: var(--radius--sm);
 
       width: auto;
       height: fit-content;
       border-radius: var(--item-border-radius);
-      padding: 10px;
-      background: white;
-      border: 1px solid var(--line);
+      padding: var(--padding--md);
+      background: var(--bg--surface);
+      border: var(--border--sm);
     }
 
     .plant-labels-activity [data-dd-item],
@@ -280,9 +287,9 @@
       box-shadow:
         0 4px 6px -1px rgba(0, 0, 0, 0.1),
         0 2px 4px -2px rgba(0, 0, 0, 0.1);
-      font-size: 0.875rem;
+      font-size: var(--font-size--sm);
       line-height: 1.25rem;
-      font-weight: 600;
+      font-weight: var(--font-weight--semibold);
     }
 
     .plant-parts-activity [data-dd-item] img,
@@ -321,7 +328,6 @@
 
     @media (max-width: 960px) {
       .video-row,
-      .plant-game,
       .learning-row {
         grid-template-columns: 1fr;
       }
@@ -340,25 +346,15 @@
     }
     .video-box,
     .writing-box {
-      border-radius: 20px;
-      color: var(--text--muted);
-    }
-
-    /* radius: PlantGame.vue */
-    .plant-canvas {
+      border-radius: var(--radius--md);
       color: var(--text--muted);
     }
 
     .thinglink-box {
-      border: 3px solid var(--line);
-      border-radius: 20px;
+      border: var(--border--lg);
+      border-radius: var(--radius--md);
 
-      box-shadow: 0 5px 0 var(--line);
-    }
-
-    .tab-button-container .active,
-    .tab-button-container button.active {
-      background: var(--yellow) !important;
+      box-shadow: var(--shadow--md);
     }
 
     .postit-answer .brainstorm-answer.visible {

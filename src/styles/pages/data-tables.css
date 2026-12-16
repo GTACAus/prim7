@@ -11,24 +11,19 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      padding: 28px;
 
       background: linear-gradient(
         to bottom,
-        var(--paper) 0%,
-        var(--paper) 50%,
-        var(--blue) 300%
+        var(--bg--card) 0%,
+        var(--bg--card) 50%,
+        var(--bg--info--strong) 300%
       );
-
-      border: 3px solid var(--line);
-      border-radius: 24px;
-      box-shadow: var(--shadow--sm);
     }
 
     .experiment-table-scroll {
       width: 100%;
       overflow-x: auto;
-      padding: 4px;
+      padding: var(--space--xs);
       scrollbar-width: thin;
     }
 
@@ -46,9 +41,9 @@
     .experiment-table th,
     .experiment-table td {
       height: 82px;
-      padding: 12px 14px;
+      padding: var(--padding--md) var(--padding--lg);
 
-      border: 1px solid var(--line);
+      border: var(--border--sm);
       border-radius: 0;
 
       box-shadow: none;
@@ -60,65 +55,65 @@
 
     .experiment-table .dependent-heading,
     .experiment-table .independent-heading {
-      border-width: 2px;
+      border-width: var(--border-width--md);
     }
 
     .experiment-table th {
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
     }
 
     .experiment-table td {
-      background: var(--paper);
-      font-weight: 600;
+      background: var(--bg--card);
+      font-weight: var(--font-weight--semibold);
     }
 
     /* ---------- Semantic table colours ---------- */
 
-    /* DEPENDENT VARIABLE = PURPLE */
+    /* DEPENDENT VARIABLE = BLUE */
     .dependent-heading {
       height: 64px !important;
-      background: var(--purple);
-      color: white;
+      background: var(--variable--dependent);
+      color: var(--text);
 
-      font-size: 1.04rem;
+      font-size: var(--font-size--base);
       letter-spacing: 0.015em;
       text-transform: uppercase;
     }
 
     /* TEST / REPEAT TRIAL = NEUTRAL LAVENDER */
     .test-heading {
-      background: var(--lavender);
+      background: var(--bg--accent--alt);
       color: var(--text);
       text-transform: uppercase;
     }
 
     .average-heading {
-      background: var(--blue--soft);
+      background: var(--bg--info);
       color: var(--text);
-      font-weight: 600;
+      font-weight: var(--font-weight--semibold);
       line-height: 1.25;
       text-transform: uppercase;
     }
 
     /* INDEPENDENT VARIABLE = YELLOW */
     .independent-heading {
-      background: var(--yellow);
+      background: var(--variable--independent);
       color: var(--text);
 
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
       text-transform: uppercase;
     }
 
     /* VALUES OF THE INDEPENDENT VARIABLE = SOFT YELLOW */
     .independent-value {
       width: 170px;
-      background: var(--yellow--soft);
+      background: var(--variable--independent--soft);
       text-transform: uppercase;
     }
 
     @media (max-width: 800px) {
       .data-table-card {
-        padding: 16px 10px;
+        padding: var(--padding--lg) var(--padding--md);
       }
     }
 
@@ -127,7 +122,7 @@
     &.pdf-export {
       .data-table-card {
         padding: 5mm !important;
-        background: white !important;
+        background: var(--bg--surface) !important;
         box-shadow: none !important;
       }
       .experiment-table-scroll {
@@ -164,12 +159,12 @@
 
       margin: 0;
 
-      background: white;
+      background: var(--bg--surface);
       color: var(--text);
 
-      border: 2px solid var(--line);
+      border: var(--border--md);
       border-radius: 6px;
-      outline: 4px solid transparent;
+      outline: var(--border-width--xl) solid transparent;
 
       font: inherit;
       text-align: center;
@@ -183,10 +178,10 @@
 
     .table-number-input {
       height: 52px;
-      padding: 10px 12px;
+      padding: var(--padding--md);
 
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: var(--font-size--base);
+      font-weight: var(--font-weight--bold);
 
       appearance: textfield;
     }
@@ -207,8 +202,8 @@
 
     .table-number-input:focus,
     .table-text-input:focus {
-      outline-color: rgba(78, 50, 232, 0.18);
-      border-color: var(--purple);
+      outline-color: color-mix(in srgb, var(--line--accent) 18%, transparent);
+      border-color: var(--line--accent);
     }
 
     /* ---------- Average buttons ---------- */
@@ -228,32 +223,32 @@
 
       width: clamp(80px, 7vw, 104px);
       min-height: 44px;
-      padding: 10px 16px;
+      padding: var(--padding--md) var(--padding--lg);
 
-      background: var(--yellow);
+      background: var(--bg--highlight--strong);
       color: var(--text);
 
-      border-radius: 999px;
+      border-radius: var(--radius--pill);
 
       font: inherit;
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
       font-size: clamp(10px, 3vw, 15px);
 
       appearance: none;
     }
 
     .average-button:hover {
-      background: var(--blue--soft);
+      background: var(--bg--info);
     }
 
     .average-result {
-      background: var(--green--soft) !important;
+      background: var(--bg--success) !important;
       font-size: 1.1rem;
       font-weight: 700 !important;
     }
 
     .labels-complete-after-container .stop-and-check {
-      margin: 10px 0 10px;
+      margin: var(--margin--md) 0 var(--margin--md);
     }
 
     .yeast-activity .dd-ghost {
@@ -282,37 +277,37 @@
     /* Make the drop target look active */
 
     .yeast-activity .label-drop-zone.dd-hover {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 4px rgba(78, 50, 232, 0.15);
+      border-color: var(--line--accent);
+      box-shadow: 0 0 0 var(--border-width--xl) color-mix(in srgb, var(--line--accent) 15%, transparent);
     }
 
     .yeast-activity .independent-heading .label-drop-zone.dd-hover,
     .yeast-activity .independent-value .label-drop-zone.dd-hover {
-      background: var(--purple--soft) !important;
+      background: var(--bg--accent) !important;
     }
 
     .yeast-activity .dependent-heading .label-drop-zone.dd-hover,
     .yeast-activity .test-heading .label-drop-zone.dd-hover {
-      background: var(--yellow--soft);
+      background: var(--bg--highlight);
     }
 
     /* ---------- Incorrect drop ---------- */
 
     .yeast-activity .label-drop-zone.dd-rejected {
-      background: var(--orange--soft);
-      border-color: var(--orange);
+      background: var(--bg--danger);
+      border-color: var(--line--danger);
     }
 
     .yeast-activity .dependent-heading .label-drop-zone.dd-hover {
-      background: var(--yellow--soft);
+      background: var(--bg--highlight);
       color: var(--text);
 
-      border-color: var(--yellow);
+      border-color: var(--line--highlight);
     }
 
     .yeast-activity .dependent-heading .label-drop-zone.dd-filled {
       background: transparent;
-      color: white;
+      color: var(--text);
 
       border-color: transparent;
 
@@ -321,10 +316,10 @@
 
     /* ---------- Independent-variable drop area ---------- */
     .yeast-activity .independent-heading .label-drop-zone.dd-hover {
-      background: var(--yellow--soft);
+      background: var(--bg--highlight);
       color: var(--text);
 
-      border-color: var(--yellow);
+      border-color: var(--line--highlight);
     }
 
     .yeast-activity .independent-heading .label-drop-zone.dd-filled {
@@ -336,7 +331,7 @@
     /* ---------- Test-heading drop areas ---------- */
 
     .yeast-activity .test-heading {
-      padding: 10px;
+      padding: var(--padding--md);
     }
 
     .yeast-activity .test-heading .label-drop-zone.dd-filled {
@@ -349,7 +344,7 @@
     /* ---------- Temperature row labels ---------- */
 
     .yeast-activity .independent-value {
-      padding: 10px;
+      padding: var(--padding--md);
     }
 
     .yeast-activity .independent-value .label-drop-zone.dd-filled {
@@ -368,16 +363,16 @@
 
       width: 100%;
       min-height: 54px;
-      padding: 8px 10px;
+      padding: var(--padding--sm) var(--padding--md);
       box-sizing: border-box;
 
-      background: white;
+      background: var(--bg--surface);
       color: var(--text);
 
-      border: 2px solid var(--line);
-      border-radius: 12px;
+      border: var(--border--md);
+      border-radius: var(--radius--sm);
 
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
     }
 
     .table-result-list .ir-answer span {
@@ -395,14 +390,14 @@
       align-items: center;
       justify-content: center;
 
-      background: var(--orange--soft);
+      background: var(--bg--danger);
       color: var(--text);
 
-      border: 2px solid var(--line);
-      border-radius: 50%;
+      border: var(--border--md);
+      border-radius: var(--radius--round);
 
       font: inherit;
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
       line-height: 1;
 
       cursor: pointer;
@@ -411,13 +406,13 @@
     /* ---------- Yeast number answer feedback (data-answer) ---------- */
 
     .yeast-activity .table-result-list .ir-answer.ir-correct {
-      background: var(--green--soft);
-      border-color: var(--green);
+      background: var(--bg--success);
+      border-color: var(--line--success);
     }
 
     .yeast-activity .table-result-list .ir-answer.ir-incorrect {
-      background: var(--orange--soft);
-      border-color: var(--orange);
+      background: var(--bg--danger);
+      border-color: var(--line--danger);
     }
 
     /* ==================================================
@@ -426,15 +421,6 @@
 
     .table-activity-feedback {
       width: min(620px, 100%);
-      margin: 18px auto 0;
-      padding: 14px 18px;
-
-      background: var(--paper);
-
-      border: 2px solid var(--line);
-      border-radius: 16px;
-
-      box-shadow: 0 3px 0 rgba(48, 51, 47, 0.18);
 
       color: var(--text);
       text-align: left;
@@ -452,10 +438,10 @@
     /* Main feedback heading */
     .table-activity-feedback strong {
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: var(--space--xs);
 
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: var(--font-size--base);
+      font-weight: var(--font-weight--bold);
     }
 
     /* Supporting text */
@@ -463,14 +449,14 @@
       display: block;
 
       color: var(--text--muted);
-      font-size: 0.95rem;
+      font-size: var(--font-size--base);
     }
 
     /* ---------- Try again / warning ---------- */
 
     .table-activity-feedback.feedback-try-again {
-      background: var(--orange--soft);
-      border-color: var(--orange);
+      background: var(--bg--danger);
+      border-color: var(--line--danger);
     }
 
     /* ==================================================
@@ -483,14 +469,14 @@
       justify-content: center;
 
       width: 100%;
-      gap: 10px;
+      gap: var(--space--md);
     }
 
     .average-result-value {
       flex: 1;
 
       font-size: 1.1rem;
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
       text-align: center;
     }
   }

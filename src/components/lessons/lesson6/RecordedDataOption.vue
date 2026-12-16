@@ -59,14 +59,14 @@ const emit = defineEmits(["update:confirm", "accept"]);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 9px 12px;
+  gap: var(--space--sm) var(--space--md);
   width: min(680px, 100%);
   box-sizing: border-box;
-  margin: 20px auto 4px;
-  padding: 10px 12px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--green--soft);
+  margin: var(--margin--xl) auto var(--space--xs);
+  padding: var(--padding--md);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  background: var(--bg--success);
   color: var(--text);
 }
 .survey-data-copy {
@@ -76,65 +76,65 @@ const emit = defineEmits(["update:confirm", "accept"]);
   gap: 2px;
 }
 .survey-data-copy strong {
-  font-size: 0.9rem;
+  font-size: var(--font-size--sm);
   line-height: 1.3;
 }
 .survey-data-copy small {
   color: var(--text--muted);
-  font-size: 0.8rem;
+  font-size: var(--font-size--sm);
   line-height: 1.35;
 }
 .survey-data-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space--sm);
 }
 .survey-data-cancel {
-  padding: 8px 11px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  background: white;
+  padding: var(--padding--sm) var(--padding--md);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  background: var(--bg--surface);
   color: var(--text);
-  box-shadow: 0 2px 0 var(--line);
+  box-shadow: var(--shadow--sm);
   font: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
   cursor: pointer;
 }
 .survey-data-cancel:hover,
 .survey-data-cancel:focus-visible {
-  background: var(--yellow--soft);
-  outline: 2px solid var(--purple);
+  background: var(--bg--highlight);
+  outline: 2px solid var(--line--accent);
   outline-offset: 1px;
 }
 .survey-data-button {
   flex: 0 1 auto;
-  padding: 8px 11px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  background: var(--green);
-  color: white;
-  box-shadow: 0 2px 0 var(--line);
+  padding: var(--padding--sm) var(--padding--md);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  background: var(--bg--success--strong);
+  color: var(--text--on-accent);
+  box-shadow: var(--shadow--sm);
   font: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
   cursor: pointer;
 }
 .survey-data-button:hover,
 .survey-data-button:focus-visible {
-  background: var(--purple);
-  outline: 2px solid var(--purple);
+  background: var(--bg--accent--strong);
+  outline: 2px solid var(--line--accent);
   outline-offset: 2px;
 }
 
 .survey-data-option.is-in-photo {
   width: 96%;
-  margin: 8px auto 0;
-  padding: 8px 12px;
+  margin: var(--margin--sm) auto 0;
+  padding: var(--padding--sm) var(--padding--md);
   min-height: 52px;
-  border: 1px solid #b8c8c0;
-  border-radius: 10px;
+  border: var(--border-width--sm) solid #b8c8c0;
+  border-radius: var(--radius--sm);
   background: #f5f8f5;
 }
 .survey-data-option.is-in-photo .survey-data-button {

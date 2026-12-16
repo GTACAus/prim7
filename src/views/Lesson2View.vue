@@ -101,6 +101,7 @@ function resetQuestionAndPrediction() {
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import Button from "@/components/ui/Button.vue";
 import Card from "@/components/ui/Card.vue";
+import FloatingTitleBox from "@/components/ui/FloatingTitleBox.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
@@ -214,7 +215,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
             </div>
 
             <div class="formula-step measure">
-              <NumberBadge :background="{ color: 'lavender' }">2</NumberBadge>
+              <NumberBadge :background="{ color: 'bg--accent--alt' }">2</NumberBadge>
               <div>
                 <strong>Measure the effect this causes</strong>
                 <span>Measure the dependent variable.</span>
@@ -314,7 +315,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
              4. SORT VARIABLES - FLOOR SURFACE
              ================================================== -->
       <Section name="sort-variables-one">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Two examples of testable questions are shown below. For each
             example, read the testable question, and then follow steps 1, 2, and
@@ -335,7 +336,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
               make sure it is a <strong>fair test</strong>.
             </li>
           </ol>
-        </div>
+        </Card>
         <VariableSort
           id="sortVariablesOneActivity"
           :options="sortVariablesOneActivityOptions"
@@ -366,17 +367,17 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
             6. CHOOSE A FAIR-TEST BALL PAIR
             ================================================== -->
       <Section name="choose-ball-pair">
-        <p class="variable-question floating-title">
+        <FloatingTitleBox title="Testable Question" color="info">
           Does changing the size of a ball effect the height of the first
           bounce?
-        </p>
-        <div class="diagram-box diagram-activity">
+        </FloatingTitleBox>
+        <Card>
           <p class="activity-instruction">
             Read the testable question below, and look at the four pictures.
             Select the picture to show how you would set up the independent
             variable for this <strong>fair test</strong>.
           </p>
-        </div>
+        </Card>
         <BallPairChoice />
       </Section>
       <!-- ==================================================
@@ -398,14 +399,14 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
         <!-- ================================
          PART 2: REASONED PREDICTION
          ================================ -->
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Once we have a <strong>fair test</strong> question (testable
             question) we make a prediction to say what we think will happen.
             Then we give a reason for why we think this. This is called a
             reasoned prediction.
           </p>
-        </div>
+        </Card>
         <PredictionTable
           ref="predictionActivity"
           name="reasoned-prediction"
@@ -420,13 +421,13 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
              OPEN VARIABLE SELECTION
              ================================================== -->
       <Section name="sort-variables-three">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             What will you change (<strong>Independent variable</strong>)?<br />
             What will you measure (<strong>Dependent variable</strong>)?<br />
             What will you keep the same (<strong>Controlled variables</strong>)?
           </p>
-        </div>
+        </Card>
         <VariableSort
           id="sortVariablesThreeActivity"
           :options="sortVariablesThreeActivityOptions"
@@ -440,7 +441,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
            9. DESCRIBE THE FAIR TEST
            ================================================== -->
       <Section name="build-experiment">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Follow the steps and watch as your
             <strong>fair test</strong> diagram is created.
@@ -463,7 +464,7 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
               experiments.
             </li>
           </ol>
-        </div>
+        </Card>
         <FairTestBuilder ref="fairTestBuilder" />
         <LessonEndCard
           v-if="isComplete && checked"

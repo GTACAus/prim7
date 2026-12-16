@@ -16,6 +16,7 @@ import { openPDF } from "@/composables/useModal.js";
 import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Pill from "@/components/ui/Pill.vue";
+import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
 import LessonCard from "@/components/content/LessonCard.vue";
 
@@ -193,7 +194,14 @@ const partD = ref(null);
         class="student-challenge"
       >
         <div class="project-possum-flow">
-          <article class="project-step-card">
+          <Card
+            tag="article"
+            class="project-step-card"
+            :background="{ color: 'bg--surface' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            margin="0"
+          >
             <div class="project-step-heading">
               <NumberBadge size="lg" :text="{ weight: 'extrabold' }"
                 >1</NumberBadge
@@ -205,7 +213,12 @@ const partD = ref(null);
 
             <div class="project-species-layout">
               <div class="project-species-copy">
-                <div class="project-species-lead">
+                <Callout
+                  class="project-species-lead"
+                  :accent="{ color: 'line--highlight', left: 'xl' }"
+                  padding="lg"
+                  margin="0"
+                >
                   <p>
                     Leadbeater's possums live in forests in Victoria, Australia.
                     They are <strong>critically endangered</strong>. We want to
@@ -241,25 +254,44 @@ const partD = ref(null);
                       family of Leadbeater's possums was seen at each site.
                     </p>
                   </div>
-                </div>
+                </Callout>
               </div>
 
-              <aside
+              <Card
+                tag="aside"
                 class="project-species-portrait"
                 aria-label="Leadbeater's Possum"
+                :border="{ radius: 'md' }"
+                :shadow="{ size: 'none' }"
+                padding="lg"
+                margin="0"
               >
-                <span class="project-status-chip">Critically endangered</span>
+                <Pill
+                  class="project-status-chip"
+                  :background="{ color: 'bg--danger' }"
+                  :text="{ color: 'text', size: 'xs', weight: 'extrabold' }"
+                  :shadow="{ size: 'none' }"
+                  padding="xs sm"
+                  >Critically endangered</Pill
+                >
                 <img
                   :src="IMG + 'leadbeaters_possum_1.png'"
                   alt="Leadbeater's Possum"
                 />
                 <strong>Leadbeater's Possum</strong>
                 <small>Species that Project Possum wants to protect</small>
-              </aside>
+              </Card>
             </div>
-          </article>
+          </Card>
 
-          <article class="project-step-card">
+          <Card
+            tag="article"
+            class="project-step-card"
+            :background="{ color: 'bg--surface' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            margin="0"
+          >
             <div class="project-step-heading">
               <NumberBadge
                 size="lg"
@@ -280,48 +312,87 @@ const partD = ref(null);
               class="project-site-rail"
               aria-label="Two-site Project Possum investigation"
             >
-              <div class="project-site-card current">
+              <Card
+                class="project-site-card current"
+                :background="{ color: 'bg--success' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                :accent="{ color: 'line--success', top: 'xl' }"
+                padding="lg"
+                margin="0"
+              >
                 <div class="project-site-copy">
                   <h4>Site 1: Thick Understory</h4>
                 </div>
                 <div class="project-site-image">
                   <img :src="IMG + 'site_1_day.png'" alt="Site 1" />
                 </div>
-              </div>
+              </Card>
 
               <div class="project-site-arrow" aria-hidden="true">→</div>
 
-              <div class="project-site-card future">
+              <Card
+                class="project-site-card future"
+                :background="{ color: 'bg--accent' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                :accent="{ color: 'line--accent', top: 'xl' }"
+                padding="lg"
+                margin="0"
+              >
                 <div class="project-site-copy">
                   <h4>Site 2: Thin Understory</h4>
                 </div>
                 <div class="project-site-image">
                   <img :src="IMG + 'site_2_day.png'" alt="Site 2" />
                 </div>
-              </div>
+              </Card>
             </div>
 
             <Grid :cols="2" gap="sm" class="project-question-grid">
-              <div class="project-question-card">
+              <Card
+                class="project-question-card"
+                :background="{ color: 'bg--card' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                :accent="{ color: 'line--highlight', top: 'xl' }"
+                padding="lg"
+                margin="0"
+              >
                 <h4>Testable question</h4>
                 <p>
                   Does a <strong>change in the understory</strong> affect the
                   <strong>number of Leadbeater's possums</strong> in the forest?
                 </p>
-              </div>
+              </Card>
 
-              <div class="project-question-card">
+              <Card
+                class="project-question-card"
+                :background="{ color: 'bg--card' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                :accent="{ color: 'line--accent--alt', top: 'xl' }"
+                padding="lg"
+                margin="0"
+              >
                 <h4>Reasoned prediction</h4>
                 <p>
                   When there is <strong>more understory</strong> the
                   <strong>number of Leadbeaters possums</strong> will
                   <strong>increase.</strong>
                 </p>
-              </div>
+              </Card>
             </Grid>
-          </article>
+          </Card>
 
-          <article class="project-step-card">
+          <Card
+            tag="article"
+            class="project-step-card"
+            :background="{ color: 'bg--surface' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            margin="0"
+          >
             <div class="project-step-heading">
               <NumberBadge
                 size="lg"
@@ -386,28 +457,43 @@ const partD = ref(null);
               class="project-animal-grid"
               aria-label="Animals to count at Site 1"
             >
-              <div
+              <Card
                 v-for="animal in animals"
                 :key="animal.name"
                 class="project-animal-card"
+                :background="{ color: 'bg--card' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                padding="lg md"
+                margin="0"
               >
                 <div class="project-animal-picture">
                   <img :src="IMG + animal.image" alt="" />
                 </div>
                 <strong>{{ animal.name }}</strong>
-              </div>
+              </Card>
             </div>
 
-            <div class="project-survey-tip">
+            <Callout
+              class="project-survey-tip"
+              :accent="{ color: 'line--highlight', left: 'xl' }"
+              margin="md 0 0"
+            >
               <strong>Remember:</strong> When counting animals, zero is still
               data. If you do not observe one of the target animals, record
               <strong>0</strong>.
-            </div>
-          </article>
+            </Callout>
+          </Card>
         </div>
 
         <div>
-          <div class="project-spotlight-intro">
+          <Card
+            class="project-spotlight-intro"
+            :background="{ color: 'bg--info' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            padding="lg"
+          >
             <NumberBadge
               size="lg"
               :text="{ weight: 'extrabold' }"
@@ -440,7 +526,7 @@ const partD = ref(null);
               padding="sm md"
               >Site 1</Pill
             >
-          </div>
+          </Card>
 
           <SpotlightSurvey ref="survey" name="spotlight-survey" />
         </div>
@@ -471,12 +557,12 @@ const partD = ref(null);
       <Section
         ref="constructionSection"
         name="bar-construction"
-        :class="{ 'partb-build-active': partB?.buildActive }"
+        :class="{ 'graph-build-active': partB?.buildActive }"
       >
         <!-- The section title comes from the sections array above.
              Keep this PDF button OUTSIDE the title pill. -->
         <Button
-          class="project-resource-button partb-header-guide-button"
+          class="project-resource-button graph-header-guide-button"
           symbol="📄"
           @click="
             openPDF(
@@ -496,11 +582,18 @@ const partD = ref(null);
       <Section
         ref="followUpSection"
         name="bar-follow-up"
-        class="student-challenge partc-site2-workbench"
-        :class="{ 'partc-bars-active': partC?.barsActive }"
+        class="student-challenge graph-site2-workbench"
+        :class="{ 'graph-bars-active': partC?.barsActive }"
       >
-        <div class="partc-story-card partc-site2-story">
-          <div class="partc-site2-story-copy">
+        <Card
+          class="graph-story-card graph-site2-story"
+          :background="{ color: 'bg--accent' }"
+          :border="{ width: 'lg', radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          padding="lg xl"
+          margin="0 0 lg"
+        >
+          <div class="graph-site2-story-copy">
             <p>
               You counted the number of each animal at
               <strong>Site 2</strong>.
@@ -509,16 +602,22 @@ const partD = ref(null);
               An example of what you found on night 1 is shown in the picture.
             </p>
           </div>
-        </div>
+        </Card>
 
-        <div class="partc-site-image-stage">
-          <div class="partc-site-image">
+        <Card
+            class="graph-site-image-stage"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            padding="md"
+            margin="0 0 lg"
+          >
+          <div class="graph-site-image">
             <img
               :src="IMG + 'site_2_night.png'"
               alt="Nighttime forest at Site 2"
             />
           </div>
-        </div>
+        </Card>
 
         <SiteTwoBarGraph ref="partC" @reset="followUpSection?.reset()" />
       </Section>
@@ -529,17 +628,24 @@ const partD = ref(null);
       <Section
         ref="compareSection"
         name="bar-compare"
-        class="student-challenge partd-site-compare-workbench"
+        class="student-challenge graph-site-compare-workbench"
         :class="partD?.sectionClass"
       >
-        <div class="partd-intro-card">
+        <Card
+          class="graph-intro-card"
+          :background="{ color: 'bg--accent' }"
+          :border="{ width: 'lg', radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          padding="md"
+          margin="0 0 lg"
+        >
           <div>
             <p>
               It is easier to compare site 1 and 2 if results are on one
               <strong>graph</strong>. This helps you to look for differences.
             </p>
           </div>
-        </div>
+        </Card>
 
         <CompareSites ref="partD" @reset="compareSection?.reset()" />
       </Section>

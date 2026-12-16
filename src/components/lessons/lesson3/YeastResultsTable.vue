@@ -26,6 +26,8 @@ import McQuestion from "@/components/activities/McQuestion.vue";
 import McChoice from "@/components/activities/McChoice.vue";
 import StopAndCheck from "@/components/content/StopAndCheck.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import Pill from "@/components/ui/Pill.vue";
 import { openVideo } from "@/composables/useModal.js";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 
@@ -205,9 +207,21 @@ const choices = [
     :class="{ 'labels-complete': labelsDone }"
     @reset="resetProgress"
   >
-    <div class="yeast-results-step yeast-results-step--initial">
+    <Card
+      class="yeast-results-step yeast-results-step--initial"
+      :background="{ color: 'bg--info' }"
+      :border="{ radius: 'md' }"
+      :shadow="{ size: 'none' }"
+      margin="0 0 md"
+    >
       <div class="yeast-results-step-heading">
-        <span>STEP 1</span>
+        <Pill
+          class="yeast-step-label"
+          :background="{ color: 'bg--info--strong' }"
+          :text="{ color: 'text', size: 'base' }"
+          :shadow="{ size: 'none' }"
+          >STEP 1</Pill
+        >
         <div>
           <p class="yeast-results-eyebrow">
             Make a scientific <strong>table</strong> for the yeast fair test.
@@ -215,11 +229,23 @@ const choices = [
           <h3>Drag and drop the labels into the correct cells on the table.</h3>
         </div>
       </div>
-    </div>
+    </Card>
 
-    <div class="yeast-results-step pop-in">
+    <Card
+      class="yeast-results-step pop-in"
+      :background="{ color: 'bg--info' }"
+      :border="{ radius: 'md' }"
+      :shadow="{ size: 'none' }"
+      margin="0 0 md"
+    >
       <div class="yeast-results-step-heading">
-        <span>STEP 2</span>
+        <Pill
+          class="yeast-step-label"
+          :background="{ color: 'bg--info--strong' }"
+          :text="{ color: 'text', size: 'base' }"
+          :shadow="{ size: 'none' }"
+          >STEP 2</Pill
+        >
         <div>
           <h3>Record the results</h3>
         </div>
@@ -242,7 +268,7 @@ const choices = [
           Test {{ video.test }}{{ watched[video.test] ? " ✓" : "" }}
         </Button>
       </div>
-    </div>
+    </Card>
 
     <div id="labelsCompleteAfterContainer" class="labels-complete-after-container">
       <StopAndCheck
@@ -271,9 +297,23 @@ const choices = [
         </template>
       </StopAndCheck>
 
-      <div v-if="averagesShown" id="repeat-tests-average-intro" class="repeat-tests-average-intro pop-in">
+      <Card
+        v-if="averagesShown"
+        id="repeat-tests-average-intro"
+        class="repeat-tests-average-intro pop-in"
+        :background="{ color: 'bg--info' }"
+        :border="{ radius: 'md' }"
+        :shadow="{ size: 'none' }"
+        margin="md 0"
+      >
         <div class="yeast-results-step-heading">
-          <span>3</span>
+          <Pill
+          class="yeast-step-label"
+          :background="{ color: 'bg--info--strong' }"
+          :text="{ color: 'text', size: 'base' }"
+          :shadow="{ size: 'none' }"
+          >3</Pill
+        >
           <div>
             <p class="yeast-results-eyebrow">
               Why is it important to repeat each test 3 times?
@@ -287,13 +327,27 @@ const choices = [
           "<strong>calculate</strong>" buttons in the <strong>table</strong>.
         </p>
 
-        <div class="average-worked-example">
+        <Card
+          class="average-worked-example"
+          :background="{ color: 'bg--card' }"
+          :border="{ radius: 'md' }"
+          :shadow="{ size: 'none' }"
+          :accent="{ color: 'line--info', left: 'xl' }"
+          margin="xl 0 0"
+        >
           <p class="average-example-label">Worked example for yeast at 22°C</p>
           <p>
             Calculating the average size of the balloon circumference at 22°C:
           </p>
 
-          <div class="average-example-steps">
+          <Card
+            class="average-example-steps"
+            :background="{ color: 'bg--surface' }"
+            :border="{ radius: 'sm' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="0"
+          >
             <div class="average-equation">
               <span class="average-equation-left"
                 ><strong>Average</strong> =</span
@@ -321,148 +375,159 @@ const choices = [
               <span class="average-equation-left">=</span>
               <strong>16 cm</strong>
             </div>
-          </div>
-        </div>
-      </div>
+          </Card>
+        </Card>
+      </Card>
     </div>
 
-    <DragDrop
-      ref="labelsActivity"
-      id="yeastActivity"
-      name="yeast-labels"
-      class="yeast-activity diagram-activity"
-      strict
-    >
-      <div
-        id="yeastLabelBank"
-        class="yeast-label-bank label-bank table-label-bank pdf-exclude"
-        data-dd-tray
-        aria-label="Labels to place in the yeast experiment table"
+    <Card>
+      <DragDrop
+        ref="labelsActivity"
+        id="yeastActivity"
+        name="yeast-labels"
+        class="yeast-activity"
+        strict
       >
-        <p class="dd-tray-heading">Label Bank</p>
-        <DragItem
-          v-for="label in labels"
-          :key="label.name"
-          tag="button"
-          class="general-button drag-label"
-          :name="label.name"
-        >
-          {{ label.text }}
-        </DragItem>
-      </div>
-
-      <div class="data-table-card yeast-table-card">
-        <div class="experiment-table-scroll">
-          <table
-            class="experiment-table yeast-table"
-            aria-label="Yeast experiment drag and drop data table"
-          >
-            <thead>
-              <tr>
-                <th class="independent-heading" rowspan="2">
-                  <DropSlot
-                    tag="span"
-                    class="label-drop-zone"
-                    name="yeast-iv"
-                    answer="yeast-iv"
-                  >
-                    Drop label
-                  </DropSlot>
-                </th>
-                <th class="dependent-heading drop-heading" colspan="4">
-                  <DropSlot
-                    tag="span"
-                    class="label-drop-zone"
-                    name="yeast-dv"
-                    answer="yeast-dv"
-                  >
-                    Drop label
-                  </DropSlot>
-                </th>
-              </tr>
-              <tr>
-                <th v-for="test in 3" :key="test" class="test-heading">
-                  <DropSlot
-                    tag="span"
-                    class="label-drop-zone"
-                    :name="`yeast-test-${test}`"
-                    :answer="`yeast-test-${test}`"
-                  >
-                    Drop label
-                  </DropSlot>
-                </th>
-                <th class="average-heading">Average</th>
-              </tr>
-            </thead>
-
-            <InputResponse
-              ref="resultsActivity"
-              tag="tbody"
-              id="yeastResultsActivity"
-              name="yeast-results"
-            >
-              <tr v-for="(row, index) in rows" :key="row.temp">
-                <th class="independent-value">
-                  <DropSlot
-                    tag="span"
-                    class="label-drop-zone"
-                    :name="`yeast-temp-${row.temp}`"
-                    :answer="`yeast-temp-${row.temp}`"
-                  >
-                    Drop label
-                  </DropSlot>
-                </th>
-                <ResponseBox
-                  v-for="cell in row.cells"
-                  :key="cell.key"
-                  tag="td"
-                  :group-key="cell.key"
-                  :min="1"
-                  :max="1"
-                  :answer="cell.answer"
-                  type="number"
-                  input-class="table-number-input table-number-control"
-                  :input-props="numberInputProps"
-                  :aria-label="cell.label"
-                  list-class="table-result-list"
-                />
-                <td
-                  class="average-cell"
-                  :class="{ 'average-result': calculated[index] }"
-                >
-                  <div v-if="calculated[index]" class="average-result-wrapper">
-                    <span class="average-result-value">{{ average(row) }}</span>
-                    <Button
-                      :is-delete="true"
-                      aria-label="Clear calculated average"
-                      @click="clearAverage(index)"
-                    />
-                  </div>
-                  <button
-                    v-else-if="averagesShown"
-                    type="button"
-                    class="average-button general-button"
-                    @click="calculate(index)"
-                  >
-                    Calculate
-                  </button>
-                </td>
-              </tr>
-            </InputResponse>
-          </table>
-        </div>
-
         <div
-          v-if="feedback"
-          id="yeastLabelFeedback"
-          class="yeast-label-feedback activity-feedback table-activity-feedback pdf-exclude"
-          :class="feedback.variant"
+          id="yeastLabelBank"
+          class="yeast-label-bank label-bank table-label-bank pdf-exclude"
+          data-dd-tray
+          aria-label="Labels to place in the yeast experiment table"
         >
-          <strong>{{ feedback.title }}</strong>
-          <span>{{ feedback.text }}</span>
+          <p class="dd-tray-heading">Label Bank</p>
+          <DragItem
+            v-for="label in labels"
+            :key="label.name"
+            tag="button"
+            class="drag-label"
+            :name="label.name"
+          >
+            {{ label.text }}
+          </DragItem>
         </div>
-      </div>
-    </DragDrop>
+
+        <Card
+          class="data-table-card yeast-table-card"
+          :border="{ width: 'lg', radius: 'lg' }"
+          :shadow="{ size: 'sm' }"
+          margin="0"
+        >
+          <div class="experiment-table-scroll">
+            <table
+              class="experiment-table yeast-table"
+              aria-label="Yeast experiment drag and drop data table"
+            >
+              <thead>
+                <tr>
+                  <th class="independent-heading" rowspan="2">
+                    <DropSlot
+                      tag="span"
+                      class="label-drop-zone"
+                      name="yeast-iv"
+                      answer="yeast-iv"
+                    >
+                      Drop label
+                    </DropSlot>
+                  </th>
+                  <th class="dependent-heading drop-heading" colspan="4">
+                    <DropSlot
+                      tag="span"
+                      class="label-drop-zone"
+                      name="yeast-dv"
+                      answer="yeast-dv"
+                    >
+                      Drop label
+                    </DropSlot>
+                  </th>
+                </tr>
+                <tr>
+                  <th v-for="test in 3" :key="test" class="test-heading">
+                    <DropSlot
+                      tag="span"
+                      class="label-drop-zone"
+                      :name="`yeast-test-${test}`"
+                      :answer="`yeast-test-${test}`"
+                    >
+                      Drop label
+                    </DropSlot>
+                  </th>
+                  <th class="average-heading">Average</th>
+                </tr>
+              </thead>
+
+              <InputResponse
+                ref="resultsActivity"
+                tag="tbody"
+                id="yeastResultsActivity"
+                name="yeast-results"
+              >
+                <tr v-for="(row, index) in rows" :key="row.temp">
+                  <th class="independent-value">
+                    <DropSlot
+                      tag="span"
+                      class="label-drop-zone"
+                      :name="`yeast-temp-${row.temp}`"
+                      :answer="`yeast-temp-${row.temp}`"
+                    >
+                      Drop label
+                    </DropSlot>
+                  </th>
+                  <ResponseBox
+                    v-for="cell in row.cells"
+                    :key="cell.key"
+                    tag="td"
+                    :group-key="cell.key"
+                    :min="1"
+                    :max="1"
+                    :answer="cell.answer"
+                    type="number"
+                    input-class="table-number-input table-number-control"
+                    :input-props="numberInputProps"
+                    :aria-label="cell.label"
+                    list-class="table-result-list"
+                  />
+                  <td
+                    class="average-cell"
+                    :class="{ 'average-result': calculated[index] }"
+                  >
+                    <div v-if="calculated[index]" class="average-result-wrapper">
+                      <span class="average-result-value">{{ average(row) }}</span>
+                      <Button
+                        :is-delete="true"
+                        aria-label="Clear calculated average"
+                        @click="clearAverage(index)"
+                      />
+                    </div>
+                    <Button
+                      v-else-if="averagesShown"
+                      class="average-button"
+                      @click="calculate(index)"
+                    >
+                      Calculate
+                    </Button>
+                  </td>
+                </tr>
+              </InputResponse>
+            </table>
+          </div>
+
+          <Card
+            v-if="feedback"
+            id="yeastLabelFeedback"
+            class="yeast-label-feedback activity-feedback table-activity-feedback pdf-exclude"
+            :class="feedback.variant"
+            :background="{ color: 'bg--card' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'soft', color: 'line--soft' }"
+            padding="lg"
+            margin="lg auto 0"
+          >
+            <strong>{{ feedback.title }}</strong>
+            <span>{{ feedback.text }}</span>
+          </Card>
+        </Card>
+      </DragDrop>
+    </Card>
 
     <PredictionCheck
       v-if="allCalculated"
@@ -571,15 +636,15 @@ const choices = [
 
 <style scoped>
 .label-bank {
-  border-radius: 20px;
+  border-radius: var(--radius--md);
   color: var(--text--muted);
 }
 
 .label-bank {
   min-height: 280px;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  padding: 16px;
+  background: var(--bg--surface);
+  border: var(--border--sm);
+  padding: var(--padding--lg);
 }
 
 @media (max-width: 960px) {
@@ -600,14 +665,6 @@ const choices = [
 
 .yeast-results-step {
   display: none;
-
-  margin: 0 0 10px;
-  padding: 20px 22px;
-
-  background: var(--blue--soft);
-
-  border: 2px solid var(--line);
-  border-radius: 18px;
 }
 
 /* step 2 is shown once the labels are placed: see YeastResultsTable.vue */
@@ -618,35 +675,23 @@ const choices = [
 .yeast-results-step-heading {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: var(--space--xl);
 
-  margin-bottom: 8px;
+  margin-bottom: var(--margin--sm);
 }
 
-.yeast-results-step-heading > :deep(span) {
-  display: grid;
-  place-items: center;
-
+.yeast-step-label {
   flex: 0 0 auto;
-
-  padding: 8px 15px;
-
-  background: var(--blue);
-
-  border: 2px solid var(--line);
-  border-radius: 999px;
-
-  font-weight: 700;
 }
 
 .yeast-results-eyebrow {
   margin: 0 0 2px;
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -655,7 +700,7 @@ const choices = [
 }
 
 .yeast-results-instruction {
-  margin: 0 0 16px 48px;
+  margin: 0 0 var(--margin--lg) 48px;
 
   color: var(--text--muted);
   line-height: 1.5;
@@ -665,7 +710,7 @@ const choices = [
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 
-  gap: 12px;
+  gap: var(--space--md);
 
   margin-left: 48px;
 }
@@ -688,7 +733,7 @@ const choices = [
   display: grid;
   grid-template-columns: clamp(10rem, 15vw, 15rem) 1fr;
   grid-template-rows: auto auto auto auto;
-  gap: 10px;
+  gap: var(--space--md);
 }
 
 .yeast-label-bank {
@@ -708,7 +753,7 @@ const choices = [
 
 .labels-complete-after-container {
   display: flex;
-  gap: 10px;
+  gap: var(--space--md);
   grid-column: 1 / -1;
   grid-row: 4;
 }
@@ -725,14 +770,6 @@ const choices = [
   display: flex;
   flex-direction: column;
   flex: 3;
-
-  margin: 10px 0 10px;
-  padding: 20px 22px;
-
-  background: var(--blue--soft);
-
-  border: 2px solid var(--line);
-  border-radius: 18px;
 }
 
 .repeat-tests-average-intro :deep(h3) {
@@ -748,24 +785,24 @@ const choices = [
   justify-content: center;
   grid-row: 1;
 
-  gap: 12px;
+  gap: var(--space--md);
 
   min-height: 0;
   height: 100%;
-  margin: 0 0 22px;
-  padding: 20px;
+  margin: 0 0 var(--margin--xl);
+  padding: var(--padding--xl);
 
   box-sizing: border-box;
 
   background: linear-gradient(
     to bottom,
-    var(--paper) 0%,
-    var(--paper) 55%,
-    var(--blue--soft) 160%
+    var(--bg--card) 0%,
+    var(--bg--card) 55%,
+    var(--bg--info) 160%
   );
 
-  border: 3px solid var(--line);
-  border-radius: 20px;
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
 
   box-shadow: var(--shadow--sm);
 }
@@ -775,49 +812,60 @@ const choices = [
    only the look is set here. */
 
 .yeast-activity {
-  --dd-accent: var(--purple);
-  --dd-slot-hover-bg: var(--purple--soft);
-  --dd-reject: var(--orange);
+  --dd-accent: var(--line--accent);
+  --dd-slot-hover-bg: var(--bg--accent);
+  --dd-reject: var(--line--danger);
   --dd-ghost-scale: 1.05;
   --dd-ghost-rotate: 0deg;
-
-  border-radius: 20px;
 }
 
 /* The labels are <DragItem>s, which render through a Teleport (and their drag
    ghost lives on <body>), so they can't carry this component's scope. Matched
-   on the lesson 3 page instead. This (components layer) beats base.css's
-   .general-button, so the hover/press shadows are repeated below. */
+   on the lesson 3 page instead. */
 :global(:where([data-page="lesson3"]) .drag-label) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   min-height: 48px;
-  padding: 10px 18px;
+  padding: var(--padding--md) var(--padding--lg);
 
-  background: var(--paper);
+  background: var(--bg--card);
   color: var(--text);
 
-  border: 2px solid var(--line);
-  border-top: 5px solid var(--blue);
-  border-radius: 14px;
+  border: var(--border--md);
+  border-top: var(--border-width--lg--bold) solid var(--line--info);
+  border-radius: var(--radius--sm);
 
-  box-shadow: 0 3px 0 rgba(48, 51, 47, 0.16);
+  box-shadow: var(--shadow--soft);
 
+  font-family: inherit;
   font-size: clamp(0.7rem, 1vw, 0.9rem);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   line-height: 1.25;
   text-align: center;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+/* Zero specificity, so DragDrop's `.dd-ghost { animation: none }` still stops
+   the drag ghost popping in. */
+:global(:where([data-page="lesson3"] .drag-label)) {
+  animation: var(--animation--pop-in);
 }
 
 .yeast-activity :deep(.drag-label:hover) {
-  background: var(--blue--soft);
+  background: var(--bg--info);
+  transform: translateY(-2px);
   box-shadow: var(--shadow--md);
 }
 
 .yeast-activity :deep(.drag-label:active) {
-  box-shadow: 0 1px 0 var(--line);
+  transform: translateY(3px);
+  box-shadow: none;
 }
 
 /* ---------- Drop zones ---------- */
@@ -829,17 +877,17 @@ const choices = [
 
   width: 100%;
   min-height: 54px;
-  padding: 8px 10px;
+  padding: var(--padding--sm) var(--padding--md);
   box-sizing: border-box;
 
   background: rgba(255, 255, 255, 0.38);
   color: var(--text);
 
-  border: 2px dashed var(--line);
+  border: var(--border-width--md) dashed var(--line);
   border-radius: 6px;
 
   font-size: clamp(0.7rem, 1vw, 0.9rem);
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   line-height: 1.25;
 
   text-transform: none;
@@ -855,29 +903,29 @@ const choices = [
 
 /* .experiment-table: out-ranks the shared th padding in data-tables.css */
 .experiment-table .drop-heading {
-  padding: 10px 14px;
+  padding: var(--padding--md) var(--padding--lg);
 }
 
 .dependent-heading .label-drop-zone {
   min-height: 48px;
 
-  background: rgba(255, 255, 255, 0.18);
-  color: white;
+  background: color-mix(in srgb, var(--bg--card) 35%, transparent);
+  color: var(--text);
 
-  border-color: rgba(255, 255, 255, 0.78);
+  border-color: var(--line);
 }
 
 /* ---------- Completion feedback ---------- */
 
 .table-activity-feedback {
-  margin-top: 20px;
-  padding: 16px 18px;
+  margin-top: var(--margin--xl);
+  padding: var(--padding--lg);
   text-align: center;
 }
 
 .table-activity-feedback :deep(strong) {
-  margin-bottom: 4px;
-  font-size: 1.05rem;
+  margin-bottom: var(--space--xs);
+  font-size: var(--font-size--base);
 }
 
 /* ---------- Responsive ---------- */
@@ -896,61 +944,41 @@ const choices = [
     grid-row: auto;
   }
   .table-label-bank {
-    padding: 14px;
-    gap: 9px;
+    padding: var(--padding--lg);
+    gap: var(--space--sm);
     height: auto;
     flex-direction: row;
     flex-wrap: wrap;
   }
   .yeast-activity :deep(.drag-label) {
-    padding: 9px 13px;
+    padding: var(--padding--sm) var(--padding--md);
   }
 }
 
 /* ---------- Success ---------- */
 
 .table-activity-feedback.feedback-success {
-  background: var(--green--soft);
-  border-color: var(--green);
-}
-
-.average-worked-example {
-  margin-top: 20px;
-  padding: 20px 22px;
-
-  background: var(--paper);
-
-  border: 2px solid var(--line);
-  border-left: 8px solid var(--blue);
-  border-radius: 16px;
+  background: var(--bg--success);
+  border-color: var(--line--success);
 }
 
 .average-example-label {
-  margin: 0 0 12px;
+  margin: 0 0 var(--margin--md);
 
-  color: var(--purple);
+  color: var(--text--accent);
 
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .average-worked-example > :deep(p:not(.average-example-label)) {
-  margin: 0 0 12px;
-}
-
-.average-example-steps {
-  padding: 16px 18px;
-
-  background: white;
-
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  margin: 0 0 var(--margin--md);
 }
 
 .average-example-steps :deep(p) {
-  margin: 0 0 10px;
+  margin: 0 0 var(--margin--md);
   line-height: 1.5;
 }
 
@@ -965,18 +993,18 @@ const choices = [
   flex-direction: column;
   align-items: flex-start;
 
-  gap: 18px;
+  gap: var(--space--lg);
 }
 
 .average-equation {
   display: flex;
   align-items: center;
 
-  gap: 12px;
+  gap: var(--space--md);
 
   min-height: 54px;
 
-  font-size: 1.05rem;
+  font-size: var(--font-size--base);
 }
 
 .average-equation-left {
@@ -997,30 +1025,30 @@ const choices = [
 }
 
 .math-numerator {
-  padding: 0 10px 5px;
+  padding: 0 var(--padding--md) var(--space--xs);
 
-  border-bottom: 2px solid var(--line);
+  border-bottom: var(--border--md);
 }
 
 .math-denominator {
-  padding: 5px 10px 0;
+  padding: var(--space--xs) var(--padding--md) 0;
 }
 
 .average-equation-result {
-  font-size: 1.15rem;
+  font-size: var(--font-size--lg);
 }
 
 .average-equation-result :deep(strong) {
-  padding: 6px 12px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  background: var(--green--soft);
+  background: var(--bg--success);
 
-  border-radius: 8px;
+  border-radius: var(--radius--sm);
 }
 
 @media (max-width: 520px) {
   .average-equation {
-    font-size: 0.95rem;
+    font-size: var(--font-size--base);
   }
   .average-equation-left {
     min-width: 72px;

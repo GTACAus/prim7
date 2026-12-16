@@ -3,6 +3,7 @@ import { asset } from "@/utils/asset.js";
 import "@/styles/pages/pretask.css";
 import Page from "@/components/layout/Page.vue";
 import Section from "@/components/layout/Section.vue";
+import Card from "@/components/ui/Card.vue";
 import ThinkBox from "@/components/activities/ThinkBox.vue";
 import PostitBrainstorm from "@/components/lessons/pretask/PostitBrainstorm.vue";
 import FinalBrainstorm from "@/components/lessons/pretask/FinalBrainstorm.vue";
@@ -149,7 +150,10 @@ const glossary = {
         rely on plants for food, nutrients and the oxygen they produce.
 
         <template #mission>
-          <div class="botanist-mission">
+          <Card
+            class="botanist-mission"
+            :background="{ color: 'bg--highlight--strong' }"
+          >
             <div class="mission-icon">
               <img :src="botanistImg" alt="A botanist studying plants" />
             </div>
@@ -164,7 +168,7 @@ const glossary = {
                 them healthy again.
               </p>
             </div>
-          </div>
+          </Card>
         </template>
 
         <template #observation>
@@ -199,12 +203,12 @@ const glossary = {
     <template #sections>
       <!-- Part B: Making observations of plants -->
       <Section name="watch">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Watch the video of a seed germinating, add your observations, and
             then select <strong>Next</strong> to continue.
           </p>
-        </div>
+        </Card>
 
         <div class="video-row">
           <div class="video-box">
@@ -234,7 +238,7 @@ const glossary = {
 
       <!-- Part C: The structure of a flowering plant -->
       <Section name="build">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Watching time lapse videos of plants helps us to
             <strong>observe</strong> the behaviour of plants. As a
@@ -242,12 +246,12 @@ const glossary = {
             terms when talking about plants. To remind yourself of the major
             parts of a flowering plant complete this drag and drop activity.
           </p>
-        </div>
+        </Card>
         <PlantGame />
       </Section>
 
       <Section name="brainstorm">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             <strong>Botanists</strong> like to collaborate and share ideas with
             one another when they are investigating plants. One way to do this
@@ -259,7 +263,7 @@ const glossary = {
             You can use the picture to help you think of ideas and write them on
             the sticky notes activity below.
           </p>
-        </div>
+        </Card>
 
         <Media
           :src="plantneedsUnmarkedImg"
@@ -270,7 +274,7 @@ const glossary = {
       </Section>
 
       <Section name="diagram">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             Some of the <strong>physical conditions</strong> that plants need to
             grow include sunlight, soil, water, carbon dioxide, oxygen,
@@ -279,17 +283,17 @@ const glossary = {
             <strong>physical conditions</strong>. You will also explore the
             <strong>function</strong> of different parts of the plant.
           </p>
-        </div>
+        </Card>
 
         <div class="learning-row">
-          <div class="diagram-box diagram-activity">
+          <Card>
             <Media
               :src="plantneedsMarkedImg"
               alt="Diagram showing the parts of a flowering plant"
             />
 
             <WordSentences />
-          </div>
+          </Card>
 
           <div class="writing-box thinglink-box">
             <div class="thinglink-responsive-wrapper">
@@ -313,7 +317,7 @@ const glossary = {
       </Section>
 
       <Section name="detective">
-        <div class="diagram-box diagram-activity">
+        <Card>
           <p class="activity-instruction">
             <strong>Botanists</strong>, farmers, nursery workers and gardeners
             often need to be plant detectives to solve the mystery of unhealthy
@@ -326,11 +330,11 @@ const glossary = {
             plant might need to become healthy again. Test your idea and see if
             you can solve the mystery for each unhealthy plant.
           </p>
-        </div>
+        </Card>
 
-        <div class="detective-embed-box">
+        <Card class="detective-embed-box" :background="{ color: 'bg--info' }" padding="md">
           <PlantDetective />
-        </div>
+        </Card>
       </Section>
 
       <Section name="final-brainstorm">

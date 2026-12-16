@@ -1,4 +1,5 @@
 <script setup>
+import Card from "@/components/ui/Card.vue";
 /*
   "Upload a photo" button for a hand-drawn scientific drawing. The photo is
   only previewed on this page (it is not saved or sent anywhere).
@@ -44,10 +45,10 @@ onBeforeUnmount(() => {
     >
       <span>📷 {{ preview ? "Change photo" : label }}</span>
     </button>
-    <figure v-if="preview" class="drawing-upload-preview pop-in surface--light">
+    <Card tag="figure" v-if="preview" class="drawing-upload-preview surface--light">
       <img :src="preview" alt="Photo of your scientific drawing" />
       <figcaption>{{ fileName }}</figcaption>
-    </figure>
+    </Card>
   </div>
 </template>
 
@@ -55,8 +56,8 @@ onBeforeUnmount(() => {
 .drawing-upload {
   display: grid;
   justify-items: start;
-  gap: 10px;
-  margin: 14px 0;
+  gap: var(--space--md);
+  margin: var(--margin--lg) 0;
 }
 
 .drawing-upload-input {
@@ -69,12 +70,14 @@ onBeforeUnmount(() => {
 }
 
 .drawing-upload-preview {
-  margin: 0;
+  --ui-bg: white;
+  --ui-border-color: var(--line);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--sm);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--sm);
+  --ui-margin: 0;
   width: 100%;
-  padding: 8px;
-  border: 3px solid var(--line);
-  border-radius: 14px;
-  background: white;
 }
 
 .drawing-upload-preview img {
@@ -85,9 +88,9 @@ onBeforeUnmount(() => {
 }
 
 .drawing-upload-preview figcaption {
-  margin-top: 6px;
+  margin-top: var(--margin--sm);
   color: var(--text);
-  font-size: 0.8rem;
+  font-size: var(--font-size--sm);
   text-align: center;
   overflow-wrap: anywhere;
 }

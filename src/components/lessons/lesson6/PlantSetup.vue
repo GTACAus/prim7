@@ -24,9 +24,16 @@ function checkCanvas(group, event) {
 </script>
 
 <template>
-  <div class="plant-setup" :class="{ 'plant-setup-comparison': groups.length > 1 }" aria-label="Plant growing setups">
+  <div
+    class="plant-setup"
+    :class="{ 'plant-setup-comparison': groups.length > 1 }"
+    aria-label="Plant growing setups"
+  >
     <figure v-for="group in groups" :key="group" class="plant-setup-card">
-      <div class="plant-setup-image" :class="{ 'plant-setup-image--full-canvas': fullCanvas[group] }">
+      <div
+        class="plant-setup-image"
+        :class="{ 'plant-setup-image--full-canvas': fullCanvas[group] }"
+      >
         <img
           :src="setups[group].image"
           :alt="`Group ${group}: three plants of the same starting size, a ruler to measure plant height in centimetres, and ${setups[group].water} mL of water per plant, twice a week.`"
@@ -36,7 +43,8 @@ function checkCanvas(group, event) {
         />
       </div>
       <figcaption class="plant-setup-small-caption">
-        <strong>Group {{ group }}</strong> · {{ setups[group].water }} mL per plant, twice a week
+        <strong>Group {{ group }}</strong> · {{ setups[group].water }} mL per
+        plant, twice a week
       </figcaption>
     </figure>
   </div>
@@ -46,10 +54,10 @@ function checkCanvas(group, event) {
 .plant-setup {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space--md);
   width: 100%;
   max-width: 500px;
-  margin: 0 auto 16px;
+  margin: 0 auto var(--margin--lg);
 }
 .plant-setup-comparison {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -59,8 +67,8 @@ function checkCanvas(group, event) {
   margin: 0;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--line, #bfc7c2);
-  border-radius: 12px;
+  border: var(--border-width--sm) solid var(--line, #bfc7c2);
+  border-radius: var(--radius--sm);
   background: #fff;
 }
 /* Crop the same window in both full Canva pages: x 410-1490,
@@ -86,9 +94,11 @@ function checkCanvas(group, event) {
   position: absolute;
   width: 189.62963%; /* 2048 / 1080 */
   left: -37.96296%; /* 410 / 1080 */
-  top: -13.66120%; /* 125 / 915 */
+  top: -13.6612%; /* 125 / 915 */
 }
-.plant-setup-small-caption { display: none; }
+.plant-setup-small-caption {
+  display: none;
+}
 @media (max-width: 740px) {
   .plant-setup-comparison {
     grid-template-columns: minmax(0, 1fr);
@@ -99,11 +109,21 @@ function checkCanvas(group, event) {
   /* The key quantities remain readable even when the artwork is scaled down. */
   .plant-setup-small-caption {
     display: block;
-    padding: 0 10px 10px;
+    padding: 0 var(--padding--md) var(--padding--md);
     color: var(--text, #30332f);
-    font-size: .9rem;
+    font-size: var(--font-size--sm);
     line-height: 1.4;
     text-align: center;
   }
+}
+
+/* PDF Export */
+/* pdf.css caps every img at max-width: 100% !important, which shrinks the
+   oversized full-canvas crop while its offset stays, leaving it off-centre. */
+.pdf-export .plant-setup-image img {
+  max-width: none !important;
+}
+.pdf-export .plant-setup-image:not(.plant-setup-image--full-canvas) img {
+  width: 100%;
 }
 </style>

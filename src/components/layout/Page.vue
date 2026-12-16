@@ -368,8 +368,8 @@ defineExpose({
   width: 15rem;
   text-decoration: none;
   text-align: center;
-  --color: var(--text);
-  --background: var(--paper);
-  --background-hover: var(--green--soft);
+  --ui-color: var(--text);
+  --ui-bg: var(--paper);
+  --button-bg-hover: var(--green--soft);
 }
 </style>

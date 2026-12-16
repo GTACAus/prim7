@@ -9,7 +9,7 @@
     .table-units {
       white-space: nowrap;
       font-size: 0.88em;
-      font-weight: 700;
+      font-weight: var(--font-weight--bold);
     }
 
     /* ---------- Reference table instruction layout ---------- */
@@ -17,10 +17,10 @@
     .reference-callout-row {
       display: grid;
       grid-template-columns: 1fr 3fr;
-      gap: 10px;
+      gap: var(--space--md);
 
       width: 100%;
-      margin-bottom: 14px;
+      margin-bottom: var(--margin--lg);
     }
 
     .reference-callout-independent {
@@ -28,7 +28,7 @@
     }
 
     .reference-callout-independent p {
-      font-size: 0.94rem;
+      font-size: var(--font-size--base);
     }
 
     /* Dependent-variable instruction sits over the result columns */
@@ -45,25 +45,17 @@
     .table-key-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin: 22px 0;
+      gap: var(--space--lg);
+      margin: var(--margin--xl) 0;
     }
 
     .table-key-card {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: var(--space--sm);
       align-items: center;
 
       min-height: 130px;
-      padding: 20px;
-
-      background: white;
-
-      border: 3px solid var(--line);
-      border-radius: 18px;
-
-      box-shadow: var(--shadow--sm);
 
       transition: transform 0.2s ease-out;
     }
@@ -74,15 +66,15 @@
 
     /* Independent variable */
     .table-key-card.key-independent {
-      border-top: 10px solid var(--yellow);
+      border-top: var(--border-width--xl--bold) solid var(--variable--independent);
     }
 
     .table-key-card.key-dependent {
-      border-top: 10px solid var(--purple);
+      border-top: var(--border-width--xl--bold) solid var(--variable--dependent);
     }
 
     .table-key-card.key-units {
-      border-top: 10px solid var(--blue);
+      border-top: var(--border-width--xl--bold) solid var(--line--accent);
     }
 
     .table-key-card p {
@@ -98,7 +90,7 @@
 
       color: var(--text);
 
-      font-size: 1.15rem;
+      font-size: var(--font-size--lg);
       line-height: 1.25;
 
       text-align: center;
@@ -125,7 +117,7 @@
 
     @media (max-width: 520px) {
       .reference-callout-row {
-        font-size: 0.9rem;
+        font-size: var(--font-size--sm);
       }
     }
 
@@ -152,20 +144,20 @@
 
     .yeast-balloon-image-box {
       display: flex;
-      margin-bottom: 10px;
+      margin-bottom: var(--margin--md);
     }
 
     .yeast-balloon-image-box img {
       margin: 0 auto 0;
       width: 100%;
-      border: 2px solid var(--line);
-      border-radius: 12px;
+      border: var(--border--md);
+      border-radius: var(--radius--sm);
     }
 
     /* Steps above the yeast variable sort */
     #yeast-variables .variable-steps {
-      margin: 8px 0 0;
-      padding-left: 24px;
+      margin: var(--margin--sm) 0 0;
+      padding-left: var(--padding--xl);
       line-height: 1.7;
     }
 
@@ -177,8 +169,8 @@
     /* Make all three cards shorter */
     #data-table-template .table-key-card {
       min-height: 0;
-      padding: 14px 16px;
-      gap: 8px;
+      padding: var(--padding--lg);
+      gap: var(--space--sm);
     }
 
     /* Place the two Units buttons side by side */
@@ -187,7 +179,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-content: start;
       justify-items: center;
-      gap: 8px;
+      gap: var(--space--sm);
     }
 
     /* Keep the heading and description full width */
@@ -201,9 +193,9 @@
       width: 100%;
       min-width: 0;
       margin: 0;
-      padding: 8px;
+      padding: var(--padding--sm);
       box-sizing: border-box;
-      font-size: 0.85rem;
+      font-size: var(--font-size--sm);
       white-space: normal;
     }
 

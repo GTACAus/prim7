@@ -12,7 +12,7 @@
 
     <SiteOneBarGraph ref="partB" @reset="section.reset()" />
 
-  Exposes buildActive (the section gets .partb-build-active while building).
+  Exposes buildActive (the section gets .graph-build-active while building).
   The averages, built bars and analysis start are saved through
   <Activity :state>; the other steps are activities that save themselves.
 */
@@ -36,6 +36,9 @@ import {
   formatNumber,
   yOf,
 } from "./barGraph.js";
+import { feedbackRole } from "@/utils/feedbackRole.js";
+import Callout from "@/components/ui/Callout.vue";
+import Card from "@/components/ui/Card.vue";
 
 const emit = defineEmits(["reset"]);
 
@@ -69,7 +72,7 @@ const QUESTIONS = [
     prompt: "Which animal was found in the highest average number?",
     answer: "0",
     choices: animalChoices,
-    gridClass: "partb-analysis-animal-grid",
+    gridClass: "graph-analysis-animal-grid",
     incorrectTitle: "Look for the tallest bar.",
     incorrectText: " Compare the heights of all five bars, then try again.",
   },
@@ -87,7 +90,7 @@ const QUESTIONS = [
     prompt: "Which animal was found in the lowest average number?",
     answer: "4",
     choices: animalChoices,
-    gridClass: "partb-analysis-animal-grid",
+    gridClass: "graph-analysis-animal-grid",
     incorrectTitle: "Look for the lowest value.",
     incorrectText:
       " A value of 0 has a zero-height bar, so there may be no coloured bar above the baseline.",
@@ -436,7 +439,8 @@ async function startAnalysis() {
   analysisStarted.value = true;
   await nextTick();
   setTimeout(
-    () => panel.value?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    () =>
+      panel.value?.$el?.scrollIntoView({ behavior: "smooth", block: "start" }),
     120,
   );
 }
@@ -485,8 +489,15 @@ defineExpose({ buildActive: calculated, reset });
     :state="state"
     @reset="reset"
   >
-    <div id="partBWorkbench" class="workbench partb-workbench">
-      <div class="partb-data-card">
+    <div id="partBWorkbench" class="workbench graph-workbench">
+      <Card
+        class="graph-data-card"
+        :background="{ color: 'bg--card' }"
+        :border="{ width: 'lg', radius: 'md' }"
+        :shadow="{ size: 'sm' }"
+        padding="xl"
+        margin="0"
+      >
         <span class="challenge-step-label"
           >Step 1 · Get the average values</span
         >
@@ -497,9 +508,9 @@ defineExpose({ buildActive: calculated, reset });
           values to draw your bar graph.
         </p>
 
-        <div class="partb-table-wrap">
+        <div class="graph-table-wrap">
           <table
-            class="practice-table partb-data-table"
+            class="practice-table graph-data-table"
             aria-label="Animal counts across three spotlight survey nights at Site 1"
           >
             <caption>
@@ -518,7 +529,7 @@ defineExpose({ buildActive: calculated, reset });
               <tr v-for="item in SITE_1" :key="item.label">
                 <td>{{ item.label }}</td>
                 <td v-for="(n, i) in item.nights" :key="i">{{ n }}</td>
-                <td class="partb-average-cell" :class="{ calculated }">
+                <td class="graph-average-cell" :class="{ calculated }">
                   <span>{{
                     calculated ? formatNumber(item.average) : "—"
                   }}</span>
@@ -528,39 +539,52 @@ defineExpose({ buildActive: calculated, reset });
           </table>
         </div>
 
-        <div class="partb-table-actions">
+        <div class="graph-table-actions">
           <Button :disabled="calculated" @click="calculate">
             Calculate averages
           </Button>
         </div>
-      </div>
+      </Card>
 
-      <div v-if="calculated" ref="stage" class="partb-construction-stage">
+      <div v-if="calculated" ref="stage" class="graph-construction-stage">
         <DragDrop
           ref="axes"
           name="partb-axes"
-          class="partb-construction-grid"
+          class="graph-construction-grid"
           strict
           @incorrect="onAxisIncorrect"
           @change="onAxisChange"
         >
-          <div class="graph-control-card partb-control-panel">
+          <Card
+            class="graph-control-card graph-control-card"
+            :background="{ color: 'bg--surface' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            padding="lg"
+            margin="0"
+          >
             <span class="challenge-step-label">{{ stepLabel }}</span>
 
             <div
               v-show="!unitDone"
-              class="partb-label-bank"
+              class="graph-label-bank"
               data-dd-tray
               aria-label="Bar graph axis label cards"
             >
               <DragItem
                 v-for="card in AXIS_CARDS"
                 :key="card.name"
-                tag="button"
-                class="axis-card"
+                tag="div"
                 :name="card.name"
               >
-                {{ card.text }}
+                <Button
+                  :accent="{
+                    top: 'lg',
+                    color: 'line--info',
+                  }"
+                  class="axis-card"
+                  >{{ card.text }}</Button
+                >
               </DragItem>
             </div>
 
@@ -569,7 +593,7 @@ defineExpose({ buildActive: calculated, reset });
               v-show="!unitDone"
               ref="unit"
               name="partb-unit"
-              class="partb-unit-check"
+              class="graph-unit-check"
               completion-mode="live"
               :classes="CHOICE_CLASSES"
               @answer="onUnitAnswer"
@@ -579,7 +603,7 @@ defineExpose({ buildActive: calculated, reset });
                   <strong>Unit check:</strong> Does the 'Number of animals' axis
                   label need a measurement unit, and if so, which one?
                 </p>
-                <div class="partb-unit-buttons">
+                <div class="graph-unit-buttons">
                   <McChoice value="none" class="challenge-choice"
                     >No unit needed</McChoice
                   >
@@ -593,7 +617,11 @@ defineExpose({ buildActive: calculated, reset });
               </McQuestion>
             </MultipleChoice>
 
-            <div v-if="unitDone" class="partb-builder-instructions">
+            <Callout
+              v-if="unitDone"
+              class="graph-builder-instructions"
+              margin="0"
+            >
               <strong>Now it's time to draw a bar for each animal.</strong>
               <ol>
                 <li>Click an animal name on the <strong>x-axis</strong>.</li>
@@ -605,25 +633,37 @@ defineExpose({ buildActive: calculated, reset });
                 </li>
                 <li>Repeat for all five animals.</li>
               </ol>
-            </div>
-            <div v-if="unitDone" class="partb-builder-prompt">
+            </Callout>
+            <div v-if="unitDone" class="graph-builder-prompt">
               <strong>{{ prompt.title }}</strong>
               <span>{{ prompt.text }}</span>
             </div>
 
-            <div
-              id="partBFeedback"
+            <Callout
               class="challenge-feedback"
               :class="feedback.variant"
+              :background="{ color: `bg--${feedbackRole(feedback.variant)}` }"
+              :accent="{
+                color: `line--${feedbackRole(feedback.variant)}`,
+                left: 'xl',
+              }"
+              margin="lg 0 xl"
               role="status"
               aria-live="polite"
             >
               <strong>{{ feedback.title }}</strong
               >{{ feedback.text }}
-            </div>
-          </div>
+            </Callout>
+          </Card>
 
-          <div class="graph-stage-card partb-graph-card pop-in">
+          <Card
+            class="graph-stage-card graph-plot-card pop-in"
+            :background="{ color: 'bg--surface' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            padding="lg"
+            margin="0"
+          >
             <div class="graph-stage-heading">
               <div>
                 <h3>Average animal counts from spotlight surveys at Site 1</h3>
@@ -637,9 +677,9 @@ defineExpose({ buildActive: calculated, reset });
               x-label="Type of animal"
               y-label="Number of animals"
               :y-unit="unitDone ? ' (per hectare)' : ''"
-              label-class="partb-final-axis-label"
+              label-class="graph-final-axis-label"
               :labels-visible="unitDone"
-              choices="partb"
+              choices
               :active-x="selectedIndex"
               :active-y="selectedY"
               :flash-y="flashY"
@@ -651,7 +691,7 @@ defineExpose({ buildActive: calculated, reset });
             >
               <!-- guides -->
               <line
-                class="partb-guide"
+                class="graph-guide"
                 :class="{ visible: selectedIndex !== null }"
                 :x1="PLOT.centres[selectedIndex ?? 0]"
                 :x2="PLOT.centres[selectedIndex ?? 0]"
@@ -659,7 +699,7 @@ defineExpose({ buildActive: calculated, reset });
                 y2="370"
               />
               <line
-                class="partb-guide"
+                class="graph-guide"
                 :class="{ visible: selectedY !== null }"
                 x1="120"
                 x2="710"
@@ -671,7 +711,7 @@ defineExpose({ buildActive: calculated, reset });
               <rect
                 v-for="(item, i) in SITE_1"
                 :key="'bar' + i"
-                class="partb-bar-fill"
+                class="graph-bar-fill"
                 :class="{
                   visible: barShown(i),
                   'analysis-highlight': highlight.includes(i),
@@ -694,7 +734,7 @@ defineExpose({ buildActive: calculated, reset });
                         line.part === 'top' ||
                         animating?.phase !== 'top'
                       "
-                      class="partb-bar-outline"
+                      class="graph-bar-outline"
                       :class="{ drawing: !built.includes(i) }"
                       :x1="line.x1"
                       :y1="line.y1"
@@ -714,7 +754,7 @@ defineExpose({ buildActive: calculated, reset });
                 </template>
                 <line
                   v-if="animating?.phase === 'zero'"
-                  class="partb-zero-bar-marker visible drawing"
+                  class="graph-zero-bar-marker visible drawing"
                   :x1="PLOT.centres[animating.index] - PLOT.barWidth / 2"
                   :x2="PLOT.centres[animating.index] + PLOT.barWidth / 2"
                   :y1="PLOT.bottom"
@@ -728,7 +768,7 @@ defineExpose({ buildActive: calculated, reset });
               </g>
 
               <circle
-                class="partb-intersection-point"
+                class="graph-intersection-point"
                 :class="{ visible: pointShown }"
                 :cx="PLOT.centres[selectedIndex ?? animating?.index ?? 0]"
                 :cy="yOf(selectedY ?? 0)"
@@ -739,7 +779,7 @@ defineExpose({ buildActive: calculated, reset });
               <text
                 v-for="(item, i) in SITE_1"
                 :key="'value' + i"
-                class="partb-value-label"
+                class="graph-value-label"
                 :class="{
                   visible: built.includes(i),
                   'analysis-highlight': highlight.includes(i),
@@ -771,17 +811,17 @@ defineExpose({ buildActive: calculated, reset });
                 </DropSlot>
               </template>
             </BarGraphFrame>
-          </div>
+          </Card>
         </DragDrop>
 
         <SelectItems
           v-if="plotDone && !analysisStarted"
           ref="graphCheck"
           name="partb-graph-check"
-          class="partb-graph-check"
+          class="graph-graph-check"
           :items="CHECKLIST"
-          list-class="partb-check-grid"
-          item-class="partb-check-item"
+          list-class="graph-check-grid"
+          item-class="graph-check-item"
         >
           <h3>Quick bar-graph check</h3>
 
@@ -794,11 +834,19 @@ defineExpose({ buildActive: calculated, reset });
           </template>
         </SelectItems>
 
-        <div v-if="analysisStarted" ref="panel" class="partb-analysis-panel">
+        <Card
+          v-if="analysisStarted"
+          ref="panel"
+          class="graph-analysis-panel"
+          :background="{ color: 'bg--surface' }"
+          :border="{ width: 'lg', radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          padding="lg"
+          margin="lg 0 0"
+        >
           <AnalysisQuestions
             ref="analysis"
             name="partb-analysis"
-            prefix="partb"
             :questions="QUESTIONS"
             :initial-feedback="{
               title: 'Read the bar heights.',
@@ -809,26 +857,44 @@ defineExpose({ buildActive: calculated, reset });
             <span class="challenge-step-label">Step 5 · Analyse the graph</span>
           </AnalysisQuestions>
 
-          <div v-if="analysisDone" class="partb-baseline-summary pop-in">
+          <Card
+            v-if="analysisDone"
+            class="graph-baseline-summary pop-in"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="lg 0 0"
+          >
             <span class="challenge-step-label">Site 1 survey complete</span>
             <h3>These are your Site 1 results</h3>
-            <div class="partb-baseline-facts">
-              <div
+            <div class="graph-baseline-facts">
+              <Card
                 v-for="fact in summary"
                 :key="fact.title"
-                class="partb-baseline-fact"
+                class="graph-baseline-fact"
+                :background="{ color: 'bg--surface' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                padding="md"
+                margin="0"
               >
                 <strong>{{ fact.title }}</strong
                 ><span>{{ fact.value }}</span>
-              </div>
+              </Card>
             </div>
-            <p class="partb-story-hook">
+            <Callout
+              class="graph-story-hook"
+              tag="p"
+              :accent="{ color: 'line--highlight', left: 'xl' }"
+              padding="lg"
+              margin="lg 0 0"
+            >
               <strong>Keep this result in mind.</strong> These averages describe
               <strong>Site 1</strong>. Later, you will survey
               <strong>Site 2</strong> and compare its results with Site 1.
-            </p>
-          </div>
-        </div>
+            </Callout>
+          </Card>
+        </Card>
       </div>
     </div>
 
@@ -840,23 +906,19 @@ defineExpose({ buildActive: calculated, reset });
 
 <style scoped>
 /* Persistent plotting instructions: the live prompt underneath changes with each click. */
-.partb-builder-instructions {
-  padding: 12px 14px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+.graph-builder-instructions {
   line-height: 1.45;
 }
-.partb-builder-instructions > strong {
+.graph-builder-instructions > strong {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--margin--sm);
 }
-.partb-builder-instructions ol {
+.graph-builder-instructions ol {
   margin: 0;
-  padding-left: 22px;
+  padding-left: var(--padding--xl);
 }
-.partb-builder-instructions li + li {
-  margin-top: 5px;
+.graph-builder-instructions li + li {
+  margin-top: var(--space--xs);
 }
 
 /* outline lines draw themselves along their length */
@@ -880,49 +942,49 @@ defineExpose({ buildActive: calculated, reset });
 </style>
 
 <style scoped>
-.partb-table-actions {
+.graph-table-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space--md);
   align-items: center;
   justify-content: center;
-  margin-top: 16px;
+  margin-top: var(--margin--lg);
 }
 
-.partb-table-actions :deep(.challenge-feedback) {
+.graph-table-actions :deep(.challenge-feedback) {
   flex: 1 1 320px;
   margin: 0;
 }
 
-.partb-unit-check {
-  margin-top: 16px;
-  padding: 14px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+.graph-unit-check {
+  margin-top: var(--margin--lg);
+  padding: var(--padding--lg);
+  background: var(--bg--highlight);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
-.partb-unit-check :deep(p) {
-  margin: 0 0 10px;
+.graph-unit-check :deep(p) {
+  margin: 0 0 var(--margin--md);
   line-height: 1.45;
 }
 
-.partb-unit-buttons {
+.graph-unit-buttons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space--sm);
 }
 
-.partb-bar-fill {
+.graph-bar-fill {
   opacity: 0;
   transition: opacity 0.35s ease;
 }
 
-.partb-bar-fill.visible {
+.graph-bar-fill.visible {
   opacity: 1;
 }
 
-.partb-bar-outline {
+.graph-bar-outline {
   fill: none;
   stroke: var(--line);
   stroke-width: 3;
@@ -931,20 +993,20 @@ defineExpose({ buildActive: calculated, reset });
   pointer-events: none;
 }
 
-.partb-value-label {
+.graph-value-label {
   opacity: 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--extrabold);
   text-anchor: middle;
   transition: opacity 0.25s ease;
 }
 
-.partb-value-label.visible {
+.graph-value-label.visible {
   opacity: 1;
 }
 
-.partb-zero-bar-marker {
-  stroke: var(--orange);
+.graph-zero-bar-marker {
+  stroke: var(--line--danger);
   stroke-width: 7;
   stroke-linecap: round;
   opacity: 0;
@@ -952,131 +1014,112 @@ defineExpose({ buildActive: calculated, reset });
   transition: opacity 0.3s ease;
 }
 
-.partb-zero-bar-marker.visible {
+.graph-zero-bar-marker.visible {
   opacity: 1;
 }
 
-.partb-zero-bar-marker.fade-out {
+.graph-zero-bar-marker.fade-out {
   opacity: 0;
 }
 
-.partb-value-label.analysis-highlight {
-  fill: var(--purple);
-  font-size: 15px;
+.graph-value-label.analysis-highlight {
+  fill: var(--bg--accent--strong);
+  font-size: var(--font-size--base);
 }
 
-.partb-graph-check,
-.partb-analysis-panel {
-  margin-top: 18px;
-  padding: 18px;
-  background: white;
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow--sm);
+.graph-graph-check,
+.graph-graph-check :deep(h3),
+.graph-analysis-panel :deep(h3) {
+  margin: var(--space--xs) 0 var(--margin--sm);
 }
 
-.partb-graph-check :deep(h3),
-.partb-analysis-panel :deep(h3) {
-  margin: 4px 0 8px;
-}
-
-.partb-graph-check > :deep(p),
-.partb-analysis-panel > :deep(p) {
+.graph-graph-check > :deep(p),
+.graph-analysis-panel > :deep(p) {
   margin: 0;
   color: var(--text--muted);
   line-height: 1.5;
 }
 
-:deep(.partb-check-grid) {
+:deep(.graph-check-grid) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 16px 0;
+  gap: var(--space--md);
+  margin: var(--margin--lg) 0;
 }
 
-:deep(.partb-check-item) {
+:deep(.graph-check-item) {
   display: grid;
   grid-template-columns: 20px 1fr;
-  gap: 10px;
+  gap: var(--space--md);
   align-items: start;
-  padding: 11px 12px;
-  background: var(--green--soft);
-  border: 2px solid var(--line);
-  border-radius: 13px;
+  padding: var(--padding--md);
+  background: var(--bg--success);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   line-height: 1.35;
   cursor: pointer;
 }
 
-:deep(.partb-check-item input[type="checkbox"]) {
+:deep(.graph-check-item input[type="checkbox"]) {
   margin: 2px 0 0;
 }
 
-:deep(.partb-analysis-question[hidden]),
-.partb-baseline-summary[hidden] {
+:deep(.graph-analysis-question[hidden]),
+.graph-baseline-summary[hidden] {
   display: none !important;
 }
 
-:deep(.partb-analysis-animal-grid) {
+:deep(.graph-analysis-animal-grid) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.partb-baseline-summary {
-  margin-top: 16px;
-  padding: 18px;
-  background: linear-gradient(to bottom, var(--green--soft), var(--paper) 185%);
-  border: 3px solid var(--line);
-  border-radius: 18px;
+.graph-baseline-summary {
+  background: linear-gradient(
+    to bottom,
+    var(--bg--success),
+    var(--bg--card) 185%
+  );
 }
 
-.partb-baseline-summary :deep(h3) {
-  margin: 4px 0 8px;
+.graph-baseline-summary :deep(h3) {
+  margin: var(--space--xs) 0 var(--margin--sm);
 }
 
-.partb-baseline-facts {
+.graph-baseline-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin: 14px 0;
+  gap: var(--space--md);
+  margin: var(--margin--lg) 0;
 }
 
-.partb-baseline-fact {
-  padding: 12px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 13px;
+.graph-baseline-fact {
   text-align: center;
 }
 
-.partb-baseline-fact :deep(strong) {
+.graph-baseline-fact :deep(strong) {
   display: block;
-  margin-bottom: 4px;
-  color: var(--purple);
+  margin-bottom: var(--space--xs);
+  color: var(--text--accent);
 }
 
-.partb-story-hook {
-  margin: 14px 0 0;
-  padding: 14px 16px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-left: 8px solid var(--yellow);
-  border-radius: 14px;
+.graph-story-hook {
   line-height: 1.5;
 }
 
-.partb-bar-fill.analysis-highlight {
-  stroke: var(--purple);
+.graph-bar-fill.analysis-highlight {
+  stroke: var(--line--accent);
   stroke-width: 5;
-  filter: drop-shadow(0 3px 0 rgba(48, 51, 47, 0.18));
+  filter: drop-shadow(0 var(--shadow--size--soft) 0 var(--line--soft));
 }
 
 @media (max-width: 699px) {
-  .partb-baseline-facts {
+  .graph-baseline-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 1000px) {
-  .partb-unit-buttons {
+  .graph-unit-buttons {
     grid-template-columns: 1fr;
   }
 }

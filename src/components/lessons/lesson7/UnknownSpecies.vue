@@ -1,4 +1,6 @@
 <script setup>
+import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 /*
   Mission 4 finale: sonar -> tracking -> observe -> capture -> drawing.
     sonar     pick one of five contacts; an animal is chosen (once - it
@@ -214,11 +216,11 @@ defineExpose({ clearTimers, resetSonar });
   <!-- Click SEND PING first. A pulse travels out and returns before
        the detected contacts can be selected. -->
   <div v-if="m5.phase === 'sonar'" class="m5-phase">
-    <div class="m5-panel">
-      <div class="m5-status-strip surface--light">
+    <Card class="m5-panel">
+      <Callout class="m5-status-strip surface--light">
         <span><span class="m5-status-light"></span>Sonar online</span>
         <span>{{ sonarPinged ? 'Echoes found' : 'Ready to scan' }}</span>
-      </div>
+      </Callout>
       <div class="sonar-layout">
         <div
           class="sonar-radar"
@@ -247,7 +249,11 @@ defineExpose({ clearTimers, resetSonar });
             @click="selectContact(contact)"
           ></button>
         </div>
-        <article class="sonar-instructions surface--light">
+        <Card
+          tag="article"
+          class="sonar-instructions surface--light"
+          :background="{ color: 'bg--info' }"
+        >
           <h4>How does sonar work?</h4>
           <p>Sound travels out, bounces off an object, then comes back as an <strong>echo</strong>.</p>
           <div class="sonar-how" aria-label="Sound goes out and an echo returns">
@@ -266,27 +272,27 @@ defineExpose({ clearTimers, resetSonar });
           <p class="sonar-action-hint" aria-live="polite">
             {{ sonarPingInProgress ? 'Waiting for the echo...' : sonarPinged ? 'Echoes found! Pick a glowing dot.' : 'Send a ping to find something.' }}
           </p>
-        </article>
+        </Card>
       </div>
-    </div>
+    </Card>
   </div>
 
   <div v-else-if="m5.phase === 'tracking'" class="m5-phase">
-    <div class="m5-panel tracking-card">
+    <Card class="m5-panel tracking-card">
       <div class="tracking-spinner" aria-hidden="true"></div>
       <h4>Signal found!</h4>
       <p>Opening the camera...</p>
-    </div>
+    </Card>
   </div>
 
   <div v-else-if="m5.phase === 'observe'" class="m5-phase">
-    <div class="m5-panel">
-      <div class="m5-status-strip surface--light">
+    <Card class="m5-panel">
+      <Callout class="m5-status-strip surface--light">
         <span><span class="m5-status-light"></span>Live observation feed</span>
         <span>{{
           m5.contactId ? `Contact ${m5.contactId} acquired` : "Contact acquired"
         }}</span>
-      </div>
+      </Callout>
       <div class="creature-console">
         <div class="creature-feed">
           <span class="live-badge">Live feed</span>
@@ -296,7 +302,7 @@ defineExpose({ clearTimers, resetSonar });
             alt="Deep-sea organism selected for observation"
           />
         </div>
-        <article v-if="!lost" class="camera-side-card">
+        <Card tag="article" v-if="!lost" class="camera-side-card">
           <h4>Creature spotted!</h4>
           <p>Take a photo before it swims away!</p>
           <button
@@ -313,8 +319,8 @@ defineExpose({ clearTimers, resetSonar });
               Take photo
             </span>
           </button>
-        </article>
-        <article v-else class="camera-side-card">
+        </Card>
+        <Card tag="article" v-else class="camera-side-card">
           <h4>Too late!</h4>
           <p>The animal swam away. Try another signal.</p>
           <button
@@ -324,17 +330,17 @@ defineExpose({ clearTimers, resetSonar });
           >
             <span>Find another animal</span>
           </button>
-        </article>
+        </Card>
       </div>
-    </div>
+    </Card>
   </div>
 
   <div v-else-if="m5.phase === 'capture'" class="m5-phase">
-    <div class="m5-panel tracking-card">
+    <Card class="m5-panel tracking-card">
       <div style="font-size: 4rem" aria-hidden="true">📷</div>
       <h4>Photo captured!</h4>
       <p>Opening your last photo...</p>
-    </div>
+    </Card>
   </div>
 
   <div v-else-if="m5.phase === 'drawing'" class="m5-phase">
@@ -346,7 +352,7 @@ defineExpose({ clearTimers, resetSonar });
           alt="Static image of the deep-sea organism for scientific drawing"
         />
       </div>
-      <article class="drawing-instructions-card surface--light">
+      <Card tag="article" class="drawing-instructions-card surface--light">
         <div class="record-steps" aria-label="Photo and drawing steps">
           <span class="record-step-done">✓ Photo taken</span>
           <span class="record-step-current">2. Draw it!</span>
@@ -363,7 +369,7 @@ defineExpose({ clearTimers, resetSonar });
           />
           <span>I've finished my drawing.</span>
         </label>
-      </article>
+      </Card>
     </div>
   </div>
 </template>
@@ -384,28 +390,30 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .m5-panel {
-  margin-top: 18px;
-  padding: 18px;
-  border: 3px solid var(--mission-border);
-  border-radius: 20px;
-  background: var(--mission-bg-alt);
-  box-shadow: 0 5px 0 var(--mission-shadow);
+  --ui-bg: var(--mission-bg-alt);
+  --ui-border-color: var(--mission-border);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
+  --ui-padding: var(--padding--lg);
+  --ui-margin: var(--margin--lg) 0 0;
 }
 
 .m5-status-strip {
+  --ui-bg: var(--bg--info);
+  --ui-border-color: var(--line);
+  --ui-border-width: var(--border-width--md);
+  --ui-radius: var(--radius--sm);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--md);
+  --ui-margin: 0 0 var(--margin--lg);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  padding: 10px 12px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: var(--blue--soft);
-  color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  gap: var(--space--md);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--extrabold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -413,9 +421,9 @@ defineExpose({ clearTimers, resetSonar });
   display: inline-block;
   width: 10px;
   height: 10px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: var(--green);
+  margin-right: var(--margin--sm);
+  border-radius: var(--radius--round);
+  background: var(--bg--success--strong);
   box-shadow: 0 0 0 4px rgba(0, 199, 122, 0.14);
   vertical-align: -1px;
 }
@@ -423,7 +431,7 @@ defineExpose({ clearTimers, resetSonar });
 .sonar-layout {
   display: grid;
   grid-template-columns: minmax(350px, 1.15fr) minmax(230px, 0.85fr);
-  gap: 18px;
+  gap: var(--space--lg);
   align-items: center;
 }
 
@@ -433,8 +441,8 @@ defineExpose({ clearTimers, resetSonar });
   aspect-ratio: 1;
   margin: 0 auto;
   overflow: hidden;
-  border: 4px solid var(--exp-cyan);
-  border-radius: 50%;
+  border: var(--border-width--xl) solid var(--exp-cyan);
+  border-radius: var(--radius--round);
   background:
     linear-gradient(rgba(57, 211, 255, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(57, 211, 255, 0.08) 1px, transparent 1px),
@@ -455,8 +463,8 @@ defineExpose({ clearTimers, resetSonar });
   content: "";
   position: absolute;
   inset: 16.66%;
-  border: 1px solid rgba(117, 221, 232, 0.38);
-  border-radius: 50%;
+  border: var(--border-width--sm) solid rgba(117, 221, 232, 0.38);
+  border-radius: var(--radius--round);
   pointer-events: none;
 }
 
@@ -490,7 +498,7 @@ defineExpose({ clearTimers, resetSonar });
   position: absolute;
   inset: 0;
   z-index: 2;
-  border-radius: 50%;
+  border-radius: var(--radius--round);
   background: conic-gradient(
     from 0deg,
     transparent 0deg 314deg,
@@ -511,7 +519,7 @@ defineExpose({ clearTimers, resetSonar });
   width: 10px;
   height: 10px;
   translate: -50% -50%;
-  border-radius: 50%;
+  border-radius: var(--radius--round);
   background: var(--exp-cyan);
   box-shadow: 0 0 16px var(--exp-cyan);
   pointer-events: none;
@@ -527,7 +535,7 @@ defineExpose({ clearTimers, resetSonar });
   translate: -50% -50%;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius--round);
   background: transparent;
   cursor: pointer;
 }
@@ -536,8 +544,8 @@ defineExpose({ clearTimers, resetSonar });
   content: "";
   position: absolute;
   inset: 8px;
-  border-radius: 50%;
-  background: var(--yellow--soft);
+  border-radius: var(--radius--round);
+  background: var(--bg--highlight);
   box-shadow:
     0 0 8px var(--yellow),
     0 0 18px rgba(255, 205, 29, 0.85);
@@ -549,8 +557,8 @@ defineExpose({ clearTimers, resetSonar });
   content: "";
   position: absolute;
   inset: 2px;
-  border: 1px solid rgba(255, 240, 168, 0.5);
-  border-radius: 50%;
+  border: var(--border-width--sm) solid rgba(255, 240, 168, 0.5);
+  border-radius: var(--radius--round);
   animation: sonar-ring-pulse 1.7s ease-out infinite;
   animation-delay: var(--contact-delay, 0s);
 }
@@ -562,36 +570,37 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .sonar-instructions {
+  --ui-border-color: var(--line);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--lg);
+  --ui-margin: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 18px;
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  background: var(--blue--soft);
-  color: var(--text);
 }
 
 .sonar-instructions :deep(h4) {
-  margin: 0 0 8px;
+  margin: 0 0 var(--margin--sm);
   font-size: 1.15rem;
 }
 
 .sonar-instructions :deep(p) {
-  margin: 0 0 12px;
+  margin: 0 0 var(--margin--md);
   color: var(--text);
   line-height: 1.55;
 }
 
 .sonar-legend {
   display: grid;
-  gap: 8px;
-  margin-top: 8px;
-  padding-top: 12px;
-  border-top: 2px dashed rgba(48, 51, 47, 0.26);
+  gap: var(--space--sm);
+  margin-top: var(--margin--sm);
+  padding-top: var(--padding--md);
+  border-top: var(--border-width--md) dashed rgba(48, 51, 47, 0.26);
   color: var(--text);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 /* Sonar sweep + contact reveal */
@@ -626,7 +635,7 @@ defineExpose({ clearTimers, resetSonar });
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 16px;
+  gap: var(--space--lg);
   text-align: center;
   background:
     radial-gradient(
@@ -635,15 +644,15 @@ defineExpose({ clearTimers, resetSonar });
       transparent 14rem
     ),
     #031827;
-  color: white;
+  color: var(--text--on-accent);
 }
 
 .tracking-spinner {
   width: 92px;
   height: 92px;
-  border: 8px solid rgba(117, 221, 232, 0.16);
+  border: var(--border-width--xl--bold) solid rgba(117, 221, 232, 0.16);
   border-top-color: var(--exp-cyan);
-  border-radius: 50%;
+  border-radius: var(--radius--round);
   animation: mission5-spin 0.85s linear infinite;
 }
 
@@ -659,7 +668,7 @@ defineExpose({ clearTimers, resetSonar });
 .creature-console {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
-  gap: 18px;
+  gap: var(--space--lg);
   align-items: stretch;
 }
 
@@ -669,8 +678,8 @@ defineExpose({ clearTimers, resetSonar });
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 4px solid var(--exp-cyan);
-  border-radius: 20px;
+  border: var(--border-width--xl) solid var(--exp-cyan);
+  border-radius: var(--radius--md);
   background:
     radial-gradient(
       circle at 50% 36%,
@@ -702,7 +711,7 @@ defineExpose({ clearTimers, resetSonar });
   width: 100%;
   height: 390px;
   object-fit: contain;
-  padding: 14px;
+  padding: var(--padding--lg);
   filter: saturate(0.92) contrast(1.04);
   animation: creature-feed-in 0.55s ease-out;
 }
@@ -713,14 +722,14 @@ defineExpose({ clearTimers, resetSonar });
   top: 12px;
   left: 12px;
   z-index: 3;
-  padding: 7px 10px;
-  border: 2px solid white;
-  border-radius: 999px;
+  padding: var(--padding--sm) var(--padding--md);
+  border: var(--border-width--md) solid white;
+  border-radius: var(--radius--pill);
   background: rgba(0, 199, 122, 0.88);
-  color: white;
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  color: var(--text--on-accent);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--black);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -729,14 +738,17 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .camera-side-card {
+  --ui-bg: var(--mission-bg-alt);
+  --ui-border-color: var(--mission-border);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--xl);
+  --ui-margin: 0;
+  --ui-color: var(--mission-text);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 20px;
-  border: 3px solid var(--mission-border);
-  border-radius: 18px;
-  background: var(--mission-bg-alt);
-  color: var(--mission-text);
 }
 
 /* Observation GIF swims off to the left when the 10 second window ends */
@@ -749,28 +761,28 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .camera-side-card :deep(h4) {
-  margin: 0 0 8px;
-  font-size: 1.2rem;
+  margin: 0 0 var(--margin--sm);
+  font-size: var(--font-size--lg);
 }
 
 .camera-side-card :deep(p) {
-  margin: 0 0 14px;
+  margin: 0 0 var(--margin--lg);
   color: var(--mission-muted);
   line-height: 1.55;
 }
 
 .capture-button {
   width: 100%;
-  --background-colour: var(--green);
-  color: white !important;
-  font-size: 1.05rem;
+  --background-colour: var(--bg--success--strong);
+  color: var(--text--on-accent) !important;
+  font-size: var(--font-size--base);
 }
 
 .capture-button-content {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space--md);
   width: 100%;
   white-space: nowrap;
 }
@@ -783,25 +795,27 @@ defineExpose({ clearTimers, resetSonar });
 .drawing-mission-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.82fr);
-  gap: 18px;
+  gap: var(--space--lg);
   align-items: stretch;
 }
 
 .drawing-instructions-card {
-  padding: 20px;
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  background: var(--yellow--soft);
-  color: var(--text);
+  --ui-bg: var(--bg--highlight);
+  --ui-border-color: var(--line);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--xl);
+  --ui-margin: 0;
 }
 
 .drawing-instructions-card :deep(h4) {
-  margin: 0 0 8px;
-  font-size: 1.22rem;
+  margin: 0 0 var(--margin--sm);
+  font-size: var(--font-size--lg);
 }
 
 .drawing-instructions-card :deep(p) {
-  margin: 0 0 12px;
+  margin: 0 0 var(--margin--md);
   color: var(--text);
   line-height: 1.55;
 }
@@ -809,15 +823,15 @@ defineExpose({ clearTimers, resetSonar });
 .drawing-finish-check {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 10px;
+  gap: var(--space--md);
   align-items: center;
-  margin-top: 16px;
-  padding: 13px 14px;
-  border: 2px solid var(--mission-border);
-  border-radius: 14px;
+  margin-top: var(--margin--lg);
+  padding: var(--padding--md) var(--padding--lg);
+  border: var(--border-width--md) solid var(--mission-border);
+  border-radius: var(--radius--sm);
   background: var(--mission-bg-alt);
   color: var(--mission-text);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   cursor: pointer;
 }
 @media (max-width: 1280px) {
@@ -838,8 +852,8 @@ defineExpose({ clearTimers, resetSonar });
   position: absolute;
   z-index: 4;
   inset: 16%;
-  border: 3px solid var(--exp-cyan);
-  border-radius: 50%;
+  border: var(--border-width--lg) solid var(--exp-cyan);
+  border-radius: var(--radius--round);
   pointer-events: none;
 }
 
@@ -883,47 +897,47 @@ defineExpose({ clearTimers, resetSonar });
 .sonar-how {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space--sm);
   align-items: center;
-  margin: 4px 0 14px;
-  font-size: 0.79rem;
-  font-weight: 800;
+  margin: var(--space--xs) 0 var(--margin--lg);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--extrabold);
 }
 
 .sonar-how span:first-child,
 .sonar-how span:last-child {
-  padding: 7px 9px;
-  border: 2px solid var(--line);
-  border-radius: 9px;
+  padding: var(--padding--sm);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   background: white;
 }
 
 .sonar-ping-button {
   width: 100%;
   min-width: 0;
-  font-size: 0.83rem;
+  font-size: var(--font-size--sm);
 }
 
 /* inside .sonar-instructions, so it must beat its :deep(p) margin */
 .sonar-instructions .sonar-action-hint {
-  margin: 10px 0 0;
-  font-size: 0.85rem;
-  font-weight: 700;
+  margin: var(--margin--md) 0 0;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 .record-steps {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-size: 0.78rem;
-  font-weight: 800;
+  gap: var(--space--sm);
+  margin-bottom: var(--margin--md);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--extrabold);
 }
 
 .record-steps span {
-  padding: 7px 9px;
-  border: 2px solid var(--line);
-  border-radius: 9px;
+  padding: var(--padding--sm);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
 .record-step-done { background: #def6e9; }

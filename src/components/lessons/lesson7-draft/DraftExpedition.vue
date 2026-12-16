@@ -29,6 +29,8 @@ import {
   watchEffect,
 } from "vue";
 import Modal from "@/components/ui/Modal.vue";
+import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 import MissionPanel from "./SidePanels/DraftMissionPanel.vue";
 import SciencePanel from "./SidePanels/DraftSciencePanel.vue";
 import DragDrop from "@/components/activities/DragDrop.vue";
@@ -254,7 +256,7 @@ function choiceClass(stageId, value) {
   if (state.selections[s.selectionKey] !== value) return null;
   const mark =
     marks[stageId] ?? (state.completedStages[stageId] ? "correct" : null);
-  return ["selected", mark];
+  return ["selected", mark, "surface--light"];
 }
 
 const fishPreview = computed(() =>
@@ -1301,7 +1303,7 @@ onBeforeUnmount(() => {
         >
           <div ref="stageScreen" class="stage-screen">
             <section v-if="!state.started" class="start-screen">
-              <div class="start-card pop-in">
+              <Card class="start-card">
                 <p class="start-eyebrow">Expedition Log · Deep Sea Explorers</p>
                 <h3>Click start to dive into the deep</h3>
                 <p>
@@ -1316,7 +1318,7 @@ onBeforeUnmount(() => {
                 >
                   <span>START EXPEDITION</span>
                 </button>
-              </div>
+              </Card>
             </section>
 
             <!-- Teacher-only grid of every stage in the current mission -->
@@ -1697,7 +1699,7 @@ onBeforeUnmount(() => {
                         <h4>{{ c.title }}</h4>
                       </button>
                     </div>
-                  </article>
+                  </Card>
                 </MissionStage>
 
                 <MissionStage
@@ -1978,9 +1980,9 @@ onBeforeUnmount(() => {
                       <h4>{{ c.title }}</h4>
                     </button>
                   </div>
-                  <div
+                  <Card
                     v-if="state.completedStages['m5-identify']"
-                    class="m5-complete-card pop-in"
+                    class="m5-complete-card surface--light"
                   >
                     <template
                       v-for="species in mission5SpeciesPool.filter(
@@ -2005,7 +2007,7 @@ onBeforeUnmount(() => {
                         <p>{{ species.note }}</p>
                       </div>
                     </template>
-                  </div>
+                  </Card>
                 </MissionStage>
 
                 <MissionStage
@@ -2020,7 +2022,7 @@ onBeforeUnmount(() => {
                     Explore animals from different ocean depths.
                   </p>
                   <p
-                    class="activity-prompt"
+                    class="activity-prompt surface--light"
                     v-html="promptOf('m5-field-guide')"
                   ></p>
 
@@ -2062,24 +2064,24 @@ onBeforeUnmount(() => {
 .banner-actions {
   display: inline-flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space--md);
   align-items: center;
 }
 
 /* tablets: slightly smaller buttons so the banner needs less height */
 @media (max-width: 1000px), (max-height: 820px) {
   .banner-actions {
-    gap: 6px;
+    gap: var(--space--sm);
   }
   .banner-actions .expedition-button {
     min-width: 96px;
-    padding: 5px 14px;
-    font-size: 0.8rem;
+    padding: var(--space--xs) var(--padding--lg);
+    font-size: var(--font-size--sm);
   }
 }
 
 /* Lesson 7 draft only; the standard Lesson 7 never imports this file. */
-.draft-drawing-help { margin: 12px 0; padding: 10px 12px; border: 2px solid #82bed3; border-radius: 10px; background: #f2fbff; color: #133b4c; }
+.draft-drawing-help { margin: var(--margin--md) 0; padding: var(--padding--md); border: var(--border-width--md) solid #82bed3; border-radius: var(--radius--sm); background: #f2fbff; color: #133b4c; }
 .draft-drawing-help summary { cursor: pointer; font-weight: 750; }
 .draft-drawing-help ol { margin: 9px 0; padding-left: 23px; }
 
@@ -2141,7 +2143,7 @@ onBeforeUnmount(() => {
     --dd-item-size: 68px;
     --dd-ink: var(--charcoal, #30332f);
     --dd-accent: var(--exp-cyan, #39d3ff);
-    margin-top: 18px;
+    margin-top: var(--margin--lg);
   }
 
   /* ---------- two-box board ---------- */
@@ -2149,16 +2151,16 @@ onBeforeUnmount(() => {
   .dd-board {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--space--lg);
   }
 
   .dd-reference,
   .dd-target {
     position: relative;
     aspect-ratio: 4 / 3;
-    border: 3px solid var(--dd-ink);
-    border-radius: 18px;
-    box-shadow: 0 4px 0 rgba(48, 51, 47, 0.2);
+    border: var(--border-width--lg) solid var(--dd-ink);
+    border-radius: var(--radius--md);
+    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
     overflow: hidden;
   }
 
@@ -2167,7 +2169,7 @@ onBeforeUnmount(() => {
     place-items: center;
     background: #071a30;
     color: var(--exp-muted, #aac6d8);
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
     text-align: center;
   }
 
@@ -2190,7 +2192,7 @@ onBeforeUnmount(() => {
         rgba(48, 51, 47, 0.06) 0 1px,
         transparent 1px 28px
       ),
-      white;
+      var(--bg--surface);
   }
 
   .dd-caption {
@@ -2198,9 +2200,9 @@ onBeforeUnmount(() => {
     top: 8px;
     left: 12px;
     z-index: 1;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
+    font-size: var(--font-size--xs);
+    font-weight: var(--font-weight--extrabold);
+    letter-spacing: var(--letter-spacing--sm);
     text-transform: uppercase;
     color: var(--dd-ink);
     opacity: 0.6;
@@ -2215,8 +2217,8 @@ onBeforeUnmount(() => {
     box-sizing: border-box;
     width: var(--dd-item-size);
     height: var(--dd-item-size);
-    border: 3px dashed rgba(48, 51, 47, 0.45);
-    border-radius: 50%;
+    border: var(--border-width--lg) dashed rgba(48, 51, 47, 0.45);
+    border-radius: var(--radius--round);
     background: rgba(57, 211, 255, 0.08);
     transition:
       background 0.15s ease,
@@ -2276,14 +2278,14 @@ onBeforeUnmount(() => {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
+    gap: var(--space--lg);
     min-height: calc(var(--dd-item-size) + 28px);
-    margin-top: 18px;
-    padding: 14px;
-    border: 3px solid var(--dd-ink);
-    border-radius: 18px;
+    margin-top: var(--margin--lg);
+    padding: var(--padding--lg);
+    border: var(--border-width--lg) solid var(--dd-ink);
+    border-radius: var(--radius--md);
     background: var(--soft-blue, #dff3ff);
-    box-shadow: 0 4px 0 rgba(48, 51, 47, 0.2);
+    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
   }
 
   [data-dd-item] {
@@ -2292,10 +2294,10 @@ onBeforeUnmount(() => {
     box-sizing: border-box;
     width: var(--dd-item-size);
     height: var(--dd-item-size);
-    border: 3px solid var(--dd-ink);
-    border-radius: 50%;
+    border: var(--border-width--lg) solid var(--dd-ink);
+    border-radius: var(--radius--round);
     background: white;
-    box-shadow: 0 3px 0 rgba(48, 51, 47, 0.3);
+    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.3);
     cursor: grab;
     touch-action: none;
     user-select: none;
@@ -2371,8 +2373,8 @@ onBeforeUnmount(() => {
 
   /* Pieces of the rust diagram (RustDiagram): the jar labels. */
   .im-diagram-piece text {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: var(--font-size--sm);
+    font-weight: var(--font-weight--bold);
     fill: var(--dd-ink, #30332f);
   }
 }
@@ -2421,7 +2423,7 @@ onBeforeUnmount(() => {
   --soft-blue: #e4f5ff;
 
   .expedition-page.page {
-    padding: 18px 0 0;
+    padding: var(--padding--lg) 0 0;
 
     font-family: "IBM Plex Mono", monospace;
   }
@@ -2434,22 +2436,22 @@ onBeforeUnmount(() => {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 18px;
+    gap: var(--space--lg);
     /* never squashed below its content: with overflow hidden a flex item
        may otherwise shrink to fit short screens (iPad) and clip the buttons */
     flex-shrink: 0;
     min-height: fit-content;
-    padding: 18px 24px;
-    margin-bottom: 12px;
+    padding: var(--padding--lg) var(--padding--xl);
+    margin-bottom: var(--margin--md);
 
     background-image: url("@/assets/lesson7/expedition-banner.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    border: 3px solid var(--exp-cyan);
-    border-radius: 24px;
+    border: var(--border-width--lg) solid var(--exp-cyan);
+    border-radius: var(--radius--lg);
     box-shadow: var(--exp-shadow);
-    color: white;
+    color: var(--text--on-accent);
   }
 
   .expedition-banner::after {
@@ -2461,10 +2463,10 @@ onBeforeUnmount(() => {
     height: 5px;
     background: linear-gradient(
       90deg,
-      var(--green),
-      var(--blue),
-      var(--purple),
-      var(--orange)
+      var(--bg--success--strong),
+      var(--bg--info--strong),
+      var(--bg--accent--strong),
+      var(--bg--danger--strong)
     );
   }
 
@@ -2498,7 +2500,7 @@ onBeforeUnmount(() => {
     width: var(--glow-size);
     height: var(--glow-size);
     transform: translate(-50%, -50%);
-    border-radius: 50%;
+    border-radius: var(--radius--round);
     pointer-events: none;
 
     background: radial-gradient(
@@ -2522,7 +2524,7 @@ onBeforeUnmount(() => {
 
   .expedition-banner h1 {
     margin: 0;
-    color: white;
+    color: var(--text--on-accent);
     font-size: clamp(1.5rem, 5vw, 4.8rem);
     line-height: 0.95;
     letter-spacing: -0.04em;
@@ -2531,7 +2533,7 @@ onBeforeUnmount(() => {
   }
 
   .expedition-banner h2 {
-    margin: 8px 0 0;
+    margin: var(--margin--sm) 0 0;
     color: var(--exp-cyan);
     font-size: clamp(0.5rem, 2vw, 1.55rem);
     letter-spacing: 0.12em;
@@ -2546,23 +2548,23 @@ onBeforeUnmount(() => {
   /* ---------- teacher stage overview ---------- */
 
   .stage-overview-button {
-    --background-colour: var(--purple);
+    --background-colour: var(--bg--accent--strong);
   }
 
   .stage-overview {
     min-height: 600px;
-    padding: 26px;
+    padding: var(--padding--xl);
     color: var(--exp-white);
     animation: pop-fade-in 0.35s ease;
   }
 
   .stage-overview-header {
     width: min(920px, 100%);
-    margin: 0 auto 18px;
+    margin: 0 auto var(--margin--lg);
   }
 
   .stage-overview-header h3 {
-    margin: 4px 0 6px;
+    margin: var(--space--xs) 0 var(--margin--sm);
     font-family: "Oxanium", sans-serif;
     font-size: clamp(1.4rem, 2.6vw, 2rem);
   }
@@ -2575,7 +2577,7 @@ onBeforeUnmount(() => {
   .stage-overview-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 16px;
+    gap: var(--space--lg);
     width: min(920px, 100%);
     margin: 0 auto;
   }
@@ -2585,12 +2587,12 @@ onBeforeUnmount(() => {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-    padding: 12px;
+    gap: var(--space--md);
+    padding: var(--padding--md);
     background: var(--mission-bg);
-    border: 3px solid rgba(117, 221, 232, 0.35);
-    border-radius: 18px;
-    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+    border: var(--border-width--lg) solid rgba(117, 221, 232, 0.35);
+    border-radius: var(--radius--md);
+    box-shadow: 0 var(--shadow--size--md) 0 rgba(0, 0, 0, 0.3);
     color: var(--exp-white);
     font: inherit;
     text-align: left;
@@ -2607,7 +2609,7 @@ onBeforeUnmount(() => {
   }
 
   .stage-overview-card.current {
-    border-color: var(--yellow);
+    border-color: var(--line--highlight);
   }
 
   .stage-overview-card.complete .stage-progress-chip {
@@ -2621,7 +2623,7 @@ onBeforeUnmount(() => {
     right: 5px;
     display: none;
     margin: 0;
-    padding: 5px 10px;
+    padding: var(--space--xs) var(--padding--md);
     background:
       linear-gradient(
         180deg,
@@ -2631,14 +2633,14 @@ onBeforeUnmount(() => {
       ),
       var(--background-colour, var(--exp-cyan));
     border: none;
-    border-radius: 99px;
+    border-radius: var(--radius--lg);
     box-shadow:
       0 4px 0 color-mix(in srgb, var(--background-colour) 55%, black 45%),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -4px 6px rgba(0, 0, 0, 0.18);
     color: var(--exp-navy);
     font-size: small;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
     animation: glow-pulse 3s ease-in-out infinite;
   }
 
@@ -2648,7 +2650,7 @@ onBeforeUnmount(() => {
 
   .stage-overview-card strong {
     font-family: "Oxanium", sans-serif;
-    font-size: 1rem;
+    font-size: var(--font-size--base);
     line-height: 1.25;
   }
 
@@ -2657,7 +2659,7 @@ onBeforeUnmount(() => {
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: rgba(57, 211, 255, 0.08);
-    border-radius: 12px;
+    border-radius: var(--radius--sm);
   }
 
   .stage-overview-media :is(img, video) {
@@ -2681,7 +2683,7 @@ onBeforeUnmount(() => {
   .console-heading,
   .mission-label {
     font-family: "Press Start 2P", sans-serif;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
   }
 
   .mission-window-bar,
@@ -2752,7 +2754,7 @@ onBeforeUnmount(() => {
       minmax(0, 1fr)
       minmax(235px, 0.3fr);
     grid-template-rows: minmax(0, 1fr);
-    gap: 12px;
+    gap: var(--space--md);
     flex: 1 1 auto;
     min-height: 0;
   }
@@ -2761,34 +2763,34 @@ onBeforeUnmount(() => {
     position: relative;
     min-width: 0;
     background: var(--exp-navy-dark);
-    border: 3px solid var(--exp-cyan);
-    border-radius: 22px;
+    border: var(--border-width--lg) solid var(--exp-cyan);
+    border-radius: var(--radius--md);
     box-shadow: var(--exp-shadow);
-    color: white;
+    color: var(--text--on-accent);
     overflow: hidden;
   }
 
   .console-heading {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: var(--space--sm);
     min-height: 52px;
     margin: 0;
-    padding: 12px 15px;
-    border-bottom: 2px solid rgba(117, 221, 232, 0.35);
+    padding: var(--padding--md) var(--padding--lg);
+    border-bottom: var(--border-width--md) solid rgba(117, 221, 232, 0.35);
     background: rgba(255, 255, 255, 0.025);
-    color: white;
-    font-size: 0.86rem;
-    font-weight: 800;
-    letter-spacing: 0.09em;
+    color: var(--text--on-accent);
+    font-size: var(--font-size--sm);
+    font-weight: var(--font-weight--extrabold);
+    letter-spacing: var(--letter-spacing--sm);
     text-transform: uppercase;
   }
 
   .console-heading .light {
     width: 10px;
     height: 10px;
-    border-radius: 50%;
-    background: var(--green);
+    border-radius: var(--radius--round);
+    background: var(--bg--success--strong);
     box-shadow:
       18px 0 0 var(--yellow),
       36px 0 0 var(--orange);
@@ -2832,37 +2834,35 @@ onBeforeUnmount(() => {
   }
 
   .start-card {
+    --ui-bg: linear-gradient(145deg, rgba(10, 174, 217, 0.96), rgba(78, 50, 232, 0.88));
+    --ui-border-color: var(--exp-cyan);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--lg);
+    --ui-shadow: 0 10px 0 rgba(0, 0, 0, 0.34);
+    --ui-padding: 42px var(--padding--xl);
+    --ui-color: var(--text--on-accent);
+    --ui-margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-
     width: min(760px, 92%);
-    padding: 42px 28px;
-    border: 3px solid var(--exp-cyan);
-    border-radius: 28px;
-    background: linear-gradient(
-      145deg,
-      rgba(10, 174, 217, 0.96),
-      rgba(78, 50, 232, 0.88)
-    );
-    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.34);
   }
 
   .start-card .start-eyebrow {
-    margin: 0 0 12px;
+    margin: 0 0 var(--margin--md);
     color: var(--soft-yellow);
-    font-weight: 800;
+    font-weight: var(--font-weight--extrabold);
     text-transform: uppercase;
     letter-spacing: 0.12em;
   }
 
   .start-card h3 {
-    margin: 0 auto 22px;
+    margin: 0 auto var(--margin--xl);
     max-width: 680px;
-    color: white;
+    color: var(--text--on-accent);
     font-family: "Press Start 2P", "Courier New", monospace;
     font-size: clamp(1.1rem, 2.6vw, 2.1rem);
-    font-weight: 400;
+    font-weight: var(--font-weight--regular);
     line-height: 1.5;
     text-transform: uppercase;
     text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
@@ -2870,16 +2870,16 @@ onBeforeUnmount(() => {
 
   .start-card p {
     max-width: 620px;
-    margin: 0 auto 24px;
+    margin: 0 auto var(--margin--xl);
     color: rgba(255, 255, 255, 0.9);
     line-height: 1.6;
   }
 
   .start-button {
-    --background-colour: var(--green);
-    color: white !important;
+    --background-colour: var(--bg--success--strong);
+    color: var(--text--on-accent) !important;
     font-size: 1.1rem;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--letter-spacing--sm);
     text-transform: uppercase;
   }
 
@@ -2887,12 +2887,12 @@ onBeforeUnmount(() => {
     display: none;
     min-height: 600px;
     margin: 0;
-    padding: 26px;
+    padding: var(--padding--xl);
     border: 0;
     border-radius: 0;
     box-shadow: none;
     background: transparent;
-    color: white;
+    color: var(--text--on-accent);
   }
 
   /* one grid cell that every MissionStage shares, so a stage swiping out
@@ -2908,12 +2908,12 @@ onBeforeUnmount(() => {
   .mission-image-container {
     display: grid;
     place-items: center;
-    margin-top: 15px;
+    margin-top: var(--margin--lg);
   }
 
   .mission-image-container img {
     width: 50%;
-    border-radius: 14px;
+    border-radius: var(--radius--sm);
   }
 
   /* Stacks the camera gif over the static rusted-hercules image, both
@@ -2935,7 +2935,7 @@ onBeforeUnmount(() => {
     max-width: 100%;
     max-height: 100%;
     width: 400px;
-    border-radius: 14px;
+    border-radius: var(--radius--sm);
     object-fit: contain;
   }
 
@@ -2953,14 +2953,14 @@ onBeforeUnmount(() => {
 
   .mission-label {
     display: inline-block;
-    margin: 0 0 9px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--purple);
-    color: white !important;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    margin: 0 0 var(--margin--sm);
+    padding: var(--space--xs) var(--padding--md);
+    border-radius: var(--radius--pill);
+    background: var(--bg--accent--strong);
+    color: var(--text--on-accent) !important;
+    font-size: var(--font-size--xs);
+    font-weight: var(--font-weight--extrabold);
+    letter-spacing: var(--letter-spacing--sm);
     text-transform: uppercase;
   }
 
@@ -2969,12 +2969,12 @@ onBeforeUnmount(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 0 0 10px 15px;
+    margin: 0 0 var(--margin--md) var(--margin--lg);
     max-width: 150px;
   }
 
   .mission-image-zoom-container p {
-    margin: 5px 0 0;
+    margin: var(--space--xs) 0 0;
     text-align: center;
   }
 
@@ -2983,8 +2983,8 @@ onBeforeUnmount(() => {
     height: 120px;
     padding: 0;
     overflow: hidden;
-    border: 2px solid var(--mission-border);
-    border-radius: 10px;
+    border: var(--border-width--md) solid var(--mission-border);
+    border-radius: var(--radius--sm);
     background: var(--mission-bg-alt);
     cursor: zoom-in;
   }
@@ -2997,23 +2997,23 @@ onBeforeUnmount(() => {
   }
 
   .mission-subtitle {
-    margin: 0 0 20px;
+    margin: 0 0 var(--margin--xl);
     color: var(--mission-muted);
     line-height: 1.55;
   }
 
   .choice-card {
     position: relative;
-    padding: 18px;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
+    padding: var(--padding--lg);
+    border: var(--border-width--lg) solid var(--mission-border);
+    border-radius: var(--radius--md);
     background: var(--mission-bg-alt);
-    box-shadow: 0 4px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
   }
 
   .choice-card h4 {
-    margin: 0 0 7px;
-    font-size: 1rem;
+    margin: 0 0 var(--margin--sm);
+    font-size: var(--font-size--base);
     color: var(--mission-text);
   }
 
@@ -3027,8 +3027,8 @@ onBeforeUnmount(() => {
   .choice-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 18px;
+    gap: var(--space--lg);
+    margin-top: var(--margin--lg);
   }
 
   .choice-card {
@@ -3045,13 +3045,13 @@ onBeforeUnmount(() => {
 
   .choice-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 7px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
   }
 
   .choice-card.selected,
   .choice-card.correct,
   .choice-card.incorrect {
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   .choice-card.selected h4,
@@ -3060,30 +3060,30 @@ onBeforeUnmount(() => {
   .choice-card.selected p,
   .choice-card.correct p,
   .choice-card.incorrect p {
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   .choice-card.selected {
     background: var(--soft-yellow);
-    border-color: var(--purple);
-    box-shadow: 0 5px 0 var(--purple);
+    border-color: var(--line--accent);
+    box-shadow: 0 var(--shadow--size--md) 0 var(--line--accent);
   }
 
   .choice-card.correct {
     background: var(--soft-green);
-    border-color: var(--green);
+    border-color: var(--line--success);
   }
 
   .choice-card.incorrect {
     background: var(--soft-orange);
-    border-color: var(--orange);
+    border-color: var(--line--danger);
   }
 
   .expedition-button {
     position: relative;
     width: fit-content;
     min-width: 120px;
-    padding: 8px 22px;
+    padding: var(--padding--sm) var(--padding--xl);
 
     background:
       linear-gradient(
@@ -3097,10 +3097,10 @@ onBeforeUnmount(() => {
         var(--background-colour, var(--exp-cyan)) 70%,
         transparent
       ) !important;
-    color: white;
+    color: var(--text--on-accent);
 
     border: none;
-    border-radius: 99px;
+    border-radius: var(--radius--lg);
 
     box-shadow:
       0 4px 0
@@ -3113,8 +3113,8 @@ onBeforeUnmount(() => {
       inset 0 -4px 6px rgba(0, 0, 0, 0.18);
 
     font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: var(--font-size--base);
+    font-weight: var(--font-weight--bold);
     cursor: pointer;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
 
@@ -3147,11 +3147,11 @@ onBeforeUnmount(() => {
     display: grid;
     place-items: center;
     line-height: 1;
-    font-size: 2rem;
+    font-size: var(--font-size--xl);
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius--round);
+    border: var(--border-width--sm) solid rgba(255, 255, 255, 0.35);
     opacity: 0.35;
 
     z-index: 1;
@@ -3162,7 +3162,7 @@ onBeforeUnmount(() => {
 
   .sonar-contact.selected::before {
     inset: 3px;
-    background: var(--green);
+    background: var(--bg--success--strong);
     box-shadow:
       0 0 10px var(--green),
       0 0 28px rgba(0, 199, 122, 0.9);
@@ -3189,53 +3189,53 @@ onBeforeUnmount(() => {
   }
 
   .m5-complete-card {
+    --ui-bg: linear-gradient(145deg, var(--bg--success), var(--bg--info));
+    --ui-border-color: var(--line);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--md);
+    --ui-shadow: var(--shadow--md);
+    --ui-padding: var(--padding--xl);
+    --ui-margin: var(--margin--lg) 0 0;
     display: grid;
     grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
-    gap: 20px;
+    gap: var(--space--xl);
     align-items: center;
-    padding: 22px;
-    margin-top: 15px;
-    border: 3px solid var(--charcoal);
-    border-radius: 20px;
-    background: linear-gradient(145deg, var(--soft-green), var(--soft-blue));
-    color: var(--charcoal);
-    box-shadow: 0 5px 0 var(--charcoal);
   }
 
   .m5-complete-card img {
     width: 100%;
     max-height: 300px;
     object-fit: contain;
-    border: 3px solid var(--charcoal);
-    border-radius: 16px;
+    border: var(--border--lg);
+    border-radius: var(--radius--md);
     background: #031827;
   }
 
   .m5-complete-card h4 {
-    margin: 0 0 8px;
-    font-size: 1.55rem;
+    margin: 0 0 var(--margin--sm);
+    font-size: var(--font-size--xl);
   }
 
   .m5-complete-card p {
-    margin: 0 0 10px;
-    color: var(--charcoal);
+    margin: 0 0 var(--margin--md);
+    color: var(--text);
     line-height: 1.55;
   }
 
   .m5-complete-card .m5-scientific-name {
     font-style: italic;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
   }
 
   .m5-species-reveal {
     display: inline-block;
-    margin: 4px 0 10px;
-    padding: 7px 11px;
-    border: 2px solid var(--charcoal);
-    border-radius: 999px;
-    background: var(--yellow);
-    color: var(--charcoal);
-    font-weight: 900;
+    margin: var(--space--xs) 0 var(--margin--md);
+    padding: var(--padding--sm) var(--padding--md);
+    border: var(--border--md);
+    border-radius: var(--radius--pill);
+    background: var(--bg--highlight--strong);
+    color: var(--text);
+    font-weight: var(--font-weight--black);
   }
 
   @media (max-width: 1280px) {
@@ -3258,13 +3258,13 @@ onBeforeUnmount(() => {
 
   .stage-progress-chip {
     display: inline-block;
-    padding: 4px 10px;
-    border: 2px solid var(--charcoal);
-    border-radius: 999px;
+    padding: var(--space--xs) var(--padding--md);
+    border: var(--border-width--md) solid var(--charcoal);
+    border-radius: var(--radius--pill);
     background: var(--mint);
     color: var(--charcoal);
-    font-size: 0.72rem;
-    font-weight: 800;
+    font-size: var(--font-size--xs);
+    font-weight: var(--font-weight--extrabold);
     text-transform: uppercase;
   }
 
@@ -3272,20 +3272,22 @@ onBeforeUnmount(() => {
   .media-compare {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 18px;
+    gap: var(--space--lg);
+    margin-top: var(--margin--lg);
   }
 
   .story-copy {
-    padding: 18px;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
-    background: var(--mission-bg-alt);
-    box-shadow: 0 4px 0 var(--mission-shadow);
+    --ui-bg: var(--mission-bg-alt);
+    --ui-border-color: var(--mission-border);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--md);
+    --ui-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    --ui-padding: var(--padding--lg);
+    --ui-margin: 0;
   }
 
   .story-copy h4 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--margin--sm);
     color: var(--mission-text);
   }
 
@@ -3296,7 +3298,7 @@ onBeforeUnmount(() => {
   }
 
   .story-copy p + p {
-    margin-top: 10px;
+    margin-top: var(--margin--md);
   }
 
   /* Mission 1: a 2 x 2 grid of equal boxes; the photos fill their box */
@@ -3318,7 +3320,7 @@ onBeforeUnmount(() => {
 
   /* photos fill the whole column (no margins either side) */
   .media-compare {
-    gap: 14px;
+    gap: var(--space--lg);
   }
 
   .media-compare .media-card {
@@ -3333,14 +3335,14 @@ onBeforeUnmount(() => {
   .draw-stage-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space--lg);
     align-items: start;
   }
 
   .shallow-waters-start {
     display: flex;
     justify-content: center;
-    margin-top: 20px;
+    margin-top: var(--margin--xl);
   }
 
   .shallow-waters-start .choice-card {
@@ -3352,14 +3354,14 @@ onBeforeUnmount(() => {
   .rov-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
-    gap: 16px;
+    gap: var(--space--lg);
     align-items: stretch;
   }
 
   .rov-video {
     position: relative;
     overflow: hidden;
-    border-radius: 18px;
+    border-radius: var(--radius--md);
   }
 
   .rov-video video {
@@ -3376,53 +3378,54 @@ onBeforeUnmount(() => {
     left: 50%;
     top: 50%;
     translate: -50% -50%;
-    --background-colour: var(--green);
-    padding: 14px 26px;
+    --background-colour: var(--bg--success--strong);
+    padding: var(--padding--lg) var(--padding--xl);
     font-size: 1.1rem;
     animation: glow-pulse 1.8s ease-in-out infinite;
   }
 
   .damage-question {
-    margin: 0;
-    padding: 16px;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
-    background: var(--exp-panel);
-    color: var(--charcoal);
+    --ui-bg: var(--exp-panel);
+    --ui-border-color: var(--mission-border);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--md);
+    --ui-shadow: none;
+    --ui-padding: var(--padding--lg);
+    --ui-margin: 0;
   }
 
   .damage-question legend {
     float: left;
     width: 100%;
     color: var(--text);
-    margin-bottom: 4px;
-    font-weight: 800;
-    font-size: 1.05rem;
+    margin-bottom: var(--space--xs);
+    font-weight: var(--font-weight--extrabold);
+    font-size: var(--font-size--base);
   }
 
   .damage-question > p {
     clear: both;
     color: var(--text);
-    margin: 0 0 10px;
+    margin: 0 0 var(--margin--md);
   }
 
   .damage-options {
     display: grid;
-    gap: 8px;
+    gap: var(--space--sm);
   }
 
   .damage-option {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space--md);
     width: 100%;
-    padding: 9px 12px;
-    border: 2px solid var(--mission-border);
-    border-radius: 12px;
+    padding: var(--padding--sm) var(--padding--md);
+    border: var(--border-width--md) solid var(--mission-border);
+    border-radius: var(--radius--sm);
     background: white;
-    color: var(--charcoal);
+    color: var(--text);
     font: inherit;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
     text-align: left;
     cursor: pointer;
     transition:
@@ -3436,7 +3439,7 @@ onBeforeUnmount(() => {
 
   .damage-option.selected {
     background: var(--soft-yellow);
-    border-color: var(--purple);
+    border-color: var(--line--accent);
     box-shadow: inset 6px 0 0 var(--purple);
   }
 
@@ -3446,7 +3449,7 @@ onBeforeUnmount(() => {
     flex: 0 0 auto;
     width: 16px;
     height: 16px;
-    border: 2px solid var(--charcoal);
+    border: var(--border--md);
     border-radius: 4px;
     background: white;
   }
@@ -3455,10 +3458,10 @@ onBeforeUnmount(() => {
     content: "✓";
     display: grid;
     place-items: center;
-    background: var(--purple);
-    border-color: var(--purple);
-    color: white;
-    font-size: 0.75rem;
+    background: var(--bg--accent--strong);
+    border-color: var(--line--accent);
+    color: var(--text--on-accent);
+    font-size: var(--font-size--xs);
     line-height: 1;
   }
 
@@ -3470,21 +3473,21 @@ onBeforeUnmount(() => {
 
   .damage-option:has(.is-right) {
     background: var(--soft-green);
-    border-color: var(--green);
+    border-color: var(--line--success);
     box-shadow: inset 6px 0 0 var(--green);
   }
 
   .damage-option:has(.is-wrong) {
     background: var(--soft-orange);
-    border-color: var(--orange);
+    border-color: var(--line--danger);
     box-shadow: inset 6px 0 0 var(--orange);
   }
 
   .damage-option-label.is-right::after,
   .damage-option-label.is-wrong::after {
     margin-left: auto;
-    padding-left: 8px;
-    font-weight: 900;
+    padding-left: var(--padding--sm);
+    font-weight: var(--font-weight--black);
   }
 
   .damage-option-label.is-right::after {
@@ -3501,26 +3504,26 @@ onBeforeUnmount(() => {
 
   .terminal-input {
     display: block;
-    margin: 6px 0 14px;
+    margin: var(--margin--sm) 0 var(--margin--lg);
   }
 
   .terminal-input textarea {
     box-sizing: border-box;
     display: block;
     width: 100%;
-    padding: 12px 14px;
-    border: 3px solid #d8f7ff;
+    padding: var(--padding--md) var(--padding--lg);
+    border: var(--border-width--lg) solid #d8f7ff;
     border-radius: 4px;
     background: white;
     color: var(--charcoal);
     font-family: "Share Tech Mono", "Courier New", monospace;
-    font-size: 1.05rem;
+    font-size: var(--font-size--base);
     animation: terminal-pulse 1.1s ease-in-out infinite alternate;
   }
 
   .terminal-input textarea:focus {
     outline: none;
-    border-color: var(--yellow);
+    border-color: var(--line--highlight);
     animation: none;
     box-shadow: 0 0 0 4px rgba(255, 205, 29, 0.35);
   }
@@ -3542,7 +3545,7 @@ onBeforeUnmount(() => {
     z-index: 9999;
     display: grid;
     place-items: center;
-    padding: 24px;
+    padding: var(--padding--xl);
     background: rgba(3, 16, 30, 0.82);
   }
 
@@ -3550,9 +3553,9 @@ onBeforeUnmount(() => {
     width: min(620px, 94vw);
     max-height: 90vh;
     overflow: auto;
-    padding: 22px;
-    border: 3px solid var(--exp-cyan);
-    border-radius: 20px;
+    padding: var(--padding--xl);
+    border: var(--border-width--lg) solid var(--exp-cyan);
+    border-radius: var(--radius--md);
     background: var(--exp-navy);
     color: var(--exp-white);
     box-shadow: var(--exp-shadow);
@@ -3561,21 +3564,21 @@ onBeforeUnmount(() => {
 
   .mission-intro-content {
     width: min(960px, 94vw);
-    padding: 14px;
+    padding: var(--padding--lg);
   }
 
   .mission-intro-video {
     display: block;
     width: 100%;
     max-height: 72vh;
-    border-radius: 14px;
+    border-radius: var(--radius--sm);
     background: black;
   }
 
   .expedition-dialog-actions {
     display: flex;
     justify-content: center;
-    margin-top: 16px;
+    margin-top: var(--margin--lg);
   }
 
   .choice-image {
@@ -3584,16 +3587,16 @@ onBeforeUnmount(() => {
     height: auto;
     max-height: 330px;
     object-fit: contain;
-    border-radius: 12px;
+    border-radius: var(--radius--sm);
   }
 
   .media-card {
     margin: 0;
     overflow: hidden;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
+    border: var(--border-width--lg) solid var(--mission-border);
+    border-radius: var(--radius--md);
     background: var(--mission-bg-alt);
-    box-shadow: 0 4px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
   }
 
   .media-card img {
@@ -3643,23 +3646,23 @@ onBeforeUnmount(() => {
   }
 
   .media-card figcaption {
-    padding: 10px 12px;
+    padding: var(--padding--md);
     color: var(--mission-text);
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: var(--font-size--sm);
+    font-weight: var(--font-weight--bold);
     text-align: center;
   }
 
   .fish-question-image {
     width: min(720px, 100%);
     aspect-ratio: 16 / 9;
-    margin: 18px auto;
+    margin: var(--margin--lg) auto;
     overflow: hidden;
 
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
+    border: var(--border-width--lg) solid var(--mission-border);
+    border-radius: var(--radius--md);
     background: #071a30;
-    box-shadow: 0 5px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
   }
 
   .fish-question-image img,
@@ -3674,14 +3677,14 @@ onBeforeUnmount(() => {
   .shallow-waters-media {
     /* width: min(720px, 100%); */
     aspect-ratio: 16 / 9;
-    margin: 18px auto 0;
+    margin: var(--margin--lg) auto 0;
     overflow: hidden;
     position: relative;
 
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
+    border: var(--border-width--lg) solid var(--mission-border);
+    border-radius: var(--radius--md);
     background: #071a30;
-    box-shadow: 0 5px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
   }
 
   .shallow-waters-media[hidden] {
@@ -3709,7 +3712,7 @@ onBeforeUnmount(() => {
   }
 
   .choice-card.media-choice {
-    padding: 12px;
+    padding: var(--padding--md);
     text-align: center;
   }
 
@@ -3717,7 +3720,7 @@ onBeforeUnmount(() => {
     width: 100%;
     object-fit: cover;
     object-position: center;
-    margin-bottom: 10px;
+    margin-bottom: var(--margin--md);
     background: #050f18;
   }
 
@@ -3733,10 +3736,10 @@ onBeforeUnmount(() => {
 
   .m4-fish-preview {
     width: min(760px, 100%);
-    margin: 18px auto;
-    padding: 12px;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
+    margin: var(--margin--lg) auto;
+    padding: var(--padding--md);
+    border: var(--border-width--lg) solid var(--mission-border);
+    border-radius: var(--radius--md);
     background: var(--mission-bg-alt);
     text-align: center;
   }
@@ -3753,23 +3756,23 @@ onBeforeUnmount(() => {
   }
 
   .choice-card.media-choice h4 {
-    margin-bottom: 4px;
+    margin-bottom: var(--space--xs);
   }
 
   .drawing-choice-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 18px;
+    gap: var(--space--lg);
+    margin-top: var(--margin--lg);
   }
 
   .drawing-choice-grid .choice-card img {
     width: 100%;
     height: 260px;
     object-fit: contain;
-    margin-bottom: 12px;
-    border: 2px solid var(--mission-border);
-    border-radius: 12px;
+    margin-bottom: var(--margin--md);
+    border: var(--border-width--md) solid var(--mission-border);
+    border-radius: var(--radius--sm);
     background: white;
   }
 
@@ -3809,54 +3812,56 @@ onBeforeUnmount(() => {
 
   @media (max-width: 520px) {
     .expedition-banner h1 {
-      font-size: 2rem;
+      font-size: var(--font-size--xl);
     }
     .expedition-mission.section {
-      padding: 16px;
+      padding: var(--padding--lg);
     }
   }
 
   /* ---------- Mission 4: shallow-water camera trials ---------- */
 
   .m4-preamble {
-    margin: 0 0 16px;
-    padding: 14px 16px;
-    border: 3px solid var(--charcoal);
-    border-left: 10px solid var(--blue);
-    border-radius: 14px;
-    background: var(--soft-blue);
-    color: var(--charcoal);
+    --ui-bg: var(--soft-blue);
+    --ui-border-color: var(--line);
+    --ui-border-width: var(--border-width--lg);
+    --ui-border-left-width: var(--border-width--xl--bold);
+    --ui-border-left-color: var(--line--info);
+    --ui-radius: var(--radius--sm);
+    --ui-padding: var(--padding--lg);
+    --ui-margin: 0 0 var(--margin--lg);
     line-height: 1.55;
   }
 
   .m4-feature-cues {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 18px;
+    gap: var(--space--sm);
+    margin: 0 0 var(--margin--lg);
   }
 
   .m4-feature-cues span {
-    padding: 7px 10px;
-    border: 2px solid var(--mission-border);
-    border-radius: 999px;
+    padding: var(--padding--sm) var(--padding--md);
+    border: var(--border-width--md) solid var(--mission-border);
+    border-radius: var(--radius--pill);
     background: var(--mission-bg-alt);
     color: var(--mission-text);
-    font-size: 0.78rem;
-    font-weight: 800;
+    font-size: var(--font-size--xs);
+    font-weight: var(--font-weight--extrabold);
   }
 
   .shallow-fish-question {
-    margin-top: 18px;
-    padding: 18px;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
-    background: var(--mission-bg-alt);
-    box-shadow: 0 4px 0 var(--mission-shadow);
+    --ui-bg: var(--mission-bg-alt);
+    --ui-border-color: var(--mission-border);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--md);
+    --ui-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    --ui-padding: var(--padding--lg);
+    --ui-margin: var(--margin--lg) 0 0;
   }
 
   .shallow-fish-question > h4 {
-    margin: 0 0 4px;
+    margin: 0 0 var(--space--xs);
     color: var(--mission-text);
   }
 
@@ -3869,9 +3874,9 @@ onBeforeUnmount(() => {
     display: block;
     width: 100%;
     height: 210px;
-    margin-bottom: 12px;
-    border: 2px solid rgba(48, 51, 47, 0.22);
-    border-radius: 12px;
+    margin-bottom: var(--margin--md);
+    border: var(--border-width--md) solid rgba(48, 51, 47, 0.22);
+    border-radius: var(--radius--sm);
     background: #fbfbf8;
   }
 
@@ -3884,7 +3889,7 @@ onBeforeUnmount(() => {
     clear: both; /* sit below the floated zoom photo, at full width */
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 16px;
+    gap: var(--space--lg);
     align-items: center;
   }
 
@@ -3892,10 +3897,10 @@ onBeforeUnmount(() => {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
-    gap: 10px;
+    gap: var(--space--md);
     min-height: 0;
     margin-top: 0;
-    padding: 30px 12px 12px;
+    padding: var(--padding--xl) var(--padding--md) var(--padding--md);
   }
 
   @media (max-width: 800px) {
@@ -3947,9 +3952,9 @@ onBeforeUnmount(() => {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4px !important;
-    border: 2px dashed rgba(10, 174, 217, 0.42) !important;
-    border-radius: 14px !important;
+    padding: var(--space--xs) !important;
+    border: var(--border-width--md) dashed rgba(10, 174, 217, 0.42) !important;
+    border-radius: var(--radius--sm) !important;
     background: rgba(255, 255, 255, 0.98) !important;
     box-shadow: none !important;
   }
@@ -3957,13 +3962,13 @@ onBeforeUnmount(() => {
   .m4-batfish-target [data-dd-slot]:hover,
   .m4-batfish-target [data-dd-slot]:focus-visible,
   .m4-batfish-target [data-dd-slot].dd-hover {
-    border-color: var(--blue) !important;
+    border-color: var(--line--info) !important;
     background: rgba(216, 247, 255, 0.98) !important;
     outline: none;
   }
 
   .m4-batfish-target [data-dd-slot].dd-filled {
-    border-color: var(--green) !important;
+    border-color: var(--line--success) !important;
     background: rgba(215, 245, 233, 0.98) !important;
   }
 
@@ -3981,11 +3986,11 @@ onBeforeUnmount(() => {
     max-height: 420px;
     margin: 0 auto;
     aspect-ratio: 480 / 440;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
+    border: var(--border-width--lg) solid var(--mission-border);
+    border-radius: var(--radius--md);
     overflow: hidden;
     background: white;
-    box-shadow: 0 4px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
     container-type: inline-size;
   }
 
@@ -3999,7 +4004,7 @@ onBeforeUnmount(() => {
        diagram shrinks slightly with the board so the lines stay long enough */
     width: calc(100% - clamp(110px, 26cqw, 220px));
     height: 100%;
-    color: var(--charcoal);
+    color: var(--text);
   }
 
   .diagram-label-lines {
@@ -4012,7 +4017,7 @@ onBeforeUnmount(() => {
   }
 
   .diagram-label-lines line {
-    stroke: var(--charcoal);
+    stroke: var(--line);
     stroke-width: 0.5;
     opacity: 0.5;
   }
@@ -4033,11 +4038,11 @@ onBeforeUnmount(() => {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4px !important;
-    border: 3px solid var(--mission-border) !important;
-    border-radius: 999px !important;
+    padding: var(--space--xs) !important;
+    border: var(--border-width--lg) solid var(--mission-border) !important;
+    border-radius: var(--radius--pill) !important;
     background: rgba(255, 255, 255, 0.92) !important;
-    box-shadow: 0 3px 0 rgba(48, 51, 47, 0.12) !important;
+    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.12) !important;
     transition:
       background 0.15s ease,
       border-color 0.15s ease,
@@ -4047,7 +4052,7 @@ onBeforeUnmount(() => {
   .diagram-label-board [data-dd-slot]:hover,
   .diagram-label-board [data-dd-slot]:focus-visible,
   .diagram-label-board [data-dd-slot].dd-hover {
-    border-color: var(--blue) !important;
+    border-color: var(--line--info) !important;
     background: rgba(216, 247, 255, 0.98) !important;
     box-shadow: 0 0 0 4px rgba(57, 211, 255, 0.35) !important;
     outline: none;
@@ -4056,25 +4061,25 @@ onBeforeUnmount(() => {
   .diagram-label-board [data-dd-slot].dd-filled {
     border-color: var(--mission-border) !important;
     background: rgba(255, 255, 255, 0.92) !important;
-    box-shadow: 0 3px 0 rgba(48, 51, 47, 0.18) !important;
+    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.18) !important;
   }
 
   .diagram-label-tray {
-    margin-top: 16px;
+    margin-top: var(--margin--lg);
   }
 
   /* Shared label tray + draggable label tokens (Mission 2 + Mission 4) */
   .label-tray {
     position: relative;
     align-items: center;
-    gap: 12px 14px;
+    gap: var(--space--md) var(--space--lg);
     min-height: 84px;
-    margin-top: 16px;
-    padding: 30px 16px 16px;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
+    margin-top: var(--margin--lg);
+    padding: var(--padding--xl) var(--padding--lg) var(--padding--lg);
+    border: var(--border-width--lg) solid var(--mission-border);
+    border-radius: var(--radius--md);
     background: #12304a;
-    box-shadow: 0 4px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
   }
 
   .label-tray::before {
@@ -4083,9 +4088,9 @@ onBeforeUnmount(() => {
     top: 9px;
     left: 14px;
     font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    color: white;
+    font-size: var(--font-size--xs);
+    letter-spacing: var(--letter-spacing--sm);
+    color: var(--text--on-accent);
     text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
     pointer-events: none;
   }
@@ -4096,10 +4101,10 @@ onBeforeUnmount(() => {
     min-width: 110px;
     width: max-content;
     height: fit-content;
-    padding: 9px 22px;
+    padding: var(--padding--sm) var(--padding--xl);
     white-space: nowrap;
     border: none !important;
-    border-radius: 99px !important;
+    border-radius: var(--radius--lg) !important;
     background:
       linear-gradient(
         180deg,
@@ -4108,13 +4113,13 @@ onBeforeUnmount(() => {
         rgba(0, 0, 0, 0.15) 100%
       ),
       color-mix(in srgb, var(--background-colour) 70%, transparent) !important;
-    color: white;
+    color: var(--text--on-accent);
     box-shadow:
       0 4px 0 color-mix(in srgb, var(--background-colour) 55%, black 45%),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -4px 6px rgba(0, 0, 0, 0.18) !important;
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: var(--font-size--base);
+    font-weight: var(--font-weight--bold);
     text-align: center;
     line-height: 1.1;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
@@ -4145,21 +4150,21 @@ onBeforeUnmount(() => {
     min-width: 0;
     height: 100%;
     box-sizing: border-box;
-    padding: 3px 8px;
+    padding: var(--space--xs) var(--padding--sm);
     display: grid;
     place-items: center;
-    font-size: 0.8rem;
+    font-size: var(--font-size--sm);
     line-height: 1.05;
     white-space: nowrap;
     background: none !important;
     box-shadow: none !important;
     text-shadow: none;
-    color: var(--charcoal);
+    color: var(--text);
     animation: none !important;
   }
 
   .frogfish-labelling-grid {
-    margin-top: 16px;
+    margin-top: var(--margin--lg);
   }
 
   .frogfish-image-stage {
@@ -4167,10 +4172,10 @@ onBeforeUnmount(() => {
     width: 100%;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border: 3px solid var(--mission-border);
-    border-radius: 18px;
+    border: var(--border-width--lg) solid var(--mission-border);
+    border-radius: var(--radius--md);
     background: #fbfbf8;
-    box-shadow: 0 4px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
   }
 
   .frogfish-image-stage > img {
@@ -4206,26 +4211,26 @@ onBeforeUnmount(() => {
     box-sizing: border-box;
     width: 100%;
     min-height: 46px;
-    padding: 9px 11px;
-    border: 2px dashed rgba(10, 174, 217, 0.72);
-    border-radius: 14px;
+    padding: var(--padding--sm) var(--padding--md);
+    border: var(--border-width--md) dashed rgba(10, 174, 217, 0.72);
+    border-radius: var(--radius--sm);
     background: rgba(255, 255, 255, 0.96);
     color: var(--charcoal);
-    box-shadow: 0 2px 0 rgba(48, 51, 47, 0.12);
+    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.12);
     font: inherit;
     font-size: clamp(0.66rem, 1.15vw, 0.88rem);
-    font-weight: 800;
+    font-weight: var(--font-weight--extrabold);
     text-align: center;
   }
 
   .frogfish-label-entry input::placeholder {
     color: rgba(48, 51, 47, 0.52);
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
   }
 
   .frogfish-label-entry input:hover,
   .frogfish-label-entry input:focus {
-    border-color: var(--blue);
+    border-color: var(--line--info);
     border-style: solid;
     outline: 4px solid rgba(10, 174, 217, 0.14);
   }
@@ -4239,14 +4244,14 @@ onBeforeUnmount(() => {
     /* justify-content: center; */
     width: 100%;
     min-height: 46px;
-    padding: 9px 36px 9px 11px;
-    border: 2px solid var(--blue);
-    border-radius: 14px;
+    padding: var(--padding--sm) 36px var(--padding--sm) var(--padding--md);
+    border: var(--border-width--md) solid var(--line--info);
+    border-radius: var(--radius--sm);
     background: rgba(255, 255, 255, 0.98);
     color: var(--charcoal);
-    box-shadow: 0 2px 0 rgba(48, 51, 47, 0.12);
+    box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.12);
     font-size: clamp(0.66rem, 1.15vw, 0.88rem);
-    font-weight: 800;
+    font-weight: var(--font-weight--extrabold);
     text-align: center;
     overflow-wrap: anywhere;
   }
@@ -4258,14 +4263,14 @@ onBeforeUnmount(() => {
     width: 27px;
     height: 27px;
     translate: 0 -50%;
-    border: 2px solid var(--charcoal);
-    color: var(--charcoal);
+    border: var(--border--md);
+    color: var(--text);
   }
 
   /* the lure label is given; it looks like a saved label without the X */
   .frogfish-label-entry .frogfish-given-label {
-    padding-right: 11px;
-    border-color: var(--green);
+    padding-right: var(--padding--md);
+    border-color: var(--line--success);
     background: var(--soft-green);
   }
 
@@ -4277,19 +4282,19 @@ onBeforeUnmount(() => {
 
   .frogfish-example-label {
     box-sizing: border-box;
-    padding: 8px 10px;
-    border: 2px solid var(--charcoal);
-    border-radius: 12px;
+    padding: var(--padding--sm) var(--padding--md);
+    border: var(--border-width--md) solid var(--charcoal);
+    border-radius: var(--radius--sm);
     background: white;
     color: var(--charcoal);
     font-size: clamp(0.7rem, 1.4vw, 1rem);
-    font-weight: 800;
+    font-weight: var(--font-weight--extrabold);
     text-align: center;
   }
 
   .drawing-choice-grid .choice-card p {
     text-align: center;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
   }
 
   .species-choice-grid .choice-card.media-choice .choice-image {
@@ -4304,7 +4309,7 @@ onBeforeUnmount(() => {
     z-index: 9999;
     display: none;
     place-items: center;
-    padding: 24px;
+    padding: var(--padding--xl);
     background: rgba(3, 16, 30, 0.78);
   }
 
@@ -4312,9 +4317,9 @@ onBeforeUnmount(() => {
     width: min(900px, 94vw);
     max-height: 90vh;
     overflow: auto;
-    padding: 20px;
-    border: 3px solid var(--exp-cyan);
-    border-radius: 20px;
+    padding: var(--padding--xl);
+    border: var(--border-width--lg) solid var(--exp-cyan);
+    border-radius: var(--radius--md);
     background: var(--exp-navy);
     color: var(--exp-white);
     box-shadow: var(--exp-shadow);
@@ -4324,18 +4329,18 @@ onBeforeUnmount(() => {
     display: flex;
     align-items: start;
     justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
+    gap: var(--space--lg);
+    margin-bottom: var(--margin--lg);
   }
 
   .frogfish-example-header h2 {
     margin: 0;
-    color: white;
+    color: var(--text--on-accent);
     font-family: "Oxanium", sans-serif;
   }
 
   .frogfish-example-header p {
-    margin: 5px 0 0;
+    margin: var(--space--xs) 0 0;
     color: var(--exp-muted);
     line-height: 1.5;
   }
@@ -4344,12 +4349,12 @@ onBeforeUnmount(() => {
     flex: 0 0 auto;
     width: 42px;
     height: 42px;
-    border: 2px solid var(--exp-cyan);
-    border-radius: 50%;
+    border: var(--border-width--md) solid var(--exp-cyan);
+    border-radius: var(--radius--round);
     background: var(--exp-panel);
-    color: white;
-    font-size: 1.35rem;
-    font-weight: 900;
+    color: var(--text--on-accent);
+    font-size: var(--font-size--xl);
+    font-weight: var(--font-weight--black);
     cursor: pointer;
   }
 
@@ -4358,15 +4363,15 @@ onBeforeUnmount(() => {
     width: 100%;
     max-height: 62vh;
     object-fit: contain;
-    border: 3px solid var(--charcoal);
-    border-radius: 16px;
+    border: var(--border--lg);
+    border-radius: var(--radius--md);
     background: white;
   }
 
   .frogfish-example-actions {
     display: flex;
     justify-content: flex-end;
-    margin-top: 16px;
+    margin-top: var(--margin--lg);
   }
 
   @media (max-width: 800px) {
@@ -4376,9 +4381,9 @@ onBeforeUnmount(() => {
     .frogfish-label-entry input,
     .frogfish-label-entry .ir-answer {
       min-height: 38px;
-      padding: 6px 7px;
+      padding: var(--padding--sm);
       font-size: clamp(0.52rem, 1.8vw, 0.72rem);
-      border-radius: 10px;
+      border-radius: var(--radius--sm);
     }
   }
 
@@ -4393,7 +4398,7 @@ onBeforeUnmount(() => {
 
   .m4-camera-footage {
     width: min(560px, 100%);
-    margin: 14px auto;
+    margin: var(--margin--lg) auto;
   }
 
   .m4-fish-preview {
@@ -4409,13 +4414,13 @@ onBeforeUnmount(() => {
     bottom: 12px;
     z-index: 2;
     min-width: 0;
-    padding: 6px 10px;
-    font-size: 0.75rem;
+    padding: var(--padding--sm) var(--padding--md);
+    font-size: var(--font-size--xs);
   }
 
   .shallow-waters-start .choice-card {
     text-align: center;
-    border-color: var(--blue);
+    border-color: var(--line--info);
     animation: shallow-water-invite 2.1s ease-in-out infinite;
   }
 
@@ -4428,17 +4433,17 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: var(--space--md);
     width: fit-content;
     max-width: 100%;
-    margin: 0 auto 8px;
-    padding: 8px 12px;
-    border: 2px solid var(--mission-border);
-    border-radius: 12px;
+    margin: 0 auto var(--margin--sm);
+    padding: var(--padding--sm) var(--padding--md);
+    border: var(--border-width--md) solid var(--mission-border);
+    border-radius: var(--radius--sm);
     background: var(--mission-bg-alt);
     color: var(--mission-text);
-    font-size: 0.83rem;
-    font-weight: 800;
+    font-size: var(--font-size--sm);
+    font-weight: var(--font-weight--extrabold);
   }
 
   /* END OF POKEDEX ELEMENTS */
@@ -4446,10 +4451,10 @@ onBeforeUnmount(() => {
 
 @keyframes shallow-water-invite {
   0%, 100% {
-    box-shadow: 0 4px 0 var(--mission-shadow);
+    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
   }
   50% {
-    box-shadow: 0 0 0 7px rgba(57, 211, 255, 0.18), 0 4px 0 var(--mission-shadow);
+    box-shadow: 0 0 0 7px rgba(57, 211, 255, 0.18), 0 var(--shadow--size--sm) 0 var(--mission-shadow);
   }
 }
 

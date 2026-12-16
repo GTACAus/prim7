@@ -81,8 +81,8 @@ defineProps({
   width: 100%;
   margin: 0 auto;
   overflow: hidden;
-  border: 3px solid var(--mission-border);
-  border-radius: 20px;
+  border: var(--border-width--lg) solid var(--mission-border);
+  border-radius: var(--radius--md);
   background: var(--mission-bg);
   color: var(--mission-text);
   box-shadow: 0 8px 0 rgba(0, 0, 0, 0.3);
@@ -90,20 +90,20 @@ defineProps({
 }
 
 .mission-window-body {
-  padding: 24px;
+  padding: var(--padding--xl);
 }
 
 .mission-window :deep(h3) {
-  margin: 0 0 7px;
+  margin: 0 0 var(--margin--sm);
   font-family: "Press Start 2P", sans-serif;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   color: var(--mission-text);
   font-size: clamp(1.55rem, 3vw, 2.3rem);
 }
 
 .mission-window :deep(h3)::after {
   content: "";
-  margin-left: 5px;
+  margin-left: var(--space--xs);
   display: inline-block;
   width: 2px;
   height: clamp(1.55rem, 3vw, 2.3rem);
@@ -128,11 +128,11 @@ defineProps({
 
 .variable-feedback {
   display: none;
-  gap: 5px;
-  margin-top: 18px;
-  padding: 14px 16px;
-  border: 2px solid #97b8c7;
-  border-radius: 14px;
+  gap: var(--space--xs);
+  margin-top: var(--margin--lg);
+  padding: var(--padding--lg);
+  border: var(--border-width--md) solid #97b8c7;
+  border-radius: var(--radius--sm);
   line-height: 1.45;
   animation: pop-fade-in 0.5s ease;
 }
@@ -150,17 +150,17 @@ defineProps({
 .feedback-success {
   background: #e0f7e9;
   color: #163b2a;
-  border-left: 9px solid #20b275;
+  border-left: var(--border-width--xl--bold) solid #20b275;
 }
 
 .feedback-try-again {
   background: #fff1dc;
   color: #56371d;
-  border-left: 9px solid #e1a02e;
+  border-left: var(--border-width--xl--bold) solid #e1a02e;
 }
 
 .ball-pair-feedback-title {
-  font-weight: 800;
+  font-weight: var(--font-weight--extrabold);
 }
 
 .ball-pair-feedback-text { color: inherit; }
@@ -207,15 +207,15 @@ defineProps({
    place their own box in the slot (so :slotted as well). */
 .activity-prompt,
 :slotted(.activity-prompt) {
-  margin-top: 18px;
-  padding: 14px 16px;
-  border: 2px solid #dcba51;
-  border-left: 9px solid #e8b928;
-  border-radius: 14px;
+  margin-top: var(--margin--lg);
+  padding: var(--padding--lg);
+  border: var(--border-width--md) solid #dcba51;
+  border-left: var(--border-width--xl--bold) solid #e8b928;
+  border-radius: var(--radius--sm);
   background: #fff5d6;
   color: #253b47;
   line-height: 1.5;
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
 }
 
 .stage-progress-row {
@@ -223,13 +223,13 @@ defineProps({
   flex-direction: row;
   align-items: flex-start;
   /* justify-content: space-between; */
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: var(--space--md);
+  margin-bottom: var(--margin--lg);
 }
 
 @media (max-width: 520px) {
   .mission-window-body {
-    padding: 16px;
+    padding: var(--padding--lg);
   }
 }
 </style>

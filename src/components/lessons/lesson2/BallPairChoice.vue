@@ -11,6 +11,7 @@ import McQuestion from "@/components/activities/McQuestion.vue";
 import McChoice from "@/components/activities/McChoice.vue";
 import Button from "@/components/ui/Button.vue";
 import Grid from "@/components/layout/Grid.vue";
+import Card from "@/components/ui/Card.vue";
 import l2Mcq1Img from "@/assets/lesson2/l2-mcq1.png";
 import l2Mcq2Img from "@/assets/lesson2/l2-mcq2.png";
 import l2Mcq3Img from "@/assets/lesson2/l2-mcq3.png";
@@ -72,7 +73,8 @@ const classes = {
           <span class="ball-pair-images">
             <img class="ball-pair-image" :src="pair.image" :alt="pair.alt" />
           </span>
-          <span
+          <Card
+            tag="span"
             class="ball-pair-card-feedback"
             :class="
               selected
@@ -81,6 +83,11 @@ const classes = {
                   : 'feedback-try-again'
                 : null
             "
+            :background="{ color: correct ? 'bg--success' : 'bg--danger' }"
+            :border="{ radius: 'sm' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="0"
             role="status"
             aria-live="polite"
           >
@@ -88,7 +95,7 @@ const classes = {
               <strong class="ball-pair-feedback-title">{{ pair.title }}</strong>
               <span class="ball-pair-feedback-text" v-html="pair.text"></span>
             </template>
-          </span>
+          </Card>
         </McChoice>
       </Grid>
     </McQuestion>
@@ -101,25 +108,25 @@ const classes = {
 
 <style scoped>
 .ball-pair-grid {
-  margin-top: 20px;
+  margin-top: var(--margin--xl);
 }
 
 .ball-pair-card {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
+  gap: var(--space--md);
 
   min-height: 0;
-  padding: 16px;
+  padding: var(--padding--lg);
 
-  background: var(--paper);
+  background: var(--bg--card);
   color: var(--text);
 
-  border: 3px solid var(--line);
-  border-radius: 20px;
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
 
-  box-shadow: 0 3px 0 var(--line);
+  box-shadow: var(--shadow--sm);
 
   font: inherit;
   text-align: left;
@@ -134,21 +141,21 @@ const classes = {
 
 .ball-pair-card:not(.selected):hover {
   transform: translateY(-3px);
-  box-shadow: 0 7px 0 var(--line);
+  box-shadow: var(--shadow--md);
 }
 
 .ball-pair-card.selected {
   outline: none;
   transform: translateY(0);
-  box-shadow: 0 0px 0 var(--line);
+  box-shadow: none;
 }
 
 .ball-pair-card.correct-selection {
-  background: var(--green--soft);
+  background: var(--bg--success);
 }
 
 .ball-pair-card.incorrect-selection {
-  background: var(--orange--soft);
+  background: var(--bg--danger);
 }
 
 .ball-pair-images {
@@ -158,14 +165,14 @@ const classes = {
 
   width: 100%;
   min-height: 180px;
-  padding: 8px;
+  padding: var(--padding--sm);
 
   overflow: hidden;
 
-  background: var(--paper);
+  background: var(--bg--card);
 
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  border: var(--border--md);
+  border-radius: var(--radius--md);
 }
 
 .ball-pair-image {
@@ -185,36 +192,22 @@ const classes = {
 .ball-pair-card-feedback.feedback-try-again {
   display: block;
 
-  padding: 14px 16px;
-
-  border: 2px solid var(--line);
-  border-radius: 14px;
-
-  color: var(--text);
   text-align: center;
   line-height: 1.5;
 }
 
-.ball-pair-card-feedback.feedback-success {
-  background: var(--green--soft);
-}
-
-.ball-pair-card-feedback.feedback-try-again {
-  background: var(--orange--soft);
-}
-
 .ball-pair-feedback-title {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--margin--sm);
 
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
 }
 
 .ball-pair-feedback-text {
   display: block;
 
-  font-weight: 500;
+  font-weight: var(--font-weight--medium);
   line-height: 1.55;
 }
 </style>

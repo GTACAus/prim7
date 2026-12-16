@@ -28,13 +28,13 @@ import Button from "../ui/Button.vue";
   border: 2px dashed #c00;
   border-radius: 8px;
   background: var(--orange--soft);
-  --color: black;
+  --ui-color: black;
   font:
     600 0.8rem "Consolas",
     monospace;
   opacity: 0.85;
 
-  --color-hover: white;
+  --button-color-hover: white;
 }
 
 .dev-pdf-preview:hover {

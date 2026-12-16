@@ -15,6 +15,7 @@
 import { ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import StudentEntry from "@/components/ui/StudentEntry.vue";
+import Card from "@/components/ui/Card.vue";
 
 const props = defineProps({
   image: { type: String, required: true },
@@ -75,10 +76,15 @@ defineExpose({ reset });
     <slot name="between" />
 
     <div class="variable-grid">
-      <div
+      <Card
         v-for="(answers, i) in cardAnswers"
         :key="i"
         class="variable-entry-card"
+        :background="{ color: 'bg--success' }"
+        :border="{ radius: 'md' }"
+        :shadow="{ size: 'soft', color: 'line--soft' }"
+        padding="lg"
+        margin="0"
       >
         <label :for="'variable' + (i + 1)">Variable {{ i + 1 }}</label>
         <StudentEntry
@@ -91,7 +97,7 @@ defineExpose({ reset });
           list-class="variable-entry-answer"
           :list-id="'variable' + (i + 1) + 'Answer'"
         />
-      </div>
+      </Card>
     </div>
   </Activity>
 </template>
@@ -101,13 +107,13 @@ defineExpose({ reset });
    renders inside each box. */
 .hook-image-box {
   min-height: 500px;
-  padding: 18px;
+  padding: var(--padding--lg);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--blue--soft);
-  border: 2px dashed var(--line);
-  border-radius: 20px;
+  background: var(--bg--info);
+  border: var(--border-width--md) dashed var(--line);
+  border-radius: var(--radius--md);
   color: var(--text--muted);
   text-align: center;
 }
@@ -115,25 +121,20 @@ defineExpose({ reset });
 .variable-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 18px;
+  gap: var(--space--lg);
+  margin-top: var(--margin--lg);
 }
 
 .variable-entry-card {
   min-height: 120px;
-  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 10px;
-  border: 2px solid var(--line);
-  border-radius: 18px;
-  background: var(--green--soft);
-  box-shadow: 0 4px 0 rgba(48, 51, 47, 0.18);
+  gap: var(--space--md);
 }
 
 .variable-entry-card :deep(label) {
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   color: var(--text);
 }
 
@@ -156,7 +157,7 @@ defineExpose({ reset });
 :is(.variable-overlay-entry, .variable-entry-card) :deep(.ir-answer) {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space--sm);
 }
 
 :is(.variable-overlay-entry, .variable-entry-card) :deep(.ir-answer>span) {
@@ -166,15 +167,15 @@ defineExpose({ reset });
 }
 
 .variable-entry-card :deep(.ir-answer) {
-  --background: white;
+  --background: var(--bg--surface);
 }
 /* ==================================================
    DISCOVER VARIABLES — IMAGE OVERLAY INPUTS
    ================================================== */
 
 .variable-image-box {
-  padding: 4px;
-  margin-bottom: 20px;
+  padding: var(--space--xs);
+  margin-bottom: var(--margin--xl);
 }
 
 .variable-image-stage {

@@ -7,6 +7,7 @@
 */
 import InputResponse from '@/components/activities/InputResponse.vue'
 import ResponseBox from '@/components/activities/ResponseBox.vue'
+import Card from '@/components/ui/Card.vue'
 
 defineProps({
   prompt: { type: String, required: true },
@@ -15,66 +16,73 @@ defineProps({
 </script>
 
 <template>
-  <InputResponse class="final-brainstorm-box">
-    <div class="final-brainstorm-centre">{{ prompt }}</div>
+  <Card
+    class="final-brainstorm-box"
+    :background="{ color: 'bg--highlight--strong' }"
+    margin="0"
+  >
+    <InputResponse class="final-brainstorm-grid">
+      <Card
+        class="final-brainstorm-centre"
+        :background="{ color: 'bg--accent--strong' }"
+        :text="{ color: 'text--on-accent' }"
+        :shadow="{ size: 'sm' }"
+        :border="{ radius: 'md' }"
+        padding="lg xl"
+        margin="0"
+      >
+        {{ prompt }}
+      </Card>
 
-    <ResponseBox
-      v-for="branch in branches"
-      :key="branch.key"
-      class="final-branch"
-      :group-key="branch.key"
-      :input-id="'final-' + branch.key + '-input'"
-      :placeholder="branch.placeholder"
-      row-class="final-input-row"
-      add-label="Add"
-      list-tag="ul"
-      list-class="final-answer-list"
-      :list-id="'final-' + branch.key + '-list'"
-    >
-      <h3>{{ branch.title }}</h3>
-    </ResponseBox>
-  </InputResponse>
+      <Card
+        v-for="branch in branches"
+        :key="branch.key"
+        class="final-branch"
+        :background="{ color: 'bg--card' }"
+        :shadow="{ size: 'sm' }"
+        :border="{ radius: 'md' }"
+        padding="lg"
+        margin="0"
+      >
+        <ResponseBox
+          :group-key="branch.key"
+          :input-id="'final-' + branch.key + '-input'"
+          :placeholder="branch.placeholder"
+          row-class="final-input-row"
+          add-label="Add"
+          list-tag="ul"
+          list-class="final-answer-list"
+          :list-id="'final-' + branch.key + '-list'"
+        >
+          <h3>{{ branch.title }}</h3>
+        </ResponseBox>
+      </Card>
+    </InputResponse>
+  </Card>
 </template>
 
 <style scoped>
 
-.final-brainstorm-box {
-  background: var(--yellow);
-  border: 3px solid var(--line);
-  border-radius: 22px;
-  padding: 24px;
-  box-shadow: 0 6px 0 var(--line);
-
+.final-brainstorm-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: var(--space--lg);
 }
 
 .final-brainstorm-centre {
   grid-column: 1 / -1;
-  background: var(--purple);
-  color: white;
-  border: 3px solid var(--line);
-  border-radius: 16px;
-  padding: 18px 24px;
-  box-shadow: 0 4px 0 var(--line);
   text-align: center;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .final-branch {
   width: 100%;
-  background: var(--bg--card);
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  padding: 18px;
-  box-shadow: 0 4px 0 var(--line);
 }
 
 .final-branch :deep(h3) {
-  margin: 0 0 12px;
+  margin: 0 0 var(--margin--md);
   text-align: left;
-  color: var(--purple);
+  color: var(--text--accent);
   text-transform: uppercase;
 }
 </style>

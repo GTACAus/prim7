@@ -10,8 +10,8 @@
 
     <CompareSites ref="partD" @reset="section.reset()" />
 
-  Exposes sectionClass: the section gets .partd-edit-site1 / .partd-edit-site2
-  while building and .partd-analysis-mode afterwards (lesson4.css highlights
+  Exposes sectionClass: the section gets .graph-edit-site1 / .graph-edit-site2
+  while building and .graph-analysis-mode afterwards (lesson4.css highlights
   the matching table column and bars). Every step saves itself.
 */
 import { asset } from "@/utils/asset.js";
@@ -28,6 +28,8 @@ import PairedBarGraph from "./PairedBarGraph.vue";
 import AnalysisQuestions from "./AnalysisQuestions.vue";
 import { BOTH_SITES, formatNumber } from "./barGraph.js";
 import { openPDF } from "@/composables/useModal.js";
+import Callout from "@/components/ui/Callout.vue";
+import Card from "@/components/ui/Card.vue";
 
 const emit = defineEmits(["reset"]);
 
@@ -173,8 +175,8 @@ const showDifference = computed(
 
 const sectionClass = computed(() =>
   barsDone.value
-    ? "partd-analysis-mode"
-    : `partd-edit-${sliders.value?.activeSet ?? "site1"}`,
+    ? "graph-analysis-mode"
+    : `graph-edit-${sliders.value?.activeSet ?? "site1"}`,
 );
 
 /* ---------- scroll each new step into view ---------- */
@@ -209,15 +211,21 @@ defineExpose({ sectionClass });
 </script>
 
 <template>
-  <div class="workbench partd-workbench">
-    <div class="partd-data-card">
+  <div class="workbench graph-workbench">
+    <Card class="graph-data-card"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'lg', radius: 'md' }"
+      :shadow="{ size: 'sm' }"
+      padding="md"
+      margin="0"
+    >
       <p>
         The average results for site 1 and site 2 are shown in the table below.
       </p>
 
-      <div class="partd-table-wrap">
+      <div class="graph-table-wrap">
         <table
-          class="practice-table partd-data-table"
+          class="practice-table graph-data-table"
           aria-label="Comparison of average animal counts at Site 1 and Site 2"
         >
           <caption>
@@ -225,8 +233,8 @@ defineExpose({ sectionClass });
           </caption>
           <thead>
             <tr>
-              <th class="partd-blank-heading"></th>
-              <th class="partd-unit-heading" colspan="2">
+              <th class="graph-blank-heading"></th>
+              <th class="graph-unit-heading" colspan="2">
                 Number of animals per hectare
               </th>
             </tr>
@@ -245,17 +253,17 @@ defineExpose({ sectionClass });
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
 
     <BarSliders
       ref="sliders"
       name="partd-sliders"
-      class="graph-control-card partd-builder-card"
+      class="graph-control-card graph-builder-card"
       :rows="SLIDER_ROWS"
       :sets="['site1', 'site2']"
       :set-labels="{ site1: 'Site 1', site2: 'Site 2' }"
       id-prefix="partDBar"
-      controls-class="partd-builder-controls"
+      controls-class="graph-builder-controls"
       check-label="Check both sites"
       hide-when-complete
       @check="onCheck"
@@ -263,19 +271,38 @@ defineExpose({ sectionClass });
       <template #header>
         <h3>Build the bars for each animal in both sites</h3>
       </template>
-      <div v-if="checkMessage && !barsDone" class="challenge-feedback try-again" role="status">
+      <Callout
+        v-if="checkMessage && !barsDone"
+        class="challenge-feedback try-again"
+        role="status"
+        :background="{ color: 'bg--danger' }"
+        :accent="{ color: 'line--danger', left: 'xl' }"
+        margin="lg 0 xl"
+      >
         {{ checkMessage }}
-      </div>
+      </Callout>
       <template #complete>
-        <div class="partd-builder-complete">
+        <Callout
+          class="graph-builder-complete"
+          :background="{ color: 'bg--success' }"
+          :accent="{ color: 'line--success', left: 'xl' }"
+          padding="lg"
+          margin="lg 0 0"
+        >
           <strong>Both sites are on the graph.</strong><br />
           Each animal now has a Site 1 bar and a Site 2 bar, so you can compare
           the sites directly.
-        </div>
+        </Callout>
       </template>
     </BarSliders>
 
-    <div class="graph-stage-card partd-graph-card">
+    <Card class="graph-stage-card graph-plot-card"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'lg', radius: 'md' }"
+      :shadow="{ size: 'sm' }"
+      padding="lg"
+      margin="0"
+    >
       <div class="graph-stage-heading">
         <div>
           <h3>
@@ -284,13 +311,13 @@ defineExpose({ sectionClass });
         </div>
       </div>
 
-      <div class="partd-legend" aria-label="Graph key">
-        <span class="partd-legend-item"
-          ><span class="partd-swatch site1" aria-hidden="true"></span>Site
+      <div class="graph-legend" aria-label="Graph key">
+        <span class="graph-legend-item"
+          ><span class="graph-swatch site1" aria-hidden="true"></span>Site
           1</span
         >
-        <span class="partd-legend-item"
-          ><span class="partd-swatch site2" aria-hidden="true"></span>Site
+        <span class="graph-legend-item"
+          ><span class="graph-swatch site2" aria-hidden="true"></span>Site
           2</span
         >
       </div>
@@ -300,20 +327,18 @@ defineExpose({ sectionClass });
         :values="values"
         :show-difference="showDifference"
       />
-    </div>
+    </Card>
   </div>
 
   <div
     v-if="barsDone"
     v-show="!analysisDone"
     ref="analysisPanel"
-    class="partd-analysis-panel"
+    class="graph-analysis-panel"
   >
     <AnalysisQuestions
       ref="analysis"
       name="partd-analysis"
-      prefix="partd"
-      progress-prefix="partc"
       :questions="QUESTIONS"
       :initial-feedback="{
         title: 'Start with the Leadbeater\'s Possum pair.',
@@ -353,9 +378,14 @@ defineExpose({ sectionClass });
     </template>
 
     <template #answer>
-      <div
-        class="graph-stage-card partd-graph-card stop-and-check-graph"
+      <Card
+        class="graph-stage-card graph-plot-card stop-and-check-graph"
         aria-hidden="true"
+        :background="{ color: 'bg--surface' }"
+        :border="{ width: 'lg', radius: 'md' }"
+        :shadow="{ size: 'sm' }"
+        padding="lg"
+        margin="0"
       >
         <div class="graph-stage-heading">
           <div>
@@ -364,18 +394,18 @@ defineExpose({ sectionClass });
             </h3>
           </div>
         </div>
-        <div class="partd-legend" aria-label="Graph key">
-          <span class="partd-legend-item"
-            ><span class="partd-swatch site1" aria-hidden="true"></span>Site
+        <div class="graph-legend" aria-label="Graph key">
+          <span class="graph-legend-item"
+            ><span class="graph-swatch site1" aria-hidden="true"></span>Site
             1</span
           >
-          <span class="partd-legend-item"
-            ><span class="partd-swatch site2" aria-hidden="true"></span>Site
+          <span class="graph-legend-item"
+            ><span class="graph-swatch site2" aria-hidden="true"></span>Site
             2</span
           >
         </div>
         <PairedBarGraph :values="FINAL_VALUES" />
-      </div>
+      </Card>
 
       <MultipleChoice
         ref="moreLess"
@@ -384,7 +414,15 @@ defineExpose({ sectionClass });
       >
         <template v-for="(group, g) in MORE_LESS" :key="g">
           <div class="more-less-question">
-            <div class="more-less-items">
+            <Card
+              class="more-less-items"
+              :background="{ color: 'bg--surface' }"
+              :border="{ radius: 'sm' }"
+              :shadow="{ size: 'md' }"
+              :accent="{ color: 'line--success', top: 'lg' }"
+              padding="md"
+              margin="0 0 xs"
+            >
               <McQuestion
                 v-for="q in group"
                 :key="q.name"
@@ -397,15 +435,15 @@ defineExpose({ sectionClass });
                   <img :src="q.image" :alt="q.alt" />
                 </div>
                 <div class="more-less-buttons">
-                  <McChoice value="more" class="general-button more-less-button"
+                  <McChoice value="more" class="more-less-button"
                     >More</McChoice
                   >
-                  <McChoice value="less" class="general-button more-less-button"
+                  <McChoice value="less" class="more-less-button"
                     >Less</McChoice
                   >
                 </div>
               </McQuestion>
-            </div>
+            </Card>
           </div>
 
           <div
@@ -426,7 +464,13 @@ defineExpose({ sectionClass });
         </template>
       </MultipleChoice>
 
-      <div class="project-learn-block more-less-protect-block">
+      <Callout
+        class="project-learn-block more-less-protect-block"
+        :background="{ color: 'bg--info' }"
+        :accent="{ color: 'line--info', left: 'xl' }"
+        padding="lg"
+        margin="0"
+      >
         <h4>
           What can we do to protect Leadbeater's Possum? Open the protection
           guide to learn more.
@@ -443,7 +487,7 @@ defineExpose({ sectionClass });
         >
           Open Protection Guide
         </Button>
-      </div>
+      </Callout>
     </template>
   </StopAndCheck>
 
@@ -463,7 +507,7 @@ defineExpose({ sectionClass });
 
 <style scoped>
 /* "table th.x" outranks the shared graph page styles' .practice-table th rules */
-.partd-data-table th.partd-blank-heading {
+.graph-data-table th.graph-blank-heading {
   opacity: 0;
   border: none;
 }
@@ -471,109 +515,103 @@ defineExpose({ sectionClass });
 
 <style scoped>
 
-.partd-data-card {
-  margin-bottom: 18px;
+.graph-data-card {
+  margin-bottom: var(--margin--lg);
 }
 
-.partd-table-wrap {
+.graph-table-wrap {
   width: 100%;
-  margin-top: 12px;
+  margin-top: var(--margin--md);
   overflow-x: auto;
 }
 
-.partd-data-table {
+.graph-data-table {
   width: 100%;
   min-width: 0;
   table-layout: fixed;
 }
 
-.partd-data-table :deep(th:first-child),
-.partd-data-table :deep(td:first-child) {
+.graph-data-table :deep(th:first-child),
+.graph-data-table :deep(td:first-child) {
   width: 48%;
   text-align: left;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
-.partd-data-table :deep(th:nth-child(2)),
-.partd-data-table :deep(td:nth-child(2)) {
-  background: rgba(192, 173, 255, 0.18);
+.graph-data-table :deep(th:nth-child(2)),
+.graph-data-table :deep(td:nth-child(2)) {
+  background: color-mix(in srgb, var(--bg--accent--alt) 18%, transparent);
 }
 
 /* the header cell is purple, from graphs.css (.practice-table th:last-child) */
-.partd-data-table :deep(td:nth-child(3)) {
-  background: rgba(215, 245, 233, 0.62);
+.graph-data-table :deep(td:nth-child(3)) {
+  background: color-mix(in srgb, var(--bg--success) 62%, transparent);
 }
 
-.partd-builder-complete {
-  margin-top: 14px;
-  padding: 14px 16px;
-  background: var(--green--soft);
-  border: 2px solid var(--line);
-  border-left: 8px solid var(--green);
-  border-radius: 14px;
+.graph-builder-complete {
   line-height: 1.5;
 }
 
-.partd-builder-complete[hidden] {
+.graph-builder-complete[hidden] {
   display: none !important;
 }
 
-.partd-graph-card {
+.graph-plot-card {
   overflow: hidden;
-  margin-top: 18px;
+  margin-top: var(--margin--lg);
 }
 
-.partd-swatch.site1 {
-  background: var(--lavender);
+.graph-swatch.site1 {
+  background: var(--bg--accent--alt);
 }
 
-.partd-swatch.site2 {
-  background: var(--mint);
+.graph-swatch.site2 {
+  background: var(--bg--highlight--alt);
 }
 
-.partd-analysis-panel {
-  margin-top: 18px;
-  background: linear-gradient(to bottom, white, var(--blue--soft) 220%);
+.graph-analysis-panel {
+  margin-top: var(--margin--lg);
+  background: linear-gradient(to bottom, var(--bg--surface), var(--bg--info) 220%);
 }
 
-.partd-analysis-panel[hidden],
-:deep(.partd-analysis-question[hidden]),
-:deep(.partd-complete-card[hidden]) {
+.graph-analysis-panel[hidden],
+:deep(.graph-analysis-question[hidden]),
+:deep(.graph-complete-card[hidden]) {
   display: none !important;
 }
 
 @media (min-width: 900px) {
   /* Part D: full-width comparison table, then controls beside the graph. */
-  .partd-workbench {
+  .graph-workbench {
     display: grid;
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr);
-    gap: 18px;
+    gap: var(--space--lg);
     align-items: start;
   }
-  .partd-workbench > .partd-data-card {
+  .graph-workbench > .graph-data-card {
     grid-column: 1 / -1;
     grid-row: 1;
     min-width: 0;
     margin: 0;
   }
-  .partd-workbench > .partd-builder-card {
+  .graph-workbench > .graph-builder-card {
     grid-column: 1;
     grid-row: 2;
     min-width: 0;
     align-self: start;
   }
-  .partd-workbench > .partd-graph-card {
+  .graph-workbench > .graph-plot-card {
     grid-column: 2;
     grid-row: 2;
     min-width: 0;
     align-self: start;
-    padding: 20px 24px 24px;
+    padding: var(--padding--xl) var(--padding--xl) var(--padding--xl);
   }
 }
 
 @media (max-width: 899px) {
-  .partd-graph-card {
-    margin-top: 18px;
+  .graph-plot-card {
+    margin-top: var(--margin--lg);
   }
 }
 
@@ -584,71 +622,62 @@ defineExpose({ sectionClass });
 
 .stop-and-check-graph {
   width: min(760px, 100%);
-  margin: 0 auto 24px;
+  margin: 0 auto var(--margin--xl);
 }
 
 /*
   partDRenderStopAndCheckGraph() clones #partDGraphSvg and strips its id
   (so there's never a duplicate id in the page), but that means the
   colour/opacity rules above that are scoped to "#partDGraphSvg ..." or
-  to "#bar-compare.partd-analysis-mode #partDGraphSvg ..." don't reach
+  to "#bar-compare.graph-analysis-mode #partDGraphSvg ..." don't reach
   the clone - without these, its bars fall back to the SVG default
   (black) fill. This recap graph only ever shows the finished
   comparison, so these just hard-code that end state rather than
   reproducing every interactive mode.
 */
-.stop-and-check-graph :deep(.partd-site1-bar),
-.stop-and-check-graph :deep(.partd-site2-bar) {
+.stop-and-check-graph :deep(.graph-site1-bar),
+.stop-and-check-graph :deep(.graph-site2-bar) {
   stroke: var(--line);
   stroke-width: 3.5;
   opacity: 1;
 }
 
-.stop-and-check-graph :deep(.partd-site1-bar) {
-  fill: var(--lavender);
+.stop-and-check-graph :deep(.graph-site1-bar) {
+  fill: var(--bg--accent--alt);
 }
 
-.stop-and-check-graph :deep(.partd-site2-bar) {
-  fill: var(--mint);
+.stop-and-check-graph :deep(.graph-site2-bar) {
+  fill: var(--bg--highlight--alt);
 }
 
-.stop-and-check-graph :deep(.partd-value-label) {
-  font-size: 12px;
-  font-weight: 800;
+.stop-and-check-graph :deep(.graph-value-label) {
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--extrabold);
   text-anchor: middle;
   opacity: 1;
 }
 
 .more-less-question {
-  margin: 0 0 20px;
+  margin: 0 0 var(--margin--xl);
   text-align: center;
 }
 
 .more-less-question-text {
-  margin: 0 0 14px;
-  font-weight: 600;
+  margin: 0 0 var(--margin--lg);
+  font-weight: var(--font-weight--semibold);
 }
 
 .more-less-items {
   display: flex;
   justify-content: center;
-  gap: 28px;
-
-  margin-bottom: 4px;
-  padding: 10px;
-
-  background: white;
-  border: 2px solid var(--line);
-  border-top: 6px solid var(--green);
-  box-shadow: 0 6px 0 var(--line);
-  border-radius: 10px;
+  gap: var(--space--xl);
 }
 
 .more-less-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--space--md);
 }
 
 .circle-image-placeholder {
@@ -656,10 +685,10 @@ defineExpose({ sectionClass });
   height: 96px;
   overflow: hidden;
 
-  border: 2px solid var(--line);
-  border-radius: 50%;
+  border: var(--border--md);
+  border-radius: var(--radius--round);
 
-  background: rgba(255, 255, 255, 0.72);
+  background: color-mix(in srgb, var(--bg--surface) 72%, transparent);
 }
 
 .circle-image-placeholder :deep(img) {
@@ -672,21 +701,44 @@ defineExpose({ sectionClass });
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space--sm);
 }
 
 .more-less-button {
-  color: var(--text);
-  background: var(--green--soft);
   min-width: 110px;
+  padding: var(--padding--md) var(--padding--xl);
+
+  color: var(--text);
+  background: var(--bg--success);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  box-shadow: var(--shadow--sm);
+
+  font-family: inherit;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--bold);
+  cursor: pointer;
+
+  animation: var(--animation--pop-in);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
 }
 
 .more-less-button:hover {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow--md);
+}
+
+.more-less-button:active {
+  transform: translateY(3px);
+  box-shadow: none;
 }
 
 .more-less-button.selected-answer {
-  color: var(--paper);
+  color: var(--text--on-accent);
   background: var(--button--hover);
   box-shadow: none;
   transform: translateY(3px);
@@ -699,8 +751,8 @@ defineExpose({ sectionClass });
 .more-less-site-images {
   display: flex;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: var(--space--lg);
+  margin-bottom: var(--margin--xl);
 }
 
 .more-less-site-card {
@@ -711,8 +763,8 @@ defineExpose({ sectionClass });
 }
 
 .more-less-site-card :deep(h4) {
-  margin: 0 0 8px;
-  font-size: 1rem;
+  margin: 0 0 var(--margin--sm);
+  font-size: var(--font-size--base);
 }
 
 .more-less-site-photo {
@@ -721,8 +773,8 @@ defineExpose({ sectionClass });
   width: 100%;
   height: 200px;
 
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
 .more-less-site-photo :deep(img) {
@@ -740,7 +792,7 @@ defineExpose({ sectionClass });
 
 @media (max-width: 500px) {
   .more-less-items {
-    gap: 16px;
+    gap: var(--space--lg);
   }
   .circle-image-placeholder {
     width: 76px;
@@ -749,7 +801,7 @@ defineExpose({ sectionClass });
 }
 
 .more-less-protect-block {
-  margin-top: 22px;
+  margin-top: var(--margin--xl);
   text-align: center;
 }
 
