@@ -55,8 +55,8 @@ onBeforeUnmount(() => {
 .drawing-upload {
   display: grid;
   justify-items: start;
-  gap: 10px;
-  margin: 14px 0;
+  gap: var(--space--md);
+  margin: var(--margin--lg) 0;
 }
 
 .drawing-upload-input {
@@ -71,9 +71,9 @@ onBeforeUnmount(() => {
 .drawing-upload-preview {
   margin: 0;
   width: 100%;
-  padding: 8px;
-  border: 3px solid var(--line);
-  border-radius: 14px;
+  padding: var(--padding--sm);
+  border: var(--border--lg);
+  border-radius: var(--radius--sm);
   background: white;
 }
 
@@ -85,9 +85,9 @@ onBeforeUnmount(() => {
 }
 
 .drawing-upload-preview figcaption {
-  margin-top: 6px;
+  margin-top: var(--margin--sm);
   color: var(--text);
-  font-size: 0.8rem;
+  font-size: var(--font-size--sm);
   text-align: center;
   overflow-wrap: anywhere;
 }

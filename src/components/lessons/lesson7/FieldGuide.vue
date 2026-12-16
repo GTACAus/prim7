@@ -81,29 +81,29 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 /* Main gallery container */
 .creature-grid {
   display: block;
-  margin: 18px 0;
+  margin: var(--margin--lg) 0;
 }
 
 /* Three habitat sections */
 .creature-zone {
   background: rgba(57, 211, 255, 0.05);
-  border: 1px solid rgba(57, 211, 255, 0.4);
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 18px;
+  border: var(--border-width--sm) solid rgba(57, 211, 255, 0.4);
+  border-radius: var(--radius--md);
+  padding: var(--padding--lg);
+  margin-bottom: var(--margin--lg);
 }
 
 .creature-zone :deep(h4) {
   color: #d8f7ff;
-  margin: 0 0 14px;
+  margin: 0 0 var(--margin--lg);
 }
 
 .creature-grid .creature-zone-grid :deep(button) {
   background: #0d3157;
-  border: 2px solid #39d3ff;
-  border-radius: 14px;
-  color: white;
-  padding: 10px;
+  border: var(--border-width--md) solid #39d3ff;
+  border-radius: var(--radius--sm);
+  color: var(--text--on-accent);
+  padding: var(--padding--md);
   cursor: pointer;
 }
 
@@ -113,9 +113,9 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 }
 
 .creature-grid .creature-zone-grid :deep(button > em) {
-  margin-top: 3px;
+  margin-top: var(--space--xs);
   color: #aee9ff;
-  font-size: 0.72rem;
+  font-size: var(--font-size--xs);
   line-height: 1.25;
 }
 
@@ -135,9 +135,9 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   width: 88px;
   height: 88px;
   object-fit: contain;
-  border: 2px solid #39d3ff;
-  border-radius: 50%;
-  margin: 0 auto 8px;
+  border: var(--border-width--md) solid #39d3ff;
+  border-radius: var(--radius--round);
+  margin: 0 auto var(--margin--sm);
 }
 
 /* Shared information panel: larger image + easy-to-scan facts */
@@ -145,12 +145,12 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   align-items: center;
-  gap: 22px;
-  padding: 22px;
-  margin-bottom: 18px;
+  gap: var(--space--xl);
+  padding: var(--padding--xl);
+  margin-bottom: var(--margin--lg);
   background: #0d3157;
-  border: 2px solid #39d3ff;
-  border-radius: 14px;
+  border: var(--border-width--md) solid #39d3ff;
+  border-radius: var(--radius--sm);
 }
 
 .creature-panel[hidden] {
@@ -163,7 +163,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   height: 230px;
   max-width: 100%;
   object-fit: contain;
-  border-radius: 14px;
+  border-radius: var(--radius--sm);
   background: radial-gradient(circle, rgba(57, 211, 255, 0.1), transparent 70%);
 }
 
@@ -173,24 +173,24 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 
 .creature-panel .creature-info-kicker {
   display: block;
-  margin-bottom: 6px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  margin-bottom: var(--margin--sm);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
   color: #39d3ff;
 }
 
 .creature-panel .creature-scientific-name {
-  margin: -8px 0 12px;
+  margin: -8px 0 var(--margin--md);
   color: #aee9ff;
   font-style: italic;
 }
 
 .creature-panel :deep(h4) {
-  margin: 0 0 12px;
+  margin: 0 0 var(--margin--md);
   color: #ffffff;
-  font-size: 1.25rem;
+  font-size: var(--font-size--lg);
 }
 
 .creature-panel .creature-facts {
@@ -198,13 +198,13 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
   padding-left: 1.4rem;
   list-style: disc;
   color: #d8f7ff;
-  font-size: 0.9rem;
+  font-size: var(--font-size--sm);
   line-height: 1.5;
 }
 
 .creature-panel .creature-facts :deep(li) {
-  margin-bottom: 9px;
-  padding-left: 3px;
+  margin-bottom: var(--margin--sm);
+  padding-left: var(--space--xs);
 }
 
 .creature-panel .creature-facts :deep(li:last-child) {

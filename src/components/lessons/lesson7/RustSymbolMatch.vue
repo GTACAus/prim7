@@ -126,13 +126,13 @@ onBeforeUnmount(() => clearTimeout(timer));
 <style scoped>
 .item-match-activity {
   --im-ink: var(--charcoal, #30332f);
-  margin-top: 18px;
+  margin-top: var(--margin--lg);
 }
 
 .item-match-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--space--lg);
 }
 
 /* ---------- the two little windows ---------- */
@@ -141,24 +141,24 @@ onBeforeUnmount(() => clearTimeout(timer));
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 3px solid var(--im-ink);
-  border-radius: 14px;
+  border: var(--border-width--lg) solid var(--im-ink);
+  border-radius: var(--radius--sm);
   background: white;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: 0 var(--shadow--size--sm) 0 rgba(0, 0, 0, 0.35);
 }
 
 /* the photo window is outlined in purple, like the mock-up */
 .im-photo-window {
-  border-color: var(--purple);
+  border-color: var(--line--accent);
   box-shadow:
     0 0 0 2px var(--im-ink),
-    0 4px 0 rgba(0, 0, 0, 0.35);
+    0 var(--shadow--size--sm) 0 rgba(0, 0, 0, 0.35);
 }
 
 .im-window-body {
   flex: 1 1 auto;
   min-height: 190px;
-  padding: 14px;
+  padding: var(--padding--lg);
 }
 
 .im-photo {
@@ -187,7 +187,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   flex-wrap: wrap;
   align-content: center;
   justify-content: center;
-  gap: 14px;
+  gap: var(--space--lg);
 }
 
 .im-option {
@@ -195,15 +195,15 @@ onBeforeUnmount(() => clearTimeout(timer));
   place-items: center;
   width: clamp(96px, 7vw, 140px);
   height: clamp(96px, 7vw, 140px);
-  padding: 14px;
+  padding: var(--padding--lg);
   overflow: hidden;
-  border: 3px solid transparent;
-  border-radius: 50%;
+  border: var(--border-width--lg) solid transparent;
+  border-radius: var(--radius--round);
   background: #d8eefc;
   color: var(--im-ink);
   font: inherit;
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--extrabold);
   cursor: pointer;
   transition:
     transform 0.12s ease,
@@ -221,18 +221,18 @@ onBeforeUnmount(() => clearTimeout(timer));
 }
 
 .im-option :deep(img) {
-  border-radius: 8px;
+  border-radius: var(--radius--sm);
   mix-blend-mode: multiply; /* white photo backgrounds sit on the blue */
 }
 
 .im-option:hover:not(:disabled) {
   transform: scale(1.08);
-  border-color: var(--purple);
+  border-color: var(--line--accent);
   background: #c3e4fb;
 }
 
 .im-option:focus-visible {
-  outline: 3px solid var(--purple);
+  outline: 3px solid var(--line--accent);
   outline-offset: 3px;
 }
 
@@ -258,20 +258,20 @@ onBeforeUnmount(() => clearTimeout(timer));
 .im-done {
   margin: 0;
   color: var(--im-ink);
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-size: var(--font-size--lg);
+  font-weight: var(--font-weight--extrabold);
 }
 
 /* ---------- spiral notebook ---------- */
 
 .im-notebook {
   position: relative;
-  margin-top: 30px;
-  padding: 26px 20px 16px;
-  border: 3px solid var(--im-ink);
-  border-radius: 16px;
+  margin-top: var(--margin--xl);
+  padding: var(--padding--xl) var(--padding--xl) var(--padding--lg);
+  border: var(--border-width--lg) solid var(--im-ink);
+  border-radius: var(--radius--md);
   background: white;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  box-shadow: 0 var(--shadow--size--sm) 0 rgba(0, 0, 0, 0.35);
 }
 
 /* the wire rings hang over the top edge, each through a punched hole */
@@ -292,7 +292,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   flex: 0 0 auto;
   width: 10px;
   height: 24px;
-  border: 3px solid var(--im-ink);
+  border: var(--border-width--lg) solid var(--im-ink);
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
 }
@@ -305,15 +305,15 @@ onBeforeUnmount(() => clearTimeout(timer));
   width: 11px;
   height: 11px;
   translate: -50% 0;
-  border-radius: 50%;
+  border-radius: var(--radius--round);
   background: var(--im-ink);
 }
 
 .im-notebook-title {
-  margin: 0 0 6px;
+  margin: 0 0 var(--margin--sm);
   color: var(--im-ink);
   font-family: "Share Tech Mono", "Courier New", monospace;
-  font-size: 0.9rem;
+  font-size: var(--font-size--sm);
 }
 
 .im-diagram {
@@ -330,7 +330,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   place-items: center;
   margin: 0;
   color: var(--im-ink);
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   opacity: 0.55;
   text-align: center;
   pointer-events: none;
