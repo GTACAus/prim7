@@ -940,10 +940,6 @@ const sections = [
     gap: var(--space--xl);
   }
 
-  .flashcards-learning-grid .flashcard-box {
-    min-width: 0;
-  }
-
   .flashcards-learning-grid .flashcard-content {
     padding: var(--padding--xl) var(--padding--sm);
   }

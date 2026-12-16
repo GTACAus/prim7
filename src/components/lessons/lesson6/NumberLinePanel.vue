@@ -264,24 +264,6 @@ function overlayStyle(spot) {
   line-height: 1.4;
   color: var(--text--muted);
 }
-.survey-progress-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space--sm) var(--space--md);
-  width: 96%;
-  margin: var(--margin--sm) auto 0;
-}
-.survey-progress-row .species-progress {
-  margin: 0;
-}
-.survey-progress-row .species-progress.is-complete {
-  color: var(--text);
-  font-weight: var(--font-weight--bold);
-}
-.survey-progress-row .species-progress.is-complete > span:first-child {
-  color: var(--text--success);
-}
 .survey-clue-button {
   padding: var(--padding--sm) var(--padding--md);
   border: var(--border--md);
@@ -383,24 +365,6 @@ function overlayStyle(spot) {
 /* A one-time prompt uses the SAME instruction space before and after
    the first find, so the photo doesn't jump under the student's cursor.
    The ring highlights the search area without giving an animal away. */
-.survey-panel-heading .quadrat-search-instruction {
-  display: block;
-  box-sizing: border-box;
-  width: fit-content;
-  max-width: 100%;
-  margin: var(--space--xs) 0 0;
-  padding: var(--padding--sm) var(--padding--md);
-  border: var(--border-width--md) solid transparent;
-  border-radius: var(--radius--sm);
-  line-height: 1.35;
-  font-weight: var(--font-weight--semibold);
-}
-.survey-panel-heading .quadrat-search-instruction.is-coaching {
-  background: var(--yellow--soft, #fff0a8);
-  border-color: var(--charcoal, #30332f);
-  color: var(--text, #30332f);
-  box-shadow: 0 2px 0 var(--charcoal, #30332f);
-}
 .animal-stage-wrap.is-search-coached {
   border-color: var(--yellow, #ffcc25);
   box-shadow: 0 0 0 4px var(--yellow--soft, #fff0a8);
@@ -557,8 +521,7 @@ function overlayStyle(spot) {
 }
 
 @media (max-width: 900px) {
-  .survey-panel-heading,
-  .survey-progress-row { width: 100%; }
+  .survey-panel-heading { width: 100%; }
   .stage-panel {
     grid-column: 1;
     grid-row: 2;

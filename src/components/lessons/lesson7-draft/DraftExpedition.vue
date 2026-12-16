@@ -1650,7 +1650,7 @@ onBeforeUnmount(() => {
                 >
                   <h3>The camera spotted a school of fish!</h3>
                   <p class="mission-subtitle">Compare the fish in the video with the scientific diagrams below. Identify the fish you see.</p>
-                  <article class="shallow-fish-question">
+                  <Card tag="article" class="shallow-fish-question">
                     <div class="draft-fish-camera-grid">
                       <div class="draft-fish-live">
                         <h4>Live camera</h4>
@@ -2086,15 +2086,6 @@ onBeforeUnmount(() => {
 .draft-drawing-help ol { margin: 9px 0; padding-left: 23px; }
 
   /* Mission 1: readable ocean-depth sequence and camera-problem bridge. */
-  .draft-depth-steps {
-    margin-top: 20px;
-    padding: 18px;
-    border: 2px solid var(--mission-border);
-    border-radius: 16px;
-    background: var(--mission-bg-alt);
-    color: var(--mission-text);
-  }
-  .draft-depth-steps h4 { margin: 0 0 14px; color: var(--mission-text); }
   .draft-depth-list { display: grid; gap: 10px; }
   .draft-depth-list > div { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 9px; background: rgba(119, 200, 223, .13); }
   .draft-depth-list strong { min-width: 125px; color: var(--mission-text); }
@@ -2104,10 +2095,6 @@ onBeforeUnmount(() => {
   .draft-camera-compare .media-card img { display: block; width: 100%; height: 240px; object-fit: contain; background: #0b2537; }
   .draft-camera-compare .glitch-frame img { object-fit: cover; }
   .draft-camera-compare figcaption { padding: 10px; }
-  .draft-camera-explanation { margin-top: 16px; padding: 14px 18px; border-left: 5px solid #76d5eb; border-radius: 9px; background: var(--mission-bg-alt); color: var(--mission-text); }
-  .draft-camera-explanation p { margin: 0; line-height: 1.6; }
-  .draft-scientist-decision { margin-top: 16px; }
-  .draft-scientist-decision textarea { display: block; width: 100%; box-sizing: border-box; }
   @media (max-width: 700px) {
     .draft-depth-list > div { flex-direction: column; gap: 4px; }
     .draft-depth-list strong { min-width: 0; }
@@ -2154,7 +2141,6 @@ onBeforeUnmount(() => {
     gap: var(--space--lg);
   }
 
-  .dd-reference,
   .dd-target {
     position: relative;
     aspect-ratio: 4 / 3;
@@ -2162,22 +2148,6 @@ onBeforeUnmount(() => {
     border-radius: var(--radius--md);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
     overflow: hidden;
-  }
-
-  .dd-reference {
-    display: grid;
-    place-items: center;
-    background: #071a30;
-    color: var(--exp-muted, #aac6d8);
-    font-weight: var(--font-weight--bold);
-    text-align: center;
-  }
-
-  .dd-reference img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
   }
 
   .dd-target {
@@ -2922,34 +2892,6 @@ onBeforeUnmount(() => {
          normal flow - the gif is pulled out with position:absolute), capped
          by max-width/max-height so a tall source image can never grow past
          the container's 300px height and push into the prompt below it. */
-  .mission-image-container .rust-camera-stack {
-    position: relative;
-    display: inline-grid;
-    max-width: 50%;
-    max-height: 100%;
-  }
-
-  .mission-image-container .rust-camera-stack img {
-    display: block;
-    aspect-ratio: 1 / 1;
-    max-width: 100%;
-    max-height: 100%;
-    width: 400px;
-    border-radius: var(--radius--sm);
-    object-fit: contain;
-  }
-
-  .rust-camera-gif {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.6;
-  }
-
-  .rust-camera-base {
-    background: var(--exp-navy);
-  }
 
   .mission-label {
     display: inline-block;
@@ -3268,7 +3210,6 @@ onBeforeUnmount(() => {
     text-transform: uppercase;
   }
 
-  .story-grid,
   .media-compare {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3302,21 +3243,6 @@ onBeforeUnmount(() => {
   }
 
   /* Mission 1: a 2 x 2 grid of equal boxes; the photos fill their box */
-  .story-grid-equal {
-    grid-auto-rows: 1fr;
-  }
-
-  .story-grid-equal .media-card {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .story-grid-equal .media-card img {
-    flex: 1 1 auto;
-    min-height: 220px;
-    height: 100%;
-    aspect-ratio: auto;
-  }
 
   /* photos fill the whole column (no margins either side) */
   .media-compare {
@@ -3653,27 +3579,6 @@ onBeforeUnmount(() => {
     text-align: center;
   }
 
-  .fish-question-image {
-    width: min(720px, 100%);
-    aspect-ratio: 16 / 9;
-    margin: var(--margin--lg) auto;
-    overflow: hidden;
-
-    border: var(--border-width--lg) solid var(--mission-border);
-    border-radius: var(--radius--md);
-    background: #071a30;
-    box-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
-  }
-
-  .fish-question-image img,
-  .fish-question-image video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    margin: 0;
-  }
-
   .shallow-waters-media {
     /* width: min(720px, 100%); */
     aspect-ratio: 16 / 9;
@@ -3777,7 +3682,6 @@ onBeforeUnmount(() => {
   }
 
   @media (max-width: 800px) {
-    .story-grid,
     .media-compare,
     .drawing-choice-grid {
       grid-template-columns: 1fr;
@@ -4358,16 +4262,6 @@ onBeforeUnmount(() => {
     cursor: pointer;
   }
 
-  .frogfish-example-image {
-    display: block;
-    width: 100%;
-    max-height: 62vh;
-    object-fit: contain;
-    border: var(--border--lg);
-    border-radius: var(--radius--md);
-    background: white;
-  }
-
   .frogfish-example-actions {
     display: flex;
     justify-content: flex-end;
@@ -4754,41 +4648,11 @@ onBeforeUnmount(() => {
   font-weight: 800;
   text-align: center;
 }
-
-.rust-solution-visuals { max-width: 900px; margin-inline: auto; }
-.protected-camera-diagram {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 270px;
-  background: #edf8fb;
-}
-.protected-camera-diagram svg { display: block; width: 100%; height: 100%; max-width: 430px; }
-.drawing-tip {
-  margin: 13px 0 15px;
-  padding: 11px 14px;
-  border-left: 5px solid #40c2ab;
-  border-radius: 8px;
-  background: #e9faf7;
-  color: #1b3d4c;
-  font-size: .93rem;
-  line-height: 1.45;
-}
 @media (max-width: 750px) {
   .rust-link-images { grid-template-columns: 1fr; }
   .rust-link-card img { height: 230px; }
-  .protected-camera-diagram { height: 230px; }
 }
-
-.camera-protection-task { margin: 16px 0; padding: 16px; background: #f0f9fd; border: 2px solid #6cbbd4; border-radius: 12px; color: #174158; }
-.camera-protection-task h4 { margin: 0 0 12px; color: #174158; font-size: 1rem; }
-.camera-protection-options { display: grid; gap: 9px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.camera-protection-options button { min-height: 70px; padding: 10px; border: 2px solid #78a9be; border-radius: 10px; color: #193a4a; background: white; font: inherit; font-weight: 750; cursor: pointer; }
-.camera-protection-options button[aria-pressed="true"] { border-color: #147e9c; background: #dcf4fc; }
-.camera-protection-options button:focus-visible { outline: 3px solid #e1a02e; outline-offset: 2px; }
-.camera-protection-feedback { margin: 12px 0 0; padding: 10px; border-radius: 8px; background: #e1f4f8; color: #184158; }
 .shallow-waters-start button:disabled { opacity: .5; cursor: not-allowed; }
-@media (max-width: 740px) { .camera-protection-options { grid-template-columns: 1fr; } }
 </style>
 
 <style>

@@ -2509,7 +2509,6 @@ onBeforeUnmount(() => {
     gap: var(--space--lg);
   }
 
-  .dd-reference,
   .dd-target {
     position: relative;
     aspect-ratio: 4 / 3;
@@ -2517,22 +2516,6 @@ onBeforeUnmount(() => {
     border-radius: var(--radius--md);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
     overflow: hidden;
-  }
-
-  .dd-reference {
-    display: grid;
-    place-items: center;
-    background: #071a30;
-    color: var(--exp-muted, #aac6d8);
-    font-weight: var(--font-weight--bold);
-    text-align: center;
-  }
-
-  .dd-reference img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
   }
 
   .dd-target {
@@ -3272,34 +3255,6 @@ onBeforeUnmount(() => {
          normal flow - the gif is pulled out with position:absolute), capped
          by max-width/max-height so a tall source image can never grow past
          the container's 300px height and push into the prompt below it. */
-  .mission-image-container .rust-camera-stack {
-    position: relative;
-    display: inline-grid;
-    max-width: 50%;
-    max-height: 100%;
-  }
-
-  .mission-image-container .rust-camera-stack img {
-    display: block;
-    aspect-ratio: 1 / 1;
-    max-width: 100%;
-    max-height: 100%;
-    width: 400px;
-    border-radius: var(--radius--sm);
-    object-fit: contain;
-  }
-
-  .rust-camera-gif {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.6;
-  }
-
-  .rust-camera-base {
-    background: var(--exp-navy);
-  }
 
   .mission-label {
     display: inline-block;
@@ -3618,7 +3573,6 @@ onBeforeUnmount(() => {
     text-transform: uppercase;
   }
 
-  .story-grid,
   .media-compare {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3652,21 +3606,6 @@ onBeforeUnmount(() => {
   }
 
   /* Mission 1: a 2 x 2 grid of equal boxes; the photos fill their box */
-  .story-grid-equal {
-    grid-auto-rows: 1fr;
-  }
-
-  .story-grid-equal .media-card {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .story-grid-equal .media-card img {
-    flex: 1 1 auto;
-    min-height: 220px;
-    height: 100%;
-    aspect-ratio: auto;
-  }
 
   /* photos fill the whole column (no margins either side) */
   .media-compare {
@@ -4031,27 +3970,6 @@ onBeforeUnmount(() => {
     text-align: center;
   }
 
-  .fish-question-image {
-    width: min(720px, 100%);
-    aspect-ratio: 16 / 9;
-    margin: var(--margin--lg) auto;
-    overflow: hidden;
-
-    border: var(--border-width--lg) solid var(--mission-border);
-    border-radius: var(--radius--md);
-    background: #071a30;
-    box-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
-  }
-
-  .fish-question-image img,
-  .fish-question-image video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    margin: 0;
-  }
-
   .shallow-waters-media {
     /* width: min(720px, 100%); */
     aspect-ratio: 16 / 9;
@@ -4155,7 +4073,6 @@ onBeforeUnmount(() => {
   }
 
   @media (max-width: 800px) {
-    .story-grid,
     .media-compare,
     .drawing-choice-grid {
       grid-template-columns: 1fr;
@@ -4734,16 +4651,6 @@ onBeforeUnmount(() => {
     font-size: var(--font-size--xl);
     font-weight: var(--font-weight--black);
     cursor: pointer;
-  }
-
-  .frogfish-example-image {
-    display: block;
-    width: 100%;
-    max-height: 62vh;
-    object-fit: contain;
-    border: var(--border--lg);
-    border-radius: var(--radius--md);
-    background: white;
   }
 
   .frogfish-example-actions {

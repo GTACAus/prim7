@@ -987,7 +987,7 @@ const plants = ref(null);
 }
 .lesson6-tide-note {
   margin: var(--margin--sm) 0 0;
-  color: var(--muted);
+  color: var(--text--muted);
   font-size: var(--font-size--sm);
   line-height: 1.4;
 }

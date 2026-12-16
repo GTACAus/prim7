@@ -322,26 +322,6 @@ defineExpose({ reset, isComplete });
 
 /* ---------- Testable question ---------- */
 
-.variable-question {
-  margin: var(--margin--md) 0 var(--margin--lg);
-  padding: var(--padding--xl) var(--padding--xl) var(--padding--lg);
-
-  background: var(--bg--card);
-
-  border: var(--border--md);
-  border-top: var(--border-width--xl) solid var(--line--info);
-  border-radius: var(--radius--md);
-
-  color: var(--text);
-
-  font-weight: var(--font-weight--bold);
-  line-height: 1.55;
-}
-
-.variable-question::before {
-  background: var(--bg--info--strong);
-}
-
 /* ---------- Variable type buttons ---------- */
 
 .variable-selection-toolbar {

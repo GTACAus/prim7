@@ -308,7 +308,7 @@
       padding: 0 var(--padding--md);
       margin: 0;
       border-width: 0;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius--sm);
       background: transparent;
       box-shadow: none;
       color: var(--text);
@@ -332,28 +332,22 @@
       font: inherit;
     }
 
-    #partBGraphSvg .graph-final-axis-label,
-    .linegraph-svg .graph-final-axis-label {
+    #partBGraphSvg .graph-final-axis-label {
       opacity: 0;
       transition: opacity 0.25s ease;
     }
 
-    #partBGraphSvg .graph-final-axis-label.visible,
-    .linegraph-svg .graph-final-axis-label.visible {
+    #partBGraphSvg .graph-final-axis-label.visible {
       opacity: 1;
     }
 
     #partBGraphSvg .graph-x-choice,
-    #partBGraphSvg .graph-y-choice,
-    .linegraph-svg .graph-x-choice,
-    .linegraph-svg .graph-y-choice {
+    #partBGraphSvg .graph-y-choice {
       cursor: pointer;
     }
 
     #partBGraphSvg .graph-x-hit,
-    #partBGraphSvg .graph-y-hit,
-    .linegraph-svg .graph-x-hit,
-    .linegraph-svg .graph-y-hit {
+    #partBGraphSvg .graph-y-hit {
       fill: transparent;
       pointer-events: all;
     }
@@ -361,45 +355,33 @@
     #partBGraphSvg .graph-x-choice:hover .graph-x-hit,
     #partBGraphSvg .graph-y-choice:hover .graph-y-hit,
     #partBGraphSvg .graph-x-choice.active .graph-x-hit,
-    #partBGraphSvg .graph-y-choice.active .graph-y-hit,
-    .linegraph-svg .graph-x-choice:hover .graph-x-hit,
-    .linegraph-svg .graph-y-choice:hover .graph-y-hit,
-    .linegraph-svg .graph-x-choice.active .graph-x-hit,
-    .linegraph-svg .graph-y-choice.active .graph-y-hit {
+    #partBGraphSvg .graph-y-choice.active .graph-y-hit {
       fill: color-mix(in srgb, var(--bg--highlight--strong) 22%, transparent);
     }
 
     #partBGraphSvg .graph-x-choice.active text,
-    #partBGraphSvg .graph-y-choice.active text,
-    .linegraph-svg .graph-x-choice.active text,
-    .linegraph-svg .graph-y-choice.active text {
+    #partBGraphSvg .graph-y-choice.active text {
       fill: var(--bg--accent--strong);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #partBGraphSvg .graph-y-choice.try-again .graph-y-hit,
-    .linegraph-svg .graph-x-choice.try-again .graph-x-hit,
-    .linegraph-svg .graph-y-choice.try-again .graph-y-hit {
+    #partBGraphSvg .graph-y-choice.try-again .graph-y-hit {
       fill: color-mix(in srgb, var(--bg--danger--strong) 24%, transparent);
       stroke: var(--line--danger);
       stroke-width: 2;
     }
 
-    #partBGraphSvg .graph-y-choice.try-again text,
-    .linegraph-svg .graph-x-choice.try-again text,
-    .linegraph-svg .graph-y-choice.try-again text {
+    #partBGraphSvg .graph-y-choice.try-again text {
       fill: var(--bg--danger--strong);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #partBGraphSvg .graph-x-choice.complete text,
-    .linegraph-svg .graph-x-choice.complete text {
+    #partBGraphSvg .graph-x-choice.complete text {
       fill: var(--bg--success--strong);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #partBGraphSvg .graph-guide,
-    .linegraph-svg .graph-guide {
+    #partBGraphSvg .graph-guide {
       stroke: var(--line--accent);
       stroke-width: 2.5;
       stroke-dasharray: 8 7;
@@ -408,13 +390,11 @@
       transition: opacity 0.18s ease;
     }
 
-    #partBGraphSvg .graph-guide.visible,
-    .linegraph-svg .graph-guide.visible {
+    #partBGraphSvg .graph-guide.visible {
       opacity: 0.82;
     }
 
-    #partBGraphSvg .graph-intersection-point,
-    .linegraph-svg .graph-intersection-point {
+    #partBGraphSvg .graph-intersection-point {
       fill: var(--bg--danger--strong);
       stroke: var(--line);
       stroke-width: 3;
@@ -424,14 +404,12 @@
       transform-origin: center;
     }
 
-    #partBGraphSvg .graph-intersection-point.visible,
-    .linegraph-svg .graph-intersection-point.visible {
+    #partBGraphSvg .graph-intersection-point.visible {
       opacity: 1;
       animation: graphPointPop 0.35s ease-out;
     }
 
-    #partBGraphSvg .graph-intersection-point.wrong,
-    .linegraph-svg .graph-intersection-point.wrong {
+    #partBGraphSvg .graph-intersection-point.wrong {
       fill: var(--bg--danger);
       stroke: var(--line--danger);
     }
@@ -777,10 +755,6 @@
 
     #line-graph-plants .graph-legend-item:not(.is-active) {
       opacity: 0.72;
-    }
-
-    #line-graph-plants.plant-graph-complete .graph-legend-item {
-      opacity: 1;
     }
 
     .spaced-block {

@@ -272,8 +272,7 @@ function switchGame(game) {
 /* The display rules above and on .parts-tray would otherwise override the
    hidden attribute. */
 .success-1[hidden],
-.success-2[hidden],
-.parts-tray[hidden] {
+.success-2[hidden] {
   display: none;
 }
 

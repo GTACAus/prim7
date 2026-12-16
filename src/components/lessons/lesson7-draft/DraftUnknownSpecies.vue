@@ -598,17 +598,6 @@ defineExpose({ clearTimers, resetSonar });
   line-height: 1.55;
 }
 
-.sonar-legend {
-  display: grid;
-  gap: var(--space--sm);
-  margin-top: var(--margin--sm);
-  padding-top: var(--padding--md);
-  border-top: var(--border-width--md) dashed rgba(48, 51, 47, 0.26);
-  color: var(--text);
-  font-size: var(--font-size--sm);
-  font-weight: var(--font-weight--bold);
-}
-
 /* Sonar sweep + contact reveal */
 .sonar-sweep,
 .sonar-contact::before,

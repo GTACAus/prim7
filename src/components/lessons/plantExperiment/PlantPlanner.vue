@@ -1074,20 +1074,11 @@ defineExpose({ reset, isComplete });
   display: grid;
   gap: var(--space--sm);
 }
-.pk-material-values.has-two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space--sm);
-}
 .pk-material-choice {
   display: flex;
   align-items: center;
   gap: var(--space--sm);
   min-width: 0;
-}
-.pk-material-values.has-two .pk-material-choice {
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--space--xs);
 }
 .pk-material-art {
   display: grid;
@@ -1099,11 +1090,6 @@ defineExpose({ reset, isComplete });
   border: var(--border-width--sm) solid #dfe5d9;
   border-radius: var(--radius--sm);
   background: #f1f5ec;
-}
-.pk-material-values.has-two .pk-material-art {
-  flex-basis: auto;
-  width: 100%;
-  height: 82px;
 }
 .pk-material-zoom {
   position: relative;
@@ -1159,9 +1145,6 @@ defineExpose({ reset, isComplete });
   font-size: var(--font-size--sm);
   line-height: 1.35;
   overflow-wrap: anywhere;
-}
-.pk-material-values.has-two .pk-material-copy strong {
-  font-size: var(--font-size--sm);
 }
 
 /* ---------- Your plan ---------- */

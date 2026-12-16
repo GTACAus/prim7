@@ -1878,25 +1878,6 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.instruction-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--space--lg);
-  align-items: center;
-  margin-bottom: var(--margin--xl);
-  background: var(--bg--info);
-}
-
-.instruction-card h2 {
-  margin: 0 0 var(--margin--sm);
-  font-size: var(--font-size--lg);
-}
-
-.instruction-card p {
-  margin: 0;
-  line-height: 1.55;
-}
-
 /* ---- Frame: [left arrow] [line stage] [right arrow] ---- */
 
 .line-frame {
@@ -1905,54 +1886,6 @@ onBeforeUnmount(() => {
   justify-items: center;
   gap: clamp(var(--space--sm), 2vw, var(--space--xl));
   width: 100%;
-}
-
-.line-arrow {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  background: var(--bg--success--strong);
-  border: var(--border--md);
-  border-radius: var(--radius--round);
-  box-shadow: var(--shadow--sm);
-  cursor: pointer;
-  transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    background-color 0.15s ease,
-    opacity 0.15s ease;
-}
-
-.line-arrow svg {
-  width: 22px;
-  height: 22px;
-  stroke: var(--text);
-  stroke-width: 3;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.line-arrow:hover:not(:disabled),
-.line-arrow:focus-visible:not(:disabled) {
-  background: var(--bg--highlight);
-  outline: none;
-}
-
-.line-arrow:active:not(:disabled) {
-  box-shadow: var(--shadow--sm);
-  transform: translateY(2px);
-}
-
-.line-arrow:disabled {
-  cursor: not-allowed;
-  opacity: 0.38;
-  box-shadow: var(--shadow--sm);
-  transform: none;
 }
 
 /*
@@ -2146,22 +2079,9 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 900px) {
-  .instruction-card {
-    grid-template-columns: 1fr;
-  }
 
   .line-frame {
     gap: var(--space--sm);
-  }
-
-  .line-arrow {
-    width: 42px;
-    height: 42px;
-  }
-
-  .line-arrow svg {
-    width: 18px;
-    height: 18px;
   }
 
   .person-marker {
@@ -2171,8 +2091,7 @@ onBeforeUnmount(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .person-marker,
-  .line-point,
-  .line-arrow {
+  .line-point {
     transition-duration: 0.01ms !important;
   }
 }
@@ -2228,36 +2147,6 @@ onBeforeUnmount(() => {
 
 /* A small overview for all three molluscs, even when the photo is closed.
    Full dot = site complete, outlined dot = site still needs work. */
-.species-mini-checkpoints {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space--xs);
-  min-height: 16px;
-  margin-top: -6px;
-}
-.species-mini-checkpoint {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: 15px;
-  height: 15px;
-  border: 1.5px solid var(--text--muted);
-  border-radius: var(--radius--round);
-  background: var(--bg--card);
-  color: var(--text);
-  font-size: var(--font-size--2xs);
-  line-height: 1;
-  font-weight: var(--font-weight--black);
-}
-.species-mini-checkpoint.is-partial {
-  border-color: var(--line--accent);
-  background: var(--bg--info);
-}
-.species-mini-checkpoint.is-complete {
-  border-color: var(--line--success);
-  background: var(--bg--success);
-}
 
 .species-select-button {
   width: clamp(80px, 9vw, 120px);
@@ -2757,27 +2646,6 @@ onBeforeUnmount(() => {
   border-top: var(--border-width--md) dashed rgba(48, 51, 47, 0.35);
 }
 
-.number-line-results-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space--md);
-  margin-bottom: var(--margin--sm);
-}
-
-.number-line-results-heading .challenge-step-label {
-  flex: 0 0 auto;
-  margin: 0;
-}
-
-.number-line-results-heading p {
-  margin: 0;
-  color: var(--text--muted);
-  font-size: var(--font-size--sm);
-  line-height: 1.35;
-  text-align: right;
-}
-
 .number-line-workspace .graph-area,
 .number-line-workspace .bar-stack-chart {
   width: 100%;
@@ -2857,15 +2725,6 @@ onBeforeUnmount(() => {
     grid-row: 4;
   }
 
-  .number-line-results-heading {
-    display: block;
-  }
-
-  .number-line-results-heading p {
-    margin-top: var(--margin--sm);
-    text-align: left;
-  }
-
   .number-line-workspace .y-axis {
     left: 0;
   }
@@ -2919,33 +2778,6 @@ onBeforeUnmount(() => {
 
 /* Only offered once a student has checked every quadrat and spent long
    enough searching without finding every animal of the selected type. */
-.number-line-workspace .find-all-prompt {
-  width: min(680px, 100%);
-  margin: var(--margin--xl) auto var(--space--xs);
-  padding: var(--padding--lg);
-  background: var(--bg--highlight);
-  border: var(--border--md);
-  border-radius: var(--radius--md);
-  text-align: center;
-}
-
-.number-line-workspace .find-all-prompt[hidden] {
-  display: none !important;
-}
-
-.number-line-workspace .find-all-prompt .challenge-step-label {
-  margin-bottom: var(--margin--sm);
-}
-
-.number-line-workspace .find-all-instruction {
-  margin: 0;
-  color: var(--text);
-  line-height: 1.45;
-}
-
-.number-line-workspace .find-all-prompt .graph-toggle-row {
-  margin-top: var(--margin--md);
-}
 
 /* Give the graph controls their own space instead of visually merging
    with the reset control below the activity. */
@@ -3237,41 +3069,6 @@ onBeforeUnmount(() => {
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-.first-count-return-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space--xs);
-  padding: var(--padding--sm) var(--padding--md);
-  max-width: 100%;
-  background: var(--charcoal, #30332f);
-  color: #fff;
-  border: var(--border-width--md) solid var(--charcoal, #30332f);
-  border-radius: var(--radius--sm);
-  box-shadow: 0 2px 0 #131512;
-  font: inherit;
-  font-size: var(--font-size--sm);
-  font-weight: var(--font-weight--bold);
-  line-height: 1.3;
-  cursor: pointer;
-}
-.first-count-return-button:hover {
-  background: #484c44;
-}
-.first-count-return-button:focus-visible {
-  outline: 3px solid var(--purple, #754bff);
-  outline-offset: 3px;
-}
-@media (max-width: 900px) {
-  .number-line-results-heading {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space--sm);
-  }
-  .number-line-results-heading p {
-    margin: 0;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .number-line-workspace .stack-group.is-first-count-coached {
     animation: none;
@@ -3288,51 +3085,6 @@ onBeforeUnmount(() => {
   outline-offset: 4px;
 }
 /* Trial 9: focus first on the count, then on a pair of genuine actions. */
-.first-count-next {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: center;
-  gap: var(--space--sm) var(--space--md);
-  margin-top: var(--margin--lg);
-  padding: var(--padding--md) 0 2px;
-  animation: first-count-actions-arrive 0.45s ease-out both;
-}
-.first-count-next-label {
-  color: var(--text, #30332f);
-  font-size: var(--font-size--sm);
-  font-weight: var(--font-weight--bold);
-}
-.first-count-next .first-count-return-button,
-.first-count-distance-button {
-  min-height: 40px;
-  text-align: center;
-}
-.first-count-distance-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space--sm);
-  max-width: 100%;
-  padding: var(--padding--sm) var(--padding--md);
-  border: var(--border-width--md) solid var(--charcoal, #30332f);
-  border-radius: var(--radius--sm);
-  background: var(--yellow--soft, #fff0a8);
-  color: var(--text, #30332f);
-  box-shadow: 0 2px 0 var(--charcoal, #30332f);
-  font: inherit;
-  font-size: var(--font-size--sm);
-  font-weight: var(--font-weight--bold);
-  line-height: 1.3;
-  cursor: pointer;
-}
-.first-count-distance-button:hover {
-  background: var(--yellow, #ffcc25);
-}
-.first-count-distance-button:focus-visible {
-  outline: 3px solid var(--purple, #754bff);
-  outline-offset: 3px;
-}
 @keyframes first-count-actions-arrive {
   from {
     opacity: 0;
@@ -3386,17 +3138,8 @@ onBeforeUnmount(() => {
     box-shadow: 0 0 0 7px var(--yellow--soft, #fff0a8);
   }
 }
-@media (max-width: 520px) {
-  .first-count-next-label {
-    flex: 1 1 100%;
-  }
-  .first-count-next button {
-    flex: 1 1 145px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .line-point.is-distance-coached:not(:disabled),
-  .first-count-next {
+  .line-point.is-distance-coached:not(:disabled) {
     animation: none;
   }
 }
@@ -3409,31 +3152,6 @@ onBeforeUnmount(() => {
   color: var(--text, #30332f);
   font-weight: var(--font-weight--semibold);
 }
-.number-line-workspace .species-saved-count {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space--xs);
-  margin-top: -3px;
-  color: var(--text, #30332f);
-  font-size: var(--font-size--xs);
-  font-weight: var(--font-weight--semibold);
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.species-saved-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  background: var(--species-colour);
-  border: var(--border-width--sm) solid var(--charcoal, #30332f);
-  border-radius: var(--radius--round);
-}
-.tally-species-summary strong {
-  color: var(--text, #30332f);
-  font-weight: var(--font-weight--bold);
-}
 
 /* Trial 11: one spotlight around both choices, with enough space to
    breathe. The counter keeps its warm tint but stops pulsing once the
@@ -3442,53 +3160,6 @@ onBeforeUnmount(() => {
   .stack-group.is-first-count-coached.is-count-cue-settled {
   animation: none;
   box-shadow: inset 0 0 0 2px var(--yellow, #ffcc25);
-}
-.first-count-next {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-content: stretch;
-  justify-items: stretch;
-  align-items: stretch;
-  gap: var(--space--sm);
-  box-sizing: border-box;
-  width: min(100%, 350px);
-  margin: var(--margin--lg) auto var(--margin--sm);
-  padding: var(--padding--md) var(--padding--lg) var(--padding--lg);
-  border: var(--border-width--md) solid #e8ce79;
-  border-radius: var(--radius--sm);
-  background: #fff9df;
-  box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.08);
-  animation: first-count-actions-arrive 0.35s ease-out both;
-}
-.first-count-next-label {
-  text-align: center;
-  font-size: var(--font-size--base);
-}
-.first-count-next-actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space--sm);
-  min-width: 0;
-}
-.first-count-next .first-count-return-button,
-.first-count-next .first-count-distance-button {
-  width: 100%;
-  min-width: 0;
-  min-height: 42px;
-  box-sizing: border-box;
-  animation: none;
-  white-space: normal;
-}
-.first-count-next .first-count-distance-button {
-  background: #fffdfa;
-}
-.first-count-next .first-count-distance-button:hover {
-  background: var(--yellow--soft, #fff0a8);
-}
-.first-count-next.is-choice-attention {
-  border-color: #e7b81f;
-  animation: first-count-card-breathe 2.8s ease-in-out infinite;
 }
 @keyframes first-count-card-breathe {
   0%,
@@ -3501,17 +3172,6 @@ onBeforeUnmount(() => {
     box-shadow:
       0 0 0 7px rgba(255, 204, 37, 0.38),
       0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.08);
-  }
-}
-.first-count-next.is-choice-attention:focus-within {
-  animation: none;
-  box-shadow: 0 0 0 3px rgba(255, 204, 37, 0.38);
-}
-@media (prefers-reduced-motion: reduce) {
-  .first-count-next,
-  .first-count-next.is-choice-attention {
-    animation: none;
-    box-shadow: 0 0 0 3px rgba(255, 204, 37, 0.4);
   }
 }
 

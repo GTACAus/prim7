@@ -37,15 +37,6 @@
     }
 
     /* Example 1 / Example 2 questions: plain text with a bold "Example N:" */
-    #sort-variables-one .variable-question,
-    #sort-variables-two .variable-question {
-      font-weight: var(--font-weight--regular);
-    }
-
-    #sort-variables-one .variable-question strong,
-    #sort-variables-two .variable-question strong {
-      font-weight: var(--font-weight--bold);
-    }
     .ol-step-count {
       list-style: none;
       counter-reset: step;

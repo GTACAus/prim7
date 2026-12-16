@@ -599,19 +599,6 @@ const predictionActivity = ref(null);
       padding: var(--padding--sm) var(--padding--md);
     }
 
-    .observation-card {
-      font-size: var(--font-size--sm);
-
-      h2 {
-        font-size: var(--font-size--lg);
-      }
-
-      p,
-      .formula-step {
-        font-size: var(--font-size--sm);
-      }
-    }
-
     .formula-step {
       padding: var(--padding--sm) var(--padding--md);
     }

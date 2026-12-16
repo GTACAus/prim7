@@ -1957,9 +1957,6 @@ defineExpose({ complete, predictionComplete });
   display: inline-block;
   padding: var(--padding--sm) 0;
 }
-.linegraph-action-prompt {
-  margin-bottom: var(--margin--md);
-}
 .linegraph-transition-note {
   margin: 0 0 var(--margin--md);
   font-size: var(--font-size--sm);
@@ -2020,12 +2017,6 @@ defineExpose({ complete, predictionComplete });
   100% {
     fill: var(--text);
   }
-}
-.linegraph-action-prompt .linegraph-point-step {
-  color: var(--text--muted);
-  font-size: var(--font-size--sm);
-  letter-spacing: 0.015em;
-  margin: 0 0 var(--margin--sm);
 }
 .linegraph-coordinate-pair {
   display: grid;
@@ -2117,12 +2108,6 @@ defineExpose({ complete, predictionComplete });
   45% {
     box-shadow: inset 0 0 0 4px var(--source-edge);
   }
-}
-.linegraph-action-prompt .linegraph-current-action {
-  display: block;
-  font-weight: var(--font-weight--bold);
-  color: var(--text);
-  line-height: 1.45;
 }
 @media (prefers-reduced-motion: reduce) {
   .axis-slot.linegraph-slot-filled:not(.axis-complete),
