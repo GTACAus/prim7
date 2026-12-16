@@ -105,7 +105,8 @@
     --bg--accent--strong: var(--purple);
     --bg--accent--alt: var(--lavender);
     --line--accent: var(--purple);
-    --line--accent--alt: var(--lavender);
+    --line--accent--alt--1: var(--lavender);
+    --line--accent--alt--2: var(--orange);
     --text--accent: var(--purple);
     --text--on-accent: white;
 
@@ -433,5 +434,4 @@
     justify-content: center;
     margin-top: 18px;
   }
-
 }

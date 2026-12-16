@@ -75,7 +75,7 @@ defineProps({
     <slot name="mission" />
 
     <Grid v-if="objective || $slots.observation" :cols="2" gap="lg">
-      <LessonCard v-if="objective" :accent="{ color: 'orange' }">
+      <LessonCard v-if="objective" :accent="{ color: 'line--accent--alt--2' }">
         <template #eyebrow>
           <p>Learning objective</p>
         </template>
@@ -109,7 +109,7 @@ defineProps({
         </template>
       </LessonCard>
 
-      <LessonCard v-if="$slots.observation" :accent="{ color: 'purple' }">
+      <LessonCard v-if="$slots.observation" :accent="{ color: 'line--accent' }">
         <template #eyebrow>
           <p>Think like a scientist</p>
         </template>

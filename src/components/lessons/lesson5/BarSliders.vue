@@ -43,7 +43,9 @@ const props = defineProps({
 const emit = defineEmits(["check", "setchange"]);
 
 function blank(fill) {
-  return Object.fromEntries(props.sets.map((set) => [set, props.rows.map(() => fill)]));
+  return Object.fromEntries(
+    props.sets.map((set) => [set, props.rows.map(() => fill)]),
+  );
 }
 
 const values = ref(blank(props.min));
@@ -65,7 +67,9 @@ function onInput(index, event) {
   const set = activeSet.value;
   values.value = {
     ...values.value,
-    [set]: values.value[set].map((v, i) => (i === index ? Number(event.target.value) : v)),
+    [set]: values.value[set].map((v, i) =>
+      i === index ? Number(event.target.value) : v,
+    ),
   };
   checked.value = {
     ...checked.value,
@@ -167,7 +171,6 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
 </template>
 
 <style scoped>
-
 /* ---------- Bar graph practice ---------- */
 .bar-builder-controls {
   display: grid;
@@ -239,7 +242,7 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
 }
 
 .graph-site-toggle[data-graph-site="site1"] {
-  border-top: var(--border-width--xl--bold) solid var(--line--accent--alt);
+  border-top: var(--border-width--xl--bold) solid var(--line--accent--alt--1);
 }
 
 .graph-site-toggle[data-graph-site="site2"] {

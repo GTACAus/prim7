@@ -241,8 +241,15 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div id="feedback" class="detective-feedback" role="status" aria-live="polite">
-        <p v-if="solved" id="feedback-text" class="detective-feedback-text">🌟 Correct! Great job!</p>
+      <div
+        id="feedback"
+        class="detective-feedback"
+        role="status"
+        aria-live="polite"
+      >
+        <p v-if="solved" id="feedback-text" class="detective-feedback-text">
+          🌟 Correct! Great job!
+        </p>
       </div>
     </main>
 
@@ -505,7 +512,7 @@ onBeforeUnmount(() => {
 }
 
 .co2-control {
-  border-top: var(--border-width--xl--bold) solid var(--line--accent--alt);
+  border-top: var(--border-width--xl--bold) solid var(--line--accent--alt--1);
 }
 
 .nutrient-control {

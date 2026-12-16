@@ -504,7 +504,7 @@
     }
     #bar-compare.graph-edit-site1 .graph-builder-controls input[type="range"] {
       --partd-slider-fill: var(--bg--accent--alt);
-      accent-color: var(--line--accent--alt);
+      accent-color: var(--line--accent--alt--1);
     }
     #bar-compare.graph-edit-site2 .graph-builder-controls input[type="range"] {
       --partd-slider-fill: var(--bg--success--strong);
@@ -760,7 +760,6 @@
     .spaced-block {
       margin-top: var(--margin--md);
     }
-
 
     @media (min-width: 900px) {
       /* Part B: full-width reference table, then controls beside the graph. */
