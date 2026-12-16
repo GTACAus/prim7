@@ -20,6 +20,8 @@ import {
 } from "@/components/lessons/lesson6/lineGraphs.js";
 import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import FormulaCard from "@/components/ui/FormulaCard.vue";
+import FormulaStep from "@/components/ui/FormulaStep.vue";
 import Grid from "@/components/layout/Grid.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 import tideAnimationGif from "@/assets/lesson6/tide-animation-slow.gif";
@@ -192,23 +194,19 @@ const plants = ref(null);
         <template #observation>
           <h2>Drawing a line graph</h2>
 
-          <div class="formula-card">
-            <div
-              v-for="(step, i) in graphSteps"
-              :key="step.title"
-              class="formula-step"
-            >
-              <NumberBadge :background="{ color: 'bg--highlight--alt' }">{{
-                i + 1
-              }}</NumberBadge>
-              <div>
+          <FormulaCard>
+<FormulaStep
+ v-for="(step, i) in graphSteps"
+ :key="step.title"
+ :number="i + 1"
+ badge-color="bg--highlight--alt"
+>
                 <strong>{{ step.title }}</strong>
                 <ul>
                   <li v-for="point in step.points" :key="point">{{ point }}</li>
                 </ul>
-              </div>
-            </div>
-          </div>
+              </FormulaStep>
+</FormulaCard>
         </template>
       </LessonIntro>
     </template>

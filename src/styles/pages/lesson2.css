@@ -12,10 +12,6 @@
       margin-top: var(--margin--lg);
     }
 
-    /* Lesson 2 differences from the shared .formula-step styles (build_style.css) */
-    .formula-step {
-      box-shadow: none;
-    }
 
     .variable-type-grid {
       margin-top: var(--margin--lg);
@@ -30,11 +26,6 @@
       padding: var(--padding--lg);
     }
 
-    @media (max-width: 650px) {
-      .formula-step {
-        grid-template-columns: 44px 1fr;
-      }
-    }
 
     /* Example 1 / Example 2 questions: plain text with a bold "Example N:" */
     .ol-step-count {

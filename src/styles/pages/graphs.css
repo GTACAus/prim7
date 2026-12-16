@@ -761,18 +761,6 @@
       margin-top: var(--margin--md);
     }
 
-    /* Lesson 3's numbered formula cards use short text spans. Lesson 4 uses lists
-       inside the same component, so only list spacing needs a local addition. */
-    .formula-step ul {
-      margin: var(--space--xs) 0 0;
-      padding-left: var(--padding--xl);
-      color: var(--text--muted);
-    }
-
-    .formula-step li {
-      margin: var(--space--xs) 0;
-      line-height: 1.4;
-    }
 
     @media (min-width: 900px) {
       /* Part B: full-width reference table, then controls beside the graph. */

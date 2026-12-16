@@ -402,34 +402,4 @@
     margin-top: 18px;
   }
 
-  /* ---------- Numbered formula / step cards (shared by lessons 2-7) ---------- */
-
-  .formula-card {
-    display: grid;
-    gap: 10px;
-    margin-top: 16px;
-  }
-
-  .formula-step {
-    display: grid;
-    grid-template-columns: 52px 1fr;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 2px solid var(--line);
-    border-radius: 14px;
-    background: var(--bg--surface);
-    box-shadow: 0 3px 0 var(--line--soft);
-  }
-
-  .formula-step strong {
-    display: block;
-    margin-bottom: 3px;
-    color: var(--text);
-  }
-
-  .formula-step span {
-    color: var(--text--muted);
-    line-height: 1.45;
-  }
 }

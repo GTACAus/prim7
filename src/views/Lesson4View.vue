@@ -8,6 +8,8 @@ import LessonCard from "@/components/content/LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
 import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import FormulaCard from "@/components/ui/FormulaCard.vue";
+import FormulaStep from "@/components/ui/FormulaStep.vue";
 import Pill from "@/components/ui/Pill.vue";
 import Callout from "@/components/ui/Callout.vue";
 import StopAndCheck from "@/components/content/StopAndCheck.vue";
@@ -137,35 +139,20 @@ const predictionActivity = ref(null);
                   if changing one thing causes a measureable effect in another
                   thing.
                 </p>
-                <div class="formula-card">
-                  <div class="formula-step">
-                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
-                      >1</NumberBadge
-                    >
-                    <div>
+                <FormulaCard>
+                  <FormulaStep :number="1" badge-color="bg--highlight--alt">
                       <strong>Change one factor</strong>
                       <span>Choose the independent variable.</span>
-                    </div>
-                  </div>
-                  <div class="formula-step">
-                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
-                      >2</NumberBadge
-                    >
-                    <div>
+                    </FormulaStep>
+                  <FormulaStep :number="2" badge-color="bg--highlight--alt">
                       <strong>Measure the effect this causes</strong>
                       <span>Measure the dependent variable.</span>
-                    </div>
-                  </div>
-                  <div class="formula-step">
-                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
-                      >3</NumberBadge
-                    >
-                    <div>
+                    </FormulaStep>
+                  <FormulaStep :number="3" badge-color="bg--highlight--alt">
                       <strong>Keep everything else the same</strong>
                       <span>Control all other variables.</span>
-                    </div>
-                  </div>
-                </div>
+                    </FormulaStep>
+                </FormulaCard>
               </template>
             </LessonCard>
 
@@ -181,12 +168,8 @@ const predictionActivity = ref(null);
                   <strong>data</strong>. This helps them to see patterns,
                   trends, and relationships in the <strong>data</strong>.
                 </p>
-                <div class="formula-card">
-                  <div class="formula-step">
-                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
-                      >1</NumberBadge
-                    >
-                    <div>
+                <FormulaCard>
+                  <FormulaStep :number="1" badge-color="bg--highlight--alt">
                       <strong
                         >The independent variable and how you will change
                         it</strong
@@ -194,33 +177,22 @@ const predictionActivity = ref(null);
                       <span
                         >This goes in the left-hand column of the table</span
                       >
-                    </div>
-                  </div>
-                  <div class="formula-step">
-                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
-                      >2</NumberBadge
-                    >
-                    <div>
+                    </FormulaStep>
+                  <FormulaStep :number="2" badge-color="bg--highlight--alt">
                       <strong
                         >The dependent variable and the measurements you
                         make</strong
                       >
                       <span>Put in the column to the right</span>
-                    </div>
-                  </div>
-                  <div class="formula-step">
-                    <NumberBadge :background="{ color: 'bg--highlight--alt' }"
-                      >3</NumberBadge
-                    >
-                    <div>
+                    </FormulaStep>
+                  <FormulaStep :number="3" badge-color="bg--highlight--alt">
                       <strong>Repeat each test three times</strong>
                       <span>
                         Record each repeat as test 1, test 2, and test 3. This
                         helps you to spot errors should they occur
                       </span>
-                    </div>
-                  </div>
-                </div>
+                    </FormulaStep>
+                </FormulaCard>
               </template>
             </LessonCard>
           </Grid>

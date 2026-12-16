@@ -14,6 +14,8 @@ import { openPDF, openVideo } from "@/composables/useModal.js";
 import Card from "@/components/ui/Card.vue";
 import Callout from "@/components/ui/Callout.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import FormulaCard from "@/components/ui/FormulaCard.vue";
+import FormulaStep from "@/components/ui/FormulaStep.vue";
 import FloatingTitleBox from "@/components/ui/FloatingTitleBox.vue";
 import balloonExperimentImg from "@/assets/lesson3/balloon-experiment.png";
 
@@ -148,10 +150,8 @@ const labelsSection = ref(null);
             <strong>data</strong>.
           </p>
 
-          <div class="formula-card">
-            <div class="formula-step">
-              <NumberBadge id="formula-step-independent">1</NumberBadge>
-              <div>
+          <FormulaCard>
+            <FormulaStep :number="1" id="formula-step-independent">
                 <strong
                   >The independent variable and how you will change it</strong
                 >
@@ -159,17 +159,9 @@ const labelsSection = ref(null);
                   Put this in the left-hand column of the
                   <strong>table</strong>
                 </span>
-              </div>
-            </div>
+              </FormulaStep>
 
-            <div class="formula-step">
-              <NumberBadge
-                id="formula-step-dependent"
-                :background="{ color: 'bg--accent' }"
-              >
-                2
-              </NumberBadge>
-              <div>
+            <FormulaStep :number="2" id="formula-step-dependent" badge-color="bg--accent">
                 <strong
                   >The dependent variable and the measurements you make for
                   it</strong
@@ -178,24 +170,16 @@ const labelsSection = ref(null);
                   Put this in the right-hand column of the
                   <strong>table</strong>
                 </span>
-              </div>
-            </div>
+              </FormulaStep>
 
-            <div class="formula-step">
-              <NumberBadge
-                id="formula-step-units"
-                :background="{ color: 'bg--info--strong' }"
-                >3</NumberBadge
-              >
-              <div>
+            <FormulaStep :number="3" id="formula-step-units" badge-color="bg--info--strong">
                 <strong>Repeat each test three times</strong>
                 <span>
                   Record each repeat as test 1, test 2, and test 3. This helps
                   you to spot errors if they occur
                 </span>
-              </div>
-            </div>
-          </div>
+              </FormulaStep>
+          </FormulaCard>
         </template>
       </LessonIntro>
     </template>

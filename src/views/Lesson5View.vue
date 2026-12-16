@@ -15,6 +15,8 @@ import Media from "@/components/ui/Media.vue";
 import { openPDF } from "@/composables/useModal.js";
 import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import FormulaCard from "@/components/ui/FormulaCard.vue";
+import FormulaStep from "@/components/ui/FormulaStep.vue";
 import Pill from "@/components/ui/Pill.vue";
 import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
@@ -163,23 +165,19 @@ const partD = ref(null);
 
         <template #observation>
           <h2>Drawing a bar graph</h2>
-          <div class="formula-card">
-            <div
-              v-for="(step, i) in graphSteps"
-              :key="step.title"
-              class="formula-step"
-            >
-              <NumberBadge :background="{ color: 'bg--highlight--alt' }">{{
-                i + 1
-              }}</NumberBadge>
-              <div>
+          <FormulaCard>
+<FormulaStep
+ v-for="(step, i) in graphSteps"
+ :key="step.title"
+ :number="i + 1"
+ badge-color="bg--highlight--alt"
+>
                 <strong>{{ step.title }}</strong>
                 <ul>
                   <li v-for="point in step.points" :key="point">{{ point }}</li>
                 </ul>
-              </div>
-            </div>
-          </div>
+              </FormulaStep>
+</FormulaCard>
         </template>
       </LessonIntro>
     </template>

@@ -103,6 +103,8 @@ import Button from "@/components/ui/Button.vue";
 import Card from "@/components/ui/Card.vue";
 import FloatingTitleBox from "@/components/ui/FloatingTitleBox.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import FormulaCard from "@/components/ui/FormulaCard.vue";
+import FormulaStep from "@/components/ui/FormulaStep.vue";
 import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
 import l2StwImg from "@/assets/lesson2/l2-stw.png";
@@ -205,33 +207,22 @@ const checked = computed(() => fairTestBuilder.value?.checked ?? false);
             causes an effect in another thing.
           </p>
 
-          <div class="fair-test-formula">
-            <div class="formula-step change">
-              <NumberBadge>1</NumberBadge>
-              <div>
+          <FormulaCard class="fair-test-formula">
+            <FormulaStep :shadow="{ size: 'none' }" :number="1">
                 <strong>Change one factor</strong>
                 <span>Choose the independent variable.</span>
-              </div>
-            </div>
+              </FormulaStep>
 
-            <div class="formula-step measure">
-              <NumberBadge :background="{ color: 'bg--accent--alt' }">2</NumberBadge>
-              <div>
+            <FormulaStep :shadow="{ size: 'none' }" :number="2" badge-color="bg--accent--alt">
                 <strong>Measure the effect this causes</strong>
                 <span>Measure the dependent variable.</span>
-              </div>
-            </div>
+              </FormulaStep>
 
-            <div class="formula-step control">
-              <NumberBadge :background="{ color: 'bg--highlight--alt' }"
-                >3</NumberBadge
-              >
-              <div>
+            <FormulaStep :shadow="{ size: 'none' }" :number="3" badge-color="bg--highlight--alt">
                 <strong>Keep everything else the same</strong>
                 <span>Control all other variables.</span>
-              </div>
-            </div>
-          </div>
+              </FormulaStep>
+          </FormulaCard>
         </template>
       </LessonIntro>
     </template>
