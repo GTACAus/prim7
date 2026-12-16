@@ -284,12 +284,7 @@ const posterCheck = ref(null);
         <NerveImpulse />
 
         <Card class="l8-card">
-          <Callout
-            tag="p"
-            class="l8-activity-instruction"
-            margin="0 0 md"
-            :border="{ width: 'md' }"
-          >
+          <Callout tag="p" margin="0 0 md" :border="{ width: 'md' }">
             <strong>Activity:</strong> Click on the information you think is
             most important to highlight it. The first one has been done for you.
           </Callout>
@@ -320,12 +315,7 @@ const posterCheck = ref(null);
           </p>
         </Card>
 
-        <Callout
-          tag="p"
-          class="l8-activity-instruction"
-          margin="0 0 md"
-          :border="{ width: 'md' }"
-        >
+        <Callout tag="p" margin="0 0 md" :border="{ width: 'md' }">
           <strong>Activity:</strong> Click on the information you think is most
           important to highlight it. The first one has been done for you.
         </Callout>
@@ -454,7 +444,7 @@ const posterCheck = ref(null);
       <Section name="reaction-test">
         <Callout
           tag="p"
-          class="l8-callout"
+          :text="{ weight: 'semibold' }"
           :background="{ color: 'bg--success' }"
         >
           Now it's time to put your own <strong>reaction time</strong> to the
@@ -685,10 +675,6 @@ const posterCheck = ref(null);
     margin: var(--margin--xl) 0 var(--margin--md);
     color: var(--text);
     font-size: 1.15rem;
-  }
-
-  .l8-callout {
-    font-weight: var(--font-weight--semibold);
   }
 
   /* ---------- Placeholders for content still being made ---------- */
@@ -934,3 +920,4 @@ const posterCheck = ref(null);
   }
 }
 </style>
+      

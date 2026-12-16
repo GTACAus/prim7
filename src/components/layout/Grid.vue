@@ -30,6 +30,7 @@
   A child can still span the full row with `grid-column: 1 / -1`.
 */
 import { computed, ref, watchEffect } from "vue";
+import { resolveToken } from "@/utils/cssTokens.js";
 
 const props = defineProps({
   // A number (or "3") for equal columns, or a list of CSS column sizes.
@@ -38,12 +39,10 @@ const props = defineProps({
   gap: {
     type: String,
     default: "md",
-    validator: (value) => ["sm", "md", "lg"].includes(value),
   },
   wrapGap: {
     type: String,
     default: "md",
-    validator: (value) => ["sm", "md", "lg"].includes(value),
   },
   align: {
     type: String,
@@ -83,13 +82,26 @@ const mode = computed(() =>
   props.min ? "auto" : count.value !== null ? "fixed" : "custom",
 );
 
-const style = computed(() => {
+const colsStyle = computed(() => {
   if (mode.value === "auto") return { "--grid-min": props.min };
   if (mode.value === "custom") return { "--grid-template": template.value };
   return {
     "--grid-cols": count.value,
     "--grid-cols-md": Math.min(count.value, 2),
   };
+});
+
+const style = computed(() => {
+  const style = {
+    "--grid-gap": resolveToken(narrow.value ? props.wrapGap : props.gap, {
+      prefix: "space",
+      property: "gap",
+    }),
+    ...colsStyle.value,
+  };
+  return Object.fromEntries(
+    Object.entries(style).filter(([, value]) => value !== undefined),
+  );
 });
 </script>
 
@@ -98,7 +110,6 @@ const style = computed(() => {
     :is="tag"
     class="grid"
     :class="[
-      `grid--gap-${narrow ? wrapGap : gap}`,
       `grid--align-${align}`,
       `grid--${mode}`,
       { 'grid--narrow': narrow },
@@ -112,18 +123,7 @@ const style = computed(() => {
 <style scoped>
 .grid {
   display: grid;
-}
-
-.grid--gap-sm {
-  gap: var(--space--md);
-}
-
-.grid--gap-md {
-  gap: var(--space--lg);
-}
-
-.grid--gap-lg {
-  gap: var(--space--xl);
+  gap: var(--grid-gap);
 }
 
 .grid--align-stretch {

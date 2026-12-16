@@ -15,6 +15,7 @@ import bodyImg from "@/assets/lesson8/nerve-body.png";
 import { NERVE_PATH as PATH } from "./nervePath.js";
 import Button from "@/components/ui/Button.vue";
 import Card from "@/components/ui/Card.vue";
+import Grid from "@/components/layout/Grid.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
 
 const W = 600; // the body image's own size
@@ -182,77 +183,83 @@ onBeforeUnmount(() => {
     :background="{ color: 'bg--surface' }"
     :border="{ radius: 'md' }"
     :shadow="{ size: 'sm' }"
+    margin="0 0 lg 0"
+    padding="xl"
   >
-    <div>
-      <h3 class="nerve-title">Nerve impulse speed</h3>
-      <p class="nerve-lede">
-        Follow one signal from the eye, to the brain, to the hand. Then see how
-        long the whole trip takes for an average young adult.
-      </p>
-      <div class="nerve-fig">
-        <img
-          :src="bodyImg"
-          alt="Human body outline with nerves. The eye is labelled 1, the brain 2 and the hand 3."
-        />
-        <canvas ref="canvas" aria-hidden="true"></canvas>
-      </div>
-    </div>
-
-    <div class="nerve-panel">
-      <div
-        class="nerve-modes pdf-exclude"
-        role="group"
-        aria-label="Animation speed"
-      >
-        <Button :aria-pressed="mode === 'slow'" @click="setMode('slow')">
-          Slow<small>Teaching speed, 3 seconds</small>
-        </Button>
-        <Button :aria-pressed="mode === 'fast'" @click="setMode('fast')">
-          Real speed<small>218 milliseconds</small>
-        </Button>
-      </div>
-      <Button class="nerve-play pdf-exclude" @click="play"> Play again </Button>
-
-      <div class="nerve-clock" aria-live="polite">
-        <div class="nerve-clock-label">Time for the signal</div>
-        <div class="nerve-clock-value">{{ shownMs }}<span>ms</span></div>
-        <div class="nerve-clock-sub">
-          {{
-            mode === "slow"
-              ? "Slowed down about 14 times so you can follow it."
-              : "This is how fast it really is. Blink and you miss it!"
-          }}
+    <Grid cols="minmax(0, 420px) minmax(0, 1fr)" gap="2xl" align="start">
+      <div>
+        <h3 class="nerve-title">Nerve impulse speed</h3>
+        <p class="nerve-lede">
+          Follow one signal from the eye, to the brain, to the hand. Then see
+          how long the whole trip takes for an average young adult.
+        </p>
+        <div class="nerve-fig">
+          <img
+            :src="bodyImg"
+            alt="Human body outline with nerves. The eye is labelled 1, the brain 2 and the hand 3."
+          />
+          <canvas ref="canvas" aria-hidden="true"></canvas>
         </div>
       </div>
 
-      <ol class="nerve-steps">
-        <li>
-          <NumberBadge size="sm" :background="{ color: 'bg--card' }"
-            >1</NumberBadge
-          >
-          <span>The eye sees the light.</span>
-        </li>
-        <li>
-          <NumberBadge size="sm" :background="{ color: 'bg--card' }"
-            >2</NumberBadge
-          >
-          <span>The brain decides to move.</span>
-        </li>
-        <li>
-          <NumberBadge size="sm" :background="{ color: 'bg--card' }"
-            >3</NumberBadge
-          >
-          <span>The hand moves.</span>
-        </li>
-      </ol>
+      <div class="nerve-panel">
+        <div
+          class="nerve-modes pdf-exclude"
+          role="group"
+          aria-label="Animation speed"
+        >
+          <Button :aria-pressed="mode === 'slow'" @click="setMode('slow')">
+            Slow<small>Teaching speed, 3 seconds</small>
+          </Button>
+          <Button :aria-pressed="mode === 'fast'" @click="setMode('fast')">
+            Real speed<small>218 milliseconds</small>
+          </Button>
+        </div>
+        <Button class="nerve-play pdf-exclude" @click="play">
+          Play again
+        </Button>
 
-      <p class="nerve-note">
-        218 ms is the average simple reaction time of adults aged 18 to 24 in a
-        study of 1,469 volunteers (Woods and others, 2015). It covers the whole
-        trip: seeing, deciding and moving. Reaction times in other age groups
-        and in children can differ.
-      </p>
-    </div>
+        <div class="nerve-clock" aria-live="polite">
+          <div class="nerve-clock-label">Time for the signal</div>
+          <div class="nerve-clock-value">{{ shownMs }}<span>ms</span></div>
+          <div class="nerve-clock-sub">
+            {{
+              mode === "slow"
+                ? "Slowed down about 14 times so you can follow it."
+                : "This is how fast it really is. Blink and you miss it!"
+            }}
+          </div>
+        </div>
+
+        <ol class="nerve-steps">
+          <li>
+            <NumberBadge size="sm" :background="{ color: 'bg--card' }"
+              >1</NumberBadge
+            >
+            <span>The eye sees the light.</span>
+          </li>
+          <li>
+            <NumberBadge size="sm" :background="{ color: 'bg--card' }"
+              >2</NumberBadge
+            >
+            <span>The brain decides to move.</span>
+          </li>
+          <li>
+            <NumberBadge size="sm" :background="{ color: 'bg--card' }"
+              >3</NumberBadge
+            >
+            <span>The hand moves.</span>
+          </li>
+        </ol>
+
+        <p class="nerve-note">
+          218 ms is the average simple reaction time of adults aged 18 to 24 in
+          a study of 1,469 volunteers (Woods and others, 2015). It covers the
+          whole trip: seeing, deciding and moving. Reaction times in other age
+          groups and in children can differ.
+        </p>
+      </div>
+    </Grid>
   </Card>
 </template>
 
@@ -262,13 +269,6 @@ onBeforeUnmount(() => {
   --nerve-chip: var(--bg--info);
   --nerve-line: var(--line);
   --text-color: var(--text--muted);
-
-  display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
-  margin-bottom: var(--margin--lg);
-  padding: var(--padding--xl);
 }
 
 .nerve-title {
@@ -411,7 +411,7 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: var(--space--md);
-  align-items: start;
+  align-items: center;
 }
 
 .nerve-note {
