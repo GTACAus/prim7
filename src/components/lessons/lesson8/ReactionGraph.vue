@@ -27,6 +27,9 @@ import Activity from "@/components/activities/Activity.vue";
 import InputResponse from "@/components/activities/InputResponse.vue";
 import ResponseBox from "@/components/activities/ResponseBox.vue";
 import Button from "@/components/ui/Button.vue";
+import Callout from "@/components/ui/Callout.vue";
+import Card from "@/components/ui/Card.vue";
+import Pill from "@/components/ui/Pill.vue";
 import { CONDITIONS, TESTS, average } from "./reactionTime.js";
 
 const props = defineProps({
@@ -592,19 +595,44 @@ defineExpose({ reset, complete });
         <button type="button" class="gb-btn pdf-exclude" @click="choose('')">
           &larr; Choose graph type
         </button>
-        <span class="gb-pill">
+        <Pill
+          class="gb-pill"
+          padding="xs md"
+          :background="{ color: 'bg--info' }"
+          :text="{ color: 'text', size: 'sm' }"
+          :border="{ width: 'sm' }"
+          :shadow="{ size: 'none' }"
+        >
           {{ type === "bar" ? "Build a bar graph" : "Build a line graph" }}
-        </span>
+        </Pill>
       </div>
 
-      <div v-if="!hasData" class="gb-msg">
+      <Callout
+        class="gb-msg"
+        margin="sm 0"
+        padding="sm md"
+        :background="{ color: 'bg--surface' }"
+        :border="{ width: '0' }"
+        :accent="{ color: 'line--info', left: 'md' }"
+        :text="{ size: 'sm', weight: 'bold' }"
+        v-if="!hasData"
+      >
         Finish the reaction time test to start graphing.
-      </div>
+      </Callout>
 
       <template v-else>
         <div class="gb-work" :class="{ solo: type !== 'bar' }">
           <!-- bar sliders -->
-          <div v-if="type === 'bar'" class="gb-card gb-side pdf-exclude">
+          <Card
+            v-if="type === 'bar'"
+            class="gb-side pdf-exclude"
+            padding="lg"
+            margin="0"
+            :background="{ color: 'bg--card' }"
+            :border="{ radius: 'md' }"
+            :accent="{ color: 'line', bottom: 'lg' }"
+            :shadow="{ size: 'none' }"
+          >
             <strong>Build a bar for each average</strong>
             <div
               v-for="(r, k) in rows"
@@ -653,7 +681,7 @@ defineExpose({ reset, complete });
             <button type="button" class="gb-btn go" @click="barChecked = true">
               Check all bars
             </button>
-          </div>
+          </Card>
 
           <!-- the graph -->
           <InputResponse
@@ -679,13 +707,18 @@ defineExpose({ reset, complete });
                 <i :style="{ background: item.swatch }"></i>{{ item.name }}
               </span>
             </div>
-            <div
+            <Callout
               class="gb-msg pdf-exclude"
-              :class="{ bad: message.bad }"
+              margin="sm 0"
+              padding="sm md"
+              :background="{ color: message.bad ? 'bg--danger' : 'bg--surface' }"
+              :border="{ width: '0' }"
+              :accent="{ color: message.bad ? 'line--danger' : 'line--info', left: 'md' }"
+              :text="{ size: 'sm', weight: 'bold' }"
               aria-live="polite"
             >
               {{ message.text }}
-            </div>
+            </Callout>
 
             <div class="gb-plot">
               <div class="gb-ylab">
@@ -915,7 +948,7 @@ defineExpose({ reset, complete });
 }
 
 .graph-builder :focus-visible {
-  outline: 3px solid var(--purple);
+  outline: 3px solid var(--line--accent);
   outline-offset: 2px;
 }
 
@@ -927,7 +960,7 @@ defineExpose({ reset, complete });
 
 .gb-home h3 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: var(--font-size--xl);
   text-align: center;
 }
 
@@ -935,29 +968,29 @@ defineExpose({ reset, complete });
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(20px, 7vw, 70px);
-  padding: 18px 0;
+  gap: clamp(var(--space--xl), 7vw, 70px);
+  padding: var(--padding--lg) 0;
 }
 
 .gb-choice {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--space--sm);
   width: min(260px, 100%);
   aspect-ratio: 1;
-  padding: 30px;
+  padding: var(--padding--xl);
 
-  background: white;
+  background: var(--bg--surface);
   border: 3px solid;
-  border-radius: 50%;
+  border-radius: var(--radius--round);
 
-  --button-bg-hover: var(--green--soft);
+  --button-bg-hover: var(--bg--success);
   --button-translate-hover: -5px;
 }
 
 .gb-choice span {
-  font-size: 19px;
+  font-size: var(--font-size--lg);
 }
 
 .gb-choice svg {
@@ -971,67 +1004,55 @@ defineExpose({ reset, complete });
 .gb-builder {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space--lg);
 }
 
 .gb-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--space--md);
 }
 
 .gb-between {
   justify-content: space-between;
 }
 
-.gb-pill {
-  display: inline-block;
-  padding: 5px 12px;
-
-  background: var(--blue--soft);
-  border: 1px solid var(--line);
-  border-radius: 99px;
-
-  font-size: 13px;
-  font-weight: 700;
-}
-
 .gb-btn {
-  padding: 7px 16px;
+  padding: var(--padding--sm) var(--padding--lg);
 
-  background: white;
-  border: 1px solid var(--line);
-  border-bottom-width: 4px;
-  border-radius: 10px;
+  background: var(--bg--surface);
+  border: var(--border--sm);
+  border-bottom-width: var(--border-width--xl);
+  border-radius: var(--radius--sm);
 
   font-weight: 700 !important;
 }
 
 .gb-btn.go {
-  background: var(--green);
-  color: white !important;
+  background: var(--bg--success--strong);
+  color: var(--text--on-accent) !important;
 }
 
 .gb-btn.reset {
-  background: var(--orange);
-  color: white !important;
+  background: var(--bg--danger--strong);
+  color: var(--text--on-accent) !important;
 }
 
 .gb-card {
   min-width: 0;
-  padding: 16px;
+  padding: var(--padding--lg);
 
-  background: var(--paper);
-  border: 2px solid var(--line);
+  background: var(--bg--card);
+  border: var(--border--md);
   border-bottom-width: 5px;
-  border-radius: 16px;
+  border-radius: var(--radius--md);
 }
 
 .gb-work {
   display: grid;
   grid-template-columns: 270px minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--space--lg);
   align-items: start;
 }
 
@@ -1043,23 +1064,23 @@ defineExpose({ reset, complete });
 .gb-side {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space--md);
 }
 
 .gb-slide {
-  padding: 8px 10px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  background: var(--bg--surface);
+  border: var(--border--sm);
+  border-radius: var(--radius--sm);
 }
 
 .gb-slide label {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
+  gap: var(--space--sm);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 .gb-slide input {
@@ -1072,8 +1093,8 @@ defineExpose({ reset, complete });
 .gb-adjust {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 4px;
+  gap: var(--space--sm);
+  margin-top: var(--space--xs);
 }
 
 .gb-adjust .gb-btn {
@@ -1089,15 +1110,15 @@ defineExpose({ reset, complete });
 
 .gb-slide.wrong {
   background: #fdeaea;
-  border: 2px solid var(--gb-bad);
+  border: var(--border-width--md) solid var(--gb-bad);
 }
 
 .gb-slide.right {
-  border: 2px solid var(--green);
+  border: var(--border-width--md) solid var(--line--success);
 }
 
 .gb-graph {
-  background: white;
+  background: var(--bg--surface);
 }
 
 /* the label boxes are <StudentEntry> inputs inside <ResponseBox>es, so :deep() */
@@ -1105,11 +1126,11 @@ defineExpose({ reset, complete });
   width: 100%;
   max-width: none;
   min-width: 0;
-  padding: 5px 8px;
+  padding: var(--space--xs) var(--padding--sm);
 
   background: #eef9fa;
-  border: 2px dashed var(--gb-field);
-  border-radius: 8px;
+  border: var(--border-width--md) dashed var(--gb-field);
+  border-radius: var(--radius--sm);
 
   font-weight: 700 !important;
   text-align: center;
@@ -1142,11 +1163,11 @@ defineExpose({ reset, complete });
   width: 100%;
   max-width: none;
   min-height: 0;
-  padding: 3px 8px;
+  padding: var(--space--xs) var(--padding--sm);
 
   background: transparent;
-  border: 2px solid transparent;
-  border-radius: 8px;
+  border: var(--border-width--md) solid transparent;
+  border-radius: var(--radius--sm);
 
   font-size: inherit;
   text-align: center;
@@ -1166,45 +1187,28 @@ defineExpose({ reset, complete });
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 18px;
-  margin: 10px 0;
-  font-size: 14px;
-  font-weight: 700;
+  gap: var(--space--sm) var(--space--lg);
+  margin: var(--margin--md) 0;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 .gb-legend i {
   display: inline-block;
   width: 14px;
   height: 14px;
-  margin-right: 6px;
+  margin-right: var(--margin--sm);
 
-  border: 1px solid var(--line);
+  border: var(--border--sm);
   border-radius: 3px;
   vertical-align: -2px;
-}
-
-.gb-msg {
-  margin: 8px 0;
-  padding: 8px 12px;
-
-  background: #f4f7f6;
-  border-left: 3px solid #5d8578;
-  border-radius: 6px;
-
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.gb-msg.bad {
-  background: #fdeaea;
-  border-color: var(--gb-bad);
 }
 
 .gb-plot {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: center;
-  gap: 4px;
+  gap: var(--space--xs);
 }
 
 .gb-ylab {
@@ -1223,7 +1227,7 @@ defineExpose({ reset, complete });
   left: 50%;
   top: 50%;
   display: flex;
-  gap: 6px;
+  gap: var(--space--sm);
   width: 320px;
   transform: translate(-50%, -50%) rotate(-90deg);
 }
@@ -1231,8 +1235,8 @@ defineExpose({ reset, complete });
 .gb-xlab {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  margin: 4px 0 0 48px;
+  gap: var(--space--sm);
+  margin: var(--space--xs) 0 0 48px;
 }
 
 .gb-var {
@@ -1259,7 +1263,7 @@ defineExpose({ reset, complete });
 
 .gb-chart text {
   fill: var(--text);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .gb-reset {

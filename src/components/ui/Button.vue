@@ -25,7 +25,7 @@ import StyledUIComponent from "./StyledUIComponent.vue";
     --button-shadow-hover
     --button-bg-active, --button-color-active, --button-translate-active,
     --button-shadow-active, --button-border-color-active
-  "active" covers :active plus the .selected / .active / [aria-checked="true"]
+  "active" covers :active plus the .selected / .active / [aria-checked="true"] / [aria-pressed="true"]
   states.
 */
 const props = defineProps({
@@ -165,6 +165,7 @@ const tag = computed(() => {
 
 :is(button, a):active,
 :is(button, a)[aria-checked="true"],
+:is(button, a)[aria-pressed="true"],
 :is(button, a).selected,
 :is(button, a).active {
   background: var(--button-bg-active);
@@ -185,6 +186,7 @@ const tag = computed(() => {
   button:active,
   a:active,
   button[aria-checked="true"],
+  button[aria-pressed="true"],
   a[aria-checked="true"],
   button.selected,
   a.selected,

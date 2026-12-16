@@ -14,6 +14,8 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import bodyImg from "@/assets/lesson8/nerve-body.png";
 import { NERVE_PATH as PATH } from "./nervePath.js";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
+import NumberBadge from "@/components/ui/NumberBadge.vue";
 
 const W = 600; // the body image's own size
 const H = 732;
@@ -175,7 +177,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="nerve-impulse">
+  <Card
+    class="nerve-impulse"
+    :background="{ color: 'bg--surface' }"
+    :border="{ radius: 'md' }"
+    :shadow="{ size: 'sm' }"
+  >
     <div>
       <h3 class="nerve-title">Nerve impulse speed</h3>
       <p class="nerve-lede">
@@ -219,9 +226,24 @@ onBeforeUnmount(() => {
       </div>
 
       <ol class="nerve-steps">
-        <li><b>1</b><span>The eye sees the light.</span></li>
-        <li><b>2</b><span>The brain decides to move.</span></li>
-        <li><b>3</b><span>The hand moves.</span></li>
+        <li>
+          <NumberBadge size="sm" :background="{ color: 'bg--card' }"
+            >1</NumberBadge
+          >
+          <span>The eye sees the light.</span>
+        </li>
+        <li>
+          <NumberBadge size="sm" :background="{ color: 'bg--card' }"
+            >2</NumberBadge
+          >
+          <span>The brain decides to move.</span>
+        </li>
+        <li>
+          <NumberBadge size="sm" :background="{ color: 'bg--card' }"
+            >3</NumberBadge
+          >
+          <span>The hand moves.</span>
+        </li>
       </ol>
 
       <p class="nerve-note">
@@ -231,13 +253,13 @@ onBeforeUnmount(() => {
         and in children can differ.
       </p>
     </div>
-  </div>
+  </Card>
 </template>
 
 <style scoped>
 .nerve-impulse {
-  --nerve-accent: var(--blue);
-  --nerve-chip: var(--paper);
+  --nerve-accent: var(--bg--info--strong);
+  --nerve-chip: var(--bg--info);
   --nerve-line: var(--line);
   --text-color: var(--text--muted);
 
@@ -245,36 +267,30 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
   gap: 32px;
   align-items: start;
-  margin-bottom: 18px;
-  padding: 24px;
-
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 20px;
-  box-shadow: var(--shadow--sm);
-  color: #13202e;
+  margin-bottom: var(--margin--lg);
+  padding: var(--padding--xl);
 }
 
 .nerve-title {
-  margin: 0 0 8px;
+  margin: 0 0 var(--margin--sm);
   font-size: clamp(1.4rem, 3.4vw, 1.9rem);
   line-height: 1.1;
 }
 
 .nerve-lede {
   max-width: 46ch;
-  margin: 0 0 20px;
+  margin: 0 0 var(--margin--xl);
   color: var(--text--muted);
 }
 
 .nerve-fig {
   position: relative;
   aspect-ratio: 600 / 732;
-  padding: 8px;
+  padding: var(--padding--sm);
 
-  background: white;
-  border: 1px solid var(--nerve-line);
-  border-radius: 14px;
+  background: var(--bg--surface);
+  border: var(--border-width--sm) solid var(--nerve-line);
+  border-radius: var(--radius--sm);
 }
 
 .nerve-fig img,
@@ -289,37 +305,37 @@ onBeforeUnmount(() => {
 .nerve-panel {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space--xl);
   min-width: 0;
 }
 
 .nerve-modes {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space--sm);
 }
 
 .nerve-modes button {
   flex: 1 1 180px;
   min-height: 48px;
-  padding: 12px 16px;
+  padding: var(--padding--md) var(--padding--lg);
 
   background: var(--nerve-chip);
   color: inherit;
-  border: 1px solid var(--nerve-line);
-  border-radius: 10px;
+  border: var(--border-width--sm) solid var(--nerve-line);
+  border-radius: var(--radius--sm);
 
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   text-align: left;
   cursor: pointer;
 }
 
 .nerve-modes button small {
   display: block;
-  color: #4d6073;
-  font-size: 0.8rem;
-  font-weight: 400;
+  color: var(--text--muted);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--regular);
 }
 
 .nerve-modes button[aria-pressed="true"] {
@@ -340,52 +356,52 @@ onBeforeUnmount(() => {
 .nerve-play {
   align-self: flex-start;
   min-height: 48px;
-  padding: 14px 20px;
+  padding: var(--padding--lg) var(--padding--xl);
 
   background: var(--charcoal);
-  color: white;
-  --button-bg-active: var(--purple);
-  border-radius: 10px;
+  color: var(--text--on-accent);
+  --button-bg-active: var(--bg--accent--strong);
+  border-radius: var(--radius--sm);
 
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   cursor: pointer;
 }
 
 .nerve-clock {
-  padding-top: 16px;
-  border-top: 1px solid var(--nerve-line);
+  padding-top: var(--padding--lg);
+  border-top: var(--border-width--sm) solid var(--nerve-line);
 }
 
 .nerve-clock-label {
-  color: #4d6073;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
+  color: var(--text--muted);
+  font-size: var(--font-size--sm);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .nerve-clock-value {
   font-size: clamp(2.6rem, 9vw, 3.6rem);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
 
 .nerve-clock-value span {
-  margin-left: 6px;
-  color: #4d6073;
+  margin-left: var(--margin--sm);
+  color: var(--text--muted);
   font-size: 0.45em;
-  font-weight: 500;
+  font-weight: var(--font-weight--medium);
 }
 
 .nerve-clock-sub {
   min-height: 1.5em;
-  color: #4d6073;
+  color: var(--text--muted);
 }
 
 .nerve-steps {
   display: grid;
-  gap: 8px;
+  gap: var(--space--sm);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -393,34 +409,23 @@ onBeforeUnmount(() => {
 
 .nerve-steps li {
   display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 10px;
+  grid-template-columns: auto 1fr;
+  gap: var(--space--md);
   align-items: start;
-}
-
-.nerve-steps b {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-
-  background: var(--nerve-chip);
-  border-radius: 50%;
-  font-size: 0.9rem;
 }
 
 .nerve-note {
   max-width: 52ch;
   margin: 0;
-  color: #4d6073;
-  font-size: 0.88rem;
+  color: var(--text--muted);
+  font-size: var(--font-size--sm);
 }
 
 @media (max-width: 760px) {
   .nerve-impulse {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding: 18px;
+    gap: var(--space--xl);
+    padding: var(--padding--lg);
   }
 
   .nerve-fig {

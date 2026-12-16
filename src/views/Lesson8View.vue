@@ -284,10 +284,15 @@ const posterCheck = ref(null);
         <NerveImpulse />
 
         <Card class="l8-card">
-          <p class="l8-activity-instruction">
+          <Callout
+            tag="p"
+            class="l8-activity-instruction"
+            margin="0 0 md"
+            :border="{ width: 'md' }"
+          >
             <strong>Activity:</strong> Click on the information you think is
             most important to highlight it. The first one has been done for you.
-          </p>
+          </Callout>
           <HighlightText
             name="nervous-system-highlight"
             :blocks="nervousSystemText"
@@ -315,16 +320,27 @@ const posterCheck = ref(null);
           </p>
         </Card>
 
-        <p class="l8-activity-instruction">
+        <Callout
+          tag="p"
+          class="l8-activity-instruction"
+          margin="0 0 md"
+          :border="{ width: 'md' }"
+        >
           <strong>Activity:</strong> Click on the information you think is most
           important to highlight it. The first one has been done for you.
-        </p>
+        </Callout>
         <Grid :cols="2" gap="lg" class="l8-bubbles">
-          <Card class="l8-bubble">
+          <Card
+            class="l8-bubble"
+            :accent="{ color: 'line--accent', top: 'xl' }"
+          >
             <h3>How fast is it?</h3>
             <HighlightText name="how-fast-highlight" :blocks="howFastText" />
           </Card>
-          <Card class="l8-bubble">
+          <Card
+            class="l8-bubble"
+            :accent="{ color: 'line--danger', top: 'xl' }"
+          >
             <h3>Why is it different for everyone?</h3>
             <HighlightText
               name="why-different-highlight"
@@ -341,14 +357,21 @@ const posterCheck = ref(null);
         <!-- TODO: information about different animals, lots of animal photos,
              and a sorting activity (slowest to fastest, compared with an
              average human). -->
-        <div class="l8-placeholder">
+        <Card
+          class="l8-placeholder"
+          padding="xl"
+          margin="0 0 lg"
+          :background="{ color: 'bg--info' }"
+          :border="{ width: 'lg', style: 'dashed', radius: 'md' }"
+          :shadow="{ size: 'none' }"
+        >
           <span aria-hidden="true">🐆🐢🪰</span>
           <p>
             Which animals react the fastest? Which are the slowest? Find out how
             you compare.
           </p>
           <small>Coming soon</small>
-        </div>
+        </Card>
       </Section>
 
       <!-- ==================================================
@@ -519,8 +542,7 @@ const posterCheck = ref(null);
         </p>
 
         <Grid cols="2fr 3fr" gap="lg" align="start">
-          <Card class="l8-card l8-example">
-            <span class="l8-eyebrow">Example</span>
+          <Card class="l8-card" :eyebrow="{ content: 'Example' }">
             <h3>Reasoned prediction</h3>
             <p>
               If I use my right eye only, then my reaction time will be faster.
@@ -647,12 +669,8 @@ const posterCheck = ref(null);
 <style>
 [data-page="lesson8"] {
   --l8-pink: #f6c9de;
-  --l8-blue: #bcd9f2;
-  --l8-orange: #ffc9a3;
-
-  .l8-card {
-    margin-bottom: 18px;
-  }
+  --l8-blue: var(--blue--soft);
+  --l8-orange: var(--orange--soft);
 
   .l8-card h3 {
     margin-top: 0;
@@ -664,30 +682,13 @@ const posterCheck = ref(null);
   }
 
   .l8-step-heading {
-    margin: 26px 0 12px;
+    margin: var(--margin--xl) 0 var(--margin--md);
     color: var(--text);
     font-size: 1.15rem;
   }
 
-  .l8-activity-instruction {
-    margin: 0 0 12px;
-    padding: 10px 14px;
-
-    background: var(--yellow--soft);
-    border: 2px solid var(--line);
-    border-radius: 12px;
-  }
-
   .l8-callout {
-    font-weight: 600;
-  }
-
-  .l8-eyebrow {
-    color: var(--text--accent);
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-weight: var(--font-weight--semibold);
   }
 
   /* ---------- Placeholders for content still being made ---------- */
@@ -695,13 +696,7 @@ const posterCheck = ref(null);
   .l8-placeholder {
     display: grid;
     justify-items: center;
-    gap: 6px;
-    margin-bottom: 18px;
-    padding: 32px 20px;
-
-    background: var(--blue--soft);
-    border: 3px dashed var(--line);
-    border-radius: 20px;
+    gap: var(--space--sm);
 
     text-align: center;
   }
@@ -712,29 +707,20 @@ const posterCheck = ref(null);
 
   .l8-placeholder p {
     margin: 0;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
   }
 
   .l8-placeholder small {
     color: var(--text--muted);
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--letter-spacing--sm);
   }
 
   /* ---------- Reaction time bubbles ---------- */
 
-  .l8-bubble {
-    border-top: 10px solid var(--purple);
-    border-radius: 26px;
-  }
-
-  .l8-bubble:nth-child(2) {
-    border-top-color: var(--orange);
-  }
-
   .l8-bubble h3 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--margin--sm);
     color: var(--text--accent);
   }
 
@@ -747,7 +733,7 @@ const posterCheck = ref(null);
 
   .l8-done-list li {
     position: relative;
-    margin-bottom: 8px;
+    margin-bottom: var(--margin--sm);
     padding-left: 32px;
   }
 
@@ -762,28 +748,28 @@ const posterCheck = ref(null);
     width: 22px;
     height: 22px;
 
-    background: var(--green--soft);
-    border: 2px solid var(--line);
+    background: var(--bg--success);
+    border: var(--border--md);
     border-radius: 6px;
 
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: var(--font-size--sm);
+    font-weight: var(--font-weight--bold);
   }
 
   .l8-written {
     display: grid;
-    gap: 14px;
-    margin-top: 18px;
+    gap: var(--space--lg);
+    margin-top: var(--margin--lg);
   }
 
   .l8-written h3 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--margin--sm);
   }
 
   .l8-written textarea {
     width: 100%;
     min-height: 110px;
-    padding: 10px 12px;
+    padding: var(--padding--md);
     font-family: inherit;
     text-align: left;
   }
@@ -802,7 +788,7 @@ const posterCheck = ref(null);
 
   .l8-variable-identify {
     display: grid;
-    gap: 10px;
+    gap: var(--space--md);
   }
 
   .l8-variable-identify [data-tr-group],
@@ -810,13 +796,13 @@ const posterCheck = ref(null);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: var(--space--md);
   }
 
   .l8-variable-identify [data-tr-group] > p {
     flex: 0 0 8em;
     margin: 0;
-    font-weight: 700;
+    font-weight: var(--font-weight--bold);
     text-align: left;
   }
 
@@ -830,7 +816,7 @@ const posterCheck = ref(null);
     width: auto;
     min-width: 0;
     min-height: 0;
-    padding: 8px 12px;
+    padding: var(--padding--sm) var(--padding--md);
     font-family: inherit;
     text-align: left;
   }
@@ -851,11 +837,12 @@ const posterCheck = ref(null);
     flex: 1;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: var(--space--md);
     min-height: 48px;
-    padding: 8px 8px 8px 12px;
-    border: 2px solid var(--line);
-    border-radius: 12px;
+    padding: var(--padding--sm) var(--padding--sm) var(--padding--sm)
+      var(--padding--md);
+    border: var(--border--md);
+    border-radius: var(--radius--sm);
     background: #fff;
     text-align: left;
     line-height: 1.4;
@@ -885,38 +872,38 @@ const posterCheck = ref(null);
 
   .l8-conclusion-example {
     display: grid;
-    gap: 8px;
+    gap: var(--space--sm);
     padding: 0;
     list-style: none;
   }
 
   .l8-conclusion-example li,
   .l8-colour-key li {
-    padding: 8px 12px;
+    padding: var(--padding--sm) var(--padding--md);
     background: var(--l8-colour);
-    border-radius: 10px;
-    border: 2px solid var(--line);
+    border-radius: var(--radius--sm);
+    border: var(--border--md);
   }
 
   .l8-colour-key {
     display: grid;
-    gap: 6px;
-    margin: 18px 0 0;
+    gap: var(--space--sm);
+    margin: var(--margin--lg) 0 0;
     padding: 0;
     list-style: none;
   }
 
   .l8-conclusion-box {
-    padding: 14px 16px;
+    padding: var(--padding--lg);
 
     background: var(--l8-colour);
-    border: 2px solid var(--line);
-    border-radius: 16px;
+    border: var(--border--md);
+    border-radius: var(--radius--md);
   }
 
   .l8-conclusion-prompt {
-    margin: 0 0 8px;
-    font-weight: 700;
+    margin: 0 0 var(--margin--sm);
+    font-weight: var(--font-weight--bold);
   }
 
   /* ---------- Poster ---------- */
@@ -930,20 +917,20 @@ const posterCheck = ref(null);
 
   .l8-checklist {
     display: grid;
-    gap: 8px;
-    margin-top: 10px;
+    gap: var(--space--sm);
+    margin-top: var(--margin--md);
   }
 
   .l8-checklist-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 14px;
+    gap: var(--space--md);
+    padding: var(--padding--md) var(--padding--lg);
     cursor: pointer;
 
-    background: var(--paper);
-    border: 2px solid var(--line);
-    border-radius: 12px;
+    background: var(--bg--card);
+    border: var(--border--md);
+    border-radius: var(--radius--sm);
   }
 }
 </style>

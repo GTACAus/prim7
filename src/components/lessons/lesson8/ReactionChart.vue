@@ -120,29 +120,29 @@ const ariaLabel = computed(
 <style scoped>
 .reaction-chart {
   margin: 0;
-  padding: 16px;
+  padding: var(--padding--lg);
 
-  background: white;
-  border: 2px solid var(--line);
+  background: var(--bg--surface);
+  border: var(--border--md);
   border-bottom-width: 5px;
-  border-radius: 16px;
+  border-radius: var(--radius--md);
 }
 
 .reaction-chart-title {
-  margin-bottom: 8px;
+  margin-bottom: var(--margin--sm);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   text-align: center;
 }
 
 .reaction-chart-plot {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-columns: var(--space--xl) minmax(0, 1fr);
   align-items: center;
 }
 
 .reaction-chart-ylabel {
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
   white-space: nowrap;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -157,13 +157,13 @@ const ariaLabel = computed(
 
 .reaction-chart svg text {
   fill: var(--text);
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .reaction-chart-xlabel {
   margin: 0;
-  padding-left: 28px;
-  font-weight: 700;
+  padding-left: var(--padding--xl);
+  font-weight: var(--font-weight--bold);
   text-align: center;
 }
 </style>
