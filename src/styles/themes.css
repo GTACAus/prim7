@@ -59,11 +59,17 @@
     --shadow--md: 0 var(--shadow--size--md) 0 var(--cyan--soft);
     --shadow--lift: 0 8px 0 rgba(0, 0, 0, 0.32);
 
-    /* ----- Old names, still read by themes.css rules that step 3 of
-       docs/THEME_TOKEN_MAP.md deletes (and --paper until step 4) ----- */
+    /* theme hooks (see base.css): one cyan look for all of them */
+    --bg--soft: var(--bg--tint);
+    --bg--strong: var(--bg--panel);
+    --text--on-strong: var(--text--on-accent);
+    --bg--bright: var(--cyan--soft);
+    --text--on-bright: var(--navy);
+    --line--bright: var(--cyan--soft);
+    --text--heading: var(--text--accent);
+
+    /* old name, until step 4 of docs/THEME_TOKEN_MAP.md */
     --paper: var(--bg--overlay);
-    --exp-cyan-soft: var(--cyan--soft);
-    --exp-sea: #0aaed9;
   }
 }
 
@@ -134,80 +140,6 @@
   :root[data-theme="dark"] *::-webkit-scrollbar-thumb:hover {
     background: rgba(117, 221, 232, 0.7);
     background-clip: padding-box;
-  }
-
-  /* header buttons */
-  :root[data-theme="dark"] :is(.home-button, .glossary-button) {
-    --ui-bg: var(--bg--card);
-    --ui-color: var(--text);
-    --button-bg-hover: var(--exp-cyan-soft);
-    --button-color-hover: var(--text--on-highlight);
-    border-color: var(--exp-cyan-soft);
-    border-top: var(--border-width--lg--bold) solid var(--text);
-  }
-
-  /* lesson intro */
-  :root[data-theme="dark"] .intro-card {
-    border: var(--border--lg);
-    box-shadow: var(--shadow--lift);
-    background: var(--bg--card);
-  }
-
-  :root[data-theme="dark"] .intro-card::before {
-    border-top-color: var(--line);
-  }
-
-  :root[data-theme="dark"] .lesson-label {
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--exp-sea);
-  }
-
-  :root[data-theme="dark"] .worksheet-button {
-    --button-bg-hover: var(--exp-cyan-soft);
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--exp-sea);
-  }
-
-  :root[data-theme="dark"] .learning-objective-text {
-    background: var(--bg--tint);
-  }
-
-  :root[data-theme="dark"] .formula-step {
-    background: var(--bg--tint);
-    box-shadow: none;
-  }
-
-  /* modals */
-  :root[data-theme="dark"] .modal-content {
-    box-shadow: var(--shadow--lift);
-  }
-
-  :root[data-theme="dark"] :is(.close-button, .teacher-close) {
-    --ui-bg: var(--bg--panel);
-    --ui-color: var(--text--on-accent);
-    --button-bg-hover: color-mix(in srgb, var(--bg--panel) 80%, var(--bg--surface) 20%);
-    --button-color-hover: var(--exp-cyan-soft);
-  }
-
-  :root[data-theme="dark"] .vocab-card {
-    border-width: var(--border-width--sm);
-  }
-
-  :root[data-theme="dark"] .vocab-card h3 {
-    color: var(--text--accent);
-  }
-
-  :root[data-theme="dark"] .teacher-section-list button:hover {
-    background: rgba(57, 211, 255, 0.18);
-  }
-
-  :root[data-theme="dark"] .teacher-secondary-button {
-    background: var(--bg--panel);
-    color: var(--text);
-    --button-bg-hover: rgba(57, 211, 255, 0.25);
-  }
-
-  :root[data-theme="dark"] .pdf-modal-actions .ui-button {
-    --ui-bg: var(--bg--highlight--strong);
-    --ui-color: var(--text--on-highlight);
   }
 
   /* ---------- Plant Experiment Theme (simple styling) ---------- */

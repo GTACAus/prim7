@@ -88,6 +88,18 @@
     --button--text--hover: var(--button--text);
     --button--line: var(--line);
 
+    /* Theme hooks: unset here, so a component that reads one falls back to
+       its own role, e.g. var(--bg--bright, var(--bg--highlight)). A theme
+       sets a hook to give all of those components the same colour (the dark
+       theme uses them to keep its cyan look). */
+    --bg--soft: initial; /* faint fills: objective, teacher list hover */
+    --bg--strong: initial; /* close button, teacher buttons, end-card banner */
+    --text--on-strong: initial;
+    --bg--bright: initial; /* header button hover, PDF download button */
+    --text--on-bright: initial;
+    --line--bright: initial; /* header button borders */
+    --text--heading: initial; /* glossary and end-card headings */
+
     /* accent: labels, eyebrows, small headings */
     --bg--accent: var(--purple--soft);
     --bg--accent--strong: var(--purple);

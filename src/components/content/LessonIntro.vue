@@ -216,6 +216,7 @@ defineProps({
 }
 
 :deep(.learning-objective-text) {
+  --ui-bg: var(--bg--soft, var(--bg--highlight));
   font-weight: var(--font-weight--semibold);
   line-height: 1.55;
 }
@@ -270,8 +271,8 @@ defineProps({
   --ui-bg: var(--bg--highlight--strong);
   --ui-color: var(--text--on-highlight);
   --ui-padding: var(--padding--sm);
-  --button-bg-hover: var(--bg--highlight--alt);
-  --button-color-hover: var(--text--on-highlight);
+  --button-bg-hover: var(--bg--bright, var(--bg--highlight--alt));
+  --button-color-hover: var(--text--on-bright, var(--text--on-highlight));
 
   z-index: inherit;
 }

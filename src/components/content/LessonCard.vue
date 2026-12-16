@@ -34,6 +34,10 @@ const props = defineProps({
 </template>
 
 <style scoped>
+.intro-card {
+  --ui-shadow: var(--shadow--lift);
+}
+
 .intro-card::before {
   content: "";
   display: block;

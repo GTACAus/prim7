@@ -84,17 +84,10 @@ defineProps({
 
   text-align: center;
 
-  --banner-bg: var(--bg--success);
-  --pill-bg: var(--bg--accent);
+  --banner-bg: var(--bg--strong, var(--bg--success));
+  --pill-bg: var(--bg--soft, var(--bg--accent));
   --pill-border: var(--line--accent);
-  --heading-color: var(--text);
-}
-
-/* dark theme: the soft pastels would clash with white text */
-:root[data-theme="dark"] .lesson-completion-card {
-  --banner-bg: var(--bg--accent--strong);
-  --pill-bg: var(--bg--surface);
-  --heading-color: var(--text--accent);
+  --heading-color: var(--text--heading, var(--text));
 }
 
 .lesson-completion-banner {
@@ -215,18 +208,17 @@ defineProps({
   margin: 0;
 }
 
+/* Same look as the header's Home button (PageHeader.vue) */
 .lesson-completion-actions :deep(.home-button) {
   --ui-bg: var(--bg--card);
   --ui-color: var(--text);
-}
-
-/* Same look as the header's buttons (PageHeader.vue). Kept light (no
-   .lesson-completion-actions) so the colour theme's header-button rules still win. */
-:deep(.home-button) {
-  --button-bg-hover: var(--bg--highlight);
+  --ui-border-color: var(--line--bright, var(--line));
+  --button-bg-hover: var(--bg--bright, var(--bg--highlight));
+  --button-color-hover: var(--text--on-bright, var(--text));
   --button-bg-active: var(--bg--highlight--strong);
 
-  border-top: var(--border-width--lg--bold) solid var(--line--highlight);
+  border-top: var(--border-width--lg--bold) solid
+    var(--line--bright, var(--line--highlight));
 }
 
 :deep(.save-work-button) {

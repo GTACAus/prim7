@@ -151,6 +151,24 @@ Dropped without replacement: `--exp-cyan` (use `--line`, `--text--accent` or
   and `.frogfish-image-stage` use `--line--info` to stay cyan-ish, and their
   outer shadows are now the light `--line--soft`; `.sonar-ping-button` (in a
   light box) uses `--bg--info--strong` so it does not turn yellow.
+- Step 3 done 2026-12-17: every `themes.css` selector rule except the page
+  decoration (background, dot grid, scrollbars) and `simple` is gone; the
+  `LessonEndCard` dark block too. Decision F (user): keep the cyan look, so
+  instead of the `--button--*` set in section 4 there are **theme hooks**,
+  declared `initial` in base.css and set only by a theme. A component reads
+  `var(--hook, var(--its-own-role))`, so in light each keeps its own role and
+  in dark they share one colour: `--bg--soft` (objective, teacher list hover,
+  teacher button hover, end-card pill), `--bg--strong` / `--text--on-strong`
+  (close button, teacher buttons, end-card banner), `--bg--bright` /
+  `--text--on-bright` (header and worksheet hover, close hover, PDF download
+  button), `--line--bright` (header button borders), `--text--heading`
+  (glossary and end-card headings). `LessonCard` and `Modal` use
+  `--shadow--lift`. Dark changes: header top borders white → cyan-soft,
+  worksheet shadow sea → cyan, close hover is now cyan-soft, teacher button
+  text white → cyan-soft, end-card pill white 5% → cyan 12%, glossary cards
+  2px borders (were 1px), intro cards now get the light layout (8px orange /
+  purple top stripe, 2px sides) instead of a 3px cyan frame. Light change:
+  glossary headings `#3f463f` → `--text`.
 
 ## Original questions
 

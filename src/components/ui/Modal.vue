@@ -314,6 +314,7 @@ defineExpose({ open: show, close });
 
 /* Header stays put; only the body scrolls, so nothing slides under it */
 .modal-content {
+  --ui-shadow: var(--shadow--lift);
   display: flex;
   flex-direction: column;
   width: min(720px, 100%);
@@ -353,13 +354,13 @@ defineExpose({ open: show, close });
   height: var(--diameter);
 
   --ui-radius: var(--radius--round);
-  --ui-bg: var(--bg--danger);
+  --ui-bg: var(--bg--strong, var(--bg--danger));
   --ui-shadow: none;
-  --ui-color: var(--text);
+  --ui-color: var(--text--on-strong, var(--text));
   --ui-font-size: var(--font-size--lg);
 
-  --button-bg-hover: var(--bg--danger--strong);
-  --button-color-hover: var(--bg--card);
+  --button-bg-hover: var(--bg--bright, var(--bg--danger--strong));
+  --button-color-hover: var(--text--on-bright, var(--bg--card));
   --button-bg-active: var(--bg--danger--strong);
 }
 
@@ -380,7 +381,7 @@ defineExpose({ open: show, close });
 
 .vocab-card :deep(h3) {
   margin: 0 0 var(--margin--sm);
-  color: #3f463f;
+  color: var(--text--heading, var(--text));
   font-size: var(--font-size--base);
 }
 
@@ -416,7 +417,7 @@ defineExpose({ open: show, close });
   --button-shadow-hover: none;
 }
 .teacher-section-list :deep(button:hover) {
-  background: var(--bg--highlight);
+  background: var(--bg--soft, var(--bg--highlight));
   transform: translateX(3px);
 }
 
@@ -428,13 +429,13 @@ defineExpose({ open: show, close });
 }
 .teacher-secondary-button {
   padding: var(--padding--md) var(--padding--lg);
-  background: var(--bg--accent);
-  color: var(--text);
+  background: var(--bg--strong, var(--bg--accent));
+  color: var(--text--on-strong, var(--text));
   border: var(--border--md);
   border-radius: var(--radius--sm);
   font-weight: var(--font-weight--semibold);
 
-  --button-bg-hover: var(--bg--success);
+  --button-bg-hover: var(--bg--soft, var(--bg--success));
 }
 
 .teacher-note {
@@ -495,6 +496,10 @@ defineExpose({ open: show, close });
   display: flex;
   justify-content: center;
   margin-top: var(--margin--lg);
+}
+.pdf-modal-actions :deep(.ui-button) {
+  --ui-bg: var(--bg--bright, var(--button));
+  --ui-color: var(--text--on-bright, var(--button--text));
 }
 
 /* Modal grows from the trigger when one is supplied */
