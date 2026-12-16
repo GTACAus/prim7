@@ -24,6 +24,8 @@ import { computed, nextTick, ref, watch } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
 import PlantScene from "./PlantScene.vue";
 import { openImage } from "@/composables/useModal.js";
@@ -175,7 +177,7 @@ const feedback = ref(null);
 async function checkPlan() {
   checked.value = true;
   await nextTick();
-  feedback.value?.scrollIntoView({ behavior: "smooth", block: "center" });
+  feedback.value?.$el?.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function reset() {
@@ -286,7 +288,14 @@ defineExpose({ reset, isComplete });
 
     <!-- Full-width controls: one clear task at a time, no wasted sidebar. -->
     <div class="pk-workspace">
-      <section class="pk-card pk-editor" aria-labelledby="pk-editor-heading">
+      <Card
+        tag="section"
+        class="pk-card pk-editor"
+        :background="{ color: 'bg--card' }"
+        :border="{ width: 'lg' }"
+        aria-labelledby="pk-editor-heading"
+        margin="0"
+      >
         <div class="pk-editor-head">
           <p class="pk-kicker">
             Step {{ STEPS.findIndex((s) => s.key === step) + 1 }} of 3
@@ -441,11 +450,18 @@ defineExpose({ reset, isComplete });
             </div>
           </div>
         </template>
-      </section>
+      </Card>
 
       <!-- LARGE SIDE-BY-SIDE SCENES with material illustrations attached
            to their own plant. No separate Materials & care panel. -->
-      <section class="pk-card pk-experiments" aria-label="Your plants">
+      <Card
+        tag="section"
+        class="pk-card pk-experiments"
+        :background="{ color: 'bg--card' }"
+        :border="{ width: 'lg' }"
+        aria-label="Your plants"
+        margin="0"
+      >
         <div class="pk-card-heading">
           <div>
             <h3>Your plants</h3>
@@ -453,16 +469,28 @@ defineExpose({ reset, isComplete });
               The illustrations show the setup, not the results.
             </p>
           </div>
-          <button type="button" class="pk-text-button" @click="resetPlan">
-            ↺ Reset
-          </button>
+          <Button
+            is-reset
+            :border="{ width: 'sm', color: 'text' }"
+            class="pk-text-button"
+            @click="resetPlan"
+          />
         </div>
         <div class="pk-scene-grid" aria-live="polite">
-          <article
+          <Card
+            tag="article"
             v-for="(values, letter) in setups"
             :key="letter"
             class="pk-scene-card"
-            :class="`pk-scene-card--${letter.toLowerCase()}`"
+            :background="{ color: 'bg--surface' }"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            :accent="{
+              color: letter === 'A' ? 'line--danger' : 'line--accent',
+              top: 'lg',
+            }"
+            padding="0"
+            margin="0"
           >
             <div class="pk-scene-card-heading">
               <strong class="pk-plant-name">Plant {{ letter }}</strong>
@@ -492,14 +520,21 @@ defineExpose({ reset, isComplete });
               {{ labelFor("lightColour", values.lightColour) }} ·
               {{ labelFor("nutrientLevel", values.nutrientLevel) }}
             </p>
-          </article>
+          </Card>
         </div>
-      </section>
+      </Card>
     </div>
 
     <!-- THE definitive A/B record: permanently visible, no accordion or
          repeated summary cards. Changed variable highlighted in yellow. -->
-    <section class="pk-card pk-plan" aria-label="Your plan">
+    <Card
+      tag="section"
+      class="pk-card pk-plan"
+      :background="{ color: 'bg--card' }"
+      :border="{ width: 'lg' }"
+      aria-label="Your plan"
+      margin="0"
+    >
       <div class="pk-plan-heading">
         <h3>Your plan</h3>
         <p>
@@ -551,11 +586,15 @@ defineExpose({ reset, isComplete });
       </div>
       <div class="pk-check-row">
         <Button class="pk-check-button" @click="checkPlan">Check plan</Button>
-        <div
+        <Callout
           v-if="checked"
           ref="feedback"
           class="pk-feedback"
-          :class="{ 'is-success': !missing.length }"
+          :background="{ color: missing.length ? 'bg--danger' : 'bg--success' }"
+          :border="{ width: 'md', radius: 'sm' }"
+          :shadow="{ size: 'none' }"
+          padding="md lg"
+          margin="0"
           role="status"
           aria-live="polite"
         >
@@ -564,9 +603,9 @@ defineExpose({ reset, isComplete });
               ? `Almost there! Please ${missing.join("; ")}.`
               : "Your fair test plan is ready."
           }}
-        </div>
+        </Callout>
       </div>
-    </section>
+    </Card>
 
     <!-- A local, large version of the measuring guide. Native dialog
          supports Escape and keeps the shared site modal unchanged. -->
@@ -620,7 +659,7 @@ defineExpose({ reset, isComplete });
   cursor: pointer;
 }
 .pk :is(button, select, summary):focus-visible {
-  outline: 3px solid var(--purple);
+  outline: 3px solid var(--line--accent);
   outline-offset: 3px;
 }
 
@@ -630,19 +669,19 @@ defineExpose({ reset, isComplete });
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  margin: 0 0 20px;
-  padding: 15px 18px;
-  background: var(--blue--soft);
-  border: 2px solid var(--line);
-  border-radius: 17px;
-  box-shadow: 0 4px 0 var(--line);
+  gap: var(--space--lg);
+  margin: 0 0 var(--margin--xl);
+  padding: var(--padding--lg);
+  background: var(--bg--info);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
+  box-shadow: var(--shadow--sm);
 }
 .pk-switch {
-  padding: 4px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 13px;
+  padding: var(--space--xs);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 .pk-switch-choice {
   /* fill the grid cell and centre the label both ways */
@@ -654,53 +693,53 @@ defineExpose({ reset, isComplete });
   text-align: center;
   /* no pressed-in shift, so both options stay level inside the switch */
   --button-translate-active: 0;
-  padding: 9px 17px;
-  border: 2px solid transparent;
+  padding: var(--padding--sm) var(--padding--lg);
+  border: var(--border-width--md) solid transparent;
   box-shadow: none;
-  border-radius: 9px;
+  border-radius: var(--radius--sm);
   background: transparent;
   --ui-color: var(--text);
-  font-size: 0.89rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 
-  --button-bg-hover: var(--blue--soft);
-  --button-bg-active: var(--purple);
-  --button-color-active: white;
+  --button-bg-hover: var(--bg--info);
+  --button-bg-active: var(--bg--accent--strong);
+  --button-color-active: var(--bg--surface);
 }
 
 /* ---------- Step tabs ---------- */
 .pk-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-  margin-bottom: 21px;
+  gap: var(--space--md);
+  margin-bottom: var(--margin--xl);
 }
 .pk-step {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: var(--space--md);
   min-width: 0;
-  padding: 13px 16px 14px;
-  background: white;
+  padding: var(--padding--md) var(--padding--lg) var(--padding--lg);
+  background: var(--bg--surface);
   color: var(--text);
   text-align: left;
-  border: 3px solid var(--line);
+  border: var(--border--lg);
   border-top-width: 7px;
-  border-radius: 17px;
+  border-radius: var(--radius--md);
 
-  --button-bg-hover: var(--yellow--soft);
+  --button-bg-hover: var(--bg--highlight);
 }
 .pk-step--change {
-  border-top-color: var(--yellow);
-  --button-bg-active: var(--yellow--soft);
+  border-top-color: var(--line--highlight);
+  --button-bg-active: var(--bg--highlight);
 }
 .pk-step--measure {
-  border-top-color: var(--purple);
-  --button-bg-active: var(--purple--soft);
+  border-top-color: var(--line--accent);
+  --button-bg-active: var(--bg--accent);
 }
 .pk-step--control {
-  border-top-color: var(--green);
-  --button-bg-active: var(--green--soft);
+  border-top-color: var(--line--success);
+  --button-bg-active: var(--bg--success);
 }
 .pk-step strong,
 .pk-step small {
@@ -708,11 +747,11 @@ defineExpose({ reset, isComplete });
   line-height: 1.24;
 }
 .pk-step strong {
-  font-size: 0.96rem;
+  font-size: var(--font-size--base);
 }
 .pk-step small {
-  margin-top: 3px;
-  font-size: 0.78rem;
+  margin-top: var(--space--xs);
+  font-size: var(--font-size--xs);
   color: var(--text--muted);
 }
 
@@ -721,7 +760,7 @@ defineExpose({ reset, isComplete });
   display: grid;
   grid-template-columns: minmax(315px, 0.82fr) minmax(0, 1.75fr);
   align-items: start;
-  gap: 18px;
+  gap: var(--space--lg);
 }
 .pk-full-row {
   grid-column: 1 / -1;
@@ -729,11 +768,6 @@ defineExpose({ reset, isComplete });
 }
 .pk-card {
   min-width: 0;
-  padding: 22px;
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 24px;
-  box-shadow: var(--shadow--md);
 }
 .pk-card h3 {
   margin: 0;
@@ -745,34 +779,35 @@ defineExpose({ reset, isComplete });
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 15px;
-  margin-bottom: 12px;
+  gap: var(--space--lg);
+  margin-bottom: var(--margin--md);
 }
 .pk-editor {
-  border-top: 8px solid var(--pk-accent);
+  border-top: var(--border-width--xl--bold) solid var(--pk-accent);
 }
 .pk-editor h3 {
-  margin-bottom: 14px;
+  margin-bottom: var(--margin--lg);
 }
 .pk-kicker {
-  margin: 0 0 7px;
-  color: var(--purple);
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  margin: 0 0 var(--margin--sm);
+  color: var(--text--accent);
+  font-weight: var(--font-weight--extrabold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
-  font-size: 0.76rem;
+  font-size: var(--font-size--xs);
 }
 .pk-help {
-  margin: -6px 0 12px;
+  margin: -6px 0 var(--margin--md);
   color: var(--text--muted);
-  font-size: 0.9rem;
+  font-size: var(--font-size--sm);
 }
 .pk-text-button {
-  padding: 8px;
+  padding: var(--padding--sm);
   border: 0;
-  background: transparent;
-  color: var(--purple);
-  font-weight: 700;
+  background: var(--bg--danger);
+  color: var(--text);
+  border: var(--border--md);
+  font-weight: var(--font-weight--bold);
   white-space: nowrap;
 }
 .pk-text-button:hover {
@@ -783,20 +818,20 @@ defineExpose({ reset, isComplete });
 .pk-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space--md);
 }
 .pk-option {
   display: flex;
   align-items: center;
   min-height: 65px;
-  padding: 12px 14px;
+  padding: var(--padding--md) var(--padding--lg);
   text-align: left;
   color: var(--text);
-  background: white;
-  border: 3px solid var(--line);
-  border-radius: 15px;
+  background: var(--bg--surface);
+  border: var(--border--lg);
+  border-radius: var(--radius--sm);
 
-  --button-bg-hover: var(--blue--soft);
+  --button-bg-hover: var(--bg--info);
 
   --button-bg-active: var(--pk-soft);
 }
@@ -805,60 +840,60 @@ defineExpose({ reset, isComplete });
   outline-offset: -3px;
 }
 .pk-change-summary {
-  margin-top: 21px;
-  padding: 15px 14px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-top: 6px solid var(--yellow);
-  border-radius: 16px;
+  margin-top: var(--margin--xl);
+  padding: var(--padding--lg);
+  background: var(--bg--highlight);
+  border: var(--border--md);
+  border-top: var(--border-width--lg--bold) solid var(--line--highlight);
+  border-radius: var(--radius--md);
 }
 .pk-change-summary-title {
   display: block;
-  margin-bottom: 10px;
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  margin-bottom: var(--margin--md);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--extrabold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 .pk-change-summary-pair {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 9px;
+  gap: var(--space--sm);
   align-items: center;
 }
 .pk-change-summary-value {
   min-width: 0;
-  padding: 9px 8px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 11px;
+  padding: var(--padding--sm);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   text-align: center;
-  font-size: 0.87rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 .pk-change-summary-vs {
-  font-weight: 800;
-  font-size: 0.82rem;
+  font-weight: var(--font-weight--extrabold);
+  font-size: var(--font-size--sm);
 }
 .pk-frequency-field {
   display: grid;
-  gap: 5px;
+  gap: var(--space--xs);
   text-align: left;
-  font-size: 0.78rem;
+  font-size: var(--font-size--xs);
 }
 .pk-frequency-field select,
 .pk-control-row select {
   width: 100%;
   min-width: 0;
   min-height: 40px;
-  padding: 7px 9px;
+  padding: var(--padding--sm);
   color: var(--text);
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 9px;
-  font-size: 0.85rem;
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  font-size: var(--font-size--sm);
   cursor: pointer;
 }
 
@@ -866,26 +901,27 @@ defineExpose({ reset, isComplete });
 .pk-measure-buttons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  padding: 12px;
+  gap: var(--space--md);
+  padding: var(--padding--md);
   background: #fffdf7;
-  border: 2px solid var(--line);
-  border-radius: 15px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 .pk-measure-btn {
   position: relative;
   min-height: 59px;
-  padding: 10px 29px 10px 12px;
+  padding: var(--padding--md) var(--padding--xl) var(--padding--md)
+    var(--padding--md);
   text-align: left;
   --ui-color: var(--text);
-  background: white;
-  border-radius: 14px;
-  font-size: 0.88rem;
-  font-weight: 700;
+  background: var(--bg--surface);
+  border-radius: var(--radius--sm);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 
-  --button-color-hover: white;
-  --button-bg-active: var(--purple);
-  --button-color-active: white;
+  --button-color-hover: var(--bg--surface);
+  --button-bg-active: var(--bg--accent--strong);
+  --button-color-active: var(--bg--surface);
 }
 .pk-measure-btn.selected::after {
   content: "\2713";
@@ -894,17 +930,17 @@ defineExpose({ reset, isComplete });
   top: 50%;
   transform: translateY(-50%);
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: var(--font-weight--extrabold);
 }
 .pk-measure-preview {
   display: flex;
-  gap: 12px;
+  gap: var(--space--md);
   align-items: center;
-  margin-top: 13px;
-  padding: 12px;
-  background: var(--paper);
-  border: 2px solid var(--line);
-  border-radius: 13px;
+  margin-top: var(--margin--md);
+  padding: var(--padding--md);
+  background: var(--bg--card);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 .pk-measure-preview-copy {
   flex: 1 1 0;
@@ -912,11 +948,11 @@ defineExpose({ reset, isComplete });
 }
 .pk-measure-preview-copy strong {
   display: block;
-  font-size: 0.94rem;
+  font-size: var(--font-size--base);
 }
 .pk-measure-preview-copy p {
-  margin: 6px 0 0;
-  font-size: 0.87rem;
+  margin: var(--margin--sm) 0 0;
+  font-size: var(--font-size--sm);
   line-height: 1.45;
 }
 .pk-measure-preview-image {
@@ -924,147 +960,137 @@ defineExpose({ reset, isComplete });
   flex: 0 0 118px;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 6px;
-  background: white;
-  border: 1px solid #b7b9b4;
-  border-radius: 9px;
-  color: var(--purple);
+  gap: var(--space--xs);
+  padding: var(--padding--sm);
+  background: var(--bg--surface);
+  border: var(--border-width--sm) solid #b7b9b4;
+  border-radius: var(--radius--sm);
+  color: var(--text--accent);
   cursor: zoom-in;
 }
 .pk-measure-preview-image:hover {
-  border-color: var(--purple);
+  border-color: var(--line--accent);
 }
 .pk-measure-preview-image .media > img {
   max-height: 110px;
   object-fit: contain;
 }
 .pk-measure-preview-image span {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
 }
 
 /* ---------- Step 3: keep the same ---------- */
 .pk-control-list {
   display: grid;
-  gap: 10px;
+  gap: var(--space--md);
 }
 .pk-control-row {
   display: grid;
   grid-template-columns: minmax(95px, 1fr) minmax(110px, 1.2fr);
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 13px;
+  gap: var(--space--md);
+  padding: var(--padding--md);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 .pk-control-row label {
-  font-size: 0.86rem;
-  font-weight: 700;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 /* ---------- The two plants ---------- */
 .pk-scene-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
+  gap: var(--space--lg);
 }
 .pk-scene-card {
   min-width: 0;
   overflow: hidden;
-  background: white;
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 4px 0 var(--line);
-}
-.pk-scene-card--a {
-  border-top: 5px solid var(--orange);
-}
-.pk-scene-card--b {
-  border-top: 5px solid var(--purple);
 }
 .pk-plant-name {
   display: block;
-  padding: 12px 15px;
-  font-weight: 800;
+  padding: var(--padding--md) var(--padding--lg);
+  font-weight: var(--font-weight--extrabold);
   font-size: 1.08rem;
 }
 .pk-scene-difference {
-  margin: 12px 13px;
-  padding: 10px 12px;
-  background: var(--paper);
-  border: 2px solid var(--line);
-  border-radius: 11px;
-  font-size: 0.87rem;
-  font-weight: 700;
+  margin: var(--margin--md);
+  padding: var(--padding--md);
+  background: var(--bg--card);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 .pk-scene-note {
-  margin: 12px 0 0;
-  font-size: 0.79rem;
+  margin: var(--margin--md) 0 0;
+  font-size: var(--font-size--xs);
   line-height: 1.5;
   color: var(--text--muted);
 }
 
 /* ---------- Materials & care ---------- */
 .pk-materials {
-  padding: 13px 15px 14px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 16px;
+  padding: var(--padding--md) var(--padding--lg) var(--padding--lg);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--md);
 }
 .pk-materials-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 3px 11px;
-  margin-bottom: 10px;
+  gap: var(--space--xs) var(--space--md);
+  margin-bottom: var(--margin--md);
 }
 .pk-materials-heading span {
   color: var(--text--muted);
-  font-size: 0.81rem;
+  font-size: var(--font-size--sm);
   line-height: 1.45;
 }
 .pk-materials-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space--md);
 }
 .pk-material-item {
   min-width: 0;
-  padding: 10px;
-  background: var(--paper);
+  padding: var(--padding--md);
+  background: var(--bg--card);
   border: 1.5px solid #d7d9d0;
-  border-radius: 13px;
+  border-radius: var(--radius--sm);
 }
 .pk-material-item.is-different {
-  border: 2px solid var(--line);
-  border-top: 5px solid var(--yellow);
+  border: var(--border--md);
+  border-top: var(--border-width--lg--bold) solid var(--line--highlight);
 }
 .pk-material-label {
   display: block;
-  margin-bottom: 7px;
-  font-weight: 800;
-  font-size: 0.84rem;
+  margin-bottom: var(--margin--sm);
+  font-weight: var(--font-weight--extrabold);
+  font-size: var(--font-size--sm);
 }
 .pk-material-values {
   display: grid;
-  gap: 8px;
+  gap: var(--space--sm);
 }
 .pk-material-values.has-two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--space--sm);
 }
 .pk-material-choice {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space--sm);
   min-width: 0;
 }
 .pk-material-values.has-two .pk-material-choice {
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
+  gap: var(--space--xs);
 }
 .pk-material-art {
   display: grid;
@@ -1073,8 +1099,8 @@ defineExpose({ reset, isComplete });
   width: 108px;
   height: 105px;
   overflow: hidden;
-  border: 1px solid #dfe5d9;
-  border-radius: 11px;
+  border: var(--border-width--sm) solid #dfe5d9;
+  border-radius: var(--radius--sm);
   background: #f1f5ec;
 }
 .pk-material-values.has-two .pk-material-art {
@@ -1110,15 +1136,15 @@ defineExpose({ reset, isComplete });
   place-items: center;
   width: 21px;
   height: 21px;
-  border: 1px solid #cbd2c8;
+  border: var(--border-width--sm) solid #cbd2c8;
   border-radius: 6px;
   background: #fffdf4e8;
   color: var(--text);
-  font-weight: 800;
+  font-weight: var(--font-weight--extrabold);
   line-height: 1;
 }
 .pk-material-none {
-  font-size: 1.65rem;
+  font-size: var(--font-size--xl);
   color: var(--text--muted);
 }
 .pk-material-copy {
@@ -1126,72 +1152,72 @@ defineExpose({ reset, isComplete });
 }
 .pk-material-which {
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: var(--space--xs);
   color: var(--text--muted);
-  font-size: 0.7rem;
+  font-size: var(--font-size--xs);
   font-weight: 650;
 }
 .pk-material-copy strong {
   display: block;
-  font-size: 0.86rem;
+  font-size: var(--font-size--sm);
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 .pk-material-values.has-two .pk-material-copy strong {
-  font-size: 0.8rem;
+  font-size: var(--font-size--sm);
 }
 
 /* ---------- Your plan ---------- */
 .pk-plan {
-  margin-top: 24px;
+  margin-top: var(--margin--xl);
   border: none;
   box-shadow: none;
   background: transparent;
 }
 .pk-plan h3 {
-  margin-bottom: 14px;
+  margin-bottom: var(--margin--lg);
 }
 .pk-blueprint-card {
   min-height: 137px;
-  padding: 15px 16px;
-  background: white;
-  border: 3px solid var(--line);
+  padding: var(--padding--lg);
+  background: var(--bg--surface);
+  border: var(--border--lg);
   border-top-width: 8px;
-  border-radius: 17px;
-  box-shadow: 0 4px 0 var(--line);
+  border-radius: var(--radius--md);
+  box-shadow: var(--shadow--sm);
 }
 .pk-blueprint-card.change {
-  border-top-color: var(--yellow);
+  border-top-color: var(--line--highlight);
 }
 .pk-blueprint-card.measure {
-  border-top-color: var(--purple);
+  border-top-color: var(--line--accent);
 }
 .pk-blueprint-card.control {
-  border-top-color: var(--green);
+  border-top-color: var(--line--success);
 }
 .pk-blueprint-card h4 {
-  margin: 0 0 9px;
-  font-size: 1.06rem;
+  margin: 0 0 var(--margin--sm);
+  font-size: var(--font-size--base);
 }
 .pk-blueprint-card p {
   margin: 0;
-  font-size: 0.91rem;
+  font-size: var(--font-size--sm);
 }
 .pk-settings-details {
-  margin-top: 23px;
+  margin-top: var(--margin--xl);
   overflow: hidden;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 .pk-settings-details summary {
-  padding: 13px 16px;
-  background: var(--paper);
-  font-weight: 700;
+  padding: var(--padding--md) var(--padding--lg);
+  background: var(--bg--card);
+  font-weight: var(--font-weight--bold);
   cursor: pointer;
 }
 .pk-settings-details[open] summary {
-  border-bottom: 2px solid var(--line);
+  border-bottom: var(--border--md);
 }
 .pk-table-scroll {
   overflow-x: auto;
@@ -1200,46 +1226,39 @@ defineExpose({ reset, isComplete });
   width: 100%;
   min-width: 420px;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: var(--font-size--sm);
 }
 .pk-settings-table :is(th, td) {
-  padding: 10px 13px;
+  padding: var(--padding--md);
   text-align: left;
-  border-bottom: 1px solid #d7dad5;
+  border-bottom: var(--border-width--sm) solid #d7dad5;
 }
 .pk-settings-table th {
-  background: var(--purple);
-  color: white;
+  background: var(--bg--accent--strong);
+  color: var(--text--on-accent);
 }
 .pk-settings-table tr:last-child td {
   border-bottom: none;
 }
 .pk-table-changed {
-  background: var(--yellow--soft);
-  font-weight: 700;
+  background: var(--bg--highlight);
+  font-weight: var(--font-weight--bold);
 }
 .pk-check-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 20px;
+  gap: var(--space--lg);
+  margin-top: var(--margin--xl);
 }
 .pk-check-button {
   min-width: 210px;
-  --button-bg-active: var(--purple);
+  --button-bg-active: var(--bg--accent--strong);
 }
 .pk-feedback {
   flex: 1 1 300px;
-  padding: 12px 15px;
-  background: var(--orange--soft);
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-.pk-feedback.is-success {
-  background: var(--green--soft);
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--bold);
 }
 
 /* ---------- Smaller screens ---------- */
@@ -1248,10 +1267,10 @@ defineExpose({ reset, isComplete });
     grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
   }
   .pk-scene-grid {
-    gap: 10px;
+    gap: var(--space--md);
   }
   .pk-card {
-    padding: 18px;
+    padding: var(--padding--lg);
   }
 }
 @media (max-width: 990px) {
@@ -1278,24 +1297,24 @@ defineExpose({ reset, isComplete });
   }
   .pk-switch-choice {
     flex: 1;
-    padding: 9px 8px;
+    padding: var(--padding--sm);
   }
   .pk-steps {
-    gap: 6px;
-    margin-bottom: 15px;
+    gap: var(--space--sm);
+    margin-bottom: var(--margin--lg);
   }
   .pk-step {
     justify-content: center;
-    gap: 6px;
-    padding: 11px 6px 12px;
-    border-radius: 13px;
+    gap: var(--space--sm);
+    padding: var(--padding--md) var(--padding--sm) var(--padding--md);
+    border-radius: var(--radius--sm);
   }
   .pk-step .pk-step-number {
     --number-badge-size: 26px;
     --ui-font-size: var(--font-size--sm);
   }
   .pk-step strong {
-    font-size: 0.73rem;
+    font-size: var(--font-size--xs);
   }
   .pk-step small {
     display: none;
@@ -1304,13 +1323,13 @@ defineExpose({ reset, isComplete });
     grid-template-columns: 1fr;
   }
   .pk-card {
-    padding: 15px;
-    border-radius: 19px;
+    padding: var(--padding--lg);
+    border-radius: var(--radius--md);
   }
   .pk-option {
     min-height: 62px;
-    padding: 10px 11px;
-    font-size: 0.91rem;
+    padding: var(--padding--md);
+    font-size: var(--font-size--sm);
   }
   .pk-check-button {
     width: 100%;
@@ -1327,12 +1346,12 @@ defineExpose({ reset, isComplete });
     flex: 0 0 100%;
   }
   .pk-materials-grid {
-    gap: 8px;
+    gap: var(--space--sm);
   }
   .pk-material-choice {
     flex-direction: column;
     align-items: flex-start;
-    gap: 5px;
+    gap: var(--space--xs);
   }
   .pk-material-art {
     flex-basis: auto;
@@ -1352,18 +1371,18 @@ defineExpose({ reset, isComplete });
    ================================================================ */
 .pk-workspace {
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--space--lg);
 }
 .pk-editor {
   display: block;
-  padding: 19px 21px;
+  padding: var(--padding--lg) var(--padding--xl);
 }
 .pk-editor-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 16px;
+  gap: var(--space--xs) var(--space--lg);
   align-items: baseline;
-  margin-bottom: 13px;
+  margin-bottom: var(--margin--md);
 }
 .pk-editor-head .pk-kicker {
   margin: 0;
@@ -1376,20 +1395,20 @@ defineExpose({ reset, isComplete });
 }
 .pk-options {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
+  gap: var(--space--sm);
 }
 .pk-option {
   min-height: 47px;
-  padding: 9px 13px;
-  font-size: 0.88rem;
+  padding: var(--padding--sm) var(--padding--md);
+  font-size: var(--font-size--sm);
 }
 .pk-change-summary {
-  margin-top: 12px;
+  margin-top: var(--margin--md);
   display: flex;
   align-items: center;
-  gap: 12px 18px;
+  gap: var(--space--md) var(--space--lg);
   flex-wrap: wrap;
-  padding: 11px 14px;
+  padding: var(--padding--md) var(--padding--lg);
 }
 .pk-change-summary-title {
   margin: 0;
@@ -1399,13 +1418,13 @@ defineExpose({ reset, isComplete });
   max-width: 730px;
 }
 .pk-change-summary-value {
-  padding: 7px 10px;
+  padding: var(--padding--sm) var(--padding--md);
 }
 .pk-change-summary-value small {
   display: block;
   color: var(--text--muted);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
   margin-bottom: 2px;
 }
 .pk-measure-buttons {
@@ -1416,34 +1435,35 @@ defineExpose({ reset, isComplete });
 }
 .pk-measure-btn {
   min-height: 48px;
-  padding: 9px 27px 9px 11px;
+  padding: var(--padding--sm) var(--padding--xl) var(--padding--sm)
+    var(--padding--md);
 }
 .pk-measure-preview {
   max-width: none;
-  padding: 10px 14px;
+  padding: var(--padding--md) var(--padding--lg);
 }
 .pk-measure-preview-image {
   flex-basis: 185px;
-  padding: 5px;
+  padding: var(--space--xs);
 }
 .pk-measure-preview-image .media > img {
   max-height: 148px;
 }
 .pk-control-note {
-  margin: 0 0 10px;
-  font-size: 0.86rem;
+  margin: 0 0 var(--margin--md);
+  font-size: var(--font-size--sm);
   color: var(--text--muted);
 }
 .pk-control-list {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
+  gap: var(--space--sm);
 }
 .pk-control-row {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  padding: 9px 11px;
-  gap: 5px;
+  padding: var(--padding--sm) var(--padding--md);
+  gap: var(--space--xs);
 }
 .pk-control-row select {
   width: 100%;
@@ -1452,40 +1472,40 @@ defineExpose({ reset, isComplete });
   align-items: center;
 }
 .pk-scene-intro {
-  margin: 3px 0 0;
+  margin: var(--space--xs) 0 0;
   color: var(--text--muted);
-  font-size: 0.84rem;
+  font-size: var(--font-size--sm);
 }
 .pk-scene-grid {
-  gap: 17px;
+  gap: var(--space--lg);
 }
 .pk-scene-card-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 5px 12px;
-  padding: 10px 14px;
+  gap: var(--space--xs) var(--space--md);
+  padding: var(--padding--md) var(--padding--lg);
 }
 .pk-plant-name {
   padding: 0;
-  font-size: 1.06rem;
+  font-size: var(--font-size--base);
 }
 .pk-scene-difference {
   display: inline-flex;
   margin: 0;
-  padding: 5px 9px;
+  padding: var(--space--xs) var(--padding--sm);
   border-width: 1.5px;
-  border-radius: 9px;
-  font-size: 0.78rem;
+  border-radius: var(--radius--sm);
+  font-size: var(--font-size--xs);
   max-width: 100%;
 }
 .pk-scene-materials {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
-  padding: 8px 10px 10px;
-  border-top: 1px solid #d7dad5;
+  gap: var(--space--xs);
+  padding: var(--padding--sm) var(--padding--md) var(--padding--md);
+  border-top: var(--border-width--sm) solid #d7dad5;
   background: #fffefa;
 }
 .pk-scene-material {
@@ -1494,22 +1514,22 @@ defineExpose({ reset, isComplete });
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 6px;
-  padding: 4px 5px;
-  border-radius: 10px;
-  border: 1px solid transparent;
+  gap: var(--space--sm);
+  padding: var(--space--xs);
+  border-radius: var(--radius--sm);
+  border: var(--border-width--sm) solid transparent;
 }
 .pk-scene-material.is-different {
-  background: var(--yellow--soft);
-  border-color: var(--yellow);
+  background: var(--bg--highlight);
+  border-color: var(--line--highlight);
 }
 .pk-scene-material-art,
 .pk-scene-material-empty {
   flex: 0 0 48px;
   width: 48px;
   height: 54px;
-  border-radius: 8px;
-  border: 1px solid #d7ded2;
+  border-radius: var(--radius--sm);
+  border: var(--border-width--sm) solid #d7ded2;
   background: #f1f5ec;
   display: grid;
   place-items: center;
@@ -1522,7 +1542,7 @@ defineExpose({ reset, isComplete });
   min-height: 0;
 }
 .pk-scene-material-art:hover {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--line--accent);
 }
 .pk-scene-material-art img {
   display: block;
@@ -1532,7 +1552,7 @@ defineExpose({ reset, isComplete });
 }
 .pk-scene-material-empty {
   color: var(--text--muted);
-  font-size: 1.35rem;
+  font-size: var(--font-size--xl);
 }
 .pk-scene-material-copy {
   min-width: 0;
@@ -1541,61 +1561,61 @@ defineExpose({ reset, isComplete });
 .pk-scene-material-copy span {
   display: block;
   color: var(--text--muted);
-  font-size: 0.68rem;
+  font-size: var(--font-size--2xs);
 }
 .pk-scene-material-copy strong {
   display: block;
-  font-size: 0.76rem;
+  font-size: var(--font-size--xs);
   overflow-wrap: anywhere;
 }
 .pk-scene-tiny-note {
   margin: 0;
-  padding: 10px 14px;
+  padding: var(--padding--md) var(--padding--lg);
   color: var(--text--muted);
-  font-size: 0.84rem;
+  font-size: var(--font-size--sm);
 }
 .pk-plan {
-  margin-top: 18px;
+  margin-top: var(--margin--lg);
 }
 .pk-plan-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 5px 14px;
-  margin-bottom: 12px;
+  gap: var(--space--xs) var(--space--lg);
+  margin-bottom: var(--margin--md);
 }
 .pk-plan-heading h3 {
   margin: 0;
 }
 .pk-plan-heading p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--font-size--sm);
   color: var(--text--muted);
 }
 .pk-table-scroll {
-  border: 2px solid var(--line);
-  border-radius: 13px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   overflow-x: auto;
 }
 .pk-settings-table {
   min-width: 470px;
 }
 .pk-settings-table :is(th, td) {
-  padding: 8px 13px;
+  padding: var(--padding--sm) var(--padding--md);
 }
 .pk-settings-table tbody th {
   text-align: left;
   font-weight: 650;
 }
 .pk-table-measures {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
 }
 .pk-table-measures th {
   color: #fff;
 }
 .pk-check-row {
-  margin-top: 14px;
+  margin-top: var(--margin--lg);
 }
 .pk-check-button {
   min-width: 175px;
@@ -1610,10 +1630,10 @@ defineExpose({ reset, isComplete });
   max-height: 90vh;
   margin: auto;
   overflow: auto;
-  padding: 17px 19px 20px;
-  border: 3px solid var(--line);
-  border-radius: 19px;
-  background: white;
+  padding: var(--padding--lg) var(--padding--lg) var(--padding--xl);
+  border: var(--border--lg);
+  border-radius: var(--radius--md);
+  background: var(--bg--surface);
   color: var(--text);
   box-shadow: 0 18px 65px #0005;
 }
@@ -1624,18 +1644,18 @@ defineExpose({ reset, isComplete });
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: var(--space--md);
+  margin-bottom: var(--margin--md);
 }
 .pk-measure-dialog-top h3 {
   margin: 0;
 }
 .pk-dialog-close {
   flex: 0 0 auto;
-  padding: 9px 14px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  padding: var(--padding--sm) var(--padding--lg);
+  background: var(--bg--surface);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   font-weight: 750;
 }
 .pk-measure-dialog > img {
@@ -1648,8 +1668,8 @@ defineExpose({ reset, isComplete });
   object-fit: contain;
 }
 .pk-measure-dialog > p {
-  margin: 12px 0 0;
-  font-size: 0.95rem;
+  margin: var(--margin--md) 0 0;
+  font-size: var(--font-size--base);
 }
 @media (max-width: 980px) {
   .pk-options,
@@ -1686,11 +1706,11 @@ defineExpose({ reset, isComplete });
   .pk-settings-table {
     min-width: 0;
     width: 100%;
-    font-size: 0.76rem;
+    font-size: var(--font-size--xs);
     table-layout: fixed;
   }
   .pk-settings-table :is(th, td) {
-    padding: 7px 6px;
+    padding: var(--padding--sm);
     overflow-wrap: anywhere;
   }
   .pk-settings-table :is(th, td):first-child {
@@ -1699,11 +1719,11 @@ defineExpose({ reset, isComplete });
 }
 @media (max-width: 490px) {
   .pk-editor {
-    padding: 14px;
+    padding: var(--padding--lg);
   }
   .pk-option {
     min-height: 50px;
-    padding: 8px 10px;
+    padding: var(--padding--sm) var(--padding--md);
   }
   .pk-measure-buttons {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1715,7 +1735,7 @@ defineExpose({ reset, isComplete });
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .pk-scene-material {
-    padding: 4px;
+    padding: var(--space--xs);
   }
   .pk-scene-material-art,
   .pk-scene-material-empty {
@@ -1727,10 +1747,10 @@ defineExpose({ reset, isComplete });
     align-items: start;
   }
   .pk-scene-difference {
-    font-size: 0.75rem;
+    font-size: var(--font-size--xs);
   }
   .pk-plan-heading p {
-    font-size: 0.8rem;
+    font-size: var(--font-size--sm);
   }
 }
 
@@ -1738,7 +1758,7 @@ defineExpose({ reset, isComplete });
 .pk-measure-preview {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space--md);
   min-height: 0;
 }
 .pk-measure-preview-copy {
@@ -1751,7 +1771,7 @@ defineExpose({ reset, isComplete });
   min-width: 0;
   height: auto;
   align-self: center;
-  padding: 6px;
+  padding: var(--padding--sm);
   justify-content: center;
   overflow: hidden;
 }
@@ -1787,17 +1807,17 @@ defineExpose({ reset, isComplete });
   .pk-workspace {
     grid-template-columns: minmax(312px, 0.82fr) minmax(0, 1.9fr);
     align-items: start;
-    gap: 15px;
+    gap: var(--space--lg);
   }
   .pk-editor {
-    padding: 17px 18px;
+    padding: var(--padding--lg);
   }
   .pk-editor-head {
     display: block;
-    margin-bottom: 13px;
+    margin-bottom: var(--margin--md);
   }
   .pk-editor-head .pk-kicker {
-    margin: 0 0 4px;
+    margin: 0 0 var(--space--xs);
   }
   .pk-editor-head h3 {
     font-size: clamp(1.2rem, 1.8vw, 1.45rem);
@@ -1805,52 +1825,53 @@ defineExpose({ reset, isComplete });
   }
   .pk-editor-head .pk-help {
     display: block;
-    margin: 6px 0 0;
-    font-size: 0.81rem;
+    margin: var(--margin--sm) 0 0;
+    font-size: var(--font-size--sm);
   }
   .pk-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
+    gap: var(--space--sm);
   }
   .pk-option {
     min-height: 53px;
-    padding: 9px 11px;
-    font-size: 0.82rem;
+    padding: var(--padding--sm) var(--padding--md);
+    font-size: var(--font-size--sm);
   }
   .pk-change-summary {
     display: block;
-    padding: 11px 12px;
-    margin-top: 13px;
+    padding: var(--padding--md);
+    margin-top: var(--margin--md);
   }
   .pk-change-summary-title {
-    margin: 0 0 7px;
+    margin: 0 0 var(--margin--sm);
   }
   .pk-change-summary-pair {
     max-width: none;
-    gap: 6px;
+    gap: var(--space--sm);
   }
   .pk-change-summary-value {
-    padding: 7px 5px;
-    font-size: 0.79rem;
+    padding: var(--padding--sm) var(--space--xs);
+    font-size: var(--font-size--xs);
   }
   .pk-measure-buttons {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
+    gap: var(--space--sm);
   }
   .pk-measure-btn {
     min-height: 49px;
-    padding: 8px 26px 8px 10px;
-    font-size: 0.82rem;
+    padding: var(--padding--sm) var(--padding--xl) var(--padding--sm)
+      var(--padding--md);
+    font-size: var(--font-size--sm);
   }
   .pk-measure-preview {
-    gap: 9px;
-    padding: 10px;
+    gap: var(--space--sm);
+    padding: var(--padding--md);
   }
   .pk-measure-preview-copy strong {
-    font-size: 0.84rem;
+    font-size: var(--font-size--sm);
   }
   .pk-measure-preview-copy p {
-    font-size: 0.78rem;
+    font-size: var(--font-size--xs);
     line-height: 1.4;
   }
   .pk-measure-preview-image {
@@ -1863,39 +1884,39 @@ defineExpose({ reset, isComplete });
   }
   .pk-control-list {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: var(--space--sm);
   }
   .pk-control-note {
-    font-size: 0.8rem;
+    font-size: var(--font-size--sm);
     line-height: 1.4;
   }
   .pk-control-row {
     display: grid;
     grid-template-columns: minmax(85px, 1fr) minmax(140px, 1.18fr);
-    gap: 10px;
+    gap: var(--space--md);
     align-items: center;
-    padding: 8px 10px;
+    padding: var(--padding--sm) var(--padding--md);
   }
   .pk-control-row label {
-    font-size: 0.82rem;
+    font-size: var(--font-size--sm);
   }
   .pk-control-row select {
     min-height: 38px;
-    font-size: 0.82rem;
+    font-size: var(--font-size--sm);
   }
   .pk-experiments {
-    padding: 17px;
+    padding: var(--padding--lg);
   }
   .pk-scene-grid {
-    gap: 10px;
+    gap: var(--space--md);
   }
   .pk-scene-materials {
-    padding: 7px 8px 8px;
-    gap: 4px;
+    padding: var(--padding--sm) var(--padding--sm) var(--padding--sm);
+    gap: var(--space--xs);
   }
   .pk-scene-material {
-    gap: 4px;
-    padding: 3px;
+    gap: var(--space--xs);
+    padding: var(--space--xs);
   }
   .pk-scene-material-art,
   .pk-scene-material-empty {
@@ -1904,10 +1925,10 @@ defineExpose({ reset, isComplete });
     height: 48px;
   }
   .pk-scene-material-copy span {
-    font-size: 0.63rem;
+    font-size: var(--font-size--2xs);
   }
   .pk-scene-material-copy strong {
-    font-size: 0.7rem;
+    font-size: var(--font-size--xs);
   }
 }
 /* On tablets / phones, restore full-width choices followed by plant cards. */
@@ -1916,7 +1937,7 @@ defineExpose({ reset, isComplete });
     grid-template-columns: 1fr;
   }
   .pk-editor {
-    padding: 15px;
+    padding: var(--padding--lg);
   }
   .pk-editor-head {
     display: flex;
@@ -1963,7 +1984,7 @@ defineExpose({ reset, isComplete });
 }
 /* Keep the Measure row heading white, including with legacy theme overrides. */
 .pk .pk-settings-table tbody tr.pk-table-measures > th {
-  background: var(--purple);
+  background: var(--bg--accent--strong);
   color: #fff !important;
 }
 </style>

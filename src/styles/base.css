@@ -342,7 +342,7 @@
   input[type="checkbox"]:checked::before {
     opacity: 1;
     transform: scale(1);
-    animation: pop-fade-in 0.5s ease-out;
+    animation: var(--animation--pop-in);
   }
 
   /* Optional click animation */
@@ -376,7 +376,7 @@
 
   /* Class for making something pop and fade into the screen */
   .pop-in {
-    animation: pop-fade-in 0.5s ease;
+    animation: var(--animation--pop-in);
   }
 
   @keyframes pop-fade-in {
