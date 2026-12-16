@@ -37,7 +37,7 @@ defineEmits(["update:modelValue"]);
     ></textarea>
     <details class="inspection-hints">
       <summary>Need a clue?</summary>
-      <p>Look for colour changes on the casing and damage to the glass.</p>
+      <p>Is there any rust? Are any pieces broken?</p>
     </details>
   </section>
 </template>

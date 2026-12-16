@@ -1,17 +1,15 @@
-# Lesson 7 alternative — file map
+# Lesson 7 alternative – file map (v9)
 
-| File | Responsibility |
-|---|---|
-| `DraftExpedition.vue` | Mission stage screens, student navigation, local progress, UI styles |
-| `draftExpedition.js` | Mission config, four scientific-diagram decision questions, species data |
-| `DraftDiagramDecisions.vue` | Mission 2 stage 4, photograph-and-diagram decisions with immediate feedback |
-| `DraftCameraInspection.vue` | Mission 2 camera comparison and written observation |
-| `DraftMissionStage.vue` | Stage wrapper, high-contrast CHECK feedback and prompts |
-| `DraftUnknownSpecies.vue`, `DraftFieldGuide.vue` | Deep sea and field guide |
-| `DraftWindowHeader.vue` | Window headers |
-| `SidePanels/DraftMissionPanel.vue`, `DraftSciencePanel.vue`, `DraftSidePanel.vue` | Mission navigation and control panel |
-| `src/views/Lesson7DraftView.vue` | Separate Vue page that mounts `DraftExpedition.vue` |
+Only files inside `src/components/lessons/lesson7-draft/` and `src/views/Lesson7DraftView.vue` are part of the alternative. **Do not modify `lesson7/` or `Lesson7View.vue` when editing this version.**
 
-Removed from this alternative: obsolete `DraftRustSymbolMatch.vue`, `DraftRustDiagram.vue`, `DraftScientificLabelExample.vue`, `DraftDrawingUpload.vue`, and the separate `src/router/preview/` helper. No original lesson files are included in this package.
+- `DraftExpedition.vue` — stage UI and interactions for all missions; moved damage observation to Mission 1 stage 2; five stages in Mission 2; Mission 3 layout.
+- `draftExpedition.js` — mission stages, checklist rules, fair-test diagram options, animal answers and state defaults.
+- `DraftDrawingExplore.vue` — exploratory ramp fair-test diagram, unmarked written observation.
+- `DraftDiagramDecisions.vue` — original progressive three-jar diagram builder; 4 choices with feedback.
+- `DraftRustResults.vue` — reasoned prediction, 24-hour reveal, observation, application choice and chemistry note.
+- `SidePanels/DraftSciencePanel.vue` — fair-test diagram checklist from Stage 2-3; animal checklist for Missions 3–4.
+- `DraftUnknownSpecies.vue` — Mission 4 sonar/drawing experience, awaiting further educator decisions.
+- `DraftFieldGuide.vue`, `DraftMissionStage.vue`, `DraftWindowHeader.vue`, `SidePanels/` — independent UI components.
+- `assets/DraftMarineScientists.svg` — scientist illustration displayed by `Lesson7DraftView.vue`.
 
-**Only modify files in the alternative path unless asked otherwise.**
+Old `DraftCameraInspection.vue` is no longer used; its observation was merged into Mission 1 stage 2. It is intentionally absent from v9. Keep the existing `src/main.js` route as-is.

@@ -1,14 +1,12 @@
-# Educational choices — not yet approved
+# Educator decisions still open (v9)
 
-Mission 2 is an alternative teaching sequence for discussion, not an agreed final lesson.
+Changes in this alternative are **proposals** until reviewed by the teaching team. No approved changes have been merged into the original lesson.
 
-1. Camera inspection: compare damaged footage with an illustrative intact-camera sketch, then describe observations.
-2. Fair test: link rusted camera casing to steel wool in water, saltwater and oil; test changing the liquid.
-3. Compare diagrams: choose a useful scientific representation, with immediate feedback.
-4. Interpret diagrams: four visual decisions (jars, liquids, steel wool and lids). **Simple drawings may vary; labels give the symbols meaning.** No volume-reading quiz.
-5. Interpret the 24-hour result: saltwater most rust, oil least; do not suggest that placing an underwater camera in oil is the solution.
-6. Return to the story: the team installs a replacement camera inside a protective housing, then moves into shallow water.
+1. Mission 1: damage observation is now on 1-2; the old Mission 2-1 inspection was removed. Confirm that this is the desired story.
+2. Fair-test checklist: whether a setup drawing must include exact quantities, controlled variables or the measured outcome. v9 does not add quantities; it asks students to identify what changed and what will be observed.
+3. Results interval: currently 24 hours to match the existing images and animation. Decide whether an actual 48-hour example is preferred and ensure the media match.
+4. Fish diagrams: check source image labels, including yellow/blue stripes and correct terminology; assets are not in this ZIP.
+5. Batfish drag/drop: the filled-label visual styling has been adjusted; verify the reported blank-slot issue in the full app.
+6. Mission 4: sonar animation scientific accuracy, stock ping audio licensing/source, separate camera-light action, a reveal-label option and drawing complexity. **Not redesigned in this iteration** because the meeting review is unfinished.
 
-The separate technical label-dragging stage and worksheet-drawing screen were removed because the purpose of explicit teaching is *understanding* diagram conventions, not repeating a label task.
-
-Open decisions for Jacinta: whether to retain Stage 3's existing comparison images (they may show unnecessary detail), whether the camera storyline should emphasize prevention or maintenance, and how much independent drawing support should remain in Missions 3–4.
+**Pedagogical flow in Mission 2**: fair-test question → inspect a familiar labelled ramp diagram → build the three-jar diagram → reasoned prediction and results → test new camera. Avoid extra explanation screens.

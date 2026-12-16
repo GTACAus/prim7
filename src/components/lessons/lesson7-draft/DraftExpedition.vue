@@ -4,7 +4,8 @@
   shown one at a time in the centre console:
     - mission log (left): missions, the current mission's stages, depth
     - stage console (centre): the stage itself
-    - Checklist (right): drawing rules, unlocked by Mission 2 stage 4, with
+    - Checklist (right): fair-test rules at the Mission 2 examples,
+      then animal-drawing rules from Mission 3, with
       CHECK / RESET / NEXT underneath
   CHECK validates the current stage (see stage types in draftExpedition.js) and
   logs it; NEXT moves to the next stage, or unlocks the next mission.
@@ -12,7 +13,7 @@
     <Expedition :glossary="glossary" />
 
   Progress (one reactive object, see createFreshState) is saved to
-  localStorage under prim7:lesson7:draft:v2. The hidden teacher menu (click the
+  localStorage under prim7:lesson7:draft:v9. The hidden teacher menu (click the
   lesson title five times) jumps to / unlocks missions.
 */
 import { asset } from "@/utils/asset.js";
@@ -37,7 +38,8 @@ import StudentEntry from "@/components/ui/StudentEntry.vue";
 import Media from "@/components/ui/Media.vue";
 import Grid from "@/components/layout/Grid.vue";
 import MissionStage from "./DraftMissionStage.vue";
-import CameraInspection from "./DraftCameraInspection.vue";
+import DrawingExplore from "./DraftDrawingExplore.vue";
+import RustResults from "./DraftRustResults.vue";
 import DiagramDecisions from "./DraftDiagramDecisions.vue";
 import UnknownSpecies from "./DraftUnknownSpecies.vue";
 import FieldGuide from "./DraftFieldGuide.vue";
@@ -63,7 +65,8 @@ const VIDEO = asset("videos/lesson7/");
 
 /* ---------- saved state ---------- */
 
-const STORAGE_KEY = "prim7:lesson7:draft:v2";
+// New stage ids and response fields: keep older draft progress isolated.
+const STORAGE_KEY = "prim7:lesson7:draft:v9";
 
 function load() {
   const fresh = createFreshState();
@@ -148,26 +151,6 @@ async function scrollToFeedback(stageId) {
 /* ---------- multiple-choice stages ---------- */
 
 const CHOICES = {
-  "m2-choose-scientific-drawing": [
-    {
-      value: "option-1",
-      image: IMG + "mission2/choose_drawing/rust-drawing-option-1.png",
-      alt: "Scientific drawing option 1",
-      title: "Option A",
-    },
-    {
-      value: "option-2",
-      image: IMG + "mission2/choose_drawing/rust-drawing-option-3.png",
-      alt: "Scientific drawing option 2",
-      title: "Option B",
-    },
-    {
-      value: "option-3",
-      image: IMG + "mission2/choose_drawing/rust-drawing-option-2.png",
-      alt: "Scientific drawing option 3",
-      title: "Option C",
-    },
-  ],
   "m4-identify": [
     {
       value: "perch",
@@ -324,21 +307,10 @@ watch(
 
 watch(() => state.mission5.drawingFinished, clearFeedback);
 
-/* The ROV footage waits behind its "Access ROV Footage" button. */
-const rovVideo = ref(null);
-const rovStarted = ref(false);
-function playRov() {
-  rovStarted.value = true;
-  if (!rovVideo.value) return;
-  rovVideo.value.currentTime = 0;
-  rovVideo.value.play().catch(() => {});
-}
-
 /* "New mission unlocked": the first time each mission after the first
    opens, a short video plays; Mission 2 then opens with its alert. */
 const introMission = ref(null); // index of the mission whose video is showing
 const introVideo = ref(null);
-const cameraDownOpen = ref(false);
 
 async function showMissionIntro(index) {
   if (state.seenMissionIntros.includes(index)) return;
@@ -349,10 +321,8 @@ async function showMissionIntro(index) {
 }
 
 function closeMissionIntro() {
-  const index = introMission.value;
   introVideo.value?.pause();
   introMission.value = null;
-  if (missionConfig[index]?.id === "mission-2") cameraDownOpen.value = true;
 }
 
 /* "Go to shallow waters": bubbles, then the shallow-water footage loops. */
@@ -419,6 +389,12 @@ function validate(s) {
       return state.selections.shallowWatersPressed;
     case "reflection":
       return (state.selections[s.selectionKey] || "").trim().length >= 10;
+    case "observation":
+      return Boolean(state.selections[s.selectionKey]?.trim());
+    case "rust-results":
+      return Boolean(state.selections.rustPrediction && state.selections.rustReason.trim() &&
+        state.selections.rustResultsRevealed && state.selections.rustConclusion.trim() &&
+        state.selections.rustProtectionChoice === 'Oil');
     case "short-answer":
       return Boolean(state.selections[s.selectionKey]?.trim());
     case "text-response":
@@ -450,7 +426,10 @@ function tryAgainMessage(s) {
     case "item-match":
       return "Choose the matching symbol.";
     case "reflection":
+    case "observation":
       return "Write one observation first.";
+    case "rust-results":
+      return "Predict, give a reason, reveal the results and write an observation.";
     case "text-response":
       return "Fill in every label first.";
     case "finale":
@@ -475,7 +454,7 @@ function check() {
   if (!validate(s)) {
     feedback[s.id] = {
       variant: "try-again",
-      title: "Not quite yet",
+      title: "Check your response",
       text: tryAgainMessage(s),
     };
     if (s.type === "multiple-choice") marks[s.id] = "incorrect";
@@ -574,7 +553,15 @@ function reset() {
       resetShallowWaters();
       break;
     case "reflection":
+    case "observation":
       state.selections[s.selectionKey] = "";
+      break;
+    case "rust-results":
+      state.selections.rustPrediction = "";
+      state.selections.rustReason = "";
+      state.selections.rustConclusion = "";
+      state.selections.rustProtectionChoice = "";
+      state.selections.rustResultsRevealed = false;
       break;
     case "short-answer":
       state.selections[s.selectionKey] = "";
@@ -588,6 +575,7 @@ function reset() {
       break;
     case "item-match":
       diagramIndex.value = 0;
+      state.selections.diagramBonus = "";
       break;
     case "finale":
       // speciesId is kept on purpose, so Reset does not reroll the animal
@@ -628,6 +616,12 @@ function hasInput(s) {
       return Boolean(state.selections[s.selectionKey]);
     case "reflection":
       return (state.selections[s.selectionKey] || "").trim().length >= 10;
+    case "observation":
+      return Boolean(state.selections[s.selectionKey]?.trim());
+    case "rust-results":
+      return Boolean(state.selections.rustPrediction && state.selections.rustReason.trim() &&
+        state.selections.rustResultsRevealed && state.selections.rustConclusion.trim() &&
+        state.selections.rustProtectionChoice === 'Oil');
     case "short-answer":
       return Boolean(state.selections[s.selectionKey]?.trim());
     case "button-reveal":
@@ -653,7 +647,14 @@ function hasResettableInput(s) {
       return !s.autoComplete && Boolean(state.completedStages[s.id]);
     case "short-answer":
     case "reflection":
+    case "observation":
       return Boolean(state.selections[s.selectionKey]);
+    case "rust-results":
+      return Boolean(state.selections.rustPrediction || state.selections.rustReason ||
+        state.selections.rustResultsRevealed || state.selections.rustConclusion ||
+        state.selections.rustProtectionChoice);
+    case "button-reveal":
+      return Boolean(state.selections.shallowWatersPressed);
     case "text-response":
       return Object.keys(state.selections.frogfishLabels).length > 0;
     case "item-match":
@@ -729,17 +730,17 @@ const controls = computed(() => {
       status: ["Ready?", " Start the expedition."],
     };
 
-  // The drawing comparison checks an answer immediately on selection;
-  // don't show a second CHECK button for the same action.
-  if (s.id === "m2-choose-scientific-drawing") {
+  if (s.id === "m2-diagram-decisions") {
     const done = Boolean(state.completedStages[s.id]);
     return {
-      check: { hidden: true },
-      reset: { label: "Reset", disabled: !state.selections.rustScientificDrawing && !done },
+      check: { label: "Check", disabled: done || diagramIndex.value < diagramRounds },
+      reset: { label: "Reset", disabled: diagramIndex.value === 0 && !done },
       next: { disabled: !done },
       status: done
-        ? ["Diagram chosen.", " Press NEXT."]
-        : ["Choose a diagram.", " Feedback appears straight away."],
+        ? ["Diagram complete!", " Press NEXT."]
+        : diagramIndex.value >= diagramRounds
+          ? ["Your diagram is ready.", " Press CHECK."]
+          : ["Build your diagram.", " Choose the next part."],
     };
   }
 
@@ -751,7 +752,7 @@ const controls = computed(() => {
       next: { disabled: !ready },
       status: ready
         ? ["Camera ready!", " Press NEXT."]
-        : ["Camera test.", " Use the button in the stage."],
+        : ["Test the new camera.", " Go to shallow waters."],
     };
   }
 
@@ -800,7 +801,7 @@ const controls = computed(() => {
 
   return {
     check: {
-      label: s.type === "finale" ? "Complete" : s.type === "reflection" ? "Show example" : "Check",
+      label: s.type === "finale" ? "Complete" : s.type === "reflection" ? "Show example" : s.type === "observation" ? "Record idea" : "Check",
       disabled: reopensExample ? false : completed || !hasInput(s),
     },
     // stages with nothing to do (autoComplete) have nothing to reset either
@@ -908,9 +909,7 @@ function teacherResetView() {
   resetShallowWaters();
   unknownSpecies.value?.clearTimers();
   openFish.value = null;
-  rovStarted.value = false;
   introMission.value = null;
-  cameraDownOpen.value = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -1088,7 +1087,6 @@ const absolute = (src) => new URL(src, window.location.href).href;
 function onKeydown(event) {
   if (event.key !== "Escape") return;
   frogfishOpen.value = false;
-  cameraDownOpen.value = false;
   if (introMission.value !== null) closeMissionIntro();
 }
 
@@ -1181,37 +1179,6 @@ onBeforeUnmount(() => {
             @click="closeMissionIntro"
           >
             <span>Start {{ missionConfig[introMission].nav.title }}</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mission 2 opens with this alert -->
-    <div
-      v-if="cameraDownOpen"
-      class="expedition-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="cameraDownTitle"
-      @click.self="cameraDownOpen = false"
-    >
-      <div class="expedition-dialog-content camera-down-content pop-in">
-        <p class="mission-label">Mission 02 alert</p>
-        <h2 id="cameraDownTitle">Camera Down!</h2>
-        <img
-          :src="IMG + 'mission2/rusted-hercules.png'"
-          alt="The damaged submarine camera"
-        />
-        <p>
-          The old camera is damaged. Find out what happened before we fit a replacement.
-        </p>
-        <div class="expedition-dialog-actions">
-          <button
-            type="button"
-            class="expedition-button"
-            @click="cameraDownOpen = false"
-          >
-            <span>Inspect the camera</span>
           </button>
         </div>
       </div>
@@ -1426,46 +1393,52 @@ onBeforeUnmount(() => {
                   :active="isActive('m1-exploration')"
                   :feedback="feedback['m1-exploration']"
                 >
-                  <h3>What is deep sea exploration?</h3>
+                  <h3>Explore the deep ocean</h3>
                   <p class="mission-subtitle">
-                    The deep sea is hard to explore. Scientists use underwater
-                    robots and cameras to discover what lives there.
-                    <strong>Biological taxonomists</strong> find and name species.
-                    Today, that is your job!
+                    Scientists use underwater cameras to explore places far below
+                    the surface. An underwater vehicle can carry a camera into the deep ocean.
                   </p>
                   <Grid cols="2" gap="lg">
                     <Media
                       class="media-card"
                       :framed="false"
                       :src="IMG + 'mission1/deep-sea.png'"
-                      alt="The deep-sea floor"
-                      caption="The deep sea"
+                      alt="Deep ocean floor"
+                      caption="The deep ocean"
                     />
                     <div class="story-copy">
+                      <h4>How deep is the ocean?</h4>
                       <p>
-                        The <strong>Challenger Deep</strong> is almost
-                        <strong>11 kilometres</strong> below the surface!
-                        In 1960, Jacques Piccard and Don Walsh became the
-                        first people to reach it.
+                        <strong>Challenger Deep</strong> is the deepest known point
+                        on the ocean floor, about <strong>11 kilometres</strong> down.
                       </p>
-                      <p>Many deep-sea animals have special ways to survive.</p>
+                      <p>
+                        In <strong>1960</strong>, Jacques Piccard and Don Walsh were the
+                        first people to reach it, inside a small submarine called
+                        <em>Trieste</em>.
+                      </p>
                     </div>
                     <div class="story-copy">
-                      <h4>Ready to dive?</h4>
+                      <h4>How do scientists explore today?</h4>
                       <p>
-                        <strong>0–200 m:</strong> Sunlight reaches the water.
-                        <strong>200–1,000 m:</strong> The light fades.
-                        <strong>Below 1,000 m:</strong> No sunlight!
+                        A submersible can take cameras deep underwater and send
+                        <strong>live video</strong> back to scientists.
                       </p>
+                      <div class="draft-depth-list" aria-label="Ocean depths">
+                        <div><strong>0–200 m</strong><span>Sunlight reaches the water.</span></div>
+                        <div><strong>200–1,000 m</strong><span>Light becomes dim.</span></div>
+                        <div><strong>Below 1,000 m</strong><span>Sunlight does not reach here.</span></div>
+                      </div>
                     </div>
                     <Media
                       class="media-card"
                       :framed="false"
                       :src="IMG + 'mission1/hercules-rov.jpg'"
-                      alt="Remotely operated vehicle Hercules exploring underwater"
-                      caption="Remotely operated vehicle “Hercules”"
+                      alt="Hercules, an underwater vehicle carrying cameras"
+                      caption="Hercules: an underwater vehicle with cameras"
                     />
                   </Grid>
+                  <p class="draft-ready-dive">Ready to dive and discover?</p>
                 </MissionStage>
 
                 <MissionStage
@@ -1477,245 +1450,153 @@ onBeforeUnmount(() => {
                   :active="isActive('m1-failure')"
                   :feedback="feedback['m1-failure']"
                 >
-                  <h3>What can go wrong?</h3>
+                  <h3>Camera trouble!</h3>
                   <p class="mission-subtitle">
-                    Deep water pressure can damage cameras. Footage can be lost.
-                    What could scientists do instead?
+                    The submersible is sending live video, but the feed keeps breaking up.
+                    It looks like the camera may need maintenance.
                   </p>
-                  <div class="media-compare">
+                  <div class="media-compare draft-camera-compare draft-camera-maintenance">
                     <figure class="media-card">
-                      <div
-                        class="glitch-frame"
-                        :style="{
-                          '--glitch-src': `url('${absolute(IMG + 'mission1/camera-footage.webp')}')`,
-                        }"
-                      >
-                        <img
-                          :src="IMG + 'mission1/camera-footage.webp'"
-                          alt="Scrambled camera footage from the remotely operated vehicle Hercules"
-                        />
-                      </div>
-                      <figcaption>Scrambled camera feed</figcaption>
+                      <img
+                        :src="IMG + 'mission2/rusted-hercules.png'"
+                        alt="Corroded camera equipment on an underwater submersible"
+                      />
+                      <figcaption>Submersible camera: inspect the metal</figcaption>
                     </figure>
-                    <Media
-                      class="media-card"
-                      :framed="false"
-                      :src="IMG + 'mission1/camera-footage.webp'"
-                      alt="Clear camera footage from the remotely operated vehicle Hercules"
-                      caption="Clear camera feed"
-                    />
+                    <figure class="media-card">
+                      <div class="glitch-frame"
+                        :style="{ '--glitch-src': `url('${absolute(IMG + 'mission1/camera-footage.webp')}')` }">
+                        <img :src="IMG + 'mission1/camera-footage.webp'" alt="Broken live underwater camera feed" />
+                      </div>
+                      <figcaption>Live camera feed: picture breaking up</figcaption>
+                    </figure>
                   </div>
-                  <div class="story-copy" style="margin-top: 16px">
-                    <h4>What happens if the image is lost?</h4>
-                    <p>
-                      Cameras have a metal case and a glass window.
-                      High water pressure or leaks can cause them to fail.
-                    </p>
-                  </div>
-                  <div class="story-copy" style="margin-top: 16px">
-                    <h4>Think about it</h4>
-                    <p>How else could scientists record what they see?</p>
-                    <label class="terminal-input">
-                      <span class="visually-hidden">Your answer</span>
-                      <textarea
-                        v-model="state.selections.backupAnswer"
-                        :disabled="Boolean(state.completedStages['m1-failure'])"
-                        rows="2"
-                        maxlength="300"
-                        placeholder="Type your answer here..."
-                      ></textarea>
-                    </label>
-                  </div>
+                  <section class="draft-m1-inspection">
+                    <label for="draft-camera-observation"><strong>What damage do you notice?</strong></label>
+                    <textarea
+                      id="draft-camera-observation"
+                      v-model="state.selections.cameraInspection"
+                      :disabled="Boolean(state.completedStages['m1-failure'])"
+                      rows="2" maxlength="280" placeholder="I notice ..."
+                    ></textarea>
+                    <details>
+                      <summary>Need a clue?</summary>
+                      <p>Can you see rust? Do any parts look broken?</p>
+                    </details>
+                    <p>We'll bring the camera back for maintenance, then find out how to help protect it.</p>
+                  </section>
                 </MissionStage>
               </template>
 
               <!-- ================= MISSION 2: RUST INVESTIGATION ================= -->
               <template v-else-if="m.id === 'mission-2'">
-                <MissionStage
-                  id="m2-rust-alert"
-                  bar="Mission 2"
-                  label="Mission 02"
-                  chip="Stage 1 of 6"
-                  :prompt="promptOf('m2-rust-alert')"
-                  :active="isActive('m2-rust-alert')"
-                  :feedback="feedback['m2-rust-alert']"
-                >
-                  <h3>Inspect the camera</h3>
-                  <p class="mission-subtitle">
-                    Watch the damaged camera footage. Compare it with an intact camera sketch.
-                  </p>
-                  <div class="rov-layout">
-                    <div class="rov-video">
-                      <video
-                        :ref="(el) => (rovVideo = el)"
-                        class="media-card"
-                        :src="VIDEO + 'rov-footage.mp4'"
-                        :poster="IMG + 'mission2/rusted-hercules.png'"
-                        :controls="false"
-                        playsinline
-                        preload="metadata"
-                        aria-label="ROV footage of the damaged camera"
-                      ></video>
-                      <button
-                        v-if="!rovStarted"
-                        type="button"
-                        class="expedition-button rov-access-button"
-                        @click="playRov"
-                      >
-                        <span>▶ Access ROV Footage</span>
-                      </button>
-                      <button
-                        v-else
-                        type="button"
-                        class="expedition-button rov-replay-button"
-                        @click="playRov"
-                      >
-                        <span>↻ Replay footage</span>
-                      </button>
-                    </div>
-                    <CameraInspection
-                      v-model="state.selections.cameraInspection"
-                      :disabled="Boolean(state.completedStages['m2-rust-alert'])"
-                    />
-                  </div>
-                </MissionStage>
+
 
                 <MissionStage
                   id="m2-rust-experiment"
                   bar="Mission 2"
                   label="Mission 02"
-                  chip="Stage 2 of 6"
+                  chip="Stage 1 of 5"
                   :prompt="promptOf('m2-rust-experiment')"
                   :active="isActive('m2-rust-experiment')"
                   :feedback="feedback['m2-rust-experiment']"
                 >
-                  <h3>Set up a fair test</h3>
+                  <h3>How can we protect cameras in the sea?</h3>
                   <p class="mission-subtitle">
-                    The camera casing is rusting. Which liquid causes the most rust?
-                    Compare steel wool in water, saltwater and oil.
+                    Rust has damaged the metal parts of our camera. We're getting a new one.
+                    Let's investigate what affects rusting.
                   </p>
-                  <Media
-                    class="media-card"
-                    :framed="false"
-                    :src="IMG + 'mission2/rust-experiment.png'"
-                    alt="Three jars containing steel wool in water, saltwater and oil"
-                    caption="Our fair-test set-up: steel wool in water, saltwater and oil"
-                  />
+                  <div class="draft-fair-test-question">
+                    <strong>Our fair-test question</strong>
+                    <p>How does changing the type of liquid affect how much steel wool rusts?</p>
+                    <small>We change the liquid: water, saltwater or oil. We look for orange-brown rust forming on the steel wool.</small>
+                  </div>
+                  <div class="rust-link-images">
+                    <figure class="rust-link-card">
+                      <img :src="IMG + 'mission2/rusted-hercules.png'" alt="Rusting underwater camera parts" />
+                      <figcaption>THE PROBLEM: Rust on the camera</figcaption>
+                    </figure>
+                    <figure class="rust-link-card">
+                      <img :src="IMG + 'mission2/rust-experiment.png'" alt="Three jars with steel wool in water, saltwater and oil" />
+                      <figcaption>OUR FAIR TEST: Steel wool in three liquids</figcaption>
+                    </figure>
+                  </div>
+                  <p class="draft-test-next">You'll draw a scientific diagram of this setup. First, look at an example.</p>
                 </MissionStage>
 
                 <MissionStage
-                  id="m2-choose-scientific-drawing"
+                  id="m2-explore-scientific-drawings"
                   bar="Mission 2"
                   label="Mission 02"
-                  chip="Stage 3 of 6"
-                  :prompt="promptOf('m2-choose-scientific-drawing')"
-                  :active="isActive('m2-choose-scientific-drawing')"
-                  :feedback="feedback['m2-choose-scientific-drawing']"
+                  chip="Stage 2 of 5"
+                  :active="isActive('m2-explore-scientific-drawings')"
+                  :feedback="feedback['m2-explore-scientific-drawings']"
                 >
-                  <h3>Which drawing helps scientists?</h3>
+                  <h3>Examples of scientific diagrams</h3>
                   <p class="mission-subtitle">
-                    Which one shows the equipment and materials most clearly?
+                    Scientists use drawings to record their setup so they can repeat a fair test.
+                    Look at the <strong>checklist</strong> and the ramp experiment below.
                   </p>
-                  <div class="mission-image-container">
-                    <img
-                      :src="IMG + 'mission2/rust-experiment.png'"
-                      alt="Reference image of the rust experiment with steel wool in water, saltwater and oil"
-                      style="max-width: 420px"
-                    />
-                  </div>
-                  <div
-                    class="choice-grid"
-                    role="group"
-                    aria-label="Scientific drawing options"
-                  >
-                    <button
-                      v-for="c in CHOICES['m2-choose-scientific-drawing']"
-                      :key="c.value"
-                      type="button"
-                      class="choice-card media-choice"
-                      :class="
-                        choiceClass('m2-choose-scientific-drawing', c.value)
-                      "
-                      :aria-pressed="
-                        state.selections.rustScientificDrawing === c.value
-                      "
-                      @click="choose('m2-choose-scientific-drawing', c.value); check()"
-                    >
-                      <img class="choice-image" :src="c.image" :alt="c.alt" />
-                      <h4>{{ c.title }}</h4>
-                    </button>
-                  </div>
+                  <DrawingExplore
+                    v-model="state.selections.drawingNoticing"
+                    :disabled="Boolean(state.completedStages['m2-explore-scientific-drawings'])"
+                  />
                 </MissionStage>
 
                 <MissionStage
                   id="m2-diagram-decisions"
                   bar="Mission 2"
-                  chip="Stage 4 of 6"
-                  :prompt="promptOf('m2-diagram-decisions')"
+                  chip="Stage 3 of 5"
                   :active="isActive('m2-diagram-decisions')"
                   :feedback="feedback['m2-diagram-decisions']"
                 >
-                  <h3>Show the experiment clearly</h3>
+                  <h3>Make a scientific diagram</h3>
                   <p class="mission-subtitle">
-                    Use simple shapes and labels. Choose what helps another scientist understand the setup.
+                    Now record <strong>our three-jar setup</strong> so we could repeat the fair test.
+                    Use the reference photo and checklist to choose the clearest drawings.
                   </p>
-                  <DiagramDecisions v-model:index="diagramIndex" />
+                  <DiagramDecisions
+                    v-model:index="diagramIndex"
+                    v-model:bonus="state.selections.diagramBonus"
+                  />
                 </MissionStage>
 
                 <MissionStage
                   id="m2-rust-results"
                   bar="Mission 2"
                   label="Mission 02"
-                  chip="Stage 5 of 6"
-                  :prompt="promptOf('m2-rust-results')"
+                  chip="Stage 4 of 5"
                   :active="isActive('m2-rust-results')"
                   :feedback="feedback['m2-rust-results']"
                 >
-                  <h3>The results are in!</h3>
+                  <h3>Test your prediction</h3>
                   <p class="mission-subtitle">
-                    After <strong>24 hours</strong>, the team compared the steel wool in each jar.
+                    Look for orange-brown rust forming on the steel wool. Which liquid will protect it best?
                   </p>
-                  <Media
-                    class="media-card"
-                    :framed="false"
-                    :src="IMG + 'mission2/rust-experiment-after.png'"
-                    alt="Rust experiment after 24 hours showing steel wool in water, saltwater and oil"
-                    caption="Rust experiment after 24 hours"
+                  <RustResults
+                    v-model:prediction="state.selections.rustPrediction"
+                    v-model:reason="state.selections.rustReason"
+                    v-model:observation="state.selections.rustConclusion"
+                    v-model:protection="state.selections.rustProtectionChoice"
+                    v-model:revealed="state.selections.rustResultsRevealed"
+                    :disabled="Boolean(state.completedStages['m2-rust-results'])"
                   />
-                  <div class="story-copy" style="margin-top: 16px">
-                    <h4>What did you find?</h4>
-                    <p>Which liquid caused the most rust? Which showed the least?</p>
-                    <label class="terminal-input">
-                      <span class="visually-hidden">Your conclusion</span>
-                      <textarea
-                        v-model="state.selections.rustConclusion"
-                        :disabled="Boolean(state.completedStages['m2-rust-results'])"
-                        rows="2"
-                        maxlength="300"
-                        placeholder="Type your answer here..."
-                      ></textarea>
-                    </label>
-                  </div>
                 </MissionStage>
 
                 <MissionStage
                   id="m2-camera-fixed"
                   bar="Mission 2"
                   label="Mission 02"
-                  chip="Stage 6 of 6"
+                  chip="Stage 5 of 5"
                   :active="isActive('m2-camera-fixed')"
                   :feedback="feedback['m2-camera-fixed']"
                 >
-                  <h3>{{ state.completedStages['m2-camera-fixed'] ? 'Mission 2 complete' : 'Back in the water' }}</h3>
-                  <div class="story-copy">
-                    <h4>New camera ready</h4>
-                    <p>Our experiment showed why protecting metal from water matters. The team has installed a replacement camera in a watertight housing.</p>
-                    <p>Let's test it in shallow water!</p>
-                  </div>
-                  <p
-                    class="activity-prompt"
-                    v-html="promptOf('m2-camera-fixed')"
-                  ></p>
+                  <h3>Test the new camera</h3>
+                  <p class="mission-subtitle">
+                    Our replacement camera is ready! It has a watertight housing
+                    and protected metal parts. Let's test it in shallow water.
+                  </p>
+                  <p class="draft-camera-transition-note">The steel-wool test helped us understand rust. A sealed housing helps keep seawater away from the camera.</p>
                   <div
                     v-if="state.selections.shallowWatersPressed"
                     class="shallow-waters-media"
@@ -1765,37 +1646,37 @@ onBeforeUnmount(() => {
                   :active="isActive('m4-identify')"
                   :feedback="feedback['m4-identify']"
                 >
-                  <h3>Camera ready — spot the fish!</h3>
-                  <div class="m4-preamble">
-                    <strong>System update:</strong> We're in shallow water.
-                    The camera has spotted a fish!
-                  </div>
-                  <div class="m4-feature-cues" aria-label="Features to compare">
-                    <span>Look at:</span>
-                    <span>Body</span>
-                    <span>Fins</span>
-                    <span>Mouth</span>
-                    <span>Markings</span>
-                  </div>
+                  <h3>The camera spotted a school of fish!</h3>
+                  <p class="mission-subtitle">Compare the fish in the video with the scientific diagrams below. Identify the fish you see.</p>
                   <article class="shallow-fish-question">
-                    <h4>Live camera</h4>
-                    <p>Compare the fish with the pictures below.</p>
-                    <div class="m4-camera-footage">
-                      <Media
-                        :src="asset('videos/lesson5/visdeurbel-fish-1.mp4')"
-                        alt="Underwater camera footage showing a fish to identify"
-                        :controls="false"
-                        autoplay
-                        loop
-                        style="width: 100%; display: block"
-                      />
+                    <div class="draft-fish-camera-grid">
+                      <div class="draft-fish-live">
+                        <h4>Live camera</h4>
+                        <div class="m4-camera-footage">
+                          <Media
+                            :src="asset('videos/lesson5/visdeurbel-fish-1.mp4')"
+                            alt="Live underwater video showing a fish to identify"
+                            :controls="false" autoplay loop
+                            style="width: 100%; display: block"
+                          />
+                        </div>
+                      </div>
+                      <aside class="draft-fish-observation">
+                        <h4>Look for</h4>
+                        <ul class="draft-fish-feature-list">
+                          <li>Body shape</li>
+                          <li>Fins</li>
+                          <li>Mouth</li>
+                          <li>Markings (stripes or spots)</li>
+                        </ul>
+                        <div v-if="fishPreview" class="m4-fish-preview pop-in">
+                          <p><strong>Selected: {{ fishPreview.title }}</strong></p>
+                          <img :src="fishPreview.image" :alt="fishPreview.alt" />
+                        </div>
+                        <p v-else class="draft-fish-placeholder">Choose a fish below to compare it with the video.</p>
+                      </aside>
                     </div>
-                    <div v-if="fishPreview" class="m4-fish-preview pop-in">
-                      <p>
-                        <strong>{{ fishPreview.title }}</strong>
-                      </p>
-                      <img :src="fishPreview.image" :alt="fishPreview.alt" />
-                    </div>
+                    <p class="draft-fish-choice-label">Which diagram matches the fish in the live video?</p>
                     <div
                       class="choice-grid"
                       role="group"
@@ -1847,8 +1728,7 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Choose the best scientific drawing</h3>
                   <p class="mission-subtitle">
-                    A good scientific drawing shows the important features
-                    with clear, simple lines.
+                    Use the <strong>living-things checklist</strong> to choose the clearest drawing of this fish.
                   </p>
                   <div class="drawing-choice-grid">
                     <button
@@ -2001,13 +1881,9 @@ onBeforeUnmount(() => {
                   <p class="mission-subtitle">
                     No word bank this time. One label is done for you.
                   </p>
-                  <details class="draft-drawing-help">
-                    <summary>Need a hint?</summary>
-                    <ol>
-                      <li>Follow each line to the body part.</li>
-                      <li>Use the fish photograph if you are unsure.</li>
-                      <li>Write a short, clear label.</li>
-                    </ol>
+                  <details class="draft-drawing-help draft-fin-hint">
+                    <summary>Need a hint for the fins?</summary>
+                    <p><strong>Pectoral</strong> means near the chest. <strong>Dorsal</strong> means on the back.</p>
                   </details>
                   <div class="frogfish-labelling-grid">
                     <div class="frogfish-image-stage">
@@ -2061,7 +1937,7 @@ onBeforeUnmount(() => {
                 >
                   <h3>Into the deep sea!</h3>
                   <p class="mission-subtitle">
-                    It's dark here. Use <strong>sonar</strong> to find an animal, then observe and draw it.
+                    It's dark here. Use <strong>sonar</strong> to find a signal. The camera light helps us see the animal so we can take a photo and draw it.
                   </p>
                   <div class="depth-journey" aria-label="From sunny shallow water to dark deep water">
                     <span>☀️ Shallow water</span>
@@ -2206,6 +2082,35 @@ onBeforeUnmount(() => {
 .draft-drawing-help { margin: 12px 0; padding: 10px 12px; border: 2px solid #82bed3; border-radius: 10px; background: #f2fbff; color: #133b4c; }
 .draft-drawing-help summary { cursor: pointer; font-weight: 750; }
 .draft-drawing-help ol { margin: 9px 0; padding-left: 23px; }
+
+  /* Mission 1: readable ocean-depth sequence and camera-problem bridge. */
+  .draft-depth-steps {
+    margin-top: 20px;
+    padding: 18px;
+    border: 2px solid var(--mission-border);
+    border-radius: 16px;
+    background: var(--mission-bg-alt);
+    color: var(--mission-text);
+  }
+  .draft-depth-steps h4 { margin: 0 0 14px; color: var(--mission-text); }
+  .draft-depth-list { display: grid; gap: 10px; }
+  .draft-depth-list > div { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 9px; background: rgba(119, 200, 223, .13); }
+  .draft-depth-list strong { min-width: 125px; color: var(--mission-text); }
+  .draft-depth-list span { color: var(--mission-muted); }
+  .draft-camera-compare { align-items: stretch; }
+  .draft-camera-compare .media-card { margin: 0; overflow: hidden; border-radius: 14px; }
+  .draft-camera-compare .media-card img { display: block; width: 100%; height: 240px; object-fit: contain; background: #0b2537; }
+  .draft-camera-compare .glitch-frame img { object-fit: cover; }
+  .draft-camera-compare figcaption { padding: 10px; }
+  .draft-camera-explanation { margin-top: 16px; padding: 14px 18px; border-left: 5px solid #76d5eb; border-radius: 9px; background: var(--mission-bg-alt); color: var(--mission-text); }
+  .draft-camera-explanation p { margin: 0; line-height: 1.6; }
+  .draft-scientist-decision { margin-top: 16px; }
+  .draft-scientist-decision textarea { display: block; width: 100%; box-sizing: border-box; }
+  @media (max-width: 700px) {
+    .draft-depth-list > div { flex-direction: column; gap: 4px; }
+    .draft-depth-list strong { min-width: 0; }
+    .draft-camera-compare .media-card img { height: 190px; }
+  }
 </style>
 
 <style>
@@ -3667,34 +3572,6 @@ onBeforeUnmount(() => {
     background: black;
   }
 
-  .camera-down-content {
-    text-align: center;
-  }
-
-  .camera-down-content h2 {
-    margin: 0 0 12px;
-    color: white;
-    font-family: "Press Start 2P", "Courier New", monospace;
-    font-size: clamp(1.3rem, 3vw, 2rem);
-    font-weight: 400;
-    line-height: 1.4;
-  }
-
-  .camera-down-content img {
-    display: block;
-    width: min(320px, 100%);
-    margin: 0 auto 14px;
-    border: 3px solid var(--exp-cyan);
-    border-radius: 14px;
-  }
-
-  .camera-down-content p:not(.mission-label) {
-    margin: 0;
-    color: var(--exp-white);
-    font-size: 1.1rem;
-    line-height: 1.5;
-  }
-
   .expedition-dialog-actions {
     display: flex;
     justify-content: center;
@@ -3842,17 +3719,6 @@ onBeforeUnmount(() => {
     object-position: center;
     margin-bottom: 10px;
     background: #050f18;
-  }
-
-  [data-stage-id="m2-choose-scientific-drawing"] .choice-card.media-choice .choice-image {
-    display: block;
-    height: clamp(135px, 19vw, 210px);
-    object-fit: contain;
-    background: #fff;
-  }
-
-  [data-stage-id="m2-choose-scientific-drawing"] .choice-card.media-choice {
-    padding: 10px;
   }
 
   [data-stage-id="m4-identify"] .choice-grid {
@@ -4844,6 +4710,117 @@ onBeforeUnmount(() => {
     opacity: 0.7;
     clip-path: inset(0);
     transform: translateX(-4px);
+  }
+}
+</style>
+
+<style scoped>
+/* New presentation elements are isolated to this alternative component. */
+.rust-link-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin: 18px 0 2px;
+}
+.rust-link-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid #65d0e9;
+  border-radius: 15px;
+  background: #f5fbff;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
+}
+.rust-link-card img {
+  display: block;
+  width: 100%;
+  height: 270px;
+  object-fit: contain;
+  background: #eef5f8;
+}
+.rust-link-card figcaption {
+  padding: 11px 13px;
+  color: #1c4053;
+  background: #d9f1f9;
+  font-size: .85rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.rust-solution-visuals { max-width: 900px; margin-inline: auto; }
+.protected-camera-diagram {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 270px;
+  background: #edf8fb;
+}
+.protected-camera-diagram svg { display: block; width: 100%; height: 100%; max-width: 430px; }
+.drawing-tip {
+  margin: 13px 0 15px;
+  padding: 11px 14px;
+  border-left: 5px solid #40c2ab;
+  border-radius: 8px;
+  background: #e9faf7;
+  color: #1b3d4c;
+  font-size: .93rem;
+  line-height: 1.45;
+}
+@media (max-width: 750px) {
+  .rust-link-images { grid-template-columns: 1fr; }
+  .rust-link-card img { height: 230px; }
+  .protected-camera-diagram { height: 230px; }
+}
+
+.camera-protection-task { margin: 16px 0; padding: 16px; background: #f0f9fd; border: 2px solid #6cbbd4; border-radius: 12px; color: #174158; }
+.camera-protection-task h4 { margin: 0 0 12px; color: #174158; font-size: 1rem; }
+.camera-protection-options { display: grid; gap: 9px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.camera-protection-options button { min-height: 70px; padding: 10px; border: 2px solid #78a9be; border-radius: 10px; color: #193a4a; background: white; font: inherit; font-weight: 750; cursor: pointer; }
+.camera-protection-options button[aria-pressed="true"] { border-color: #147e9c; background: #dcf4fc; }
+.camera-protection-options button:focus-visible { outline: 3px solid #e1a02e; outline-offset: 2px; }
+.camera-protection-feedback { margin: 12px 0 0; padding: 10px; border-radius: 8px; background: #e1f4f8; color: #184158; }
+.shallow-waters-start button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 740px) { .camera-protection-options { grid-template-columns: 1fr; } }
+</style>
+
+<style>
+/* Lesson 7 alternative v9: simplified task layout. Only affects this page. */
+[data-page="lesson7-draft"] {
+  .draft-ready-dive { margin: 12px 0 0; font-weight: 800; color: #eafaff; }
+  .draft-camera-maintenance { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+  .draft-camera-maintenance .media-card { height: 100%; min-width: 0; }
+  .draft-camera-maintenance .media-card img { height: clamp(245px, 26vw, 380px); object-fit: cover; }
+  .draft-m1-inspection { margin-top: 16px; padding: 16px; background: #edf8ff; color: #193c52; border: 2px solid #67c6e4; border-radius: 12px; }
+  .draft-m1-inspection label { display: block; margin-bottom: 8px; }
+  .draft-m1-inspection textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; padding: 10px; color: #173448; background: white; border: 2px solid #7daec8; border-radius: 8px; font: inherit; }
+  .draft-m1-inspection details { margin: 10px 0; }
+  .draft-m1-inspection summary { cursor: pointer; font-weight: 750; }
+  .draft-m1-inspection p { margin: 10px 0 0; line-height: 1.5; }
+  .draft-fair-test-question { margin: 15px 0; padding: 14px 16px; border-radius: 12px; border-left: 6px solid #f4c04c; background: #e9f7fd; color: #19384b; line-height: 1.5; }
+  .draft-fair-test-question p { margin: 4px 0; font-size: 1.08rem; font-weight: 750; }
+  .draft-fair-test-question small { display: block; line-height: 1.5; font-size: .88rem; }
+  .draft-test-next { font-weight: 700; color: #eaf8ff; margin-top: 14px; }
+  .draft-camera-transition-note { padding: 12px 16px; border-radius: 10px; background: #e9f8ff; color: #193a51; line-height: 1.5; }
+  .draft-fish-camera-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 14px; align-items: start; }
+  .draft-fish-live,.draft-fish-observation { min-width: 0; }
+  .draft-fish-observation { padding: 13px; border-radius: 12px; background: #f1faff; color: #1a3d51; }
+  .draft-fish-observation h4 { margin: 0 0 8px; color: #17384c; }
+  .draft-fish-feature-list { padding-left: 20px; margin: 8px 0; display: grid; gap: 5px; }
+  .draft-fish-placeholder { color: #35596e; font-size: .9rem; margin-top: 14px; }
+  .draft-fish-choice-label { margin: 14px 0 7px; font-weight: 800; color: #17384c; }
+  .draft-fish-observation .m4-fish-preview { width: 100%; margin: 12px 0 0; padding: 7px; box-sizing: border-box; }
+  .draft-fish-observation .m4-fish-preview img { max-height: 230px; }
+  /* Filled guided-label slots should look like a label, not an empty answer box. */
+  .m4-batfish-target [data-dd-slot].dd-filled { border-color: transparent !important; background: transparent !important; }
+  .m4-batfish-target [data-dd-slot].dd-filled .label-token { border-radius: 7px; background: #e6f9ee !important; border: 1px solid #84bda2; }
+  .draft-fin-hint { max-width: 450px; width: fit-content; padding: 9px 13px; margin: 10px 0 16px; }
+  .draft-fin-hint p { margin: 6px 0 0; font-size: .94rem; }
+  @media (max-width: 780px) {
+    .draft-camera-maintenance,.draft-fish-camera-grid { grid-template-columns: 1fr; }
+    .draft-camera-maintenance .media-card img { height: 235px; }
   }
 }
 </style>

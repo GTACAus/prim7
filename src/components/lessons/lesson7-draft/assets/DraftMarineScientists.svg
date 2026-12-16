@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="imageTitle imageDesc">
+  <title id="imageTitle">Marine scientist drawing a fish</title>
+  <desc id="imageDesc">An illustrated marine scientist compares a fish specimen with a simple labelled drawing in a field notebook.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7f9ff"/>
+      <stop offset="100%" stop-color="#b5e9ea"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b9dc3"/>
+      <stop offset="100%" stop-color="#145d90"/>
+    </linearGradient>
+    <clipPath id="scene"><rect width="720" height="360" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#scene)">
+    <rect width="720" height="360" fill="url(#bg)"/>
+    <path d="M0 273Q120 251 245 273T490 273T740 270V360H0Z" fill="#a3d5da" opacity=".55"/>
+    <circle cx="662" cy="53" r="28" fill="#ffffff" opacity=".45"/>
+    <circle cx="604" cy="93" r="9" fill="#ffffff" opacity=".45"/>
+    <circle cx="65" cy="44" r="8" fill="#ffffff" opacity=".45"/>
+
+    <!-- Scientist reviewing a biological specimen -->
+    <path d="M70 351V259Q86 217 141 207H221Q269 226 279 267L292 351Z" fill="#ffffff" stroke="#1b536b" stroke-width="5"/>
+    <path d="M151 206L177 253L203 207L207 354H146Z" fill="#b4ecdc"/>
+    <path d="M145 207L177 254L135 288L108 218Z" fill="#e5f3ff" stroke="#1b536b" stroke-width="4"/>
+    <path d="M211 207L177 254L216 288L250 222Z" fill="#e5f3ff" stroke="#1b536b" stroke-width="4"/>
+    <path d="M164 206V180H208V205Q190 229 164 206" fill="#eec3a3" stroke="#1b536b" stroke-width="4"/>
+    <ellipse cx="186" cy="132" rx="62" ry="70" fill="#f1caa9" stroke="#1b536b" stroke-width="5"/>
+    <path d="M125 126Q112 43 170 39Q237 22 245 114Q224 111 216 95Q170 107 125 126Z" fill="#253e55"/>
+    <path d="M135 85Q138 46 171 42Q116 52 125 126" fill="#253e55"/>
+    <path d="M153 135q11-8 21 0M193 135q12-8 22 0" fill="none" stroke="#1b536b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M174 170q15 11 28-2" fill="none" stroke="#a25e55" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="113" cy="136" r="9" fill="#f1caa9" stroke="#1b536b" stroke-width="4"/>
+    <path d="M251 275q42-31 70-15" fill="none" stroke="#f1caa9" stroke-width="17" stroke-linecap="round"/>
+    <path d="M319 256l16-17" stroke="#1b536b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M335 239l16-9" stroke="#f7b843" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Work desk with notebook -->
+    <path d="M282 294H692V354H282Z" fill="#6cbbd1" stroke="#1b536b" stroke-width="5"/>
+    <path d="M302 264H668Q684 266 683 290V311H304Q286 309 286 291Z" fill="#ffffff" stroke="#1b536b" stroke-width="5"/>
+    <path d="M490 264V309" stroke="#72b5c5" stroke-width="3" stroke-dasharray="5 6"/>
+    <path d="M313 279H475M313 291H452M508 281H648" stroke="#c9e5ef" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Fish in observation frame -->
+    <rect x="335" y="42" width="334" height="187" rx="18" fill="#ffffff" stroke="#1b536b" stroke-width="5"/>
+    <rect x="344" y="51" width="316" height="169" rx="13" fill="#e8f9fb"/>
+    <path d="M412 137Q466 72 547 126L609 106L595 146L609 183L545 165Q461 208 412 137Z" fill="url(#water)" stroke="#145170" stroke-width="4"/>
+    <path d="M480 112L500 78L521 115M468 166L489 194L511 170" fill="#58cfd6" stroke="#145170" stroke-width="3"/>
+    <circle cx="450" cy="139" r="7" fill="#ffffff"/>
+    <circle cx="452" cy="139" r="3" fill="#1b536b"/>
+    <path d="M419 155L431 151" stroke="#1b536b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M522 112L564 76L628 76" fill="none" stroke="#1b536b" stroke-width="2.5"/>
+    <text x="631" y="81" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1b536b" text-anchor="end">Fin</text>
+    <path d="M452 139L408 88L371 88" fill="none" stroke="#1b536b" stroke-width="2.5"/>
+    <text x="374" y="80" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1b536b">Eye</text>
+    <path d="M352 202h300" stroke="#a8d3d5" stroke-width="2" stroke-dasharray="4 6"/>
+    <rect x="486" y="306" width="161" height="32" rx="9" fill="#1b536b"/>
+    <text x="567" y="328" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="white" text-anchor="middle">Observe · Draw · Label</text>
+  </g>
+</svg>

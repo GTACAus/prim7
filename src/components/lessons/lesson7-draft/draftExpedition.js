@@ -26,20 +26,20 @@ export const missionConfig = [
     stages: [
       {
         id: "m1-exploration",
-        label: "Explore the deep sea",
+        label: "Explore the deep ocean",
         type: "read",
         autoComplete: true,
-        prompt: "Explore the deep sea. Press <strong>NEXT</strong> when ready.",
+        prompt: "Meet the explorers. Press <strong>NEXT</strong> when you're ready to dive.",
       },
       {
         id: "m1-failure",
-        label: "When cameras fail",
-        type: "short-answer",
-        selectionKey: "backupAnswer",
-        prompt: "Write one idea, then press <strong>CHECK</strong>.",
-        tryAgainMessage: "Write an answer first.",
-        successTitle: "Good thinking!",
-        successMessage: "Scientists can use notes and drawings if cameras fail.",
+        label: "Camera trouble",
+        type: "reflection",
+        selectionKey: "cameraInspection",
+        prompt: "Look at the camera and its live feed. What needs fixing? Write one observation, then press CHECK.",
+        tryAgainMessage: "Write one thing you noticed about the camera first.",
+        successTitle: "Camera needs maintenance",
+        successMessage: "The metal looks rusty, and the live picture is failing. We'll bring the camera back and investigate how to stop this happening again.",
       },
     ],
   },
@@ -49,52 +49,42 @@ export const missionConfig = [
     nav: { number: "02", title: "Mission 2", subtitle: "Rust Investigation" },
     stages: [
       {
-        id: "m2-rust-alert",
-        label: "Compare the cameras",
-        type: "reflection",
-        selectionKey: "cameraInspection",
-        prompt: "What changed? Write one observation, then select SHOW EXAMPLE.",
-        tryAgainMessage: "Write what you notice first (at least 10 characters).",
-        successTitle: "Compare with the evidence",
-        successMessage: "The footage shows rust on the casing and damage to the lens. Did you notice both? Your answer was not automatically marked.",
-      },
-      {
         id: "m2-rust-experiment",
-        label: "Why test rust?",
+        label: "Test what affects rust",
         type: "read",
         autoComplete: true,
-        prompt: "Compare the three jars. What might help prevent rust?",
+        prompt: "Our fair-test question: How does the liquid affect how much steel wool rusts? Look at the three jars, then explore how scientists record experiments.",
       },
       {
-        id: "m2-choose-scientific-drawing",
-        label: "Which drawing helps scientists?",
-        type: "multiple-choice",
-        selectionKey: "rustScientificDrawing",
-        answer: "option-2",
-        prompt: "Which diagram best explains how to repeat the test?",
-        successMessage: "Option B records the equipment and key details. It is information, not art skills, that matters.",
-        tryAgainMessage: "Look for simple shapes and labels that explain what is in each jar.",
+        id: "m2-explore-scientific-drawings",
+        label: "Explore scientific drawings",
+        type: "observation",
+        selectionKey: "drawingNoticing",
+        prompt: "Use the fair-test drawing checklist. Does the ramp experiment diagram follow the rules? Write one thing you notice.",
+        tryAgainMessage: "Write one thing you notice about the ramp diagram first.",
+        successTitle: "Observation recorded",
+        successMessage: "Check for simple shapes and labels that show what changes and what is measured. Now use those ideas to draw our jar setup.",
       },
       {
         id: "m2-diagram-decisions",
-        label: "Make a diagram clear",
+        label: "Draw the fair-test setup",
         type: "item-match",
-        prompt: "Make four decisions about how to show the experiment.",
-        successMessage: "Simple shapes and clear labels help others understand the test.",
+        prompt: "Use the jar photo and checklist. Choose the clearest symbols to build a diagram we could use to repeat the fair test.",
+        successTitle: "Diagram recorded",
+        successMessage: "Your labelled diagram helps us remember the materials and arrangement for this test.",
       },
       {
         id: "m2-rust-results",
-        label: "Check the results",
-        type: "short-answer",
-        selectionKey: "rustConclusion",
-        prompt: "Which jar had the most rust? Which had the least?",
-        tryAgainMessage: "Write your conclusion first.",
-        successTitle: "Results",
-        successMessage: "Saltwater caused the most rust. Oil showed the least. Keeping water off metal helps protect it.",
+        label: "Reasoned prediction and results",
+        type: "rust-results",
+        prompt: "Make a reasoned prediction, reveal the 24-hour results, then decide which liquid protected the steel wool best.",
+        tryAgainMessage: "Choose a prediction, give a reason, reveal the results and choose which liquid protected the metal best.",
+        successTitle: "Results explained",
+        successMessage: "Saltwater caused the most rust, and oil the least. Oil slowed rusting by helping keep water and oxygen away from the steel wool.",
       },
       {
         id: "m2-camera-fixed",
-        label: "Back in the water",
+        label: "Test the new camera",
         type: "button-reveal",
         prompt: "Press <strong>GO TO SHALLOW WATERS</strong> to continue.",
       },
@@ -111,8 +101,9 @@ export const missionConfig = [
         type: "multiple-choice",
         selectionKey: "shallowFish1",
         answer: "rudd",
-        prompt: "Which fish did the camera spot?",
-        successMessage: "You identified the fish! Next, try scientific drawings.",
+        prompt: "Compare the live video with the fish diagrams. Which fish is in the water?",
+        successMessage: "You identified the fish!",
+
         tryAgainMessage: "Compare its body, fins and markings. Try again.",
       },
       {
@@ -122,7 +113,7 @@ export const missionConfig = [
         selectionKey: "clownfishDiagram",
         answer: "scientific",
         prompt: "Which drawing best shows the clownfish's features?",
-        successMessage: "Simple lines make features easy to see. Next, add labels.",
+        successMessage: "Simple outlines and labels make the fish's features easy to see.",
         tryAgainMessage: "Look for clear outlines and labels, without shading.",
       },
       {
@@ -185,9 +176,13 @@ export function createFreshState() {
     selections: {
       diagramDecisions: { index: 0 },
       cameraInspection: "",
-      rustScientificDrawing: "",
+      drawingNoticing: "",
+      diagramBonus: "",
+      rustPrediction: "",
+      rustReason: "",
+      rustResultsRevealed: false,
       rustConclusion: "",
-      backupAnswer: "",
+      rustProtectionChoice: "",
       shallowFish1: "",
       clownfishDiagram: "",
       batfishLabels: {},
@@ -208,11 +203,18 @@ export function createFreshState() {
 }
 
 /* Rules shown in the Checklist panel (visual reference only). */
-export const SCIENCE_CHECK_RULES = [
-  "Use simple lines",
-  "Show key features",
-  "Avoid shading",
-  "Add clear labels",
+export const FAIR_TEST_DRAWING_CHECKLIST = [
+  "Use simple lines, without shading",
+  "Label materials and equipment",
+  "Show what is changed in the test",
+  "Show what is measured or observed",
+];
+
+export const ANIMAL_DRAWING_CHECKLIST = [
+  "Draw the body's outline without shading",
+  "Show important body features",
+  "Label the features you can see",
+  "Draw what you observe, not what you imagine",
 ];
 
 /* The frogfish leader lines students label in their own words. "given"
@@ -221,7 +223,7 @@ export const SCIENCE_CHECK_RULES = [
 export const FROGFISH_LABELS = [
   {
     key: "caudal-fin",
-    example: "Tail",
+    example: "Tail fin",
     left: "1.6%",
     top: "28.0%",
     width: "19%",
@@ -578,61 +580,75 @@ const namedLiquids = trio([
   { liquid: true, label: 'Saltwater' },
   { liquid: true, label: 'Oil' },
 ]);
-const woolTrio = (labelled, neat = false) => svg([14,104,194].map(x => {
-  const shape = neat
-    ? `<ellipse cx="${x + 31}" cy="83" rx="21" ry="11" fill="none" stroke="#35434c" stroke-width="2"/>`
-    : `<path d="M${x + 12} 84q12 -28 23 0q7 -25 15 1q11 19 -13 16q-28 4 -25 -17" fill="none" stroke="#35434c" stroke-width="2.5"/>`;
-  return jar(x, { liquid: true }) + shape;
-}).join('') + (labelled ? `<text x="135" y="119" text-anchor="middle" font-size="14" fill="#1a3d51" font-weight="800">Steel wool (in each jar)</text>` : ''));
-const lids = (labels = false, decorative = false) => svg([14,104,194].map(x => jar(x, { lid: true, decorative })).join('') + (labels ? `<path d="M165 13L134 22" stroke="#194663" stroke-width="2" fill="none"/><text x="172" y="13" fill="#194663" font-size="14" font-weight="800">Lid</text>` : ''));
+const woolSample = (labelled = false, neat = false) => svg(`
+  <path d="M34 18V108H139V18" fill="none" stroke="#24475b" stroke-width="3"/>
+  <path d="M37 64H136" fill="none" stroke="#3c9cc1" stroke-width="2.5"/>
+  ${neat
+    ? '<ellipse cx="86" cy="90" rx="34" ry="13" fill="none" stroke="#35434c" stroke-width="2.5"/>'
+    : '<path d="M51 88q16 -35 26 0q9 -29 23 0q11 -24 18 6q-6 15 -26 7q-34 16 -41 -13" fill="none" stroke="#35434c" stroke-width="3"/>'}
+  ${labelled ? '<path d="M111 89L163 44H254" stroke="#1a3d51" stroke-width="2" fill="none"/><text x="171" y="37" font-size="16" font-weight="800" fill="#1a3d51">Steel wool</text>' : ''}
+`);
+const lidSample = (kind = 'simple') => svg(`
+  <path d="M50 50V107H158V50" fill="none" stroke="#24475b" stroke-width="3"/>
+  ${kind === '3d'
+    ? '<path d="M44 46L55 37H170V44L158 52H44Z" fill="#d8e4ea" stroke="#24475b" stroke-width="2"/><path d="M50 42L163 42" stroke="#627e91" stroke-width="2"/>'
+    : kind === 'shaded'
+      ? '<rect x="43" y="40" width="122" height="10" fill="#597588" stroke="#24475b" stroke-width="2"/><path d="M46 42L157 48M50 41L161 47" stroke="#cedde5" stroke-width="2"/>'
+      : '<rect x="43" y="40" width="122" height="9" fill="none" stroke="#24475b" stroke-width="3"/>'}
+  <path d="M157 44L188 16H256" stroke="#1a3d51" stroke-width="2" fill="none"/>
+  <text x="204" y="13" fill="#1a3d51" font-size="16" font-weight="800">Lid</text>
+`);
+const topDownJars = svg([46,135,224].map(x => `<circle cx="${x}" cy="66" r="31" stroke="#24475b" stroke-width="3" fill="none"/><circle cx="${x}" cy="66" r="23" stroke="#7aaaba" stroke-width="2" fill="none"/>`).join(''));
+
+const detailedJars = svg(`<defs><linearGradient id="detailed-glass" x1="0" x2="1"><stop stop-color="#cfe6f5"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#b5d4e7"/></linearGradient></defs>` +
+  [14,104,194].map(x => `<g><rect x="${x+4}" y="26" width="54" height="74" rx="9" fill="url(#detailed-glass)" stroke="#759bad" stroke-width="2"/><rect x="${x+2}" y="17" width="58" height="11" rx="2" fill="#9aabb8" stroke="#506e7f"/><path d="M${x+13} 34V91" stroke="white" stroke-width="5" opacity=".8"/><path d="M${x+10} 60H${x+53}" stroke="#6fa5c0" stroke-width="2"/><ellipse cx="${x+31}" cy="84" rx="19" ry="10" fill="#6d7b82" opacity=".8"/></g>`).join(''));
 
 export const DIAGRAM_DECISIONS = [
   {
     id: 'jars',
-    question: 'Which diagram clearly shows all three jars?',
-    cue: 'The goal is to record the setup, not make a beautiful picture.',
-    success: 'Three simple outlines communicate the jars without extra detail.',
-    tryAgain: 'We need to show all three jars clearly. Think about what is essential.',
+    question: 'What is the clearest way to draw our three jars?',
+    cue: 'Different viewpoints can show different details. Which drawing shows the jars and their contents most clearly?',
+    success: 'Simple side-view outlines show the jars clearly. They are quick to draw and easy to understand.',
+    tryAgain: 'Choose a clear shape that anyone could draw and recognise.',
     options: [
-      { id: 'one', name: 'One jar only', svg: svg(jar(104)) },
-      { id: 'three', name: 'Three simple jars', svg: trio(), correct: true },
-      { id: 'shapes', name: 'Three coloured shapes', svg: svg('<circle cx="45" cy="64" r="25" fill="#a8d9fa"/><circle cx="135" cy="64" r="25" fill="#f6c68a"/><circle cx="225" cy="64" r="25" fill="#a8e5d1"/>') },
+      { id: 'detailed', name: 'Realistic jars', svg: detailedJars, feedback: 'This shows the jars, but we do not need artistic detail or special materials. Simple lines are easier for everyone to draw.' },
+      { id: 'simple', name: 'Three simple outlines', svg: trio(), correct: true },
+      { id: 'top-down', name: 'Top-down view', svg: topDownJars, feedback: 'Looking down from above can show the jar positions. But the side view better shows the liquid level and what is inside each jar.' },
     ],
   },
   {
     id: 'liquids',
     question: 'How can we tell which liquid is in each jar?',
-    cue: 'A water line alone does not identify the liquid.',
-    success: 'Yes. You can draw the line in different ways. The words tell us what each liquid is.',
-    tryAgain: 'A line or colour could mean many things. The liquids need labels.',
+    cue: 'A line shows the liquid level. But what liquid is it?',
+    success: 'A line shows the liquid level. Labels tell us which liquid is in each jar.',
+    tryAgain: 'A line or a colour could stand for many liquids. Names make it clear.',
     options: [
-      { id: 'line', name: 'Lines only', svg: blanks },
+      { id: 'line', name: 'Lines only', svg: blanks, feedback: 'The lines show the liquid level, but not which liquid is which.' },
       { id: 'names', name: 'Lines and labels', svg: namedLiquids, correct: true },
-      { id: 'colour', name: 'Colours only', svg: trio([{ color:'#aedaf7'}, { color:'#d0defb'}, { color:'#f4d27c'}]) },
+      { id: 'colour', name: 'Colours only', svg: trio([{ color:'#aedaf7'}, { color:'#d0defb'}, { color:'#f4d27c'}]), feedback: 'Colour is not enough. A blue shape could stand for different liquids, and not everyone uses colour.' },
     ],
   },
   {
     id: 'steel-wool',
-    question: 'How can someone tell this scribble is steel wool?',
-    cue: 'There is no single correct way to draw its shape.',
-    success: 'Exactly. A rough drawing is fine. Labelling it “steel wool” tells others what it means.',
-    tryAgain: 'The exact squiggle is not the point. What tells the reader it is steel wool?',
+    question: 'How can we show this drawing means steel wool?',
+    cue: 'The shapes do not have to match exactly. Look at the labels.',
+    success: 'Exactly. Different simple squiggles can work. The label tells us what they represent.',
+    tryAgain: 'Neatness is not what matters here. The reader needs to identify the material.',
     options: [
-      { id: 'rough', name: 'Rough shapes only', svg: woolTrio(false) },
-      { id: 'label', name: 'Simple shapes, labelled', svg: woolTrio(true), correct: true },
-      { id: 'neat', name: 'Neat shapes only', svg: woolTrio(false, true) },
+      { id: 'rough', name: 'Drawing only', svg: woolSample(false), feedback: 'It is a useful drawing, but we still need a label to identify the material.' },
+      { id: 'label', name: 'Drawing with label', svg: woolSample(true), correct: true },
     ],
   },
   {
     id: 'lids',
-    question: 'How do we show that these rectangles are lids?',
-    cue: 'A rectangle could represent more than one object.',
-    success: 'Exactly. A simple rectangle with a label is enough to show the lid.',
-    tryAgain: 'A neat rectangle is not enough if nobody knows what it represents.',
+    question: 'Which labelled lid is clearest to draw?',
+    cue: 'All three say “Lid”. Which one is simple and easy to copy?',
+    success: 'A simple labelled rectangle is enough. Extra shading or 3D detail does not make the setup easier to understand.',
+    tryAgain: 'Choose the version that is easiest to draw clearly.',
     options: [
-      { id: 'rectangle', name: 'Rectangles only', svg: lids() },
-      { id: 'label', name: 'Rectangles with “lid”', svg: lids(true), correct: true },
-      { id: 'decorated', name: 'Detailed rectangles only', svg: lids(false, true) },
+      { id: '3d', name: '3D lid with label', svg: lidSample('3d'), feedback: 'This is labelled, but 3D detail is not needed to explain our fair-test setup.' },
+      { id: 'label', name: 'Simple lid with label', svg: lidSample('simple'), correct: true },
+      { id: 'shaded', name: 'Shaded lid with label', svg: lidSample('shaded'), feedback: 'The label helps, but shading adds work without making the lid clearer.' },
     ],
   },
 ];

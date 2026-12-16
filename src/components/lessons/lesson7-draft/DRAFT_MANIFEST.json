@@ -1,16 +1,23 @@
 {
   "variant": "lesson7-draft",
-  "status": "alternative for discussion; not approved",
-  "version": "3",
+  "status": "experimental; educator review pending",
+  "version": "9",
+  "date": "2026-12-16",
   "main_view": "src/views/Lesson7DraftView.vue",
   "components_directory": "src/components/lessons/lesson7-draft/",
   "entry_component": "DraftExpedition.vue",
   "configuration_file": "draftExpedition.js",
-  "diagram_activity": "DraftDiagramDecisions.vue",
-  "mission2_stage_count": 6,
-  "progress_storage_key": "prim7:lesson7:draft:v2",
+  "mission2_stage_count": 5,
+  "mission2_stage_ids": [
+    "m2-rust-experiment",
+    "m2-explore-scientific-drawings",
+    "m2-diagram-decisions",
+    "m2-rust-results",
+    "m2-camera-fixed"
+  ],
+  "progress_storage_key": "prim7:lesson7:draft:v9",
   "route_path": "/lesson7-draft",
-  "route_definition": "src/main.js (already configured by the user)",
+  "route_definition": "src/main.js (already configured; do not replace)",
   "original_untouched": true,
-  "notes": "Use DRAFT_FILE_MAP.md and DRAFT_DECISIONS.md; never automatically merge with the original lesson."
+  "notes": "Full cumulative replacement based on v6 + v7 + v8 and 16 Dec Meeting 2. Mission 1 camera observation moved from former Mission 2 stage 1; Mission 2 now five stages. Checklist changes by mission. Mission 4 remains provisional; no sonar audio or scientific-validation overhaul yet."
 }

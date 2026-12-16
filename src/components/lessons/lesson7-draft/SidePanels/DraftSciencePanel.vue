@@ -26,7 +26,7 @@
 */
 import { computed, reactive, watch } from "vue";
 import SidePanel from "./DraftSidePanel.vue";
-import { SCIENCE_CHECK_RULES } from "../draftExpedition.js";
+import { FAIR_TEST_DRAWING_CHECKLIST, ANIMAL_DRAWING_CHECKLIST } from "../draftExpedition.js";
 
 const props = defineProps({
   state: { type: Object, required: true },
@@ -36,16 +36,25 @@ const props = defineProps({
 
 const emit = defineEmits(["check", "reset", "next"]);
 
+// The fair-test checklist unlocks ON the example stage, before students draw.
+// Switch to the living-things checklist when the shallow-water mission begins.
 const scienceUnlocked = computed(() =>
-  Boolean(props.state.completedStages["m2-diagram-decisions"]),
+  props.state.currentMissionIndex > 1 ||
+  (props.state.currentMissionIndex === 1 && props.state.currentStageIndex >= 1),
 );
+const checklistKind = computed(() => props.state.currentMissionIndex >= 2 ? "animal" : "fair-test");
+const checklistTitle = computed(() => checklistKind.value === "animal"
+  ? "Checklist for drawing a living thing"
+  : "Checklist for a fair-test diagram");
+const rules = computed(() => checklistKind.value === "animal"
+  ? ANIMAL_DRAWING_CHECKLIST : FAIR_TEST_DRAWING_CHECKLIST);
 
 // the checklist ticks are for the current mission only
 const checklistTicks = reactive({});
 watch(
   () => props.state.currentMissionIndex,
   () => {
-    for (const rule of SCIENCE_CHECK_RULES) checklistTicks[rule] = false;
+    for (const rule of [...FAIR_TEST_DRAWING_CHECKLIST, ...ANIMAL_DRAWING_CHECKLIST]) checklistTicks[rule] = false;
   },
   { immediate: true },
 );
@@ -96,11 +105,12 @@ watch(
           </svg>
         </div>
         <strong>Checklist locked</strong>
-        <p>Unlocks after you explore scientific diagrams.</p>
+        <p>Opens when you explore scientific diagrams.</p>
       </div>
       <div class="checkpoint-list">
+        <h3 class="checklist-heading">{{ checklistTitle }}</h3>
         <label
-          v-for="rule in SCIENCE_CHECK_RULES"
+          v-for="rule in rules"
           :key="rule"
           class="checkpoint"
         >
@@ -200,6 +210,12 @@ watch(
   .checkpoint-list {
     display: none;
     gap: 11px;
+  }
+  .checklist-heading {
+    margin: 2px 0 8px;
+    color: white;
+    font-size: .98rem;
+    line-height: 1.4;
   }
 
   .science-panel.unlocked .science-lock {
