@@ -91,6 +91,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
           class="mission-button"
           :class="{
             active: state.started && i === state.currentMissionIndex,
+            'surface--light': state.started && i === state.currentMissionIndex,
             complete: state.completedMissions[i],
           }"
           :data-number="m.nav.number"
@@ -191,6 +192,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
           class="mission-button"
           :class="{
             active: state.started,
+            'surface--light': state.started,
             complete: state.completedMissions[state.currentMissionIndex],
           }"
           :data-number="mission.nav.number"
@@ -229,12 +231,12 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   .mission-list {
     display: grid;
     flex: 0 1 auto;
-    gap: 6px;
+    gap: var(--space--sm);
     min-height: 0;
-    padding: 10px;
+    padding: var(--padding--md);
     overflow-y: auto;
     background: var(--mission-nav-bg);
-    border-bottom: 2px solid rgba(117, 221, 232, 0.35);
+    border-bottom: var(--border-width--md) solid rgba(117, 221, 232, 0.35);
   }
 
   /* takes all the panel height left under the mission list (and gives it
@@ -304,7 +306,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     width: var(--size);
     height: var(--size);
     border: 1.5px solid rgba(216, 247, 255, 0.9);
-    border-radius: 50%;
+    border-radius: var(--radius--round);
     background: radial-gradient(
       circle at 35% 30%,
       rgba(255, 255, 255, 0.85) 0 18%,
@@ -347,9 +349,9 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   .mission-button {
     position: relative;
     width: 100%;
-    padding: 7px 12px 7px 50px;
-    border: 2px solid transparent;
-    border-radius: 14px;
+    padding: var(--padding--sm) var(--padding--md) var(--padding--sm) 50px;
+    border: var(--border-width--md) solid transparent;
+    border-radius: var(--radius--sm);
     background: rgba(255, 255, 255, 0.04);
     color: var(--exp-muted);
     font-family: inherit;
@@ -368,29 +370,29 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     place-items: center;
     width: 28px;
     height: 28px;
-    border-radius: 50%;
+    border-radius: var(--radius--round);
     background: rgba(255, 255, 255, 0.08);
-    border: 2px solid currentColor;
-    font-weight: 800;
-    font-size: 0.75rem;
+    border: var(--border-width--md) solid currentColor;
+    font-weight: var(--font-weight--extrabold);
+    font-size: var(--font-size--xs);
   }
 
   .mission-button:hover:not(:disabled) {
     background: rgba(117, 221, 232, 0.12);
     border-color: rgba(117, 221, 232, 0.5);
-    color: white;
+    color: var(--text--on-accent);
     transform: translateX(2px);
   }
 
   .mission-button.active {
     background: var(--soft-yellow);
-    color: var(--charcoal);
-    border-color: var(--yellow);
+    color: var(--text);
+    border-color: var(--line--highlight);
     box-shadow: inset 6px 0 0 var(--yellow);
   }
 
   .mission-button.complete {
-    color: white;
+    color: var(--text--on-accent);
     background: rgba(0, 199, 122, 0.16);
     border-color: rgba(0, 199, 122, 0.65);
   }
@@ -401,7 +403,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     top: 8px;
     right: 10px;
     color: var(--mint);
-    font-weight: 900;
+    font-weight: var(--font-weight--black);
   }
 
   .mission-button:disabled {
@@ -416,13 +418,13 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
 
   .mission-button strong {
     margin-bottom: 2px;
-    font-size: 0.75rem;
+    font-size: var(--font-size--xs);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing--sm);
   }
 
   .mission-button span {
-    font-size: 0.7rem;
+    font-size: var(--font-size--xs);
     line-height: 1.25;
   }
 
@@ -432,19 +434,19 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     display: grid;
     grid-template-columns: auto auto;
     grid-template-rows: auto minmax(0, 1fr);
-    column-gap: 8px;
+    column-gap: var(--space--sm);
     margin-left: auto;
-    padding: 10px 14px;
+    padding: var(--padding--md) var(--padding--lg);
     color: var(--exp-muted);
-    font-size: 0.78rem;
+    font-size: var(--font-size--xs);
     line-height: 1.45;
-    border-top: 2px solid rgba(117, 221, 232, 0.18);
+    border-top: var(--border-width--md) solid rgba(117, 221, 232, 0.18);
   }
 
   .mission-nav-aside > strong {
     grid-row: 1;
     grid-column: 1 / -1;
-    margin-bottom: 6px;
+    margin-bottom: var(--margin--sm);
   }
 
   /* just the bar now (the metre labels are in .depth-scale below), so one
@@ -464,18 +466,18 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     width: 10px;
     height: 100%;
     overflow: hidden;
-    border: 1px solid var(--exp-white);
-    border-radius: 999px;
+    border: var(--border-width--sm) solid var(--exp-white);
+    border-radius: var(--radius--pill);
     background: rgba(255, 255, 255, 0.08);
   }
 
   .depth-value {
     background: var(--mission-nav-bg);
-    padding: 3px;
-    border: 1px solid var(--exp-white);
-    color: white;
-    font-weight: 800;
-    border-radius: 99px;
+    padding: var(--space--xs);
+    border: var(--border-width--sm) solid var(--exp-white);
+    color: var(--text--on-accent);
+    font-weight: var(--font-weight--extrabold);
+    border-radius: var(--radius--lg);
   }
 
   .depth-scale {
@@ -485,7 +487,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     flex-direction: column;
     justify-content: flex-end;
     align-items: flex-start;
-    font-size: 0.68rem;
+    font-size: var(--font-size--2xs);
   }
 
   .depth-marker {
@@ -494,7 +496,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     width: max-content;
     flex-direction: row;
     align-items: center;
-    color: white;
+    color: var(--text--on-accent);
     top: calc(var(--position) - 10px);
     left: 12px;
   }
@@ -514,8 +516,8 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   /* one line, and small enough that even "2,000 m" fits inside the panel
      (same size as the scale's pill) */
   .depth-marker .depth-value {
-    padding: 3px 5px;
-    font-size: 0.68rem;
+    padding: var(--space--xs);
+    font-size: var(--font-size--2xs);
     white-space: nowrap;
   }
 
@@ -536,10 +538,10 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   /* ---------- Mission substages / updated storyboard ---------- */
 
   .substage-nav {
-    margin: 0 10px 10px;
-    padding: 10px;
-    border: 2px solid rgba(117, 221, 232, 0.18);
-    border-radius: 14px;
+    margin: 0 var(--margin--md) var(--margin--md);
+    padding: var(--padding--md);
+    border: var(--border-width--md) solid rgba(117, 221, 232, 0.18);
+    border-radius: var(--radius--sm);
     background: rgba(255, 255, 255, 0.025);
   }
 
@@ -552,16 +554,16 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   .mission-list .substage-nav {
     grid-column: 1 / -1;
     margin: 0;
-    padding: 8px;
+    padding: var(--padding--sm);
   }
 
   .substage-nav-title {
     font-family: "Share Tech Mono", monospace;
-    margin: 0 0 4px;
+    margin: 0 0 var(--space--xs);
     color: var(--exp-cyan);
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-size: var(--font-size--2xs);
+    font-weight: var(--font-weight--extrabold);
+    letter-spacing: var(--letter-spacing--sm);
     text-transform: uppercase;
   }
 
@@ -570,13 +572,13 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     display: block;
     width: 100%;
     margin: 0 0 2px;
-    padding: 5px 8px 5px 26px;
+    padding: var(--space--xs) var(--padding--sm) var(--space--xs) var(--padding--xl);
     border: 0;
-    border-radius: 9px;
+    border-radius: var(--radius--sm);
     background: transparent;
     color: var(--exp-muted);
     font: inherit;
-    font-size: 0.75rem;
+    font-size: var(--font-size--xs);
     line-height: 1.25;
     text-align: left;
     cursor: pointer;
@@ -594,13 +596,13 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     width: 8px;
     height: 8px;
     translate: 0 -50%;
-    border: 2px solid currentColor;
-    border-radius: 50%;
+    border: var(--border-width--md) solid currentColor;
+    border-radius: var(--radius--round);
   }
 
   .substage-button:hover:not(:disabled) {
     background: rgba(117, 221, 232, 0.1);
-    color: white;
+    color: var(--text--on-accent);
   }
 
   .substage-button.active {
@@ -613,8 +615,8 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   }
 
   .substage-button.complete::before {
-    background: var(--green);
-    border-color: var(--green);
+    background: var(--bg--success--strong);
+    border-color: var(--line--success);
   }
 
   .substage-button:disabled {
@@ -632,8 +634,8 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-content: start;
-      gap: 8px 10px;
-      padding: 14px;
+      gap: var(--space--sm) var(--space--md);
+      padding: var(--padding--lg);
       background: #03101f;
     }
     .mission-current .drawer-toggle {
@@ -647,9 +649,9 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
       grid-column: 1 / -1;
       display: flex;
       flex-wrap: wrap;
-      gap: 2px 4px;
+      gap: 2px var(--space--xs);
       margin: 0;
-      padding: 6px;
+      padding: var(--padding--sm);
     }
     .mission-current .substage-button {
       width: auto;
