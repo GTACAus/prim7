@@ -28,6 +28,8 @@ import {
   watchEffect,
 } from "vue";
 import Modal from "@/components/ui/Modal.vue";
+import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 import MissionPanel from "./SidePanels/MissionPanel.vue";
 import SciencePanel from "./SidePanels/SciencePanel.vue";
 import DragDrop from "@/components/activities/DragDrop.vue";
@@ -1450,7 +1452,7 @@ onBeforeUnmount(() => {
         >
           <div ref="stageScreen" class="stage-screen">
             <section v-if="!state.started" class="start-screen">
-              <div class="start-card pop-in">
+              <Card class="start-card">
                 <p class="start-eyebrow">Expedition Log · Deep Sea Explorers</p>
                 <h3>Click start to dive into the deep</h3>
                 <p>
@@ -1465,7 +1467,7 @@ onBeforeUnmount(() => {
                 >
                   <span>START EXPEDITION</span>
                 </button>
-              </div>
+              </Card>
             </section>
 
             <!-- Teacher-only grid of every stage in the current mission -->
@@ -1557,7 +1559,7 @@ onBeforeUnmount(() => {
                       alt="The deep-sea floor"
                       caption="The deep sea"
                     />
-                    <div class="story-copy">
+                    <Card class="story-copy">
                       <p>
                         The <strong>Challenger Deep</strong> is almost
                         <strong>11 kilometres</strong> below the surface!
@@ -1565,15 +1567,15 @@ onBeforeUnmount(() => {
                         first people to reach it.
                       </p>
                       <p>Many deep-sea animals have special ways to survive.</p>
-                    </div>
-                    <div class="story-copy">
+                    </Card>
+                    <Card class="story-copy">
                       <h4>Ready to dive?</h4>
                       <p>
                         <strong>0–200 m:</strong> Sunlight reaches the water.
                         <strong>200–1,000 m:</strong> The light fades.
                         <strong>Below 1,000 m:</strong> No sunlight!
                       </p>
-                    </div>
+                    </Card>
                     <Media
                       class="media-card"
                       :framed="false"
@@ -1621,14 +1623,14 @@ onBeforeUnmount(() => {
                       caption="Clear camera feed"
                     />
                   </div>
-                  <div class="story-copy" style="margin-top: 16px">
+                  <Card class="story-copy" style="margin-top: 16px">
                     <h4>What happens if the image is lost?</h4>
                     <p>
                       Cameras have a metal case and a glass window.
                       High water pressure or leaks can cause them to fail.
                     </p>
-                  </div>
-                  <div class="story-copy" style="margin-top: 16px">
+                  </Card>
+                  <Card class="story-copy" style="margin-top: 16px">
                     <h4>Think about it</h4>
                     <p>How else could scientists record what they see?</p>
                     <label class="terminal-input surface--light">
@@ -1641,7 +1643,7 @@ onBeforeUnmount(() => {
                         placeholder="Type your answer here..."
                       ></textarea>
                     </label>
-                  </div>
+                  </Card>
                 </MissionStage>
               </template>
 
@@ -1690,7 +1692,7 @@ onBeforeUnmount(() => {
                         <span>↻ Replay footage</span>
                       </button>
                     </div>
-                    <fieldset
+                    <Card tag="fieldset"
                       class="damage-question"
                       :class="{ checked: Boolean(feedback['m2-rust-alert']) }"
                     >
@@ -1712,7 +1714,7 @@ onBeforeUnmount(() => {
                           >
                         </template>
                       </SelectItems>
-                    </fieldset>
+                    </Card>
                   </div>
                 </MissionStage>
 
@@ -1873,11 +1875,11 @@ onBeforeUnmount(() => {
                       alt="Rust experiment showing steel wool in water, saltwater and oil"
                       caption="Use this experiment set-up for your drawing."
                     />
-                    <div class="story-copy">
+                    <Card class="story-copy">
                       <h4>Your worksheet</h4>
                       <p>Use simple lines, symbols and clear labels.</p>
                       <DrawingUpload label="Preview a photo (optional)" />
-                    </div>
+                    </Card>
                   </div>
                 </MissionStage>
 
@@ -1946,7 +1948,7 @@ onBeforeUnmount(() => {
                     alt="Rust experiment after 24 hours showing steel wool in water, saltwater and oil"
                     caption="Rust experiment after 24 hours"
                   />
-                  <div class="story-copy" style="margin-top: 16px">
+                  <Card class="story-copy" style="margin-top: 16px">
                     <h4>What did you find?</h4>
                     <p>Which liquid caused the most rust? Which caused the least?</p>
                     <label class="terminal-input surface--light">
@@ -1961,7 +1963,7 @@ onBeforeUnmount(() => {
                         placeholder="Type your answer here..."
                       ></textarea>
                     </label>
-                  </div>
+                  </Card>
                 </MissionStage>
 
                 <MissionStage
@@ -1979,10 +1981,10 @@ onBeforeUnmount(() => {
                         : "Test the repaired camera"
                     }}
                   </h3>
-                  <div class="story-copy">
+                  <Card class="story-copy">
                     <h4>Camera repaired!</h4>
                     <p>Let's test it in shallow water before we dive deeper.</p>
-                  </div>
+                  </Card>
                   <p
                     class="activity-prompt surface--light"
                     v-html="promptOf('m2-camera-fixed')"
@@ -2037,10 +2039,10 @@ onBeforeUnmount(() => {
                   :feedback="feedback['m4-identify']"
                 >
                   <h3>Camera ready — spot the fish!</h3>
-                  <div class="m4-preamble surface--light">
+                  <Callout class="m4-preamble surface--light">
                     <strong>System update:</strong> We're in shallow water.
                     The camera has spotted a fish!
-                  </div>
+                  </Callout>
                   <div class="m4-feature-cues" aria-label="Features to compare">
                     <span>Look at:</span>
                     <span>Body</span>
@@ -2048,7 +2050,7 @@ onBeforeUnmount(() => {
                     <span>Mouth</span>
                     <span>Markings</span>
                   </div>
-                  <article class="shallow-fish-question">
+                  <Card tag="article" class="shallow-fish-question">
                     <h4>Live camera</h4>
                     <p>Compare the fish with the pictures below.</p>
                     <div class="m4-camera-footage">
@@ -2087,7 +2089,7 @@ onBeforeUnmount(() => {
                         <h4>{{ c.title }}</h4>
                       </button>
                     </div>
-                  </article>
+                  </Card>
                 </MissionStage>
 
                 <MissionStage
@@ -2367,9 +2369,9 @@ onBeforeUnmount(() => {
                       <h4>{{ c.title }}</h4>
                     </button>
                   </div>
-                  <div
+                  <Card
                     v-if="state.completedStages['m5-identify']"
-                    class="m5-complete-card pop-in surface--light"
+                    class="m5-complete-card surface--light"
                   >
                     <template
                       v-for="species in mission5SpeciesPool.filter(
@@ -2394,7 +2396,7 @@ onBeforeUnmount(() => {
                         <p>{{ species.note }}</p>
                       </div>
                     </template>
-                  </div>
+                  </Card>
                 </MissionStage>
 
                 <MissionStage
@@ -3182,20 +3184,18 @@ onBeforeUnmount(() => {
   }
 
   .start-card {
+    --ui-bg: linear-gradient(145deg, rgba(10, 174, 217, 0.96), rgba(78, 50, 232, 0.88));
+    --ui-border-color: var(--exp-cyan);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--lg);
+    --ui-shadow: 0 10px 0 rgba(0, 0, 0, 0.34);
+    --ui-padding: 42px var(--padding--xl);
+    --ui-color: var(--text--on-accent);
+    --ui-margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-
     width: min(760px, 92%);
-    padding: 42px var(--padding--xl);
-    border: var(--border-width--lg) solid var(--exp-cyan);
-    border-radius: var(--radius--lg);
-    background: linear-gradient(
-      145deg,
-      rgba(10, 174, 217, 0.96),
-      rgba(78, 50, 232, 0.88)
-    );
-    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.34);
   }
 
   .start-card .start-eyebrow {
@@ -3539,17 +3539,17 @@ onBeforeUnmount(() => {
   }
 
   .m5-complete-card {
+    --ui-bg: linear-gradient(145deg, var(--bg--success), var(--bg--info));
+    --ui-border-color: var(--line);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--md);
+    --ui-shadow: var(--shadow--md);
+    --ui-padding: var(--padding--xl);
+    --ui-margin: var(--margin--lg) 0 0;
     display: grid;
     grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
     gap: var(--space--xl);
     align-items: center;
-    padding: var(--padding--xl);
-    margin-top: var(--margin--lg);
-    border: var(--border--lg);
-    border-radius: var(--radius--md);
-    background: linear-gradient(145deg, var(--bg--success), var(--bg--info));
-    color: var(--text);
-    box-shadow: var(--shadow--md);
   }
 
   .m5-complete-card img {
@@ -3627,11 +3627,13 @@ onBeforeUnmount(() => {
   }
 
   .story-copy {
-    padding: var(--padding--lg);
-    border: var(--border-width--lg) solid var(--mission-border);
-    border-radius: var(--radius--md);
-    background: var(--mission-bg-alt);
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    --ui-bg: var(--mission-bg-alt);
+    --ui-border-color: var(--mission-border);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--md);
+    --ui-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    --ui-padding: var(--padding--lg);
+    --ui-margin: 0;
   }
 
   .story-copy h4 {
@@ -3733,12 +3735,13 @@ onBeforeUnmount(() => {
   }
 
   .damage-question {
-    margin: 0;
-    padding: var(--padding--lg);
-    border: var(--border-width--lg) solid var(--mission-border);
-    border-radius: var(--radius--md);
-    background: var(--exp-panel);
-    color: var(--text);
+    --ui-bg: var(--exp-panel);
+    --ui-border-color: var(--mission-border);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--md);
+    --ui-shadow: none;
+    --ui-padding: var(--padding--lg);
+    --ui-margin: 0;
   }
 
   .damage-question legend {
@@ -4197,13 +4200,14 @@ onBeforeUnmount(() => {
   /* ---------- Mission 4: shallow-water camera trials ---------- */
 
   .m4-preamble {
-    margin: 0 0 var(--margin--lg);
-    padding: var(--padding--lg);
-    border: var(--border--lg);
-    border-left: var(--border-width--xl--bold) solid var(--line--info);
-    border-radius: var(--radius--sm);
-    background: var(--bg--info);
-    color: var(--text);
+    --ui-bg: var(--bg--info);
+    --ui-border-color: var(--line);
+    --ui-border-width: var(--border-width--lg);
+    --ui-border-left-width: var(--border-width--xl--bold);
+    --ui-border-left-color: var(--line--info);
+    --ui-radius: var(--radius--sm);
+    --ui-padding: var(--padding--lg);
+    --ui-margin: 0 0 var(--margin--lg);
     line-height: 1.55;
   }
 
@@ -4225,12 +4229,13 @@ onBeforeUnmount(() => {
   }
 
   .shallow-fish-question {
-    margin-top: var(--margin--lg);
-    padding: var(--padding--lg);
-    border: var(--border-width--lg) solid var(--mission-border);
-    border-radius: var(--radius--md);
-    background: var(--mission-bg-alt);
-    box-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    --ui-bg: var(--mission-bg-alt);
+    --ui-border-color: var(--mission-border);
+    --ui-border-width: var(--border-width--lg);
+    --ui-radius: var(--radius--md);
+    --ui-shadow: 0 var(--shadow--size--sm) 0 var(--mission-shadow);
+    --ui-padding: var(--padding--lg);
+    --ui-margin: var(--margin--lg) 0 0;
   }
 
   .shallow-fish-question > h4 {

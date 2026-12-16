@@ -1,4 +1,5 @@
 <script setup>
+import Card from "@/components/ui/Card.vue";
 /*
   Mission 2: match each highlighted part of the rust experiment to its
   scientific symbol. Each round has its own options; the right one flashes
@@ -103,7 +104,7 @@ onBeforeUnmount(() => clearTimeout(timer));
     </div>
 
     <!-- the notebook page: the diagram fills in with each matched symbol -->
-    <div class="im-notebook">
+    <Card class="im-notebook">
       <div class="im-rings" aria-hidden="true">
         <span v-for="n in 28" :key="n"></span>
       </div>
@@ -119,7 +120,7 @@ onBeforeUnmount(() => clearTimeout(timer));
       <p v-if="index === 0" class="im-placeholder">
         Pick a symbol to start your diagram.
       </p>
-    </div>
+    </Card>
   </div>
 </template>
 
@@ -265,13 +266,14 @@ onBeforeUnmount(() => clearTimeout(timer));
 /* ---------- spiral notebook ---------- */
 
 .im-notebook {
+  --ui-bg: white;
+  --ui-border-color: var(--im-ink);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: 0 var(--shadow--size--sm) 0 rgba(0, 0, 0, 0.35);
+  --ui-padding: var(--padding--xl) var(--padding--xl) var(--padding--lg);
+  --ui-margin: var(--margin--xl) 0 0;
   position: relative;
-  margin-top: var(--margin--xl);
-  padding: var(--padding--xl) var(--padding--xl) var(--padding--lg);
-  border: var(--border-width--lg) solid var(--im-ink);
-  border-radius: var(--radius--md);
-  background: white;
-  box-shadow: 0 var(--shadow--size--sm) 0 rgba(0, 0, 0, 0.35);
 }
 
 /* the wire rings hang over the top edge, each through a punched hole */

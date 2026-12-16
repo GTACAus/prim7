@@ -1,4 +1,5 @@
 <script setup>
+import Card from "@/components/ui/Card.vue";
 /*
   The Deep-Sea Field Guide: every animal of the expedition, grouped by
   depth. Clicking one opens its species file below its group (one fact per
@@ -36,7 +37,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 <template>
   <div id="creatureGrid" class="creature-grid">
     <template v-for="group in guideGroups" :key="group.title">
-      <section class="creature-zone">
+      <Card tag="section" class="creature-zone">
         <h4>{{ group.title }}</h4>
         <Grid cols="5" gap="md" min="110px" class="creature-zone-grid">
           <button
@@ -52,10 +53,10 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
             <em v-if="item.scientificName">{{ item.scientificName }}</em>
           </button>
         </Grid>
-      </section>
+      </Card>
 
       <!-- one information panel, under the group of the chosen animal -->
-      <div v-if="fish && inGroup(group)" id="creaturePanel" class="creature-panel">
+      <Card v-if="fish && inGroup(group)" id="creaturePanel" class="creature-panel">
         <img :src="staticSrc(fish)" :alt="fish.name" />
         <div class="creature-info">
           <span class="creature-info-kicker">Species file // Field notes</span>
@@ -67,7 +68,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
             <li v-for="fact in facts" :key="fact">{{ fact }}</li>
           </ul>
         </div>
-      </div>
+      </Card>
     </template>
   </div>
 </template>
@@ -86,11 +87,13 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 
 /* Three habitat sections */
 .creature-zone {
-  background: rgba(57, 211, 255, 0.05);
-  border: var(--border-width--sm) solid rgba(57, 211, 255, 0.4);
-  border-radius: var(--radius--md);
-  padding: var(--padding--lg);
-  margin-bottom: var(--margin--lg);
+  --ui-bg: rgba(57, 211, 255, 0.05);
+  --ui-border-color: rgba(57, 211, 255, 0.4);
+  --ui-border-width: var(--border-width--sm);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--lg);
+  --ui-margin: 0 0 var(--margin--lg);
 }
 
 .creature-zone :deep(h4) {
@@ -142,15 +145,17 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 
 /* Shared information panel: larger image + easy-to-scan facts */
 .creature-panel {
+  --ui-bg: #0d3157;
+  --ui-border-color: #39d3ff;
+  --ui-border-width: var(--border-width--md);
+  --ui-radius: var(--radius--sm);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--xl);
+  --ui-margin: 0 0 var(--margin--lg);
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   align-items: center;
   gap: var(--space--xl);
-  padding: var(--padding--xl);
-  margin-bottom: var(--margin--lg);
-  background: #0d3157;
-  border: var(--border-width--md) solid #39d3ff;
-  border-radius: var(--radius--sm);
 }
 
 .creature-panel[hidden] {

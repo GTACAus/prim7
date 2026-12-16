@@ -1,4 +1,5 @@
 <script setup>
+import Card from "@/components/ui/Card.vue";
 /*
   "Upload a photo" button for a hand-drawn scientific drawing. The photo is
   only previewed on this page (it is not saved or sent anywhere).
@@ -44,10 +45,10 @@ onBeforeUnmount(() => {
     >
       <span>📷 {{ preview ? "Change photo" : label }}</span>
     </button>
-    <figure v-if="preview" class="drawing-upload-preview pop-in surface--light">
+    <Card tag="figure" v-if="preview" class="drawing-upload-preview surface--light">
       <img :src="preview" alt="Photo of your scientific drawing" />
       <figcaption>{{ fileName }}</figcaption>
-    </figure>
+    </Card>
   </div>
 </template>
 
@@ -69,12 +70,14 @@ onBeforeUnmount(() => {
 }
 
 .drawing-upload-preview {
-  margin: 0;
+  --ui-bg: white;
+  --ui-border-color: var(--line);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--sm);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--sm);
+  --ui-margin: 0;
   width: 100%;
-  padding: var(--padding--sm);
-  border: var(--border--lg);
-  border-radius: var(--radius--sm);
-  background: white;
 }
 
 .drawing-upload-preview img {

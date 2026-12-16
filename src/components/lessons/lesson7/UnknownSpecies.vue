@@ -1,4 +1,6 @@
 <script setup>
+import Card from "@/components/ui/Card.vue";
+import Callout from "@/components/ui/Callout.vue";
 /*
   Mission 4 finale: sonar -> tracking -> observe -> capture -> drawing.
     sonar     pick one of five contacts; an animal is chosen (once - it
@@ -214,11 +216,11 @@ defineExpose({ clearTimers, resetSonar });
   <!-- Click SEND PING first. A pulse travels out and returns before
        the detected contacts can be selected. -->
   <div v-if="m5.phase === 'sonar'" class="m5-phase">
-    <div class="m5-panel">
-      <div class="m5-status-strip surface--light">
+    <Card class="m5-panel">
+      <Callout class="m5-status-strip surface--light">
         <span><span class="m5-status-light"></span>Sonar online</span>
         <span>{{ sonarPinged ? 'Echoes found' : 'Ready to scan' }}</span>
-      </div>
+      </Callout>
       <div class="sonar-layout">
         <div
           class="sonar-radar"
@@ -247,7 +249,11 @@ defineExpose({ clearTimers, resetSonar });
             @click="selectContact(contact)"
           ></button>
         </div>
-        <article class="sonar-instructions surface--light">
+        <Card
+          tag="article"
+          class="sonar-instructions surface--light"
+          :background="{ color: 'bg--info' }"
+        >
           <h4>How does sonar work?</h4>
           <p>Sound travels out, bounces off an object, then comes back as an <strong>echo</strong>.</p>
           <div class="sonar-how" aria-label="Sound goes out and an echo returns">
@@ -266,27 +272,27 @@ defineExpose({ clearTimers, resetSonar });
           <p class="sonar-action-hint" aria-live="polite">
             {{ sonarPingInProgress ? 'Waiting for the echo...' : sonarPinged ? 'Echoes found! Pick a glowing dot.' : 'Send a ping to find something.' }}
           </p>
-        </article>
+        </Card>
       </div>
-    </div>
+    </Card>
   </div>
 
   <div v-else-if="m5.phase === 'tracking'" class="m5-phase">
-    <div class="m5-panel tracking-card">
+    <Card class="m5-panel tracking-card">
       <div class="tracking-spinner" aria-hidden="true"></div>
       <h4>Signal found!</h4>
       <p>Opening the camera...</p>
-    </div>
+    </Card>
   </div>
 
   <div v-else-if="m5.phase === 'observe'" class="m5-phase">
-    <div class="m5-panel">
-      <div class="m5-status-strip surface--light">
+    <Card class="m5-panel">
+      <Callout class="m5-status-strip surface--light">
         <span><span class="m5-status-light"></span>Live observation feed</span>
         <span>{{
           m5.contactId ? `Contact ${m5.contactId} acquired` : "Contact acquired"
         }}</span>
-      </div>
+      </Callout>
       <div class="creature-console">
         <div class="creature-feed">
           <span class="live-badge">Live feed</span>
@@ -296,7 +302,7 @@ defineExpose({ clearTimers, resetSonar });
             alt="Deep-sea organism selected for observation"
           />
         </div>
-        <article v-if="!lost" class="camera-side-card">
+        <Card tag="article" v-if="!lost" class="camera-side-card">
           <h4>Creature spotted!</h4>
           <p>Take a photo before it swims away!</p>
           <button
@@ -313,8 +319,8 @@ defineExpose({ clearTimers, resetSonar });
               Take photo
             </span>
           </button>
-        </article>
-        <article v-else class="camera-side-card">
+        </Card>
+        <Card tag="article" v-else class="camera-side-card">
           <h4>Too late!</h4>
           <p>The animal swam away. Try another signal.</p>
           <button
@@ -324,17 +330,17 @@ defineExpose({ clearTimers, resetSonar });
           >
             <span>Find another animal</span>
           </button>
-        </article>
+        </Card>
       </div>
-    </div>
+    </Card>
   </div>
 
   <div v-else-if="m5.phase === 'capture'" class="m5-phase">
-    <div class="m5-panel tracking-card">
+    <Card class="m5-panel tracking-card">
       <div style="font-size: 4rem" aria-hidden="true">📷</div>
       <h4>Photo captured!</h4>
       <p>Opening your last photo...</p>
-    </div>
+    </Card>
   </div>
 
   <div v-else-if="m5.phase === 'drawing'" class="m5-phase">
@@ -346,7 +352,7 @@ defineExpose({ clearTimers, resetSonar });
           alt="Static image of the deep-sea organism for scientific drawing"
         />
       </div>
-      <article class="drawing-instructions-card surface--light">
+      <Card tag="article" class="drawing-instructions-card surface--light">
         <div class="record-steps" aria-label="Photo and drawing steps">
           <span class="record-step-done">✓ Photo taken</span>
           <span class="record-step-current">2. Draw it!</span>
@@ -363,7 +369,7 @@ defineExpose({ clearTimers, resetSonar });
           />
           <span>I've finished my drawing.</span>
         </label>
-      </article>
+      </Card>
     </div>
   </div>
 </template>
@@ -384,25 +390,27 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .m5-panel {
-  margin-top: var(--margin--lg);
-  padding: var(--padding--lg);
-  border: var(--border-width--lg) solid var(--mission-border);
-  border-radius: var(--radius--md);
-  background: var(--mission-bg-alt);
-  box-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
+  --ui-bg: var(--mission-bg-alt);
+  --ui-border-color: var(--mission-border);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: 0 var(--shadow--size--md) 0 var(--mission-shadow);
+  --ui-padding: var(--padding--lg);
+  --ui-margin: var(--margin--lg) 0 0;
 }
 
 .m5-status-strip {
+  --ui-bg: var(--bg--info);
+  --ui-border-color: var(--line);
+  --ui-border-width: var(--border-width--md);
+  --ui-radius: var(--radius--sm);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--md);
+  --ui-margin: 0 0 var(--margin--lg);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space--md);
-  margin-bottom: var(--margin--lg);
-  padding: var(--padding--md);
-  border: var(--border--md);
-  border-radius: var(--radius--sm);
-  background: var(--bg--info);
-  color: var(--text);
   font-size: var(--font-size--sm);
   font-weight: var(--font-weight--extrabold);
   letter-spacing: var(--letter-spacing--sm);
@@ -562,14 +570,15 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .sonar-instructions {
+  --ui-border-color: var(--line);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--lg);
+  --ui-margin: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--padding--lg);
-  border: var(--border--lg);
-  border-radius: var(--radius--md);
-  background: var(--bg--info);
-  color: var(--text);
 }
 
 .sonar-instructions :deep(h4) {
@@ -729,14 +738,17 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .camera-side-card {
+  --ui-bg: var(--mission-bg-alt);
+  --ui-border-color: var(--mission-border);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--xl);
+  --ui-margin: 0;
+  --ui-color: var(--mission-text);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--padding--xl);
-  border: var(--border-width--lg) solid var(--mission-border);
-  border-radius: var(--radius--md);
-  background: var(--mission-bg-alt);
-  color: var(--mission-text);
 }
 
 /* Observation GIF swims off to the left when the 10 second window ends */
@@ -788,11 +800,13 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .drawing-instructions-card {
-  padding: var(--padding--xl);
-  border: var(--border--lg);
-  border-radius: var(--radius--md);
-  background: var(--bg--highlight);
-  color: var(--text);
+  --ui-bg: var(--bg--highlight);
+  --ui-border-color: var(--line);
+  --ui-border-width: var(--border-width--lg);
+  --ui-radius: var(--radius--md);
+  --ui-shadow: none;
+  --ui-padding: var(--padding--xl);
+  --ui-margin: 0;
 }
 
 .drawing-instructions-card :deep(h4) {
