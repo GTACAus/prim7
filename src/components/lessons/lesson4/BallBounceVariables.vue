@@ -11,6 +11,7 @@
 import { computed, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
 
 const independentOptions = [
   { value: "surface", text: "Type of surface" },
@@ -74,7 +75,14 @@ defineExpose({ reset, solved });
     <slot />
 
     <div class="ball-bounce-variables-table">
-      <div class="ball-bounce-variable-row">
+      <Card
+        class="ball-bounce-variable-row"
+        :background="{ color: 'bg--surface' }"
+        :border="{ radius: 'sm' }"
+        :shadow="{ size: 'none' }"
+        padding="lg"
+        margin="0"
+      >
         <div class="ball-bounce-variable-label">
           <strong>Independent variable</strong>
           <span>What is changed?</span>
@@ -87,9 +95,16 @@ defineExpose({ reset, solved });
             </option>
           </select>
         </div>
-      </div>
+      </Card>
 
-      <div class="ball-bounce-variable-row">
+      <Card
+        class="ball-bounce-variable-row"
+        :background="{ color: 'bg--surface' }"
+        :border="{ radius: 'sm' }"
+        :shadow="{ size: 'none' }"
+        padding="lg"
+        margin="0"
+      >
         <div class="ball-bounce-variable-label">
           <strong>Dependent variable</strong>
           <span>What is measured?</span>
@@ -102,9 +117,16 @@ defineExpose({ reset, solved });
             </option>
           </select>
         </div>
-      </div>
+      </Card>
 
-      <div class="ball-bounce-variable-row">
+      <Card
+        class="ball-bounce-variable-row"
+        :background="{ color: 'bg--surface' }"
+        :border="{ radius: 'sm' }"
+        :shadow="{ size: 'none' }"
+        padding="lg"
+        margin="0"
+      >
         <div class="ball-bounce-variable-label">
           <strong>Controlled variables</strong>
           <span>What must stay the same?</span>
@@ -115,13 +137,18 @@ defineExpose({ reset, solved });
             {{ o.text }}
           </label>
         </div>
-      </div>
+      </Card>
     </div>
 
-    <div
+    <Card
       v-if="checked"
       class="variable-feedback ball-bounce-variables-feedback pdf-exclude"
       :class="correct ? 'feedback-success' : 'feedback-try-again'"
+      :background="{ color: correct ? 'bg--success' : 'bg--danger' }"
+      :border="{ radius: 'sm' }"
+      :shadow="{ size: 'none' }"
+      padding="lg"
+      margin="lg 0 0"
       role="status"
       aria-live="polite"
     >
@@ -130,7 +157,7 @@ defineExpose({ reset, solved });
           ? "Correct! You identified the variables in the ball-bounce fair test."
           : "Not quite. Check what is changed, what is measured, and what needs to stay the same."
       }}
-    </div>
+    </Card>
 
     <div class="reset-button-container">
       <Button v-if="!solved" @click="checked = true">Check Answers</Button>
@@ -142,45 +169,38 @@ defineExpose({ reset, solved });
 <style scoped>
 .ball-bounce-variables-table {
   display: grid;
-  gap: 12px;
+  gap: var(--space--md);
 
-  margin-top: 18px;
+  margin-top: var(--margin--lg);
 }
 
 .ball-bounce-variable-row {
   display: grid;
   grid-template-columns: 220px 1fr;
-  gap: 16px;
+  gap: var(--space--lg);
   align-items: center;
-
-  padding: 16px;
-
-  background: white;
-
-  border: 2px solid var(--line);
-  border-radius: 14px;
 }
 
 .ball-bounce-variable-label {
   display: grid;
-  gap: 3px;
+  gap: var(--space--xs);
 }
 
 .ball-bounce-variable-label span {
   color: var(--text--muted);
-  font-size: 0.9rem;
+  font-size: var(--font-size--sm);
 }
 
 .ball-bounce-variable-answer select {
   width: 100%;
   min-height: 46px;
-  padding: 9px 12px;
+  padding: var(--padding--sm) var(--padding--md);
 
-  background: var(--paper);
+  background: var(--bg--card);
   color: var(--text);
 
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   font: inherit;
 }
@@ -189,41 +209,31 @@ defineExpose({ reset, solved });
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space--md);
 }
 
 .ball-bounce-controlled-options label {
-  flex: 0 1 calc(50% - 5px);
+  flex: 0 1 calc(50% - var(--space--md) / 2);
   box-sizing: border-box;
 
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space--sm);
 
-  padding: 10px 12px;
+  padding: var(--padding--md);
 
-  background: var(--yellow--soft);
+  background: var(--bg--highlight);
 
-  border: 2px solid var(--line);
-  border-radius: 10px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 
   cursor: pointer;
-}
-
-.ball-bounce-variables-feedback {
-  margin-top: 18px;
-  padding: 14px 16px;
-
-  border: 2px solid var(--line);
-  border-radius: 14px;
-
-  background: var(--blue--soft);
 }
 
 .reset-button-container {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space--md);
 }
 
 @media (max-width: 700px) {

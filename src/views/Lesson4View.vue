@@ -8,6 +8,7 @@ import LessonCard from "@/components/content/LessonCard.vue";
 import Grid from "@/components/layout/Grid.vue";
 import Card from "@/components/ui/Card.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
+import Pill from "@/components/ui/Pill.vue";
 import Callout from "@/components/ui/Callout.vue";
 import StopAndCheck from "@/components/content/StopAndCheck.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
@@ -91,7 +92,7 @@ const predictionActivity = ref(null);
         Practice what you have learned by doing a ball bounce experiment
 
         <template #mission>
-          <LessonCard :accent="{ color: 'orange' }">
+          <LessonCard :accent="{ color: 'line--danger' }">
             <template #eyebrow>
               <p>Learning intention</p>
             </template>
@@ -125,7 +126,7 @@ const predictionActivity = ref(null);
           </LessonCard>
 
           <Grid :cols="2" gap="lg">
-            <LessonCard :accent="{ color: 'orange' }">
+            <LessonCard :accent="{ color: 'line--danger' }">
               <template #eyebrow>
                 <p>Think like a scientist</p>
               </template>
@@ -168,7 +169,7 @@ const predictionActivity = ref(null);
               </template>
             </LessonCard>
 
-            <LessonCard :accent="{ color: 'purple' }">
+            <LessonCard :accent="{ color: 'line--accent' }">
               <template #eyebrow>
                 <p>Think like a scientist</p>
               </template>
@@ -232,14 +233,30 @@ const predictionActivity = ref(null);
         class="step-sections pdf-page-break"
         :background="{ color: 'bg--surface' }"
       >
-        <h2 class="step-heading-title">Practice planning a fair test</h2>
+        <Pill
+          tag="h2"
+          class="step-heading-title"
+          :background="{ color: 'bg--highlight--strong' }"
+          :text="{ color: 'text', size: 'sm' }"
+          :border="{ radius: 'sm' }"
+          padding="sm lg"
+          >Practice planning a fair test</Pill
+        >
         <!-- ==================================================
              1. SETUP AND VARIABLES
              ================================================== -->
         <Section name="ball-bounce-variables" :show-complete-note="false">
-          <div class="step-card setup-card">
+          <Card
+            class="step-card setup-card"
+            :background="{ color: 'bg--card' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            :accent="{ color: 'line--info', top: 'xl' }"
+          >
             <div class="step-heading">
-              <span>1</span>
+              <NumberBadge :background="{ color: 'bg--info--strong' }"
+                >1</NumberBadge
+              >
               <div>
                 <h3>Look at the diagram showing a ball bounce fair test</h3>
               </div>
@@ -252,30 +269,45 @@ const predictionActivity = ref(null);
             <div class="ball-bounce-setup-image">
               <img :src="ballBounceImg" alt="Ball bounce experiment setup" />
             </div>
-          </div>
-          <BallBounceVariables
-            name="ball-bounce-variables"
+          </Card>
+          <Card
             class="step-card variables-card"
+            :background="{ color: 'bg--card' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            :accent="{ color: 'line--highlight', top: 'xl' }"
           >
-            <div class="step-heading">
-              <span>2</span>
-              <div>
-                <h3>Identify the variables in the ball bounce fair test</h3>
+            <BallBounceVariables name="ball-bounce-variables">
+              <div class="step-heading">
+                <NumberBadge :background="{ color: 'bg--info--strong' }"
+                  >2</NumberBadge
+                >
+                <div>
+                  <h3>Identify the variables in the ball bounce fair test</h3>
+                </div>
               </div>
-            </div>
-            <p class="step-instruction">
-              Complete the table to identify what is changed, what is measured,
-              and what needs to stay the same.
-            </p>
-          </BallBounceVariables>
+              <p class="step-instruction">
+                Complete the table to identify what is changed, what is
+                measured, and what needs to stay the same.
+              </p>
+            </BallBounceVariables>
+          </Card>
         </Section>
         <!-- ==================================================
              2. TESTABLE QUESTION, PREDICTION, WHY REPEAT
              ================================================== -->
         <Section name="ball-bounce-planning" :show-complete-note="false">
-          <div class="step-card planning-card">
+          <Card
+            class="step-card planning-card"
+            :background="{ color: 'bg--card' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            :accent="{ color: 'line--accent', top: 'xl' }"
+          >
             <div class="step-heading">
-              <span>3</span>
+              <NumberBadge :background="{ color: 'bg--info--strong' }"
+                >3</NumberBadge
+              >
               <div>
                 <h3>
                   Write a testable question for this ball bounce experiment
@@ -306,7 +338,9 @@ const predictionActivity = ref(null);
             >
               <template #before>
                 <div class="step-heading step-divider prediction-heading">
-                  <span>4</span>
+                  <NumberBadge :background="{ color: 'bg--accent--alt' }"
+                    >4</NumberBadge
+                  >
                   <div>
                     <h3>Make a reasoned prediction</h3>
                   </div>
@@ -321,7 +355,14 @@ const predictionActivity = ref(null);
               class="repeat-tests-inline step-divider pop-in"
             >
               <div class="repeat-tests-card">
-                <div class="repeat-tests-explanation">
+                <Card
+                  class="repeat-tests-explanation"
+                  :background="{ color: 'bg--surface' }"
+                  :border="{ radius: 'md' }"
+                  :shadow="{ size: 'sm' }"
+                  :accent="{ color: 'line--info', top: 'xl' }"
+                  margin="0"
+                >
                   <h3>Why do we repeat a fair test 3 times?</h3>
                   <p>
                     In a fair test, we repeat each test
@@ -335,8 +376,15 @@ const predictionActivity = ref(null);
                     <li>Spot any strange results.</li>
                     <li>Make the results more reliable and trustworthy.</li>
                   </ul>
-                </div>
-                <div class="repeat-tests-example">
+                </Card>
+                <Card
+                  class="repeat-tests-example"
+                  :background="{ color: 'bg--surface' }"
+                  :border="{ radius: 'md' }"
+                  :shadow="{ size: 'sm' }"
+                  :accent="{ color: 'line--highlight', top: 'xl' }"
+                  margin="0"
+                >
                   <h3>The student repeated the fair test 3 times.</h3>
                   <p>
                     Look at the results for three repeats on the soft surface.
@@ -347,7 +395,7 @@ const predictionActivity = ref(null);
                     :src="repeatTestsImg"
                     alt="Diagram showing three table tennis-ball bounce tests on grass, with one unusual result"
                   />
-                </div>
+                </Card>
               </div>
               <StopAndCheck name="why-repeat-check">
                 <template #content>
@@ -371,24 +419,34 @@ const predictionActivity = ref(null);
                 </template>
               </StopAndCheck>
             </div>
-          </div>
+          </Card>
         </Section>
         <!-- ==================================================
              3. OBSERVE, RECORD, INTERPRET
              ================================================== -->
         <Section name="ball-bounce-tests" :show-complete-note="false">
-          <BallBounceTable class="step-card tests-card">
-            <div class="step-heading observation-heading">
-              <span>5</span>
-              <div>
-                <h3>Record results for the ball bounce fair test</h3>
+          <Card
+            class="step-card tests-card"
+            :background="{ color: 'bg--card' }"
+            :border="{ radius: 'md' }"
+            :shadow="{ size: 'sm' }"
+            :accent="{ color: 'line--highlight--alt', top: 'xl' }"
+          >
+            <BallBounceTable>
+              <div class="step-heading observation-heading">
+                <NumberBadge :background="{ color: 'bg--success' }"
+                  >5</NumberBadge
+                >
+                <div>
+                  <h3>Record results for the ball bounce fair test</h3>
+                </div>
               </div>
-            </div>
-            <p class="step-instruction">
-              Watch both videos and record the number of bounces from each test
-              in your data table below.
-            </p>
-          </BallBounceTable>
+              <p class="step-instruction">
+                Watch both videos and record the number of bounces from each
+                test in your data table below.
+              </p>
+            </BallBounceTable>
+          </Card>
         </Section>
       </Card>
     </template>
@@ -403,13 +461,13 @@ const predictionActivity = ref(null);
     /* padding: 0; */
     position: relative;
 
-    margin-bottom: 38px;
-    padding: 28px;
+    margin-bottom: var(--space--2xl);
+    padding: var(--padding--xl);
 
     animation: pop-fade-in 0.5s ease;
   }
   /* the sections inside keep the card colour, not the nested-card surface */
-  .step-sections > * {
+  .step-sections > .section {
     background: var(--bg--card);
     border: none;
     box-shadow: none;
@@ -418,59 +476,16 @@ const predictionActivity = ref(null);
   }
 
   .step-heading-title {
-    display: inline-block;
-    align-items: center;
-
-    margin: -8px 0 22px;
-    padding: 9px 18px;
-
-    background: var(--yellow);
-    color: var(--text);
-
-    border: 2px solid var(--line);
-    border-radius: 12px;
-
-    box-shadow: 0 3px 0 var(--line);
-
-    font-size: 0.84rem;
-    font-weight: 700;
-    letter-spacing: 0.035em;
-    text-transform: uppercase;
+    margin: -8px 0 var(--margin--xl);
   }
 
   /* ---------- Step cards ---------- */
 
-  .step-card {
-    margin-bottom: 20px;
-    padding: 24px;
-
-    background: var(--paper);
-    border: 2px solid var(--line);
-    border-radius: 20px;
-    box-shadow: var(--shadow--sm);
-  }
-
-  .step-card.setup-card {
-    border-top: 8px solid var(--blue);
-  }
-
-  .step-card.variables-card {
-    border-top: 8px solid var(--yellow);
-  }
-
-  .step-card.planning-card {
-    border-top: 8px solid var(--purple);
-  }
-
-  .step-card.tests-card {
-    border-top: 8px solid var(--mint);
-  }
-
   /* separates the stages inside one card */
   .step-divider {
-    margin-top: 28px;
-    padding-top: 28px;
-    border-top: 2px dashed var(--line);
+    margin-top: var(--margin--xl);
+    padding-top: var(--padding--xl);
+    border-top: var(--border-width--md) dashed var(--line);
   }
 
   /* ---------- Step headings ---------- */
@@ -478,43 +493,18 @@ const predictionActivity = ref(null);
   .step-heading {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-  }
-
-  .step-heading > span {
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-
-    min-width: 38px;
-    height: 38px;
-    padding: 0 8px;
-    box-sizing: border-box;
-
-    background: var(--blue);
-    border: 2px solid var(--line);
-    border-radius: 999px;
-
-    font-weight: 700;
-  }
-
-  .step-heading.prediction-heading > span {
-    background: var(--lavender);
-  }
-
-  .step-heading.observation-heading > span {
-    background: var(--green--soft);
+    gap: var(--space--md);
+    margin-bottom: var(--margin--sm);
   }
 
   .step-heading h3 {
     margin: 0;
     color: var(--text);
-    font-size: 1.15rem;
+    font-size: var(--font-size--lg);
   }
 
   .step-instruction {
-    margin: 0 0 18px 50px;
+    margin: 0 0 var(--margin--lg) 50px;
     color: var(--text--muted);
     line-height: 1.5;
   }
@@ -522,15 +512,15 @@ const predictionActivity = ref(null);
   /* ---------- Setup image ---------- */
 
   .ball-bounce-setup-image {
-    margin-top: 18px;
+    margin-top: var(--margin--lg);
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: var(--blue--soft);
-    border: 2px dashed var(--line);
-    border-radius: 16px;
+    background: var(--bg--info);
+    border: var(--border-width--md) dashed var(--line);
+    border-radius: var(--radius--md);
   }
 
   .ball-bounce-setup-image img {
@@ -538,7 +528,7 @@ const predictionActivity = ref(null);
     width: 100%;
     max-width: 700px;
     height: auto;
-    border-radius: 12px;
+    border-radius: var(--radius--sm);
   }
 
   /* ---------- Why repeat each test ---------- */
@@ -546,53 +536,35 @@ const predictionActivity = ref(null);
   .repeat-tests-card {
     display: grid;
     grid-template-columns: 1fr 3fr;
-    gap: 18px;
-  }
-
-  .repeat-tests-explanation,
-  .repeat-tests-example {
-    padding: 22px;
-
-    background: white;
-    border: 2px solid var(--line);
-    border-radius: 18px;
-    box-shadow: var(--shadow--sm);
-  }
-
-  .repeat-tests-explanation {
-    border-top: 8px solid var(--blue);
-  }
-
-  .repeat-tests-example {
-    border-top: 8px solid var(--yellow);
+    gap: var(--space--lg);
   }
 
   .repeat-tests-explanation p,
   .repeat-tests-example p {
-    margin: 0 0 12px;
+    margin: 0 0 var(--margin--md);
     line-height: 1.55;
   }
 
   .repeat-tests-explanation ul {
-    margin: 12px 0 0;
-    padding-left: 24px;
+    margin: var(--margin--md) 0 0;
+    padding-left: var(--padding--xl);
   }
 
   .repeat-tests-explanation li {
-    margin-bottom: 9px;
+    margin-bottom: var(--margin--sm);
     line-height: 1.45;
   }
 
   .repeat-tests-example h3 {
-    margin: 4px 0 12px;
+    margin: var(--space--xs) 0 var(--margin--md);
   }
 
   .repeat-tests-image {
     display: block;
     width: 100%;
-    margin: 18px auto 0;
-    border: 2px solid var(--line);
-    border-radius: 14px;
+    margin: var(--margin--lg) auto 0;
+    border: var(--border--md);
+    border-radius: var(--radius--sm);
   }
 
   @media (max-width: 900px) {
@@ -603,7 +575,7 @@ const predictionActivity = ref(null);
 
   @media (max-width: 700px) {
     .step-card {
-      padding: 18px;
+      padding: var(--padding--lg);
     }
 
     .step-instruction {
@@ -614,8 +586,8 @@ const predictionActivity = ref(null);
   /* Save my work (PDF): the whole introduction fits on the first page */
   &.pdf-export .lesson-intro {
     .objective-list > li {
-      padding-top: 8px;
-      padding-bottom: 8px;
+      padding-top: var(--padding--sm);
+      padding-bottom: var(--padding--sm);
     }
 
     /* the number badge, centred in its row */
@@ -624,24 +596,24 @@ const predictionActivity = ref(null);
     }
 
     .learning-objective-text {
-      padding: 8px 12px;
+      padding: var(--padding--sm) var(--padding--md);
     }
 
     .observation-card {
-      font-size: 14px;
+      font-size: var(--font-size--sm);
 
       h2 {
-        font-size: 20px;
+        font-size: var(--font-size--lg);
       }
 
       p,
       .formula-step {
-        font-size: 14px;
+        font-size: var(--font-size--sm);
       }
     }
 
     .formula-step {
-      padding: 8px 10px;
+      padding: var(--padding--sm) var(--padding--md);
     }
   }
 }

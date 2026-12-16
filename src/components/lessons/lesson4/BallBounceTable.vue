@@ -21,6 +21,7 @@ import Activity from "@/components/activities/Activity.vue";
 import PredictionCheck from "@/components/activities/PredictionCheck.vue";
 import StudentEntry from "@/components/ui/StudentEntry.vue";
 import Button from "@/components/ui/Button.vue";
+import Card from "@/components/ui/Card.vue";
 import LessonEndCard from "@/components/content/LessonEndCard.vue";
 import { openVideo } from "@/composables/useModal.js";
 
@@ -47,7 +48,7 @@ const panel = ref(null);
 async function watchVideo(video) {
   playing.value = video;
   await nextTick();
-  panel.value?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  panel.value?.$el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 /* ---------- the table ---------- */
@@ -150,10 +151,18 @@ defineExpose({ reset });
     <slot />
 
     <div class="ball-bounce-video-grid">
-      <div
-        v-for="video in videos"
+      <Card
+        v-for="(video, i) in videos"
         :key="video.title"
         class="ball-bounce-video-card"
+        :background="{ color: 'bg--surface' }"
+        :border="{ radius: 'md' }"
+        :shadow="{ size: 'none' }"
+        :accent="{
+          color: i === 0 ? 'line--danger' : 'line--success',
+          top: 'xl',
+        }"
+        margin="0"
       >
         <p class="ball-bounce-video-label">{{ video.label }}</p>
         <h3>{{ video.title }}</h3>
@@ -165,10 +174,18 @@ defineExpose({ reset });
         >
           Watch
         </Button>
-      </div>
+      </Card>
     </div>
 
-    <div v-if="playing" ref="panel" class="video-dropdown-panel">
+    <Card
+      v-if="playing"
+      ref="panel"
+      class="video-dropdown-panel"
+      :background="{ color: 'bg--card' }"
+      :border="{ radius: 'md' }"
+      :shadow="{ size: 'sm' }"
+      padding="lg"
+    >
       <div class="video-dropdown-header">
         <h2>{{ playing.videoTitle }}</h2>
         <Button
@@ -186,7 +203,7 @@ defineExpose({ reset });
       >
         Your browser does not support video playback.
       </video>
-    </div>
+    </Card>
 
     <div class="data-table-card bounce-table-card">
       <div class="custom-table-note">
@@ -339,7 +356,14 @@ defineExpose({ reset });
       <h3>Use your averages to interpret the results</h3>
 
       <div class="ball-bounce-interpretation">
-        <div class="ball-bounce-interpretation-row">
+        <Card
+          class="ball-bounce-interpretation-row"
+          :background="{ color: 'bg--info' }"
+          :border="{ radius: 'sm' }"
+          :shadow="{ size: 'none' }"
+          padding="lg"
+          margin="0"
+        >
           <span
             >The average number of bounces on a
             <strong>hard surface</strong> was</span
@@ -354,9 +378,16 @@ defineExpose({ reset });
             list-class="table-result-list"
           />
           <span>bounces.</span>
-        </div>
+        </Card>
 
-        <div class="ball-bounce-interpretation-row">
+        <Card
+          class="ball-bounce-interpretation-row"
+          :background="{ color: 'bg--info' }"
+          :border="{ radius: 'sm' }"
+          :shadow="{ size: 'none' }"
+          padding="lg"
+          margin="0"
+        >
           <span
             >The average number of bounces on a
             <strong>soft surface</strong> was</span
@@ -371,7 +402,7 @@ defineExpose({ reset });
             list-class="table-result-list"
           />
           <span>bounces.</span>
-        </div>
+        </Card>
       </div>
     </PredictionCheck>
 
@@ -393,30 +424,17 @@ defineExpose({ reset });
 .ball-bounce-video-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 16px 0 30px;
+  gap: var(--space--lg);
+  margin: var(--margin--lg) 0 var(--margin--xl);
 }
 
 .ball-bounce-video-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 22px;
-
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 18px;
+  gap: var(--space--sm);
 
   text-align: center;
-}
-
-.ball-bounce-video-card:first-child {
-  border-top: 8px solid var(--orange);
-}
-
-.ball-bounce-video-card:last-child {
-  border-top: 8px solid var(--green);
 }
 
 .ball-bounce-video-card h3 {
@@ -424,29 +442,22 @@ defineExpose({ reset });
 }
 
 .ball-bounce-video-card > p:not(.ball-bounce-video-label) {
-  margin: 0 0 8px;
+  margin: 0 0 var(--margin--sm);
   color: var(--text--muted);
   line-height: 1.45;
 }
 
 .ball-bounce-video-label {
   margin: 0;
-  color: var(--purple);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--text--accent);
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
 .video-dropdown-panel {
   width: 100%;
-  margin: 0 0 24px;
-  padding: 18px;
-
-  background: var(--paper);
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow--sm);
 
   box-sizing: border-box;
   animation: pop-fade-in 0.3s ease;
@@ -456,8 +467,8 @@ defineExpose({ reset });
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: var(--space--lg);
+  margin-bottom: var(--margin--lg);
 }
 
 .video-dropdown-header h2 {
@@ -467,14 +478,14 @@ defineExpose({ reset });
 .video-modal-player {
   display: block;
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--radius--sm);
 }
 
 /* ---------- Table ---------- */
 
 .bounce-table-card .experiment-table th,
 .bounce-table-card .experiment-table td {
-  padding: 9px;
+  padding: var(--padding--sm);
 }
 
 .bounce-table-card .independent-value {
@@ -502,15 +513,15 @@ defineExpose({ reset });
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  padding: 9px 11px;
+  padding: var(--padding--sm) var(--padding--md);
   box-sizing: border-box;
 
-  background: var(--paper);
-  border: 2px dashed var(--line);
-  border-radius: 12px;
+  background: var(--bg--card);
+  border: var(--border-width--md) dashed var(--line);
+  border-radius: var(--radius--sm);
 
   color: var(--text--muted);
-  font-weight: 600;
+  font-weight: var(--font-weight--semibold);
   cursor: default;
   user-select: none;
 }
@@ -520,7 +531,7 @@ defineExpose({ reset });
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space--md);
 }
 
 .bounce-dependent .table-heading-fields > :first-child {
@@ -532,26 +543,26 @@ defineExpose({ reset });
 .bounce-dependent .no-units-box {
   flex: 0 0 auto;
   min-height: 40px;
-  padding: 6px 10px;
-  font-size: 0.8rem;
+  padding: var(--padding--sm) var(--padding--md);
+  font-size: var(--font-size--sm);
   white-space: nowrap;
 }
 
 .bounce-table-card .custom-table-note {
-  background-color: var(--paper);
+  background-color: var(--bg--card);
 }
 
 .bounce-table-card .reset-button-container {
-  margin-top: 16px;
+  margin-top: var(--margin--lg);
 }
 
 /* ---------- Interpretation ---------- */
 
 .ball-bounce-interpretation {
   display: grid;
-  gap: 14px;
+  gap: var(--space--lg);
   width: 100%;
-  margin-top: 10px;
+  margin-top: var(--margin--md);
 }
 
 .ball-bounce-interpretation-row {
@@ -559,12 +570,7 @@ defineExpose({ reset });
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px 16px;
-
-  background: var(--blue--soft);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  gap: var(--space--sm);
 
   line-height: 1.5;
 }
@@ -579,19 +585,19 @@ defineExpose({ reset });
   .bounce-table-card .experiment-table th,
   .bounce-table-card .experiment-table td {
     height: 82px;
-    padding: 7px;
+    padding: var(--padding--sm);
   }
 
   .bounce-table-card :deep(.table-text-input),
   .bounce-table-card :deep(.table-number-input) {
-    font-size: 0.9rem;
+    font-size: var(--font-size--sm);
   }
 
   .bounce-table-card .average-button {
     min-width: 0;
     width: 100%;
-    padding: 9px 8px;
-    font-size: 0.86rem;
+    padding: var(--padding--sm);
+    font-size: var(--font-size--sm);
   }
 }
 
@@ -604,19 +610,19 @@ defineExpose({ reset });
 
 <style scoped>
 .custom-table-note {
-  margin: 0 0 7px !important;
-  padding: 0 12px;
+  margin: 0 0 var(--margin--sm) !important;
+  padding: 0 var(--padding--md);
   align-self: flex-end;
 
   color: var(--text);
-  background-color: var(--orange--soft);
-  border: 2px solid var(--orange);
-  border-left: 7px solid var(--orange);
-  border-radius: 10px;
+  background-color: var(--bg--danger);
+  border: var(--border-width--md) solid var(--line--danger);
+  border-left: var(--border-width--xl--bold) solid var(--line--danger);
+  border-radius: var(--radius--sm);
 
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--bold);
+  letter-spacing: var(--letter-spacing--sm);
   text-transform: uppercase;
 }
 
@@ -626,10 +632,10 @@ defineExpose({ reset });
   keeps normal sentence case.
 */
 .custom-table-note-detail {
-  margin-top: 4px;
+  margin-top: var(--space--xs);
 
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--semibold);
   letter-spacing: normal;
   text-transform: none;
 }
@@ -640,7 +646,7 @@ defineExpose({ reset });
    styles in styles/pages/data-tables.css) */
 :deep(.table-text-input) {
   min-height: 46px;
-  padding: 9px 11px;
+  padding: var(--padding--sm) var(--padding--md);
 }
 
 :deep(.table-text-input::placeholder) {
