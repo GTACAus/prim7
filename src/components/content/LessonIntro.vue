@@ -100,9 +100,9 @@ defineProps({
               :shadow="{ size: 'soft', color: 'line--soft' }"
               margin="0 0 md"
             >
-              <NumberBadge size="sm" class="objective-number">{{
-                i + 1
-              }}</NumberBadge>
+              <NumberBadge size="sm" class="objective-number">
+                {{ i + 1 }}
+              </NumberBadge>
               <div v-html="item"></div>
             </Card>
           </ol>

@@ -116,7 +116,7 @@ function onClick(event) {
       :aria-label="ariaLabel"
       @click="onClick"
     >
-      <rect x="0" y="0" width="760" height="500" rx="18" fill="white" />
+      <rect x="0" y="0" width="760" height="500" rx="18" style="fill: var(--bg--surface)" />
 
       <g :class="[scaleClass, { visible: scaleVisible }]" aria-hidden="true">
         <!-- grid -->

@@ -48,6 +48,7 @@ import MultipleChoice from "./MultipleChoice.vue";
 import McQuestion from "./McQuestion.vue";
 import McChoice from "./McChoice.vue";
 import Callout from "@/components/ui/Callout.vue";
+import { feedbackRole } from "@/utils/feedbackRole.js";
 
 const FINAL = "support";
 
@@ -150,10 +151,13 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
           </McChoice>
         </div>
 
-        <div
+        <Callout
           v-if="feedbackFor(answered, correct)"
           class="challenge-feedback"
           :class="feedbackFor(answered, correct).variant"
+          :background="{ color: `bg--${feedbackRole(feedbackFor(answered, correct).variant)}` }"
+          :accent="{ color: `line--${feedbackRole(feedbackFor(answered, correct).variant)}`, left: 'xl' }"
+          margin="xs 0 0"
           role="status"
           aria-live="polite"
         >
@@ -161,7 +165,7 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
             {{ feedbackFor(answered, correct).title }}
           </strong>
           {{ feedbackFor(answered, correct).text }}
-        </div>
+        </Callout>
       </McQuestion>
     </div>
   </MultipleChoice>
@@ -288,14 +292,6 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 }
 
 .challenge-feedback {
-  margin-top: var(--space--xs);
-  padding: var(--padding--md) var(--padding--lg);
-
-  background: var(--bg--info);
-  border: var(--border--md);
-  border-left: var(--border-width--xl--bold) solid var(--line--info);
-  border-radius: var(--radius--sm);
-
   text-align: left;
   line-height: 1.45;
 }
@@ -303,16 +299,6 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 .challenge-feedback strong {
   display: block;
   margin-bottom: var(--space--xs);
-}
-
-.challenge-feedback.success {
-  background: var(--bg--success);
-  border-left-color: var(--line--success);
-}
-
-.challenge-feedback.try-again {
-  background: var(--bg--danger);
-  border-left-color: var(--line--danger);
 }
 
 @keyframes prediction-buzz {

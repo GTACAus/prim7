@@ -28,6 +28,8 @@ import PairedBarGraph from "./PairedBarGraph.vue";
 import AnalysisQuestions from "./AnalysisQuestions.vue";
 import { BOTH_SITES, formatNumber } from "./barGraph.js";
 import { openPDF } from "@/composables/useModal.js";
+import Callout from "@/components/ui/Callout.vue";
+import Card from "@/components/ui/Card.vue";
 
 const emit = defineEmits(["reset"]);
 
@@ -263,15 +265,28 @@ defineExpose({ sectionClass });
       <template #header>
         <h3>Build the bars for each animal in both sites</h3>
       </template>
-      <div v-if="checkMessage && !barsDone" class="challenge-feedback try-again" role="status">
+      <Callout
+        v-if="checkMessage && !barsDone"
+        class="challenge-feedback try-again"
+        role="status"
+        :background="{ color: 'bg--danger' }"
+        :accent="{ color: 'line--danger', left: 'xl' }"
+        margin="lg 0 xl"
+      >
         {{ checkMessage }}
-      </div>
+      </Callout>
       <template #complete>
-        <div class="partd-builder-complete">
+        <Callout
+          class="partd-builder-complete"
+          :background="{ color: 'bg--success' }"
+          :accent="{ color: 'line--success', left: 'xl' }"
+          padding="lg"
+          margin="lg 0 0"
+        >
           <strong>Both sites are on the graph.</strong><br />
           Each animal now has a Site 1 bar and a Site 2 bar, so you can compare
           the sites directly.
-        </div>
+        </Callout>
       </template>
     </BarSliders>
 
@@ -384,7 +399,15 @@ defineExpose({ sectionClass });
       >
         <template v-for="(group, g) in MORE_LESS" :key="g">
           <div class="more-less-question">
-            <div class="more-less-items">
+            <Card
+              class="more-less-items"
+              :background="{ color: 'bg--surface' }"
+              :border="{ radius: 'sm' }"
+              :shadow="{ size: 'md' }"
+              :accent="{ color: 'line--success', top: 'lg' }"
+              padding="md"
+              margin="0 0 xs"
+            >
               <McQuestion
                 v-for="q in group"
                 :key="q.name"
@@ -405,7 +428,7 @@ defineExpose({ sectionClass });
                   >
                 </div>
               </McQuestion>
-            </div>
+            </Card>
           </div>
 
           <div
@@ -426,7 +449,13 @@ defineExpose({ sectionClass });
         </template>
       </MultipleChoice>
 
-      <div class="project-learn-block more-less-protect-block">
+      <Callout
+        class="project-learn-block more-less-protect-block"
+        :background="{ color: 'bg--info' }"
+        :accent="{ color: 'line--info', left: 'xl' }"
+        padding="lg"
+        margin="0"
+      >
         <h4>
           What can we do to protect Leadbeater's Possum? Open the protection
           guide to learn more.
@@ -443,7 +472,7 @@ defineExpose({ sectionClass });
         >
           Open Protection Guide
         </Button>
-      </div>
+      </Callout>
     </template>
   </StopAndCheck>
 
@@ -472,12 +501,12 @@ defineExpose({ sectionClass });
 <style scoped>
 
 .partd-data-card {
-  margin-bottom: 18px;
+  margin-bottom: var(--margin--lg);
 }
 
 .partd-table-wrap {
   width: 100%;
-  margin-top: 12px;
+  margin-top: var(--margin--md);
   overflow-x: auto;
 }
 
@@ -491,26 +520,20 @@ defineExpose({ sectionClass });
 .partd-data-table :deep(td:first-child) {
   width: 48%;
   text-align: left;
-  font-weight: 700;
+  font-weight: var(--font-weight--bold);
 }
 
 .partd-data-table :deep(th:nth-child(2)),
 .partd-data-table :deep(td:nth-child(2)) {
-  background: rgba(192, 173, 255, 0.18);
+  background: color-mix(in srgb, var(--bg--accent--alt) 18%, transparent);
 }
 
 /* the header cell is purple, from graphs.css (.practice-table th:last-child) */
 .partd-data-table :deep(td:nth-child(3)) {
-  background: rgba(215, 245, 233, 0.62);
+  background: color-mix(in srgb, var(--bg--success) 62%, transparent);
 }
 
 .partd-builder-complete {
-  margin-top: 14px;
-  padding: 14px 16px;
-  background: var(--green--soft);
-  border: 2px solid var(--line);
-  border-left: 8px solid var(--green);
-  border-radius: 14px;
   line-height: 1.5;
 }
 
@@ -520,20 +543,20 @@ defineExpose({ sectionClass });
 
 .partd-graph-card {
   overflow: hidden;
-  margin-top: 18px;
+  margin-top: var(--margin--lg);
 }
 
 .partd-swatch.site1 {
-  background: var(--lavender);
+  background: var(--bg--accent--alt);
 }
 
 .partd-swatch.site2 {
-  background: var(--mint);
+  background: var(--bg--highlight--alt);
 }
 
 .partd-analysis-panel {
-  margin-top: 18px;
-  background: linear-gradient(to bottom, white, var(--blue--soft) 220%);
+  margin-top: var(--margin--lg);
+  background: linear-gradient(to bottom, var(--bg--surface), var(--bg--info) 220%);
 }
 
 .partd-analysis-panel[hidden],
@@ -547,7 +570,7 @@ defineExpose({ sectionClass });
   .partd-workbench {
     display: grid;
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr);
-    gap: 18px;
+    gap: var(--space--lg);
     align-items: start;
   }
   .partd-workbench > .partd-data-card {
@@ -567,13 +590,13 @@ defineExpose({ sectionClass });
     grid-row: 2;
     min-width: 0;
     align-self: start;
-    padding: 20px 24px 24px;
+    padding: var(--padding--xl) var(--padding--xl) var(--padding--xl);
   }
 }
 
 @media (max-width: 899px) {
   .partd-graph-card {
-    margin-top: 18px;
+    margin-top: var(--margin--lg);
   }
 }
 
@@ -584,7 +607,7 @@ defineExpose({ sectionClass });
 
 .stop-and-check-graph {
   width: min(760px, 100%);
-  margin: 0 auto 24px;
+  margin: 0 auto var(--margin--xl);
 }
 
 /*
@@ -605,50 +628,41 @@ defineExpose({ sectionClass });
 }
 
 .stop-and-check-graph :deep(.partd-site1-bar) {
-  fill: var(--lavender);
+  fill: var(--bg--accent--alt);
 }
 
 .stop-and-check-graph :deep(.partd-site2-bar) {
-  fill: var(--mint);
+  fill: var(--bg--highlight--alt);
 }
 
 .stop-and-check-graph :deep(.partd-value-label) {
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--extrabold);
   text-anchor: middle;
   opacity: 1;
 }
 
 .more-less-question {
-  margin: 0 0 20px;
+  margin: 0 0 var(--margin--xl);
   text-align: center;
 }
 
 .more-less-question-text {
-  margin: 0 0 14px;
-  font-weight: 600;
+  margin: 0 0 var(--margin--lg);
+  font-weight: var(--font-weight--semibold);
 }
 
 .more-less-items {
   display: flex;
   justify-content: center;
-  gap: 28px;
-
-  margin-bottom: 4px;
-  padding: 10px;
-
-  background: white;
-  border: 2px solid var(--line);
-  border-top: 6px solid var(--green);
-  box-shadow: 0 6px 0 var(--line);
-  border-radius: 10px;
+  gap: var(--space--xl);
 }
 
 .more-less-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--space--md);
 }
 
 .circle-image-placeholder {
@@ -656,10 +670,10 @@ defineExpose({ sectionClass });
   height: 96px;
   overflow: hidden;
 
-  border: 2px solid var(--line);
-  border-radius: 50%;
+  border: var(--border--md);
+  border-radius: var(--radius--round);
 
-  background: rgba(255, 255, 255, 0.72);
+  background: color-mix(in srgb, var(--bg--surface) 72%, transparent);
 }
 
 .circle-image-placeholder :deep(img) {
@@ -672,7 +686,7 @@ defineExpose({ sectionClass });
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space--sm);
 }
 
 .more-less-button {
@@ -680,13 +694,13 @@ defineExpose({ sectionClass });
   padding: var(--padding--md) var(--padding--xl);
 
   color: var(--text);
-  background: var(--green--soft);
+  background: var(--bg--success);
   border: var(--border--md);
   border-radius: var(--radius--sm);
   box-shadow: var(--shadow--sm);
 
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: var(--font-size--base);
   font-weight: var(--font-weight--bold);
   cursor: pointer;
 
@@ -698,18 +712,18 @@ defineExpose({ sectionClass });
 }
 
 .more-less-button:hover {
-  background: var(--purple--soft);
+  background: var(--bg--accent);
   transform: translateY(-2px);
   box-shadow: var(--shadow--md);
 }
 
 .more-less-button:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--line);
+  box-shadow: none;
 }
 
 .more-less-button.selected-answer {
-  color: var(--paper);
+  color: var(--text--on-accent);
   background: var(--button--hover);
   box-shadow: none;
   transform: translateY(3px);
@@ -722,8 +736,8 @@ defineExpose({ sectionClass });
 .more-less-site-images {
   display: flex;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: var(--space--lg);
+  margin-bottom: var(--margin--xl);
 }
 
 .more-less-site-card {
@@ -734,8 +748,8 @@ defineExpose({ sectionClass });
 }
 
 .more-less-site-card :deep(h4) {
-  margin: 0 0 8px;
-  font-size: 1rem;
+  margin: 0 0 var(--margin--sm);
+  font-size: var(--font-size--base);
 }
 
 .more-less-site-photo {
@@ -744,8 +758,8 @@ defineExpose({ sectionClass });
   width: 100%;
   height: 200px;
 
-  border: 2px solid var(--line);
-  border-radius: 12px;
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
 .more-less-site-photo :deep(img) {
@@ -763,7 +777,7 @@ defineExpose({ sectionClass });
 
 @media (max-width: 500px) {
   .more-less-items {
-    gap: 16px;
+    gap: var(--space--lg);
   }
   .circle-image-placeholder {
     width: 76px;
@@ -772,7 +786,7 @@ defineExpose({ sectionClass });
 }
 
 .more-less-protect-block {
-  margin-top: 22px;
+  margin-top: var(--margin--xl);
   text-align: center;
 }
 

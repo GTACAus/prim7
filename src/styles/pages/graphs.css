@@ -136,27 +136,14 @@
        own (scoped) feedback styles still win over them. */
     :where(.challenge-feedback) {
       min-height: 76px;
-      margin-top: var(--margin--lg);
-      margin-bottom: var(--margin--xl);
-      padding: var(--padding--md) var(--padding--lg);
-      background: var(--bg--info);
-      border: var(--border--md);
-      border-left: var(--border-width--xl--bold) solid var(--line--info);
-      border-radius: var(--radius--sm);
       line-height: 1.45;
     }
+
     :where(.challenge-feedback) strong {
       display: block;
       margin-bottom: var(--space--xs);
     }
-    :where(.challenge-feedback).success {
-      background: var(--bg--success);
-      border-left-color: var(--line--success);
-    }
-    :where(.challenge-feedback).try-again {
-      background: var(--bg--danger);
-      border-left-color: var(--line--danger);
-    }
+
     .practice-table {
       width: 100%;
       margin: var(--margin--md) 0 var(--margin--lg);
@@ -501,20 +488,13 @@
        PART C - INDEPENDENT BAR GRAPH PRACTICE
        Follow-up Project Possum survey.
        ================================================== */
-    .partc-story-card,
-    .partc-data-card,
     .partc-graph-card,
     .partc-control-card,
-    .partc-analysis-panel,
-    .partc-complete-card {
+    .partc-analysis-panel {
       background: var(--bg--surface);
       border: var(--border--lg);
       border-radius: var(--radius--md);
       box-shadow: var(--shadow--sm);
-    }
-
-    .partc-data-card {
-      padding: var(--padding--lg);
     }
 
     .partc-story-card {
@@ -522,9 +502,6 @@
       grid-template-columns: auto 1fr;
       gap: var(--space--lg);
       align-items: center;
-      margin-bottom: var(--margin--lg);
-      padding: var(--padding--lg) var(--padding--xl);
-      background: var(--bg--accent);
     }
 
     .partc-story-card h3,
@@ -561,7 +538,6 @@
        PART D - COMPARE SITE 1 AND SITE 2
        Students build both data sets on one paired bar graph.
        ================================================== */
-    .partd-intro-card,
     .partd-data-card,
     .partd-builder-card,
     .partd-graph-card,
@@ -573,17 +549,11 @@
       box-shadow: var(--shadow--sm);
     }
 
-    .partd-intro-card,
     .partd-data-card,
     .partd-builder-card,
     .partd-analysis-panel,
     .partd-complete-card {
       padding: var(--padding--md);
-    }
-
-    .partd-intro-card {
-      margin-bottom: var(--margin--lg);
-      background: var(--bg--accent);
     }
 
     .partd-intro-card h3,
@@ -783,21 +753,6 @@
 
     .project-question-grid {
       margin-top: var(--margin--lg);
-    }
-
-    .project-question-card {
-      padding: var(--padding--lg);
-      background: var(--bg--card);
-      border: var(--border--md);
-      border-radius: var(--radius--sm);
-    }
-
-    .project-question-card:first-child {
-      border-top: var(--border-width--xl--bold) solid var(--line--highlight);
-    }
-
-    .project-question-card:last-child {
-      border-top: var(--border-width--xl--bold) solid var(--line--accent--alt);
     }
 
     .project-question-card h4 {

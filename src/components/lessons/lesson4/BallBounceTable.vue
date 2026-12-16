@@ -567,10 +567,6 @@ defineExpose({ reset });
   white-space: nowrap;
 }
 
-.bounce-table-card .custom-table-note {
-  /* background-color: var(--bg--card); */
-}
-
 .bounce-table-card .reset-button-container {
   margin-top: var(--margin--lg);
 }

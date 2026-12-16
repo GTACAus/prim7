@@ -24,6 +24,8 @@ import BarGraphFrame from "./BarGraphFrame.vue";
 import BarSliders from "./BarSliders.vue";
 import AnalysisQuestions from "./AnalysisQuestions.vue";
 import { PLOT, SITE_2, CHOICE_CLASSES, barBox, yOf } from "./barGraph.js";
+import Callout from "@/components/ui/Callout.vue";
+import Card from "@/components/ui/Card.vue";
 
 const emit = defineEmits(["reset"]);
 
@@ -135,7 +137,14 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 
 <template>
   <div class="workbench partc-workbench">
-    <div class="partc-data-card">
+    <Card
+      class="partc-data-card"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'lg', radius: 'md' }"
+      :shadow="{ size: 'sm' }"
+      padding="lg"
+      margin="0 0 lg"
+    >
       <span class="challenge-step-label">Site 2 results · Three nights</span>
       <p>
         You counted the number of animals at <strong>Site 2</strong> over three
@@ -173,7 +182,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
           </tbody>
         </table>
       </div>
-    </div>
+    </Card>
 
     <DragDrop ref="axes" name="partc-axes" class="partc-build-grid" strict>
       <div class="graph-control-card partc-control-card">
@@ -328,22 +337,43 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
       >
     </AnalysisQuestions>
 
-    <div v-if="analysisDone" class="partc-complete-card pop-in">
+    <Card
+      v-if="analysisDone"
+      class="partc-complete-card pop-in"
+      :background="{ color: 'bg--surface' }"
+      :border="{ width: 'lg', radius: 'md' }"
+      :shadow="{ size: 'sm' }"
+      padding="lg"
+      margin="lg 0 0"
+    >
       <span class="challenge-step-label">Site 2 survey complete</span>
       <h3>You now have results from both sites</h3>
-      <p class="partc-result-statement">
+      <Callout
+        class="partc-result-statement"
+        tag="p"
+        :background="{ color: 'bg--success' }"
+        :accent="{ color: 'line--success', left: 'xl' }"
+        padding="lg"
+        margin="0"
+      >
         Leadbeater's Possums averaged <strong>6 at Site 1</strong> and
         <strong>1 at Site 2</strong>.
         <strong>Site 1 had more Leadbeater's Possums.</strong>
-      </p>
-      <p class="partc-next-hook">
+      </Callout>
+      <Callout
+        class="partc-next-hook"
+        tag="p"
+        :accent="{ color: 'line--highlight', left: 'xl' }"
+        padding="lg"
+        margin="0"
+      >
         <strong>You have now graphed Site 1 and Site 2.</strong><br />
         Next, you can place the bars for <strong>Site 1</strong> and
         <strong>Site 2</strong> on one bar graph.
         <br />
         This will make it easier to compare data from the two sites.
-      </p>
-    </div>
+      </Callout>
+    </Card>
   </div>
 
   <div class="reset-button-container">
@@ -354,33 +384,30 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 <style scoped>
 
 /* padding: graphs.css */
-.partc-data-card {
-  margin-bottom: 18px;
-}
 
 .partc-table-wrap {
   width: 100%;
-  margin-top: 14px;
+  margin-top: var(--margin--lg);
   overflow-x: auto;
 }
 
 .partc-average-cell {
-  background: var(--purple--soft) !important;
-  font-weight: 800;
+  background: var(--bg--accent) !important;
+  font-weight: var(--font-weight--extrabold);
 }
 
 .partc-build-grid {
   display: grid;
   grid-template-columns: minmax(260px, 0.82fr) minmax(420px, 1.4fr);
-  gap: 18px;
+  gap: var(--space--lg);
   align-items: start;
 }
 
 .partc-axis-bank {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 16px 0;
+  gap: var(--space--md);
+  margin: var(--margin--lg) 0;
 }
 
 .partc-axis-bank[hidden] {
@@ -407,30 +434,30 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 }
 
 .partc-unit-check {
-  margin: 14px 0;
-  padding: 14px;
-  background: var(--blue--soft);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  margin: var(--margin--lg) 0;
+  padding: var(--padding--lg);
+  background: var(--bg--info);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
 .partc-unit-check :deep(p) {
-  margin: 0 0 10px;
+  margin: 0 0 var(--margin--md);
   line-height: 1.45;
 }
 
 .partc-unit-buttons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space--sm);
 }
 
 .partc-slider-stage {
-  margin-top: 10px;
-  padding: 10px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-radius: 15px;
+  margin-top: var(--margin--md);
+  padding: var(--padding--md);
+  background: var(--bg--highlight);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
 .partc-slider-stage[hidden],
@@ -440,8 +467,8 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 }
 
 .partc-slider-stage :deep(h4) {
-  margin: 3px 0 5px;
-  font-size: 1.08rem;
+  margin: var(--space--xs) 0 var(--space--xs);
+  font-size: var(--font-size--base);
 }
 .partc-practice-bar {
   stroke: var(--line);
@@ -462,8 +489,8 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 
 .partc-value-label {
   opacity: 0;
-  font-size: 13px;
-  font-weight: 800;
+  font-size: var(--font-size--sm);
+  font-weight: var(--font-weight--extrabold);
   text-anchor: middle;
   transition: opacity 0.25s ease;
 }
@@ -473,22 +500,17 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 }
 
 :deep(.partc-category-label.complete) {
-  fill: var(--green);
-  font-weight: 800;
+  fill: var(--bg--success--strong);
+  font-weight: var(--font-weight--extrabold);
 }
 
 .partc-practice-bar.analysis-highlight {
-  stroke: var(--purple);
+  stroke: var(--line--accent);
   stroke-width: 6;
-  filter: drop-shadow(0 3px 0 rgba(48, 51, 47, 0.16));
+  filter: drop-shadow(0 var(--shadow--size--soft) 0 var(--line--soft));
 }
 
 .partc-analysis-panel,
-.partc-complete-card {
-  margin-top: 18px;
-  padding: 18px;
-}
-
 :deep(.partc-analysis-question[hidden]),
 .partc-complete-card[hidden] {
   display: none !important;
@@ -500,33 +522,18 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
    parent card rather than relying on paragraph margins. */
 .partc-complete-card {
   display: grid;
-  gap: 16px;
+  gap: var(--space--lg);
 }
 
 .partc-complete-card :deep(h3) {
   margin: 0;
 }
 
-.partc-complete-card .partc-result-statement,
-.partc-complete-card .partc-next-hook {
-  margin: 0;
-}
-
 .partc-result-statement {
-  padding: 16px 18px;
-  background: var(--green--soft);
-  border: 2px solid var(--line);
-  border-left: 8px solid var(--green);
-  border-radius: 14px;
   line-height: 1.55;
 }
 
 .partc-next-hook {
-  padding: 16px 18px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-left: 8px solid var(--yellow);
-  border-radius: 14px;
   line-height: 1.55;
 }
 
@@ -556,7 +563,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   .partc-workbench {
     display: grid;
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr);
-    gap: 18px;
+    gap: var(--space--lg);
     align-items: start;
   }
   .partc-workbench > .partc-data-card {
@@ -582,7 +589,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
     align-self: start;
     order: initial;
     position: static;
-    padding: 20px 24px 24px;
+    padding: var(--padding--xl) var(--padding--xl) var(--padding--xl);
   }
   .partc-workbench .partc-table-wrap {
     overflow-x: visible;
@@ -594,8 +601,8 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   }
   .partc-workbench .partc-data-table :deep(th),
   .partc-workbench .partc-data-table :deep(td) {
-    padding: 7px 6px;
-    font-size: 0.76rem;
+    padding: var(--padding--sm);
+    font-size: var(--font-size--xs);
     line-height: 1.22;
     overflow-wrap: anywhere;
   }

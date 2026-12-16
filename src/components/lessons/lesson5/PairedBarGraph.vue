@@ -85,21 +85,21 @@ const difference = computed(() => {
 }
 
 .partd-difference-line {
-  stroke: var(--orange);
+  stroke: var(--line--danger);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
 .partd-difference-badge {
-  fill: var(--orange--soft);
-  stroke: var(--orange);
+  fill: var(--bg--danger);
+  stroke: var(--line--danger);
   stroke-width: 2.5;
 }
 
 .partd-difference-text {
   fill: var(--text);
-  font-size: 16px;
-  font-weight: 800;
+  font-size: var(--font-size--base);
+  font-weight: var(--font-weight--extrabold);
   text-anchor: middle;
   dominant-baseline: middle;
 }

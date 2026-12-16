@@ -36,6 +36,9 @@ import {
   formatNumber,
   yOf,
 } from "./barGraph.js";
+import { feedbackRole } from "@/utils/feedbackRole.js";
+import Callout from "@/components/ui/Callout.vue";
+import Card from "@/components/ui/Card.vue";
 
 const emit = defineEmits(["reset"]);
 
@@ -436,7 +439,7 @@ async function startAnalysis() {
   analysisStarted.value = true;
   await nextTick();
   setTimeout(
-    () => panel.value?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    () => panel.value?.$el?.scrollIntoView({ behavior: "smooth", block: "start" }),
     120,
   );
 }
@@ -593,7 +596,11 @@ defineExpose({ buildActive: calculated, reset });
               </McQuestion>
             </MultipleChoice>
 
-            <div v-if="unitDone" class="partb-builder-instructions">
+            <Callout
+              v-if="unitDone"
+              class="partb-builder-instructions"
+              margin="0"
+            >
               <strong>Now it's time to draw a bar for each animal.</strong>
               <ol>
                 <li>Click an animal name on the <strong>x-axis</strong>.</li>
@@ -605,22 +612,25 @@ defineExpose({ buildActive: calculated, reset });
                 </li>
                 <li>Repeat for all five animals.</li>
               </ol>
-            </div>
+            </Callout>
             <div v-if="unitDone" class="partb-builder-prompt">
               <strong>{{ prompt.title }}</strong>
               <span>{{ prompt.text }}</span>
             </div>
 
-            <div
+            <Callout
               id="partBFeedback"
               class="challenge-feedback"
               :class="feedback.variant"
+              :background="{ color: `bg--${feedbackRole(feedback.variant)}` }"
+              :accent="{ color: `line--${feedbackRole(feedback.variant)}`, left: 'xl' }"
+              margin="lg 0 xl"
               role="status"
               aria-live="polite"
             >
               <strong>{{ feedback.title }}</strong
               >{{ feedback.text }}
-            </div>
+            </Callout>
           </div>
 
           <div class="graph-stage-card partb-graph-card pop-in">
@@ -794,7 +804,16 @@ defineExpose({ buildActive: calculated, reset });
           </template>
         </SelectItems>
 
-        <div v-if="analysisStarted" ref="panel" class="partb-analysis-panel">
+        <Card
+          v-if="analysisStarted"
+          ref="panel"
+          class="partb-analysis-panel"
+          :background="{ color: 'bg--surface' }"
+          :border="{ width: 'lg', radius: 'md' }"
+          :shadow="{ size: 'sm' }"
+          padding="lg"
+          margin="lg 0 0"
+        >
           <AnalysisQuestions
             ref="analysis"
             name="partb-analysis"
@@ -809,26 +828,44 @@ defineExpose({ buildActive: calculated, reset });
             <span class="challenge-step-label">Step 5 · Analyse the graph</span>
           </AnalysisQuestions>
 
-          <div v-if="analysisDone" class="partb-baseline-summary pop-in">
+          <Card
+            v-if="analysisDone"
+            class="partb-baseline-summary pop-in"
+            :border="{ width: 'lg', radius: 'md' }"
+            :shadow="{ size: 'none' }"
+            padding="lg"
+            margin="lg 0 0"
+          >
             <span class="challenge-step-label">Site 1 survey complete</span>
             <h3>These are your Site 1 results</h3>
             <div class="partb-baseline-facts">
-              <div
+              <Card
                 v-for="fact in summary"
                 :key="fact.title"
                 class="partb-baseline-fact"
+                :background="{ color: 'bg--surface' }"
+                :border="{ radius: 'sm' }"
+                :shadow="{ size: 'none' }"
+                padding="md"
+                margin="0"
               >
                 <strong>{{ fact.title }}</strong
                 ><span>{{ fact.value }}</span>
-              </div>
+              </Card>
             </div>
-            <p class="partb-story-hook">
+            <Callout
+              class="partb-story-hook"
+              tag="p"
+              :accent="{ color: 'line--highlight', left: 'xl' }"
+              padding="lg"
+              margin="lg 0 0"
+            >
               <strong>Keep this result in mind.</strong> These averages describe
               <strong>Site 1</strong>. Later, you will survey
               <strong>Site 2</strong> and compare its results with Site 1.
-            </p>
-          </div>
-        </div>
+            </Callout>
+          </Card>
+        </Card>
       </div>
     </div>
 
@@ -841,22 +878,18 @@ defineExpose({ buildActive: calculated, reset });
 <style scoped>
 /* Persistent plotting instructions: the live prompt underneath changes with each click. */
 .partb-builder-instructions {
-  padding: 12px 14px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-radius: 14px;
   line-height: 1.45;
 }
 .partb-builder-instructions > strong {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--margin--sm);
 }
 .partb-builder-instructions ol {
   margin: 0;
-  padding-left: 22px;
+  padding-left: var(--padding--xl);
 }
 .partb-builder-instructions li + li {
-  margin-top: 5px;
+  margin-top: var(--space--xs);
 }
 
 /* outline lines draw themselves along their length */
@@ -883,10 +916,10 @@ defineExpose({ buildActive: calculated, reset });
 .partb-table-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space--md);
   align-items: center;
   justify-content: center;
-  margin-top: 16px;
+  margin-top: var(--margin--lg);
 }
 
 .partb-table-actions :deep(.challenge-feedback) {
@@ -895,22 +928,22 @@ defineExpose({ buildActive: calculated, reset });
 }
 
 .partb-unit-check {
-  margin-top: 16px;
-  padding: 14px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-radius: 14px;
+  margin-top: var(--margin--lg);
+  padding: var(--padding--lg);
+  background: var(--bg--highlight);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
 }
 
 .partb-unit-check :deep(p) {
-  margin: 0 0 10px;
+  margin: 0 0 var(--margin--md);
   line-height: 1.45;
 }
 
 .partb-unit-buttons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space--sm);
 }
 
 .partb-bar-fill {
@@ -933,8 +966,8 @@ defineExpose({ buildActive: calculated, reset });
 
 .partb-value-label {
   opacity: 0;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--font-size--xs);
+  font-weight: var(--font-weight--extrabold);
   text-anchor: middle;
   transition: opacity 0.25s ease;
 }
@@ -944,7 +977,7 @@ defineExpose({ buildActive: calculated, reset });
 }
 
 .partb-zero-bar-marker {
-  stroke: var(--orange);
+  stroke: var(--line--danger);
   stroke-width: 7;
   stroke-linecap: round;
   opacity: 0;
@@ -961,23 +994,15 @@ defineExpose({ buildActive: calculated, reset });
 }
 
 .partb-value-label.analysis-highlight {
-  fill: var(--purple);
-  font-size: 15px;
+  fill: var(--bg--accent--strong);
+  font-size: var(--font-size--base);
 }
 
 .partb-graph-check,
-.partb-analysis-panel {
-  margin-top: 18px;
-  padding: 18px;
-  background: white;
-  border: 3px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow--sm);
-}
 
 .partb-graph-check :deep(h3),
 .partb-analysis-panel :deep(h3) {
-  margin: 4px 0 8px;
+  margin: var(--space--xs) 0 var(--margin--sm);
 }
 
 .partb-graph-check > :deep(p),
@@ -990,19 +1015,19 @@ defineExpose({ buildActive: calculated, reset });
 :deep(.partb-check-grid) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 16px 0;
+  gap: var(--space--md);
+  margin: var(--margin--lg) 0;
 }
 
 :deep(.partb-check-item) {
   display: grid;
   grid-template-columns: 20px 1fr;
-  gap: 10px;
+  gap: var(--space--md);
   align-items: start;
-  padding: 11px 12px;
-  background: var(--green--soft);
-  border: 2px solid var(--line);
-  border-radius: 13px;
+  padding: var(--padding--md);
+  background: var(--bg--success);
+  border: var(--border--md);
+  border-radius: var(--radius--sm);
   line-height: 1.35;
   cursor: pointer;
 }
@@ -1021,52 +1046,38 @@ defineExpose({ buildActive: calculated, reset });
 }
 
 .partb-baseline-summary {
-  margin-top: 16px;
-  padding: 18px;
-  background: linear-gradient(to bottom, var(--green--soft), var(--paper) 185%);
-  border: 3px solid var(--line);
-  border-radius: 18px;
+  background: linear-gradient(to bottom, var(--bg--success), var(--bg--card) 185%);
 }
 
 .partb-baseline-summary :deep(h3) {
-  margin: 4px 0 8px;
+  margin: var(--space--xs) 0 var(--margin--sm);
 }
 
 .partb-baseline-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin: 14px 0;
+  gap: var(--space--md);
+  margin: var(--margin--lg) 0;
 }
 
 .partb-baseline-fact {
-  padding: 12px;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 13px;
   text-align: center;
 }
 
 .partb-baseline-fact :deep(strong) {
   display: block;
-  margin-bottom: 4px;
-  color: var(--purple);
+  margin-bottom: var(--space--xs);
+  color: var(--text--accent);
 }
 
 .partb-story-hook {
-  margin: 14px 0 0;
-  padding: 14px 16px;
-  background: var(--yellow--soft);
-  border: 2px solid var(--line);
-  border-left: 8px solid var(--yellow);
-  border-radius: 14px;
   line-height: 1.5;
 }
 
 .partb-bar-fill.analysis-highlight {
-  stroke: var(--purple);
+  stroke: var(--line--accent);
   stroke-width: 5;
-  filter: drop-shadow(0 3px 0 rgba(48, 51, 47, 0.18));
+  filter: drop-shadow(0 var(--shadow--size--soft) 0 var(--line--soft));
 }
 
 @media (max-width: 699px) {
