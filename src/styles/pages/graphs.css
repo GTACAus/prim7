@@ -103,7 +103,8 @@
     .challenge-choice:focus-visible {
       background: var(--bg--highlight);
       transform: translateY(-2px);
-      outline: var(--border-width--lg) solid color-mix(in srgb, var(--line--accent) 20%, transparent);
+      outline: var(--border-width--lg) solid
+        color-mix(in srgb, var(--line--accent) 20%, transparent);
     }
     .challenge-choice.correct-choice {
       background: var(--bg--success);
@@ -160,67 +161,51 @@
        PART B - GUIDED BAR GRAPH CONSTRUCTION
        Kept inline while this section is being prototyped.
        ================================================== */
-    .partb-data-card {
-      background-image: linear-gradient(to bottom, var(--bg--card), var(--bg--info) 190%);
-    }
 
-    .partb-data-card h3,
-    .partb-control-panel h3 {
-      margin: var(--space--xs) 0 var(--margin--sm);
-    }
-
-    .partb-data-card > p,
-    .partb-control-panel > p {
-      color: var(--text--muted);
-      line-height: 1.5;
-    }
-
-    .partb-table-wrap {
+    .graph-table-wrap {
       width: 100%;
       overflow-x: auto;
       margin-top: var(--margin--lg);
     }
 
-    .partb-data-table {
-      margin: 0;
+    .graph-data-table {
+      /* margin: 0; */
     }
 
-    .partb-data-table caption,
-    .partc-data-table caption,
-    .partd-data-table caption {
+    .graph-data-table caption {
       margin-bottom: var(--margin--sm);
       font-weight: var(--font-weight--bold);
       text-align: left;
     }
 
-    .partb-data-table th:first-child,
-    .partb-data-table td:first-child {
+    .graph-data-table th:first-child,
+    .graph-data-table td:first-child {
       text-align: left;
       font-weight: var(--font-weight--bold);
     }
 
-    .partb-average-cell {
+    .graph-average-cell {
       background: var(--bg--info);
       font-weight: var(--font-weight--extrabold);
     }
 
-    .partb-average-cell.calculated {
+    .graph-average-cell.calculated {
       background: var(--bg--success);
       animation: pop-fade-in 0.45s ease;
     }
 
-    .partb-construction-stage {
+    .graph-construction-stage {
       margin-top: var(--margin--xl);
     }
 
-    .partb-construction-grid {
+    .graph-construction-grid {
       display: grid;
       grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.55fr);
       gap: var(--space--xl);
       align-items: start;
     }
 
-    .partb-label-bank {
+    .graph-label-bank {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space--md);
@@ -234,27 +219,15 @@
 
     .axis-card {
       min-height: 46px;
-      padding: var(--padding--sm) var(--padding--md);
-      background: var(--bg--surface);
-      color: var(--text);
-      border: var(--border--md);
-      border-top: var(--border-width--lg--bold) solid var(--line--info);
-      border-radius: var(--radius--sm);
-      box-shadow: var(--shadow--sm);
+      --ui-padding: var(--padding--sm) var(--padding--md);
+      --ui-bg: var(--bg--surface);
+      --ui-color: var(--text);
       font: inherit;
       font-weight: var(--font-weight--bold);
+      --button-bg-hover: var(--bg--info);
     }
 
-    .axis-card:hover {
-      background: var(--bg--info);
-    }
-
-    .axis-card:active {
-      transform: translateY(2px);
-      box-shadow: var(--shadow--sm);
-    }
-
-    .partb-builder-prompt {
+    .graph-builder-prompt {
       margin-top: var(--margin--lg);
       padding: var(--padding--lg);
       background: var(--bg--info);
@@ -263,7 +236,7 @@
       line-height: 1.5;
     }
 
-    .partb-builder-prompt strong {
+    .graph-builder-prompt strong {
       display: block;
       margin-bottom: var(--space--xs);
     }
@@ -332,84 +305,101 @@
       min-height: 0;
       width: 100%;
       height: 100%;
-      padding: 0 0.4em;
+      padding: 0 var(--padding--md);
       margin: 0;
       border-width: 0;
-      border-radius: 7px;
+      border-radius: var(--radius-sm);
       background: transparent;
       box-shadow: none;
       color: var(--text);
       font-size: inherit;
     }
 
-    #partBGraphSvg .partb-final-axis-label,
-    .linegraph-svg .partb-final-axis-label {
+    /* Once placed, the card is just its text: drop the button look and states. */
+    .axis-slot .axis-card,
+    .axis-slot .axis-card:hover,
+    .axis-slot .axis-card:active {
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+      color: inherit;
+      font: inherit;
+    }
+
+    #partBGraphSvg .graph-final-axis-label,
+    .linegraph-svg .graph-final-axis-label {
       opacity: 0;
       transition: opacity 0.25s ease;
     }
 
-    #partBGraphSvg .partb-final-axis-label.visible,
-    .linegraph-svg .partb-final-axis-label.visible {
+    #partBGraphSvg .graph-final-axis-label.visible,
+    .linegraph-svg .graph-final-axis-label.visible {
       opacity: 1;
     }
 
-    #partBGraphSvg .partb-x-choice,
-    #partBGraphSvg .partb-y-choice,
-    .linegraph-svg .partb-x-choice,
-    .linegraph-svg .partb-y-choice {
+    #partBGraphSvg .graph-x-choice,
+    #partBGraphSvg .graph-y-choice,
+    .linegraph-svg .graph-x-choice,
+    .linegraph-svg .graph-y-choice {
       cursor: pointer;
     }
 
-    #partBGraphSvg .partb-x-hit,
-    #partBGraphSvg .partb-y-hit,
-    .linegraph-svg .partb-x-hit,
-    .linegraph-svg .partb-y-hit {
+    #partBGraphSvg .graph-x-hit,
+    #partBGraphSvg .graph-y-hit,
+    .linegraph-svg .graph-x-hit,
+    .linegraph-svg .graph-y-hit {
       fill: transparent;
       pointer-events: all;
     }
 
-    #partBGraphSvg .partb-x-choice:hover .partb-x-hit,
-    #partBGraphSvg .partb-y-choice:hover .partb-y-hit,
-    #partBGraphSvg .partb-x-choice.active .partb-x-hit,
-    #partBGraphSvg .partb-y-choice.active .partb-y-hit,
-    .linegraph-svg .partb-x-choice:hover .partb-x-hit,
-    .linegraph-svg .partb-y-choice:hover .partb-y-hit,
-    .linegraph-svg .partb-x-choice.active .partb-x-hit,
-    .linegraph-svg .partb-y-choice.active .partb-y-hit {
+    #partBGraphSvg .graph-x-choice:hover .graph-x-hit,
+    #partBGraphSvg .graph-y-choice:hover .graph-y-hit,
+    #partBGraphSvg .graph-x-choice.active .graph-x-hit,
+    #partBGraphSvg .graph-y-choice.active .graph-y-hit,
+    .linegraph-svg .graph-x-choice:hover .graph-x-hit,
+    .linegraph-svg .graph-y-choice:hover .graph-y-hit,
+    .linegraph-svg .graph-x-choice.active .graph-x-hit,
+    .linegraph-svg .graph-y-choice.active .graph-y-hit {
       fill: color-mix(in srgb, var(--bg--highlight--strong) 22%, transparent);
     }
 
-    #partBGraphSvg .partb-x-choice.active text,
-    #partBGraphSvg .partb-y-choice.active text,
-    .linegraph-svg .partb-x-choice.active text,
-    .linegraph-svg .partb-y-choice.active text {
+    #partBGraphSvg .graph-x-choice.active text,
+    #partBGraphSvg .graph-y-choice.active text,
+    .linegraph-svg .graph-x-choice.active text,
+    .linegraph-svg .graph-y-choice.active text {
       fill: var(--bg--accent--strong);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #partBGraphSvg .partb-y-choice.try-again .partb-y-hit,
-    .linegraph-svg .partb-x-choice.try-again .partb-x-hit,
-    .linegraph-svg .partb-y-choice.try-again .partb-y-hit {
+    #partBGraphSvg .graph-y-choice.try-again .graph-y-hit,
+    .linegraph-svg .graph-x-choice.try-again .graph-x-hit,
+    .linegraph-svg .graph-y-choice.try-again .graph-y-hit {
       fill: color-mix(in srgb, var(--bg--danger--strong) 24%, transparent);
       stroke: var(--line--danger);
       stroke-width: 2;
     }
 
-    #partBGraphSvg .partb-y-choice.try-again text,
-    .linegraph-svg .partb-x-choice.try-again text,
-    .linegraph-svg .partb-y-choice.try-again text {
+    #partBGraphSvg .graph-y-choice.try-again text,
+    .linegraph-svg .graph-x-choice.try-again text,
+    .linegraph-svg .graph-y-choice.try-again text {
       fill: var(--bg--danger--strong);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #partBGraphSvg .partb-x-choice.complete text,
-    .linegraph-svg .partb-x-choice.complete text {
+    #partBGraphSvg .graph-x-choice.complete text,
+    .linegraph-svg .graph-x-choice.complete text {
       fill: var(--bg--success--strong);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #partBGraphSvg .partb-guide,
-    .linegraph-svg .partb-guide {
+    #partBGraphSvg .graph-guide,
+    .linegraph-svg .graph-guide {
       stroke: var(--line--accent);
       stroke-width: 2.5;
       stroke-dasharray: 8 7;
@@ -418,13 +408,13 @@
       transition: opacity 0.18s ease;
     }
 
-    #partBGraphSvg .partb-guide.visible,
-    .linegraph-svg .partb-guide.visible {
+    #partBGraphSvg .graph-guide.visible,
+    .linegraph-svg .graph-guide.visible {
       opacity: 0.82;
     }
 
-    #partBGraphSvg .partb-intersection-point,
-    .linegraph-svg .partb-intersection-point {
+    #partBGraphSvg .graph-intersection-point,
+    .linegraph-svg .graph-intersection-point {
       fill: var(--bg--danger--strong);
       stroke: var(--line);
       stroke-width: 3;
@@ -434,19 +424,19 @@
       transform-origin: center;
     }
 
-    #partBGraphSvg .partb-intersection-point.visible,
-    .linegraph-svg .partb-intersection-point.visible {
+    #partBGraphSvg .graph-intersection-point.visible,
+    .linegraph-svg .graph-intersection-point.visible {
       opacity: 1;
       animation: graphPointPop 0.35s ease-out;
     }
 
-    #partBGraphSvg .partb-intersection-point.wrong,
-    .linegraph-svg .partb-intersection-point.wrong {
+    #partBGraphSvg .graph-intersection-point.wrong,
+    .linegraph-svg .graph-intersection-point.wrong {
       fill: var(--bg--danger);
       stroke: var(--line--danger);
     }
 
-    #partBGraphSvg .partb-x-choice.analysis-highlight text {
+    #partBGraphSvg .graph-x-choice.analysis-highlight text {
       fill: var(--bg--accent--strong);
       font-weight: var(--font-weight--extrabold);
     }
@@ -458,43 +448,24 @@
        PART C - INDEPENDENT BAR GRAPH PRACTICE
        Follow-up Project Possum survey.
        ================================================== */
-    .partc-analysis-panel {
-      background: var(--bg--surface);
-      border: var(--border--lg);
-      border-radius: var(--radius--md);
-      box-shadow: var(--shadow--sm);
-    }
-
-    .partc-story-card {
+    .graph-story-card {
       display: grid;
       grid-template-columns: auto 1fr;
       gap: var(--space--lg);
       align-items: center;
     }
 
-    .partc-story-card h3,
-    .partc-data-card h3,
-    .partc-control-card h3,
-    .partc-analysis-panel h3,
-    .partc-complete-card h3 {
-      margin: var(--space--xs) 0 var(--margin--sm);
-    }
-
-    .partc-story-card p,
-    .partc-data-card > p,
-    .partc-control-card > p,
-    .partc-analysis-panel > p,
-    .partc-complete-card > p {
+    .graph-story-card p {
       margin: 0;
       color: var(--text--muted);
       line-height: 1.55;
     }
 
-    .partc-data-table tr.partc-complete-row td {
+    .graph-data-table tr.graph-complete-row td {
       background: var(--bg--success);
     }
 
-    #partCGraphSvg .partc-category-label.active {
+    #partCGraphSvg .graph-category-label.active {
       fill: var(--bg--accent--strong);
       font-weight: var(--font-weight--extrabold);
     }
@@ -506,64 +477,63 @@
        PART D - COMPARE SITE 1 AND SITE 2
        Students build both data sets on one paired bar graph.
        ================================================== */
-    .partd-builder-card,
-    .partd-analysis-panel,
-    .partd-complete-card {
+    .graph-builder-card,
+    .graph-analysis-panel,
+    .graph-complete-card {
+      padding: var(--padding--md);
       background: var(--bg--surface);
       border: var(--border--lg);
       border-radius: var(--radius--md);
       box-shadow: var(--shadow--sm);
     }
 
-    .partd-builder-card,
-    .partd-analysis-panel,
-    .partd-complete-card {
-      padding: var(--padding--md);
-    }
-
-    .partd-intro-card h3,
-    .partd-data-card h3,
-    .partd-builder-card h3,
-    .partd-analysis-panel h3,
-    .partd-complete-card h3 {
+    /* Headings and intro text shared by every card in the graph activities */
+    .graph-story-card h3,
+    .graph-intro-card h3,
+    .graph-data-card h3,
+    .graph-control-card h3,
+    .graph-builder-card h3,
+    .graph-analysis-panel h3,
+    .graph-complete-card h3 {
       margin: var(--space--xs) 0 var(--margin--sm);
     }
 
-    .partd-intro-card p,
-    .partd-data-card > p,
-    .partd-builder-card > p,
-    .partd-analysis-panel > p,
-    .partd-complete-card > p {
+    .graph-intro-card p,
+    .graph-data-card > p,
+    .graph-control-card > p,
+    .graph-builder-card > p,
+    .graph-analysis-panel > p,
+    .graph-complete-card > p {
       margin: 0;
       color: var(--text--muted);
       line-height: 1.55;
     }
 
-    #bar-compare.partd-edit-site1 .partd-data-table th:nth-child(2),
-    #bar-compare.partd-edit-site1 .partd-data-table td:nth-child(2) {
+    #bar-compare.graph-edit-site1 .graph-data-table th:nth-child(2),
+    #bar-compare.graph-edit-site1 .graph-data-table td:nth-child(2) {
       background: var(--bg--accent);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #bar-compare.partd-edit-site2 .partd-data-table th:nth-child(3),
-    #bar-compare.partd-edit-site2 .partd-data-table td:nth-child(3) {
+    #bar-compare.graph-edit-site2 .graph-data-table th:nth-child(3),
+    #bar-compare.graph-edit-site2 .graph-data-table td:nth-child(3) {
       background: var(--bg--success);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #bar-compare .partd-builder-controls {
+    #bar-compare .graph-builder-controls {
       --partd-slider-rest: rgb(237, 237, 237);
     }
-    #bar-compare.partd-edit-site1 .partd-builder-controls input[type="range"] {
+    #bar-compare.graph-edit-site1 .graph-builder-controls input[type="range"] {
       --partd-slider-fill: var(--bg--accent--alt);
       accent-color: var(--line--accent--alt);
     }
-    #bar-compare.partd-edit-site2 .partd-builder-controls input[type="range"] {
+    #bar-compare.graph-edit-site2 .graph-builder-controls input[type="range"] {
       --partd-slider-fill: var(--bg--success--strong);
       accent-color: var(--line--success);
     }
 
-    #bar-compare .partd-builder-controls input[type="range"] {
+    #bar-compare .graph-builder-controls input[type="range"] {
       appearance: none;
       height: 22px;
       background: transparent;
@@ -571,20 +541,20 @@
     }
 
     #bar-compare
-      .partd-builder-controls
+      .graph-builder-controls
       input[type="range"]::-webkit-slider-runnable-track {
       height: 8px;
       border: var(--border--sm);
       border-radius: var(--radius--pill);
       background: linear-gradient(
         to right,
-        var(--partd-slider-fill) 0 var(--partd-fill, 0%),
-        var(--partd-slider-rest) var(--partd-fill, 0%) 100%
+        var(--partd-slider-fill) 0 var(--graph-fill, 0%),
+        var(--partd-slider-rest) var(--graph-fill, 0%) 100%
       );
     }
 
     #bar-compare
-      .partd-builder-controls
+      .graph-builder-controls
       input[type="range"]::-webkit-slider-thumb {
       width: 15px;
       height: 15px;
@@ -595,24 +565,24 @@
       background: var(--partd-slider-fill);
     }
 
-    #bar-compare .partd-builder-controls input[type="range"]::-moz-range-track {
+    #bar-compare .graph-builder-controls input[type="range"]::-moz-range-track {
       height: 8px;
       border: var(--border--sm);
       border-radius: var(--radius--pill);
       background: linear-gradient(
         to right,
-        var(--partd-slider-fill) 0 var(--partd-fill, 0%),
-        var(--partd-slider-rest) var(--partd-fill, 0%) 100%
+        var(--partd-slider-fill) 0 var(--graph-fill, 0%),
+        var(--partd-slider-rest) var(--graph-fill, 0%) 100%
       );
     }
 
     #bar-compare
-      .partd-builder-controls
+      .graph-builder-controls
       input[type="range"]::-moz-range-progress {
       background: transparent;
     }
 
-    #bar-compare .partd-builder-controls input[type="range"]::-moz-range-thumb {
+    #bar-compare .graph-builder-controls input[type="range"]::-moz-range-thumb {
       width: 16px;
       height: 16px;
       border: var(--border--md);
@@ -620,7 +590,7 @@
       background: var(--partd-slider-fill);
     }
 
-    .partd-legend {
+    .graph-legend {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space--md) var(--space--lg);
@@ -630,21 +600,21 @@
       font-weight: var(--font-weight--bold);
     }
 
-    .partd-legend-item {
+    .graph-legend-item {
       display: inline-flex;
       align-items: center;
       gap: var(--space--sm);
     }
 
-    .partd-swatch {
+    .graph-swatch {
       width: 18px;
       height: 18px;
       border: var(--border--md);
       border-radius: 4px;
     }
 
-    #partDGraphSvg .partd-site1-bar,
-    #partDGraphSvg .partd-site2-bar {
+    #partDGraphSvg .graph-site1-bar,
+    #partDGraphSvg .graph-site2-bar {
       stroke: var(--line);
       stroke-width: 2.5;
       transition:
@@ -654,28 +624,28 @@
         stroke-width 0.18s ease;
     }
 
-    #partDGraphSvg .partd-site1-bar {
+    #partDGraphSvg .graph-site1-bar {
       fill: var(--bg--accent--alt);
     }
 
-    #partDGraphSvg .partd-site2-bar {
+    #partDGraphSvg .graph-site2-bar {
       fill: var(--bg--highlight--alt);
     }
 
-    #bar-compare.partd-edit-site1 #partDGraphSvg .partd-site1-bar,
-    #bar-compare.partd-edit-site2 #partDGraphSvg .partd-site2-bar,
-    #bar-compare.partd-analysis-mode #partDGraphSvg .partd-site1-bar,
-    #bar-compare.partd-analysis-mode #partDGraphSvg .partd-site2-bar {
+    #bar-compare.graph-edit-site1 #partDGraphSvg .graph-site1-bar,
+    #bar-compare.graph-edit-site2 #partDGraphSvg .graph-site2-bar,
+    #bar-compare.graph-analysis-mode #partDGraphSvg .graph-site1-bar,
+    #bar-compare.graph-analysis-mode #partDGraphSvg .graph-site2-bar {
       opacity: 1;
       stroke-width: 3.5;
     }
 
-    #bar-compare.partd-edit-site1 #partDGraphSvg .partd-site2-bar,
-    #bar-compare.partd-edit-site2 #partDGraphSvg .partd-site1-bar {
+    #bar-compare.graph-edit-site1 #partDGraphSvg .graph-site2-bar,
+    #bar-compare.graph-edit-site2 #partDGraphSvg .graph-site1-bar {
       opacity: 0.56;
     }
 
-    #partDGraphSvg .partd-value-label {
+    #partDGraphSvg .graph-value-label {
       font-size: var(--font-size--xs);
       font-weight: var(--font-weight--extrabold);
       text-anchor: middle;
@@ -685,10 +655,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #partDGraphSvg .partd-site1-bar,
-      #partDGraphSvg .partd-site2-bar,
-      #partDGraphSvg .partd-value-label,
-      #partDGraphSvg .partd-difference-marker {
+      #partDGraphSvg .graph-site1-bar,
+      #partDGraphSvg .graph-site2-bar,
+      #partDGraphSvg .graph-value-label,
+      #partDGraphSvg .graph-difference-marker {
         transition: none !important;
       }
     }
@@ -784,13 +754,13 @@
 
     /* Step 1 table instructions + Step 2 axis instructions */
     .lesson6-fair-test .linegraph-data-card > p,
-    .lesson6-fair-test .partb-control-panel > div > p {
+    .lesson6-fair-test .graph-control-card > div > p {
       font-size: var(--font-size--base);
       line-height: 1.55;
     }
 
     /* Instructions that appear during the plotting/building steps */
-    .lesson6-fair-test .partb-builder-prompt {
+    .lesson6-fair-test .graph-builder-prompt {
       font-size: var(--font-size--base);
     }
     /* ==================================================
@@ -800,16 +770,16 @@
        Only the two-table layout and two-series colours are new.
        ================================================== */
 
-    #line-graph-plants .partd-legend-item.is-active {
+    #line-graph-plants .graph-legend-item.is-active {
       color: var(--text);
       font-weight: var(--font-weight--extrabold);
     }
 
-    #line-graph-plants .partd-legend-item:not(.is-active) {
+    #line-graph-plants .graph-legend-item:not(.is-active) {
       opacity: 0.72;
     }
 
-    #line-graph-plants.plant-graph-complete .partd-legend-item {
+    #line-graph-plants.plant-graph-complete .graph-legend-item {
       opacity: 1;
     }
 
@@ -832,65 +802,65 @@
 
     @media (min-width: 900px) {
       /* Part B: full-width reference table, then controls beside the graph. */
-      #bar-construction.partb-build-active .partb-workbench {
+      #bar-construction.graph-build-active .graph-workbench {
         display: grid;
         grid-template-columns: minmax(240px, 0.7fr) minmax(0, 1.3fr);
         gap: var(--space--xl);
         align-items: start;
       }
-      #bar-construction.partb-build-active .partb-workbench > .partb-data-card {
+      #bar-construction.graph-build-active .graph-workbench > .graph-data-card {
         grid-column: 1 / -1;
         grid-row: 1;
         min-width: 0;
         margin: 0;
       }
-      #bar-construction.partb-build-active
-        .partb-workbench
-        > .partb-construction-stage,
-      #bar-construction.partb-build-active .partb-construction-grid {
+      #bar-construction.graph-build-active
+        .graph-workbench
+        > .graph-construction-stage,
+      #bar-construction.graph-build-active .graph-construction-grid {
         display: contents;
       }
-      #bar-construction.partb-build-active .partb-control-panel {
+      #bar-construction.graph-build-active .graph-control-card {
         grid-column: 1;
         grid-row: 2;
         min-width: 0;
         align-self: start;
       }
-      #bar-construction.partb-build-active .partb-graph-card {
+      #bar-construction.graph-build-active .graph-plot-card {
         grid-column: 2;
         grid-row: 2;
         min-width: 0;
         align-self: start;
         padding: var(--padding--xl) var(--padding--xl) var(--padding--xl);
       }
-      #bar-construction.partb-build-active .partb-graph-check,
-      #bar-construction.partb-build-active .partb-analysis-panel {
+      #bar-construction.graph-build-active .graph-graph-check,
+      #bar-construction.graph-build-active .graph-analysis-panel {
         grid-column: 1 / -1;
       }
-      #bar-construction.partb-build-active .partb-table-wrap {
+      #bar-construction.graph-build-active .graph-table-wrap {
         overflow-x: visible;
       }
-      #bar-construction.partb-build-active .partb-data-table {
+      #bar-construction.graph-build-active .graph-data-table {
         width: 100%;
         min-width: 0;
         table-layout: fixed;
       }
-      #bar-construction.partb-build-active .partb-data-table th,
-      #bar-construction.partb-build-active .partb-data-table td {
+      #bar-construction.graph-build-active .graph-data-table th,
+      #bar-construction.graph-build-active .graph-data-table td {
         padding: var(--padding--sm);
         font-size: var(--font-size--xs);
         line-height: 1.22;
         overflow-wrap: anywhere;
       }
-      #bar-construction.partb-build-active .partb-data-table th:first-child,
-      #bar-construction.partb-build-active .partb-data-table td:first-child {
+      #bar-construction.graph-build-active .graph-data-table th:first-child,
+      #bar-construction.graph-build-active .graph-data-table td:first-child {
         width: 36%;
       }
     }
 
     @media (max-width: 899px) {
-      .partb-construction-grid,
-      .partc-build-grid {
+      .graph-construction-grid,
+      .graph-build-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -899,94 +869,87 @@
        average columns from Part B. */
     @media (max-width: 699px),
       (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
-      #bar-construction.partb-build-active .partb-data-card {
+      #bar-construction.graph-build-active .graph-data-card {
         align-self: start;
       }
-      #bar-construction.partb-build-active .partb-data-card > p,
-      #bar-construction.partb-build-active .partb-table-actions {
+      #bar-construction.graph-build-active .graph-data-card > p,
+      #bar-construction.graph-build-active .graph-table-actions {
         display: none;
       }
-      #bar-construction.partb-build-active .partb-table-wrap {
+      #bar-construction.graph-build-active .graph-table-wrap {
         margin-top: var(--margin--md);
         overflow: visible;
       }
-      #bar-construction.partb-build-active .partb-data-table {
+      #bar-construction.graph-build-active .graph-data-table {
         width: 100%;
         min-width: 0;
         table-layout: fixed;
       }
-      #bar-construction.partb-build-active .partb-data-table th:nth-child(2),
-      #bar-construction.partb-build-active .partb-data-table th:nth-child(3),
-      #bar-construction.partb-build-active .partb-data-table th:nth-child(4),
-      #bar-construction.partb-build-active .partb-data-table td:nth-child(2),
-      #bar-construction.partb-build-active .partb-data-table td:nth-child(3),
-      #bar-construction.partb-build-active .partb-data-table td:nth-child(4) {
+      #bar-construction.graph-build-active .graph-data-table th:nth-child(2),
+      #bar-construction.graph-build-active .graph-data-table th:nth-child(3),
+      #bar-construction.graph-build-active .graph-data-table th:nth-child(4),
+      #bar-construction.graph-build-active .graph-data-table td:nth-child(2),
+      #bar-construction.graph-build-active .graph-data-table td:nth-child(3),
+      #bar-construction.graph-build-active .graph-data-table td:nth-child(4) {
         display: none;
       }
-      #bar-construction.partb-build-active .partb-data-table th,
-      #bar-construction.partb-build-active .partb-data-table td {
+      #bar-construction.graph-build-active .graph-data-table th,
+      #bar-construction.graph-build-active .graph-data-table td {
         padding: var(--padding--sm) var(--padding--md);
         font-size: var(--font-size--sm);
         line-height: 1.25;
       }
-      #bar-construction.partb-build-active .partb-data-table th:first-child,
-      #bar-construction.partb-build-active .partb-data-table td:first-child {
+      #bar-construction.graph-build-active .graph-data-table th:first-child,
+      #bar-construction.graph-build-active .graph-data-table td:first-child {
         width: 72%;
       }
-      #bar-construction.partb-build-active .partb-data-table th:nth-child(5),
-      #bar-construction.partb-build-active .partb-data-table td:nth-child(5) {
+      #bar-construction.graph-build-active .graph-data-table th:nth-child(5),
+      #bar-construction.graph-build-active .graph-data-table td:nth-child(5) {
         width: 28%;
       }
     }
 
     /* Part C uses the same compact reference treatment once its sliders are live. */
     @media (max-width: 1100px) {
-      #bar-follow-up.partc-bars-active .partc-data-card > p {
+      #bar-follow-up.graph-bars-active .graph-data-card > p {
         display: none;
       }
-      #bar-follow-up.partc-bars-active .partc-data-table th:nth-child(2),
-      #bar-follow-up.partc-bars-active .partc-data-table th:nth-child(3),
-      #bar-follow-up.partc-bars-active .partc-data-table th:nth-child(4),
-      #bar-follow-up.partc-bars-active .partc-data-table td:nth-child(2),
-      #bar-follow-up.partc-bars-active .partc-data-table td:nth-child(3),
-      #bar-follow-up.partc-bars-active .partc-data-table td:nth-child(4) {
+      #bar-follow-up.graph-bars-active .graph-data-table th:nth-child(2),
+      #bar-follow-up.graph-bars-active .graph-data-table th:nth-child(3),
+      #bar-follow-up.graph-bars-active .graph-data-table th:nth-child(4),
+      #bar-follow-up.graph-bars-active .graph-data-table td:nth-child(2),
+      #bar-follow-up.graph-bars-active .graph-data-table td:nth-child(3),
+      #bar-follow-up.graph-bars-active .graph-data-table td:nth-child(4) {
         display: none;
       }
-      #bar-follow-up.partc-bars-active .partc-data-table th:first-child,
-      #bar-follow-up.partc-bars-active .partc-data-table td:first-child {
+      #bar-follow-up.graph-bars-active .graph-data-table th:first-child,
+      #bar-follow-up.graph-bars-active .graph-data-table td:first-child {
         width: 72%;
         font-size: var(--font-size--sm);
       }
-      #bar-follow-up.partc-bars-active .partc-data-table th:last-child,
-      #bar-follow-up.partc-bars-active .partc-data-table td:last-child {
+      #bar-follow-up.graph-bars-active .graph-data-table th:last-child,
+      #bar-follow-up.graph-bars-active .graph-data-table td:last-child {
         font-size: var(--font-size--sm);
       }
     }
 
     /* Portrait iPad compaction without changing the desktop structure. */
     @media (min-width: 900px) and (max-width: 1100px) and (orientation: portrait) {
-      .partb-graph-card,
-      .partc-graph-card,
-      .partd-graph-card {
+      .graph-plot-card {
         padding: var(--padding--lg) !important;
       }
-      .partb-data-card h3,
-      .partb-control-panel h3,
-      .partc-data-card h3,
-      .partc-control-card h3,
-      .partd-data-card h3,
-      .partd-builder-card h3 {
+      .graph-data-card h3,
+      .graph-control-card h3,
+      .graph-builder-card h3 {
         font-size: var(--font-size--base);
       }
-      .partb-control-panel > p,
-      .partb-builder-prompt,
-      #partBFeedback,
-      .partc-control-card > p,
-      .partd-builder-card > p {
+      .graph-control-card > p,
+      .graph-builder-prompt,
+      .graph-builder-card > p {
         font-size: var(--font-size--xs);
         line-height: 1.32;
       }
-      .partb-label-bank {
+      .graph-label-bank {
         gap: var(--space--sm);
         margin-top: var(--margin--sm);
         padding: var(--padding--sm);
@@ -1010,17 +973,11 @@
     }
 
     @media (max-width: 699px) {
-      .partb-data-card,
-      .partc-data-card,
-      .partd-data-card {
+      .graph-data-card {
         padding: var(--padding--lg);
       }
-      .partb-data-table th,
-      .partb-data-table td,
-      .partc-data-table th,
-      .partc-data-table td,
-      .partd-data-table th,
-      .partd-data-table td {
+      .graph-data-table th,
+      .graph-data-table td {
         padding: var(--padding--md) var(--padding--sm);
         font-size: var(--font-size--sm);
       }

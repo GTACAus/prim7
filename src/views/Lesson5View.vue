@@ -557,12 +557,12 @@ const partD = ref(null);
       <Section
         ref="constructionSection"
         name="bar-construction"
-        :class="{ 'partb-build-active': partB?.buildActive }"
+        :class="{ 'graph-build-active': partB?.buildActive }"
       >
         <!-- The section title comes from the sections array above.
              Keep this PDF button OUTSIDE the title pill. -->
         <Button
-          class="project-resource-button partb-header-guide-button"
+          class="project-resource-button graph-header-guide-button"
           symbol="📄"
           @click="
             openPDF(
@@ -582,18 +582,18 @@ const partD = ref(null);
       <Section
         ref="followUpSection"
         name="bar-follow-up"
-        class="student-challenge partc-site2-workbench"
-        :class="{ 'partc-bars-active': partC?.barsActive }"
+        class="student-challenge graph-site2-workbench"
+        :class="{ 'graph-bars-active': partC?.barsActive }"
       >
         <Card
-          class="partc-story-card partc-site2-story"
+          class="graph-story-card graph-site2-story"
           :background="{ color: 'bg--accent' }"
           :border="{ width: 'lg', radius: 'md' }"
           :shadow="{ size: 'sm' }"
           padding="lg xl"
           margin="0 0 lg"
         >
-          <div class="partc-site2-story-copy">
+          <div class="graph-site2-story-copy">
             <p>
               You counted the number of each animal at
               <strong>Site 2</strong>.
@@ -605,13 +605,13 @@ const partD = ref(null);
         </Card>
 
         <Card
-            class="partc-site-image-stage"
+            class="graph-site-image-stage"
             :border="{ width: 'lg', radius: 'md' }"
             :shadow="{ size: 'sm' }"
             padding="md"
             margin="0 0 lg"
           >
-          <div class="partc-site-image">
+          <div class="graph-site-image">
             <img
               :src="IMG + 'site_2_night.png'"
               alt="Nighttime forest at Site 2"
@@ -628,11 +628,11 @@ const partD = ref(null);
       <Section
         ref="compareSection"
         name="bar-compare"
-        class="student-challenge partd-site-compare-workbench"
+        class="student-challenge graph-site-compare-workbench"
         :class="partD?.sectionClass"
       >
         <Card
-          class="partd-intro-card"
+          class="graph-intro-card"
           :background="{ color: 'bg--accent' }"
           :border="{ width: 'lg', radius: 'md' }"
           :shadow="{ size: 'sm' }"

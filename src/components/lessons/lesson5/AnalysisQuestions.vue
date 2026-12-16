@@ -5,14 +5,12 @@
   right pick the question's correct text, or nothing). Built on
   <MultipleChoice sequence>, which saves the picks.
 
-    <AnalysisQuestions name="partb-analysis" prefix="partb"
+    <AnalysisQuestions name="partb-analysis"
                        :questions="questions" :initial-feedback="{ title, text }"
                        @answer="highlight($event)" />
 
   questions: [{ name, prompt (HTML), answer, choices: [{ value, text }],
                 gridClass, incorrectTitle, incorrectText, correctTitle, correctText }]
-  prefix: class prefix for the question / progress elements (lesson4.css);
-  progress-prefix if the progress label uses a different one.
   Default slot: anything shown above the questions (label, heading).
   Exposes isComplete, solved ({ questionName: true }) and reset;
   @answer gets { question, value, correct }.
@@ -28,8 +26,6 @@ import Pill from "@/components/ui/Pill.vue";
 
 const props = defineProps({
   questions: { type: Array, required: true },
-  prefix: { type: String, default: "partb" },
-  progressPrefix: { type: String, default: "" },
   initialFeedback: { type: Object, default: null },
 });
 
@@ -81,10 +77,10 @@ defineExpose({ isComplete, solved, reset });
       :key="q.name"
       :name="q.name"
       :answer="q.answer"
-      :class="`${prefix}-analysis-question`"
+      class="graph-analysis-question"
     >
       <Pill
-        :class="`${progressPrefix || prefix}-analysis-progress`"
+        class="graph-analysis-progress"
         :background="{ color: 'bg--accent' }"
         :text="{ color: 'text', size: 'xs', weight: 'extrabold' }"
         :shadow="{ size: 'none' }"
@@ -134,16 +130,12 @@ defineExpose({ isComplete, solved, reset });
   margin-top: var(--margin--md);
 }
 
-/* The class names are built in the template as `${prefix}-analysis-question` and
-   `${progressPrefix || prefix}-analysis-progress` (partb / partc / partd). */
-.partb-analysis-progress,
-.partc-analysis-progress {
+/* Shared by every analysis block in lessons 5 and 6. */
+.graph-analysis-progress {
   margin-bottom: var(--margin--md);
 }
 
-.partb-analysis-question,
-.partc-analysis-question,
-.partd-analysis-question {
+.graph-analysis-question {
   margin-top: var(--margin--md);
   padding: var(--padding--lg);
   background: var(--bg--card);
@@ -151,15 +143,7 @@ defineExpose({ isComplete, solved, reset });
   border-radius: var(--radius--sm);
 }
 
-.partb-analysis-question {
-  margin-top: var(--margin--sm);
-}
-
-.partd-analysis-question {
-  margin-top: var(--margin--md);
-}
-
-.partb-analysis-question .challenge-question {
+.graph-analysis-question .challenge-question {
   margin-bottom: var(--margin--md);
 }
 </style>

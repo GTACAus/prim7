@@ -43,7 +43,7 @@
        PART C - SITE 2 SCENE
        Full-width Site 2 night scene between the introduction and the graph.
        ================================================== */
-    .partc-site-image-stage {
+    .graph-site-image-stage {
       position: relative;
       overflow: hidden;
 
@@ -59,7 +59,7 @@
         var(--bg--card);
     }
 
-    .partc-site-image {
+    .graph-site-image {
       /* Definite height from the stage, width shrinks to the picture. */
       display: flex;
       height: 100%;
@@ -71,7 +71,7 @@
       overflow: hidden;
     }
 
-    .partc-site-image img {
+    .graph-site-image img {
       display: block;
       width: auto;
       max-width: 100%;
@@ -80,7 +80,7 @@
     }
 
     @media (max-width: 699px) {
-      .partc-site-image-stage {
+      .graph-site-image-stage {
         aspect-ratio: 4 / 3;
       }
     }
@@ -439,7 +439,7 @@
       max-width: 100%;
     }
 
-    #bar-construction > .partb-header-guide-button {
+    #bar-construction > .graph-header-guide-button {
       grid-column: 2;
       grid-row: 1;
       justify-self: end;
@@ -454,7 +454,7 @@
     }
 
     /* The graph activity, Next button and completion note take full width. */
-    #bar-construction > :not(.section-title):not(.partb-header-guide-button) {
+    #bar-construction > :not(.section-title):not(.graph-header-guide-button) {
       grid-column: 1 / -1;
       min-width: 0;
     }
@@ -467,7 +467,7 @@
       #bar-construction > .section-title {
         margin-bottom: var(--margin--lg);
       }
-      #bar-construction > .partb-header-guide-button {
+      #bar-construction > .graph-header-guide-button {
         grid-column: 1;
         grid-row: 2;
         justify-self: start;
@@ -489,28 +489,27 @@
       #bar-compare {
         padding: var(--padding--lg);
       }
-      #bar-construction.partb-build-active .partb-workbench,
-      .partc-workbench,
-      .partd-workbench {
+      #bar-construction.graph-build-active .graph-workbench,
+      .graph-workbench {
         gap: var(--space--md);
       }
-      .partc-bar-builder-controls,
-      .partd-builder-controls {
+      .graph-bar-builder-controls,
+      .graph-builder-controls {
         gap: var(--space--sm);
         margin-top: var(--margin--sm);
       }
-      .partc-bar-builder-controls .bar-builder-row,
-      .partd-builder-controls .bar-builder-row {
+      .graph-bar-builder-controls .bar-builder-row,
+      .graph-builder-controls .bar-builder-row {
         gap: var(--space--xs);
         padding: var(--space--xs) var(--padding--sm);
       }
-      .partc-bar-builder-controls .bar-builder-row label,
-      .partd-builder-controls .bar-builder-row label {
+      .graph-bar-builder-controls .bar-builder-row label,
+      .graph-builder-controls .bar-builder-row label {
         font-size: var(--font-size--2xs);
         line-height: 1.15;
       }
-      .partc-bar-builder-controls .bar-builder-row output,
-      .partd-builder-controls .bar-builder-row output {
+      .graph-bar-builder-controls .bar-builder-row output,
+      .graph-builder-controls .bar-builder-row output {
         min-height: 29px;
         font-size: var(--font-size--xs);
       }
@@ -518,23 +517,23 @@
 
     /* Part D's stop-and-check copy of the paired graph has no #partDGraphSvg id,
        so PairedBarGraph's own difference-marker styles don't reach it. */
-    .stop-and-check-graph .partd-difference-marker {
+    .stop-and-check-graph .graph-difference-marker {
       opacity: 1;
     }
 
-    .stop-and-check-graph .partd-difference-line {
+    .stop-and-check-graph .graph-difference-line {
       stroke: var(--line--danger);
       stroke-width: 3;
       stroke-linecap: round;
     }
 
-    .stop-and-check-graph .partd-difference-badge {
+    .stop-and-check-graph .graph-difference-badge {
       fill: var(--bg--danger);
       stroke: var(--line--danger);
       stroke-width: 2.5;
     }
 
-    .stop-and-check-graph .partd-difference-text {
+    .stop-and-check-graph .graph-difference-text {
       fill: var(--text);
       font-size: var(--font-size--base);
       font-weight: var(--font-weight--extrabold);

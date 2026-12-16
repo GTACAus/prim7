@@ -10,8 +10,8 @@
 
     <CompareSites ref="partD" @reset="section.reset()" />
 
-  Exposes sectionClass: the section gets .partd-edit-site1 / .partd-edit-site2
-  while building and .partd-analysis-mode afterwards (lesson4.css highlights
+  Exposes sectionClass: the section gets .graph-edit-site1 / .graph-edit-site2
+  while building and .graph-analysis-mode afterwards (lesson4.css highlights
   the matching table column and bars). Every step saves itself.
 */
 import { asset } from "@/utils/asset.js";
@@ -175,8 +175,8 @@ const showDifference = computed(
 
 const sectionClass = computed(() =>
   barsDone.value
-    ? "partd-analysis-mode"
-    : `partd-edit-${sliders.value?.activeSet ?? "site1"}`,
+    ? "graph-analysis-mode"
+    : `graph-edit-${sliders.value?.activeSet ?? "site1"}`,
 );
 
 /* ---------- scroll each new step into view ---------- */
@@ -211,8 +211,8 @@ defineExpose({ sectionClass });
 </script>
 
 <template>
-  <div class="workbench partd-workbench">
-    <Card class="partd-data-card"
+  <div class="workbench graph-workbench">
+    <Card class="graph-data-card"
       :background="{ color: 'bg--surface' }"
       :border="{ width: 'lg', radius: 'md' }"
       :shadow="{ size: 'sm' }"
@@ -223,9 +223,9 @@ defineExpose({ sectionClass });
         The average results for site 1 and site 2 are shown in the table below.
       </p>
 
-      <div class="partd-table-wrap">
+      <div class="graph-table-wrap">
         <table
-          class="practice-table partd-data-table"
+          class="practice-table graph-data-table"
           aria-label="Comparison of average animal counts at Site 1 and Site 2"
         >
           <caption>
@@ -233,8 +233,8 @@ defineExpose({ sectionClass });
           </caption>
           <thead>
             <tr>
-              <th class="partd-blank-heading"></th>
-              <th class="partd-unit-heading" colspan="2">
+              <th class="graph-blank-heading"></th>
+              <th class="graph-unit-heading" colspan="2">
                 Number of animals per hectare
               </th>
             </tr>
@@ -258,12 +258,12 @@ defineExpose({ sectionClass });
     <BarSliders
       ref="sliders"
       name="partd-sliders"
-      class="graph-control-card partd-builder-card"
+      class="graph-control-card graph-builder-card"
       :rows="SLIDER_ROWS"
       :sets="['site1', 'site2']"
       :set-labels="{ site1: 'Site 1', site2: 'Site 2' }"
       id-prefix="partDBar"
-      controls-class="partd-builder-controls"
+      controls-class="graph-builder-controls"
       check-label="Check both sites"
       hide-when-complete
       @check="onCheck"
@@ -283,7 +283,7 @@ defineExpose({ sectionClass });
       </Callout>
       <template #complete>
         <Callout
-          class="partd-builder-complete"
+          class="graph-builder-complete"
           :background="{ color: 'bg--success' }"
           :accent="{ color: 'line--success', left: 'xl' }"
           padding="lg"
@@ -296,7 +296,7 @@ defineExpose({ sectionClass });
       </template>
     </BarSliders>
 
-    <Card class="graph-stage-card partd-graph-card"
+    <Card class="graph-stage-card graph-plot-card"
       :background="{ color: 'bg--surface' }"
       :border="{ width: 'lg', radius: 'md' }"
       :shadow="{ size: 'sm' }"
@@ -311,13 +311,13 @@ defineExpose({ sectionClass });
         </div>
       </div>
 
-      <div class="partd-legend" aria-label="Graph key">
-        <span class="partd-legend-item"
-          ><span class="partd-swatch site1" aria-hidden="true"></span>Site
+      <div class="graph-legend" aria-label="Graph key">
+        <span class="graph-legend-item"
+          ><span class="graph-swatch site1" aria-hidden="true"></span>Site
           1</span
         >
-        <span class="partd-legend-item"
-          ><span class="partd-swatch site2" aria-hidden="true"></span>Site
+        <span class="graph-legend-item"
+          ><span class="graph-swatch site2" aria-hidden="true"></span>Site
           2</span
         >
       </div>
@@ -334,13 +334,11 @@ defineExpose({ sectionClass });
     v-if="barsDone"
     v-show="!analysisDone"
     ref="analysisPanel"
-    class="partd-analysis-panel"
+    class="graph-analysis-panel"
   >
     <AnalysisQuestions
       ref="analysis"
       name="partd-analysis"
-      prefix="partd"
-      progress-prefix="partc"
       :questions="QUESTIONS"
       :initial-feedback="{
         title: 'Start with the Leadbeater\'s Possum pair.',
@@ -381,7 +379,7 @@ defineExpose({ sectionClass });
 
     <template #answer>
       <Card
-        class="graph-stage-card partd-graph-card stop-and-check-graph"
+        class="graph-stage-card graph-plot-card stop-and-check-graph"
         aria-hidden="true"
         :background="{ color: 'bg--surface' }"
         :border="{ width: 'lg', radius: 'md' }"
@@ -396,13 +394,13 @@ defineExpose({ sectionClass });
             </h3>
           </div>
         </div>
-        <div class="partd-legend" aria-label="Graph key">
-          <span class="partd-legend-item"
-            ><span class="partd-swatch site1" aria-hidden="true"></span>Site
+        <div class="graph-legend" aria-label="Graph key">
+          <span class="graph-legend-item"
+            ><span class="graph-swatch site1" aria-hidden="true"></span>Site
             1</span
           >
-          <span class="partd-legend-item"
-            ><span class="partd-swatch site2" aria-hidden="true"></span>Site
+          <span class="graph-legend-item"
+            ><span class="graph-swatch site2" aria-hidden="true"></span>Site
             2</span
           >
         </div>
@@ -509,7 +507,7 @@ defineExpose({ sectionClass });
 
 <style scoped>
 /* "table th.x" outranks the shared graph page styles' .practice-table th rules */
-.partd-data-table th.partd-blank-heading {
+.graph-data-table th.graph-blank-heading {
   opacity: 0;
   border: none;
 }
@@ -517,92 +515,92 @@ defineExpose({ sectionClass });
 
 <style scoped>
 
-.partd-data-card {
+.graph-data-card {
   margin-bottom: var(--margin--lg);
 }
 
-.partd-table-wrap {
+.graph-table-wrap {
   width: 100%;
   margin-top: var(--margin--md);
   overflow-x: auto;
 }
 
-.partd-data-table {
+.graph-data-table {
   width: 100%;
   min-width: 0;
   table-layout: fixed;
 }
 
-.partd-data-table :deep(th:first-child),
-.partd-data-table :deep(td:first-child) {
+.graph-data-table :deep(th:first-child),
+.graph-data-table :deep(td:first-child) {
   width: 48%;
   text-align: left;
   font-weight: var(--font-weight--bold);
 }
 
-.partd-data-table :deep(th:nth-child(2)),
-.partd-data-table :deep(td:nth-child(2)) {
+.graph-data-table :deep(th:nth-child(2)),
+.graph-data-table :deep(td:nth-child(2)) {
   background: color-mix(in srgb, var(--bg--accent--alt) 18%, transparent);
 }
 
 /* the header cell is purple, from graphs.css (.practice-table th:last-child) */
-.partd-data-table :deep(td:nth-child(3)) {
+.graph-data-table :deep(td:nth-child(3)) {
   background: color-mix(in srgb, var(--bg--success) 62%, transparent);
 }
 
-.partd-builder-complete {
+.graph-builder-complete {
   line-height: 1.5;
 }
 
-.partd-builder-complete[hidden] {
+.graph-builder-complete[hidden] {
   display: none !important;
 }
 
-.partd-graph-card {
+.graph-plot-card {
   overflow: hidden;
   margin-top: var(--margin--lg);
 }
 
-.partd-swatch.site1 {
+.graph-swatch.site1 {
   background: var(--bg--accent--alt);
 }
 
-.partd-swatch.site2 {
+.graph-swatch.site2 {
   background: var(--bg--highlight--alt);
 }
 
-.partd-analysis-panel {
+.graph-analysis-panel {
   margin-top: var(--margin--lg);
   background: linear-gradient(to bottom, var(--bg--surface), var(--bg--info) 220%);
 }
 
-.partd-analysis-panel[hidden],
-:deep(.partd-analysis-question[hidden]),
-:deep(.partd-complete-card[hidden]) {
+.graph-analysis-panel[hidden],
+:deep(.graph-analysis-question[hidden]),
+:deep(.graph-complete-card[hidden]) {
   display: none !important;
 }
 
 @media (min-width: 900px) {
   /* Part D: full-width comparison table, then controls beside the graph. */
-  .partd-workbench {
+  .graph-workbench {
     display: grid;
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr);
     gap: var(--space--lg);
     align-items: start;
   }
-  .partd-workbench > .partd-data-card {
+  .graph-workbench > .graph-data-card {
     grid-column: 1 / -1;
     grid-row: 1;
     min-width: 0;
     margin: 0;
   }
-  .partd-workbench > .partd-builder-card {
+  .graph-workbench > .graph-builder-card {
     grid-column: 1;
     grid-row: 2;
     min-width: 0;
     align-self: start;
   }
-  .partd-workbench > .partd-graph-card {
+  .graph-workbench > .graph-plot-card {
     grid-column: 2;
     grid-row: 2;
     min-width: 0;
@@ -612,7 +610,7 @@ defineExpose({ sectionClass });
 }
 
 @media (max-width: 899px) {
-  .partd-graph-card {
+  .graph-plot-card {
     margin-top: var(--margin--lg);
   }
 }
@@ -631,28 +629,28 @@ defineExpose({ sectionClass });
   partDRenderStopAndCheckGraph() clones #partDGraphSvg and strips its id
   (so there's never a duplicate id in the page), but that means the
   colour/opacity rules above that are scoped to "#partDGraphSvg ..." or
-  to "#bar-compare.partd-analysis-mode #partDGraphSvg ..." don't reach
+  to "#bar-compare.graph-analysis-mode #partDGraphSvg ..." don't reach
   the clone - without these, its bars fall back to the SVG default
   (black) fill. This recap graph only ever shows the finished
   comparison, so these just hard-code that end state rather than
   reproducing every interactive mode.
 */
-.stop-and-check-graph :deep(.partd-site1-bar),
-.stop-and-check-graph :deep(.partd-site2-bar) {
+.stop-and-check-graph :deep(.graph-site1-bar),
+.stop-and-check-graph :deep(.graph-site2-bar) {
   stroke: var(--line);
   stroke-width: 3.5;
   opacity: 1;
 }
 
-.stop-and-check-graph :deep(.partd-site1-bar) {
+.stop-and-check-graph :deep(.graph-site1-bar) {
   fill: var(--bg--accent--alt);
 }
 
-.stop-and-check-graph :deep(.partd-site2-bar) {
+.stop-and-check-graph :deep(.graph-site2-bar) {
   fill: var(--bg--highlight--alt);
 }
 
-.stop-and-check-graph :deep(.partd-value-label) {
+.stop-and-check-graph :deep(.graph-value-label) {
   font-size: var(--font-size--xs);
   font-weight: var(--font-weight--extrabold);
   text-anchor: middle;

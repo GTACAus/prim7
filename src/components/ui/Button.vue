@@ -57,13 +57,13 @@ const tag = computed(() => {
     class="ui-button"
     :class="{ 'delete-answer': isDelete, 'reset-btn': isReset }"
   >
-    <p
-      v-if="symbol && !isDelete && !isReset"
+    <div
+      v-if="(symbol || $slots.symbol) && !isDelete && !isReset"
       class="bounce-symbol"
       :class="symbolClass"
     >
-      {{ symbol }}
-    </p>
+      <slot name="symbol">{{ symbol }}</slot>
+    </div>
     <slot v-if="!isDelete && !isReset">{{ content }}</slot>
     <p v-if="isDelete">&times;</p>
     <p v-if="!isDelete && isReset">Reset</p>
@@ -105,11 +105,7 @@ const tag = computed(() => {
   text-decoration: none;
   cursor: pointer;
 
-  transition:
-    color 0.15s ease,
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    background 0.15s ease;
+  transition: var(--transition--smooth);
 }
 
 :where(button, a) p {

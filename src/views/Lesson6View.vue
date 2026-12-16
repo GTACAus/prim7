@@ -28,6 +28,7 @@ import lowTideImg from "@/assets/lesson6/low-tide.jpg";
 import quadratCarryImg from "@/assets/lesson6/quadrat-carry.png";
 import quadratPlaceImg from "@/assets/lesson6/quadrat-place.png";
 import yeastExperimentImg from "@/assets/lesson6/yeast-experiment.png";
+import Callout from "@/components/ui/Callout.vue";
 
 // Terms shown in the vocabulary modal: { word: description }
 const glossary = {
@@ -225,10 +226,7 @@ const plants = ref(null);
           fair tests:
         </p>
         <ol>
-          <li>
-            How does the number of marine snails change from the low tide mark
-            to the high tide mark?
-          </li>
+          <
           <li>How does changing the temperature affect the growth of yeast?</li>
           <li>
             How does changing the amount of water affect the height of plants
@@ -255,40 +253,42 @@ const plants = ref(null);
               aria-controls="lesson6-tide-media"
               @click="showTideAnimation = !showTideAnimation"
             >
-              <svg
-                v-if="!showTideAnimation"
-                viewBox="0 0 16 16"
-                width="14"
-                height="14"
-                aria-hidden="true"
-              >
-                <path d="M4 2l10 6-10 6z" fill="currentColor" />
-              </svg>
-              <svg
-                v-else
-                viewBox="0 0 16 16"
-                width="16"
-                height="16"
-                aria-hidden="true"
-              >
-                <rect
-                  x="1.5"
-                  y="2.5"
-                  width="13"
-                  height="11"
-                  rx="1.5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.4"
-                />
-                <circle cx="5" cy="6" r="1.3" fill="currentColor" />
-                <path
-                  d="M2 12l4-4 3 3 2-2 3 3"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.3"
-                />
-              </svg>
+              <template #symbol>
+                <svg
+                  v-if="!showTideAnimation"
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path d="M4 2l10 6-10 6z" fill="currentColor" />
+                </svg>
+                <svg
+                  v-else
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="1.5"
+                    y="2.5"
+                    width="13"
+                    height="11"
+                    rx="1.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                  />
+                  <circle cx="5" cy="6" r="1.3" fill="currentColor" />
+                  <path
+                    d="M2 12l4-4 3 3 2-2 3 3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                  />
+                </svg>
+              </template>
               {{
                 showTideAnimation ? "View still images" : "Play tide animation"
               }}
@@ -343,8 +343,8 @@ const plants = ref(null);
             Both high and low tides can occur by day or night.
           </p>
         </div>
-        <Card
-          class="lesson6-concept lesson6-survey-method"
+        <Callout
+          class="lesson6-concept"
           :background="{ color: 'bg--info' }"
           :border="{ width: 'sm', color: 'line--soft', radius: 'sm' }"
           :shadow="{ size: 'none' }"
@@ -352,60 +352,63 @@ const plants = ref(null);
           padding="lg"
           margin="0 0 lg"
         >
-          <div
-            class="lesson6-quadrat-sequence"
-            role="img"
-            aria-label="The marine biologist carries the quadrat, places it on the rock platform, and counts snails inside its one metre by one metre square."
-          >
-            <div class="lesson6-quadrat-pose lesson6-quadrat-carry">
-              <img :src="quadratCarryImg" alt="" />
-            </div>
-            <svg
-              class="lesson6-quadrat-arrow"
-              viewBox="0 0 20 20"
-              aria-hidden="true"
+          <Grid gap="lg" cols="auto auto" align="center" wrap-width="650px">
+            <div
+              class="lesson6-quadrat-sequence"
+              role="img"
+              aria-label="The marine biologist carries the quadrat, places it on the rock platform, and counts snails inside its one metre by one metre square."
             >
-              <path
-                d="M3 10h13m-5-5 5 5-5 5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <div class="lesson6-quadrat-pose lesson6-quadrat-place">
-              <img :src="quadratPlaceImg" alt="" />
-            </div>
-            <svg
-              class="lesson6-quadrat-arrow"
-              viewBox="0 0 20 20"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 10h13m-5-5 5 5-5 5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <div class="lesson6-quadrat-diagram">
-              <div class="lesson6-square">
-                <span class="lesson6-dim-top">1 m</span
-                ><span class="lesson6-dim-side">1 m</span><strong>1 m²</strong>
+              <div class="lesson6-quadrat-pose lesson6-quadrat-carry">
+                <img :src="quadratCarryImg" alt="" />
+              </div>
+              <svg
+                class="lesson6-quadrat-arrow"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 10h13m-5-5 5 5-5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div class="lesson6-quadrat-pose lesson6-quadrat-place">
+                <img :src="quadratPlaceImg" alt="" />
+              </div>
+              <svg
+                class="lesson6-quadrat-arrow"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 10h13m-5-5 5 5-5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div class="lesson6-quadrat-diagram">
+                <div class="lesson6-square">
+                  <span class="lesson6-dim-top">1 m</span
+                  ><span class="lesson6-dim-side">1 m</span
+                  ><strong>1 m²</strong>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="lesson6-concept-copy">
-            <h3>Count in a 1 m² quadrat</h3>
-            <p>
-              Every 5 m, count the snails in a 1 m × 1 m square (quadrat), from
-              the low tide mark towards the high tide mark.
-            </p>
-          </div>
-        </Card>
+            <div class="lesson6-concept-copy">
+              <h3>Count in a 1 m² quadrat</h3>
+              <p>
+                Every 5 m, count the snails in a 1 m × 1 m square (quadrat),
+                from the low tide mark towards the high tide mark.
+              </p>
+            </div>
+          </Grid>
+        </Callout>
       </Section>
 
       <!-- ==================================================
@@ -554,7 +557,7 @@ const plants = ref(null);
         >
           <Card
             class="project-question-card"
-            :background="{ color: 'bg--card' }"
+            :background="{ color: 'bg--surface' }"
             :border="{ radius: 'sm' }"
             :shadow="{ size: 'none' }"
             :accent="{ color: 'line--highlight', top: 'xl' }"
@@ -568,7 +571,7 @@ const plants = ref(null);
           </Card>
           <Card
             class="project-question-card"
-            :background="{ color: 'bg--card' }"
+            :background="{ color: 'bg--surface' }"
             :border="{ radius: 'sm' }"
             :shadow="{ size: 'none' }"
             :accent="{ color: 'line--accent--alt', top: 'xl' }"
@@ -777,16 +780,16 @@ const plants = ref(null);
     color: var(--text--muted);
   }
   .lesson6-fair-test .linegraph-data-card,
-  .lesson6-fair-test .partb-control-panel,
-  .lesson6-fair-test .partb-graph-card {
+  .lesson6-fair-test .graph-control-card,
+  .lesson6-fair-test .graph-plot-card {
     box-shadow: none;
     border-width: var(--border-width--md);
     border-radius: var(--radius--sm);
   }
-  .lesson6-fair-test .partb-construction-stage {
+  .lesson6-fair-test .graph-construction-stage {
     margin-top: var(--margin--lg);
   }
-  .lesson6-fair-test .partb-construction-grid {
+  .lesson6-fair-test .graph-construction-grid {
     gap: var(--space--lg);
   }
   .lesson6-fair-test .linegraph-data-card > p,
@@ -1065,12 +1068,6 @@ const plants = ref(null);
 .lesson6-concept p + p {
   margin-top: var(--margin--sm);
 }
-.lesson6-survey-method {
-  display: flex;
-  align-items: center;
-  gap: var(--space--xl);
-  margin-bottom: 0;
-}
 .lesson6-concept-copy {
   min-width: 0;
 }
@@ -1161,11 +1158,6 @@ const plants = ref(null);
 @media (max-width: 650px) {
   .lesson6-tides {
     grid-template-columns: 1fr;
-    gap: var(--space--md);
-  }
-  .lesson6-survey-method {
-    flex-direction: column;
-    align-items: flex-start;
     gap: var(--space--md);
   }
   .lesson6-quadrat-sequence {

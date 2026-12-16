@@ -9,7 +9,7 @@
 
     <SiteTwoBarGraph ref="partC" @reset="section.reset()" />
 
-  Exposes barsActive (the section gets .partc-bars-active while the sliders
+  Exposes barsActive (the section gets .graph-bars-active while the sliders
   are in use). Every step is an activity that saves itself.
 */
 import { computed, nextTick, ref, watch } from "vue";
@@ -136,9 +136,9 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 </script>
 
 <template>
-  <div class="workbench partc-workbench">
+  <div class="workbench graph-workbench">
     <Card
-      class="partc-data-card"
+      class="graph-data-card"
       :background="{ color: 'bg--surface' }"
       :border="{ width: 'lg', radius: 'md' }"
       :shadow="{ size: 'sm' }"
@@ -152,9 +152,9 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
         <strong>Average</strong> column when you build each bar.
       </p>
 
-      <div class="partc-table-wrap">
+      <div class="graph-table-wrap">
         <table
-          class="practice-table partc-data-table"
+          class="practice-table graph-data-table"
           aria-label="Site 2 animal counts across three spotlight survey nights"
         >
           <caption>
@@ -173,19 +173,20 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
             <tr
               v-for="(item, i) in SITE_2"
               :key="item.label"
-              :class="{ 'partc-complete-row': checked[i] === true }"
+              :class="{ 'graph-complete-row': checked[i] === true }"
             >
               <td>{{ item.label }}</td>
               <td v-for="(n, j) in item.nights" :key="j">{{ n }}</td>
-              <td class="partc-average-cell">{{ item.average }}</td>
+              <td class="graph-average-cell">{{ item.average }}</td>
             </tr>
           </tbody>
         </table>
       </div>
     </Card>
 
-    <DragDrop ref="axes" name="partc-axes" class="partc-build-grid" strict>
-      <Card class="graph-control-card partc-control-card"
+    <DragDrop ref="axes" name="partc-axes" class="graph-build-grid" strict>
+      <Card
+        class="graph-control-card graph-control-card"
         :background="{ color: 'bg--surface' }"
         :border="{ width: 'lg', radius: 'md' }"
         :shadow="{ size: 'sm' }"
@@ -196,18 +197,24 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 
         <div
           v-show="!unitDone"
-          class="partc-axis-bank"
+          class="graph-axis-bank"
           data-dd-tray
           aria-label="Axis label cards"
         >
           <DragItem
             v-for="card in AXIS_CARDS"
             :key="card.name"
-            tag="button"
-            class="axis-card"
+            tag="div"
             :name="card.name"
           >
-            {{ card.text }}
+            <Button
+              :accent="{
+                top: 'lg',
+                color: 'line--info',
+              }"
+              class="axis-card"
+              >{{ card.text }}</Button
+            >
           </DragItem>
         </div>
 
@@ -216,7 +223,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
           v-show="!unitDone"
           ref="unit"
           name="partc-unit"
-          class="partc-unit-check"
+          class="graph-unit-check"
           completion-mode="live"
           :classes="CHOICE_CLASSES"
         >
@@ -225,7 +232,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
               <strong>Do these axes need a measurement unit?</strong> Check the
               data before the graph is revealed.
             </p>
-            <div class="partc-unit-buttons">
+            <div class="graph-unit-buttons">
               <McChoice value="none" class="challenge-choice"
                 >No unit needed</McChoice
               >
@@ -243,17 +250,18 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
           v-if="unitDone"
           ref="sliders"
           name="partc-sliders"
-          class="partc-slider-stage"
-          :class="{ 'partc-slider-stage-complete': barsDone }"
+          class="graph-slider-stage"
+          :class="{ 'graph-slider-stage-complete': barsDone }"
           :rows="SLIDER_ROWS"
           id-prefix="partCBarPractice"
-          controls-class="partc-bar-builder-controls"
+          controls-class="graph-bar-builder-controls"
           check-label="Check my bars"
           hide-when-complete
         />
       </Card>
 
-      <Card class="graph-stage-card partc-graph-card"
+      <Card
+        class="graph-stage-card graph-plot-card"
         :background="{ color: 'bg--surface' }"
         :border="{ width: 'lg', radius: 'md' }"
         :shadow="{ size: 'sm' }"
@@ -273,17 +281,17 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
           x-label="Type of animal"
           y-label="Number of animals"
           :y-unit="unitDone ? ' (per hectare)' : ''"
-          label-class="partc-final-axis-label"
+          label-class="graph-final-axis-label"
           :labels-visible="{ x: xReady, y: yReady }"
-          scale-class="partc-scaffold-layer"
+          scale-class="graph-scaffold-layer"
           :scale-visible="unitDone"
-          category-class="tick-label partc-category-label"
+          category-class="tick-label graph-category-label"
           :complete-x="correctBars"
         >
           <rect
             v-for="(item, i) in SITE_2"
             :key="'bar' + i"
-            class="partc-practice-bar"
+            class="graph-practice-bar"
             :class="{
               preview: checked[i] !== true,
               complete: checked[i] === true,
@@ -299,7 +307,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
           <text
             v-for="(item, i) in SITE_2"
             :key="'value' + i"
-            class="partc-value-label"
+            class="graph-value-label"
             :class="{ visible: checked[i] === true }"
             :x="PLOT.centres[i]"
             :y="Math.max(PLOT.top + 16, yOf(item.average) - 10)"
@@ -332,11 +340,10 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
     </DragDrop>
   </div>
 
-  <div v-if="barsDone" ref="panel" class="partc-analysis-panel">
+  <div v-if="barsDone" ref="panel" class="graph-analysis-panel">
     <AnalysisQuestions
       ref="analysis"
       name="partc-analysis"
-      prefix="partc"
       :questions="QUESTIONS"
       :initial-feedback="{
         title: 'Read the Leadbeater\'s Possum bar.',
@@ -351,7 +358,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 
     <Card
       v-if="analysisDone"
-      class="partc-complete-card pop-in"
+      class="graph-complete-card pop-in"
       :background="{ color: 'bg--surface' }"
       :border="{ width: 'lg', radius: 'md' }"
       :shadow="{ size: 'sm' }"
@@ -361,7 +368,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
       <span class="challenge-step-label">Site 2 survey complete</span>
       <h3>You now have results from both sites</h3>
       <Callout
-        class="partc-result-statement"
+        class="graph-result-statement"
         tag="p"
         :background="{ color: 'bg--success' }"
         :accent="{ color: 'line--success', left: 'xl' }"
@@ -373,7 +380,7 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
         <strong>Site 1 had more Leadbeater's Possums.</strong>
       </Callout>
       <Callout
-        class="partc-next-hook"
+        class="graph-next-hook"
         tag="p"
         :accent="{ color: 'line--highlight', left: 'xl' }"
         padding="lg"
@@ -394,58 +401,57 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 </template>
 
 <style scoped>
-
 /* padding: graphs.css */
 
-.partc-table-wrap {
+.graph-table-wrap {
   width: 100%;
   margin-top: var(--margin--lg);
   overflow-x: auto;
 }
 
-.partc-average-cell {
+.graph-average-cell {
   background: var(--bg--accent) !important;
   font-weight: var(--font-weight--extrabold);
 }
 
-.partc-build-grid {
+.graph-build-grid {
   display: grid;
   grid-template-columns: minmax(260px, 0.82fr) minmax(420px, 1.4fr);
   gap: var(--space--lg);
   align-items: start;
 }
 
-.partc-axis-bank {
+.graph-axis-bank {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space--md);
   margin: var(--margin--lg) 0;
 }
 
-.partc-axis-bank[hidden] {
+.graph-axis-bank[hidden] {
   display: none !important;
 }
 
-:deep(.partc-final-axis-label) {
+:deep(.graph-final-axis-label) {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-:deep(.partc-final-axis-label.visible) {
+:deep(.graph-final-axis-label.visible) {
   opacity: 1;
 }
 
-:deep(.partc-scaffold-layer) {
+:deep(.graph-scaffold-layer) {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease;
 }
 
-:deep(.partc-scaffold-layer.visible) {
+:deep(.graph-scaffold-layer.visible) {
   opacity: 1;
 }
 
-.partc-unit-check {
+.graph-unit-check {
   margin: var(--margin--lg) 0;
   padding: var(--padding--lg);
   background: var(--bg--info);
@@ -453,18 +459,18 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   border-radius: var(--radius--sm);
 }
 
-.partc-unit-check :deep(p) {
+.graph-unit-check :deep(p) {
   margin: 0 0 var(--margin--md);
   line-height: 1.45;
 }
 
-.partc-unit-buttons {
+.graph-unit-buttons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space--sm);
 }
 
-.partc-slider-stage {
+.graph-slider-stage {
   margin-top: var(--margin--md);
   padding: var(--padding--md);
   background: var(--bg--highlight);
@@ -472,17 +478,17 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   border-radius: var(--radius--sm);
 }
 
-.partc-slider-stage[hidden],
-.partc-slider-stage.partc-slider-stage-complete {
+.graph-slider-stage[hidden],
+.graph-slider-stage.graph-slider-stage-complete {
   /* BarSliders stays mounted so the completed activity and progress persist. */
   display: none !important;
 }
 
-.partc-slider-stage :deep(h4) {
+.graph-slider-stage :deep(h4) {
   margin: var(--space--xs) 0 var(--space--xs);
   font-size: var(--font-size--base);
 }
-.partc-practice-bar {
+.graph-practice-bar {
   stroke: var(--line);
   stroke-width: 2.5;
   transition:
@@ -491,15 +497,15 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
     opacity 0.2s ease;
 }
 
-.partc-practice-bar.preview {
+.graph-practice-bar.preview {
   opacity: 0.72;
 }
 
-.partc-practice-bar.complete {
+.graph-practice-bar.complete {
   opacity: 1;
 }
 
-.partc-value-label {
+.graph-value-label {
   opacity: 0;
   font-size: var(--font-size--sm);
   font-weight: var(--font-weight--extrabold);
@@ -507,64 +513,64 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
   transition: opacity 0.25s ease;
 }
 
-.partc-value-label.visible {
+.graph-value-label.visible {
   opacity: 1;
 }
 
-:deep(.partc-category-label.complete) {
+:deep(.graph-category-label.complete) {
   fill: var(--bg--success--strong);
   font-weight: var(--font-weight--extrabold);
 }
 
-.partc-practice-bar.analysis-highlight {
+.graph-practice-bar.analysis-highlight {
   stroke: var(--line--accent);
   stroke-width: 6;
   filter: drop-shadow(0 var(--shadow--size--soft) 0 var(--line--soft));
 }
 
-.partc-analysis-panel,
-:deep(.partc-analysis-question[hidden]),
-.partc-complete-card[hidden] {
+.graph-analysis-panel,
+:deep(.graph-analysis-question[hidden]),
+.graph-complete-card[hidden] {
   display: none !important;
 }
 
 /* Keep the Part C completion summary easy to scan. The generic
-   .partc-complete-card > p rule above has greater specificity than
+   .graph-complete-card > p rule above has greater specificity than
    the individual paragraph classes, so set the spacing with the
    parent card rather than relying on paragraph margins. */
-.partc-complete-card {
+.graph-complete-card {
   display: grid;
   gap: var(--space--lg);
 }
 
-.partc-complete-card :deep(h3) {
+.graph-complete-card :deep(h3) {
   margin: 0;
 }
 
-.partc-result-statement {
+.graph-result-statement {
   line-height: 1.55;
 }
 
-.partc-next-hook {
+.graph-next-hook {
   line-height: 1.55;
 }
 
 @media (max-width: 899px) {
-  .partc-build-grid {
+  .graph-build-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 620px) {
-  .partc-unit-buttons {
+  .graph-unit-buttons {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .partc-practice-bar,
-  :deep(.partc-final-axis-label),
-  :deep(.partc-scaffold-layer) {
+  .graph-practice-bar,
+  :deep(.graph-final-axis-label),
+  :deep(.graph-scaffold-layer) {
     transition: none !important;
     animation: none !important;
   }
@@ -572,29 +578,29 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
 
 @media (min-width: 900px) {
   /* Part C: full-width Site 2 table, then controls beside the graph. */
-  .partc-workbench {
+  .graph-workbench {
     display: grid;
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr);
     gap: var(--space--lg);
     align-items: start;
   }
-  .partc-workbench > .partc-data-card {
+  .graph-workbench > .graph-data-card {
     grid-column: 1 / -1;
     grid-row: 1;
     min-width: 0;
     margin: 0;
   }
-  .partc-workbench > .partc-build-grid {
+  .graph-workbench > .graph-build-grid {
     display: contents;
   }
-  .partc-workbench .partc-control-card {
+  .graph-workbench .graph-control-card {
     grid-column: 1;
     grid-row: 2;
     min-width: 0;
     align-self: start;
     order: initial;
   }
-  .partc-workbench .partc-graph-card {
+  .graph-workbench .graph-plot-card {
     grid-column: 2;
     grid-row: 2;
     min-width: 0;
@@ -603,23 +609,23 @@ defineExpose({ barsActive: computed(() => unitDone.value && !barsDone.value) });
     position: static;
     padding: var(--padding--xl) var(--padding--xl) var(--padding--xl);
   }
-  .partc-workbench .partc-table-wrap {
+  .graph-workbench .graph-table-wrap {
     overflow-x: visible;
   }
-  .partc-workbench .partc-data-table {
+  .graph-workbench .graph-data-table {
     width: 100%;
     min-width: 0;
     table-layout: fixed;
   }
-  .partc-workbench .partc-data-table :deep(th),
-  .partc-workbench .partc-data-table :deep(td) {
+  .graph-workbench .graph-data-table :deep(th),
+  .graph-workbench .graph-data-table :deep(td) {
     padding: var(--padding--sm);
     font-size: var(--font-size--xs);
     line-height: 1.22;
     overflow-wrap: anywhere;
   }
-  .partc-workbench .partc-data-table :deep(th:first-child),
-  .partc-workbench .partc-data-table :deep(td:first-child) {
+  .graph-workbench .graph-data-table :deep(th:first-child),
+  .graph-workbench .graph-data-table :deep(td:first-child) {
     width: 36%;
   }
 }

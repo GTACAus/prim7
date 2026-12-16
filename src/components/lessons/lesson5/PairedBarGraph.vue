@@ -50,7 +50,7 @@ const difference = computed(() => {
       <rect
         v-for="(item, i) in BOTH_SITES"
         :key="site + i"
-        :class="`partd-${site}-bar`"
+        :class="`graph-${site}-bar`"
         :x="barX(site, i)"
         :y="barBox(values[site][i]).y"
         :width="BAR_WIDTH"
@@ -59,20 +59,20 @@ const difference = computed(() => {
       />
     </template>
 
-    <g class="partd-difference-marker" :class="{ visible: showDifference }" aria-hidden="true">
+    <g class="graph-difference-marker" :class="{ visible: showDifference }" aria-hidden="true">
       <template v-if="showDifference">
-        <line class="partd-difference-line" :x1="difference.x" :x2="difference.x" :y1="difference.top" :y2="difference.bottom" />
+        <line class="graph-difference-line" :x1="difference.x" :x2="difference.x" :y1="difference.top" :y2="difference.bottom" />
         <line
           v-for="y in [difference.top, difference.bottom]"
           :key="y"
-          class="partd-difference-line"
+          class="graph-difference-line"
           :x1="difference.x - 6"
           :x2="difference.x + 6"
           :y1="y"
           :y2="y"
         />
-        <rect class="partd-difference-badge" :x="difference.x - 23" :y="difference.middle - 15" width="46" height="30" rx="9" />
-        <text class="partd-difference-text" :x="difference.x" :y="difference.middle">{{ difference.text }}</text>
+        <rect class="graph-difference-badge" :x="difference.x - 23" :y="difference.middle - 15" width="46" height="30" rx="9" />
+        <text class="graph-difference-text" :x="difference.x" :y="difference.middle">{{ difference.text }}</text>
       </template>
     </g>
   </BarGraphFrame>
@@ -80,23 +80,23 @@ const difference = computed(() => {
 
 <style scoped>
 
-.partd-difference-marker.visible {
+.graph-difference-marker.visible {
   opacity: 1;
 }
 
-.partd-difference-line {
+.graph-difference-line {
   stroke: var(--line--danger);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
-.partd-difference-badge {
+.graph-difference-badge {
   fill: var(--bg--danger);
   stroke: var(--line--danger);
   stroke-width: 2.5;
 }
 
-.partd-difference-text {
+.graph-difference-text {
   fill: var(--text);
   font-size: var(--font-size--base);
   font-weight: var(--font-weight--extrabold);

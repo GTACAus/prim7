@@ -116,16 +116,16 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
     <template v-if="!(hideWhenComplete && isComplete)">
       <div
         v-if="sets.length > 1"
-        class="partd-site-switcher"
+        class="graph-site-switcher"
         aria-label="Choose which site to edit"
       >
         <button
           v-for="set in sets"
           :key="set"
           type="button"
-          class="partd-site-toggle"
+          class="graph-site-toggle"
           :class="[{ selected: activeSet === set }, setState(set)]"
-          :data-partd-site="set"
+          :data-graph-site="set"
           :aria-pressed="activeSet === set"
           @click="setActive(set)"
         >
@@ -153,7 +153,7 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
             :max="max"
             step="1"
             :value="values[activeSet][i]"
-            :style="{ '--partd-fill': fill(values[activeSet][i]) }"
+            :style="{ '--graph-fill': fill(values[activeSet][i]) }"
             @input="onInput(i, $event)"
           />
         </div>
@@ -217,14 +217,14 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
   background: var(--bg--success);
 }
 
-.partd-site-switcher {
+.graph-site-switcher {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space--md);
   margin: var(--margin--lg) 0 var(--margin--md);
 }
 
-.partd-site-toggle {
+.graph-site-toggle {
   min-height: 54px;
   padding: var(--padding--sm) var(--padding--md);
   background: var(--bg--surface);
@@ -238,15 +238,15 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
   outline: none;
 }
 
-.partd-site-toggle[data-partd-site="site1"] {
+.graph-site-toggle[data-graph-site="site1"] {
   border-top: var(--border-width--xl--bold) solid var(--line--accent--alt);
 }
 
-.partd-site-toggle[data-partd-site="site2"] {
+.graph-site-toggle[data-graph-site="site2"] {
   border-top: var(--border-width--xl--bold) solid var(--line--success);
 }
 
-.partd-site-toggle.selected {
+.graph-site-toggle.selected {
   transform: translateY(4px);
   box-shadow: none;
   background: color-mix(in srgb, var(--bg--highlight--strong) 50%, transparent);
@@ -255,17 +255,17 @@ defineExpose({ values, checked, activeSet, isComplete, reset });
     background 0.2s ease;
 }
 
-.partd-site-toggle.site-complete::after {
+.graph-site-toggle.site-complete::after {
   content: " ✓";
   color: var(--text--success);
 }
 
-.partd-site-toggle.needs-fix {
+.graph-site-toggle.needs-fix {
   background: var(--bg--danger);
 }
 
 @media (max-width: 620px) {
-  .partd-site-switcher {
+  .graph-site-switcher {
     grid-template-columns: 1fr 1fr;
   }
 }

@@ -40,6 +40,11 @@ const props = defineProps({
     default: "md",
     validator: (value) => ["sm", "md", "lg"].includes(value),
   },
+  wrapGap: {
+    type: String,
+    default: "md",
+    validator: (value) => ["sm", "md", "lg"].includes(value),
+  },
   align: {
     type: String,
     default: "stretch",
@@ -93,7 +98,7 @@ const style = computed(() => {
     :is="tag"
     class="grid"
     :class="[
-      `grid--gap-${gap}`,
+      `grid--gap-${narrow ? wrapGap : gap}`,
       `grid--align-${align}`,
       `grid--${mode}`,
       { 'grid--narrow': narrow },
