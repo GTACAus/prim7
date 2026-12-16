@@ -298,11 +298,15 @@ const labelsSection = ref(null);
 
         <div class="data-table-card reference-table-card">
           <div class="table-key-grid" aria-label="Parts of a data table">
-            <div
+            <Card
               v-for="key in tableKeys"
               :key="key.title"
               class="table-key-card"
               :class="key.class"
+              :background="{ color: 'bg--surface' }"
+              :border="{ radius: 'md' }"
+              :shadow="{ size: 'sm' }"
+              margin="0"
             >
               <h3>{{ key.title }}</h3>
               <p v-html="key.text"></p>
@@ -320,7 +324,7 @@ const labelsSection = ref(null);
               >
                 {{ key.pdfTitle }}
               </Button>
-            </div>
+            </Card>
           </div>
 
           <div class="reference-callout-row" aria-hidden="true">
@@ -345,7 +349,7 @@ const labelsSection = ref(null);
               margin="0"
             >
               <template #badge>
-                <NumberBadge size="sm" :background="{ color: 'lavender' }"
+                <NumberBadge size="sm" :background="{ color: 'bg--accent--alt' }"
                   >2</NumberBadge
                 >
               </template>

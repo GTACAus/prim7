@@ -95,14 +95,14 @@ function close() {
 .yeast-image-activity {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: var(--space--lg);
   margin: 0 auto;
 }
 
 .yeast-card {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius--sm);
   aspect-ratio: 4 / 3;
   cursor: pointer;
 
@@ -129,12 +129,12 @@ function close() {
 
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--radius--round);
 
   background: rgba(0, 0, 0, 0.3);
-  color: var(--paper);
-  font-size: 20px;
-  font-weight: bold;
+  color: var(--text--on-accent);
+  font-size: var(--font-size--lg);
+  font-weight: var(--font-weight--bold);
 }
 
 .yeast-card:hover .yeast-number {
@@ -150,10 +150,10 @@ function close() {
   flex-direction: column;
   justify-content: center;
 
-  padding: clamp(8px, 5cqw, 24px);
+  padding: clamp(var(--padding--sm), 5cqw, var(--padding--xl));
 
   background: rgba(0, 0, 0, 0.75);
-  color: var(--paper);
+  color: var(--text--on-accent);
 
   opacity: 0;
   transition: opacity 0.25s ease;
@@ -203,11 +203,11 @@ function close() {
     align-items: center;
 
     margin: auto;
-    padding: 40px;
+    padding: var(--space--2xl);
 
-    color: var(--paper);
+    color: var(--text--on-accent);
     background: rgba(0, 0, 0, 0.9);
-    border-radius: 16px;
+    border-radius: var(--radius--md);
   }
 
   .yeast-mobile-modal.is-open {
@@ -223,12 +223,12 @@ function close() {
   }
 
   .yeast-modal-content h3 {
-    font-size: clamp(24px, 7vw, 38px);
-    margin: 0 0 20px;
+    font-size: var(--font-size--2xl);
+    margin: 0 0 var(--margin--xl);
   }
 
   .yeast-modal-content p {
-    font-size: clamp(16px, 4.5vw, 22px);
+    font-size: var(--font-size--lg);
     line-height: 1.5;
     margin: 0;
   }
@@ -240,7 +240,7 @@ function close() {
 
     border: 0;
     background: transparent;
-    color: white;
+    color: var(--text--on-accent);
 
     font-size: 48px;
     line-height: 1;
