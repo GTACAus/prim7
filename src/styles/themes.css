@@ -156,12 +156,4 @@
     background: rgba(117, 221, 232, 0.7);
     background-clip: padding-box;
   }
-
-  /* ---------- Plant Experiment Theme (simple styling) ---------- */
-  /* Lesson heading: left-aligned hero like the original Plant Lab page —
-     a small uppercase eyebrow with a green dot, a tighter title with the
-     key words in purple, and a muted subtitle. */
-  /* left-aligned, so clear the fixed Home button above it */
-  @layer tokens {
-    [data-theme="simple"] {}
-  }
+}

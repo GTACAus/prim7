@@ -22,6 +22,11 @@ npm run dev
 | `npm run preview` | Serves the built `dist/` locally, at `/prim7/` |
 | `npm run storybook` | Opens Storybook on port 6006 |
 
+## Styling
+
+See [docs/STYLE_GUIDE.md](docs/STYLE_GUIDE.md) for the cascade layers, design tokens,
+themes and shared components.
+
 ## Project structure
 
 ```

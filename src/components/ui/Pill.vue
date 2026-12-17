@@ -7,7 +7,7 @@ import StyledUIComponent from "./StyledUIComponent.vue";
   prop (text, background, border, shadow, accent, padding, margin, tag).
 
     <Pill>Lesson 5</Pill>
-    <Pill :background="{ color: 'soft-orange' }" :text="{ color: 'text' }">
+    <Pill :background="{ color: 'bg--danger' }" :text="{ color: 'text' }">
       Critically endangered
     </Pill>
     <Pill tag="h2">Part A</Pill>

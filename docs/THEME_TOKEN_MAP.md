@@ -1,4 +1,4 @@
-# Theme token map (proposal, nothing implemented yet)
+# Theme token map (implemented 2026-12-17; see STYLE_GUIDE.md)
 
 Goal: a theme is only a set of values for the **role tokens**. Change one role
 token (for example `--bg--surface`) and everything using that role changes.
@@ -219,6 +219,10 @@ Dropped without replacement: `--exp-cyan` (use `--line`, `--text--accent` or
   illustration fills stay hex. Visible changes: inks snap to `--text`, whites
   to paper, pale blues to `--bg--info`; no size or layout changes at 1280 or
   390.
+
+- Step 7 skipped: the user removed the `simple` theme (its route meta and the
+  empty `themes.css` stub are gone). Step 8 done: `docs/STYLE_GUIDE.md`,
+  linked from the README.
 
 ## Original questions
 

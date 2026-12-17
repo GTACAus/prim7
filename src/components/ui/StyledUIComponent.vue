@@ -15,7 +15,7 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
     <StyledUIComponent
       tag="section"
       :text="{ color: 'text--accent', size: 'sm', weight: '700' }"
-      :background="{ color: 'soft-yellow' }"
+      :background="{ color: 'bg--highlight' }"
       :border="{ color: 'line--danger', width: 'small', style: 'dashed', radius: 'md' }"
       :shadow="{ size: 'sm', color: 'line--danger' }"
       :accent="{ color: 'line--accent', top: 'xl' }"

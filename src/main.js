@@ -42,7 +42,6 @@ const routes = [
   {
     path: "/plant-experiment",
     name: "plant-experiment",
-    meta: { theme: "simple" },
     component: () => import("./views/PlantExperiment.vue"),
   },
   {
