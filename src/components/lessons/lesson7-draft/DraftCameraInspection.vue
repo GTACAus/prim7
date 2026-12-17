@@ -10,7 +10,7 @@ defineEmits(["update:modelValue"]);
 </script>
 
 <template>
-  <section class="inspection" aria-labelledby="inspection-title">
+  <section class="inspection" data-theme="light" aria-labelledby="inspection-title">
     <h4 id="inspection-title">Compare with an intact camera</h4>
     <figure class="reference-diagram">
       <svg viewBox="0 0 360 164" role="img" aria-label="Simple illustration of an undamaged underwater camera: a clear lens and sealed casing">
@@ -43,13 +43,13 @@ defineEmits(["update:modelValue"]);
 </template>
 
 <style scoped>
-.inspection { padding: var(--padding--md); border: var(--border-width--md) solid #4a7187; border-radius: var(--radius--sm); background: #edf8ff; color: #163146; }
+.inspection { padding: var(--padding--md); border: var(--border-width--md) solid var(--line--info); border-radius: var(--radius--sm); background: var(--bg--info); color: var(--text); }
 .inspection h4 { margin: 0 0 var(--margin--sm); font-weight: var(--font-weight--extrabold); font-size: var(--font-size--base); }
-.reference-diagram { margin: 0 0 var(--margin--sm); padding: var(--space--xs); background: #fff; border-radius: var(--radius--sm); }
+.reference-diagram { margin: 0 0 var(--margin--sm); padding: var(--space--xs); background: var(--bg--card); border-radius: var(--radius--sm); }
 .reference-diagram svg { display: block; width: 100%; max-height: 165px; }
 .inspection-label { display: block; margin: var(--margin--sm) 0; font-weight: var(--font-weight--extrabold); }
-.inspection textarea { width: 100%; min-height: 86px; box-sizing: border-box; padding: var(--padding--md); border: var(--border-width--md) solid #507c92; border-radius: var(--radius--sm); background: #fff; color: #172c3d; font: inherit; resize: vertical; }
-.inspection textarea:focus-visible { outline: 3px solid #007d94; outline-offset: 2px; }
+.inspection textarea { width: 100%; min-height: 86px; box-sizing: border-box; padding: var(--padding--md); border: var(--border-width--md) solid var(--line--info); border-radius: var(--radius--sm); background: var(--bg--card); color: var(--text); font: inherit; resize: vertical; }
+.inspection textarea:focus-visible { outline: 3px solid var(--line--accent); outline-offset: 2px; }
 .inspection-hints { margin-top: var(--margin--md); }
 .inspection-hints summary { cursor: pointer; font-weight: var(--font-weight--bold); }
 .inspection-hints p { margin: var(--margin--sm) 0 0; font-size: var(--font-size--sm); }

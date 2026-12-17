@@ -2758,7 +2758,7 @@ onBeforeUnmount(() => {
 
 <style>
 /* Lesson 7 (Expedition Log). Colours come from the "dark" theme in
-   src/styles/themes.css (--exp-* variables).
+   src/styles/base.css (role tokens).
    Scoped to the lesson 7 page ([data-page]) rather than to this component:
    these rules also style the page around the game (Lesson7View, the header),
    the child components and the drag ghost, which lives on <body>. */

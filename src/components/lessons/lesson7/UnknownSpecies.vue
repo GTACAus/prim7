@@ -376,7 +376,7 @@ defineExpose({ clearTimers, resetSonar });
 
 <style scoped>
 /* Lesson 7 (Expedition Log). Colours come from the "dark" theme in
-   src/styles/themes.css (--exp-* variables). */
+   src/styles/base.css (role tokens). */
 
 /* ---------- Mission 5: unknown-species finale ---------- */
 

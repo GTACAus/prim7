@@ -251,7 +251,7 @@ defineExpose({ clearTimers, resetSonar });
         <Card
           tag="article"
           class="sonar-instructions" data-theme="light"
-          style="--ui-bg: var(--soft-blue)"
+          :background="{ color: 'bg--info' }"
         >
           <h4>How does sonar work?</h4>
           <p>Sound travels out, bounces off an object, then comes back as an <strong>echo</strong>.</p>
@@ -382,7 +382,7 @@ defineExpose({ clearTimers, resetSonar });
 
 <style scoped>
 /* Lesson 7 (Expedition Log). Colours come from the "dark" theme in
-   src/styles/themes.css (--exp-* variables). */
+   src/styles/base.css (role tokens). */
 
 /* ---------- Mission 5: unknown-species finale ---------- */
 
@@ -406,7 +406,7 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .m5-status-strip {
-  --ui-bg: var(--soft-blue);
+  --ui-bg: var(--bg--info);
   --ui-border-color: var(--line);
   --ui-border-width: var(--border-width--md);
   --ui-radius: var(--radius--sm);
@@ -551,7 +551,7 @@ defineExpose({ clearTimers, resetSonar });
   position: absolute;
   inset: 8px;
   border-radius: var(--radius--round);
-  background: var(--soft-yellow);
+  background: var(--bg--highlight);
   box-shadow:
     0 0 8px var(--line--highlight),
     0 0 18px rgba(255, 205, 29, 0.85);
@@ -857,7 +857,7 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .sonar-echo-wave {
-  border-color: var(--soft-yellow);
+  border-color: var(--line--highlight);
   border-style: dashed;
   animation: sonar-echo-in 1.6s ease-in forwards;
 }

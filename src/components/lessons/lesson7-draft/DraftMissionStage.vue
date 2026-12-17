@@ -69,7 +69,12 @@ defineProps({
           >
             {{ feedback?.text }}
           </Feedback>
-          <p v-if="prompt" class="activity-prompt" v-html="prompt"></p>
+          <p
+            v-if="prompt"
+            class="activity-prompt"
+            data-theme="light"
+            v-html="prompt"
+          ></p>
         </div>
       </div>
     </div>
@@ -78,7 +83,7 @@ defineProps({
 
 <style scoped>
 /* Lesson 7 (Expedition Log). Colours come from the "dark" theme in
-   src/styles/themes.css (--exp-* variables). */
+   src/styles/base.css (role tokens). */
 
 .mission-window {
   --border-colour: var(--line);
@@ -175,11 +180,11 @@ defineProps({
 :slotted(.activity-prompt) {
   margin-top: var(--margin--lg);
   padding: var(--padding--lg);
-  border: var(--border-width--md) solid #dcba51;
-  border-left: var(--border-width--xl--bold) solid #e8b928;
+  border: var(--border--md);
+  border-left: var(--border-width--xl--bold) solid var(--line--highlight);
   border-radius: var(--radius--sm);
-  background: #fff5d6;
-  color: #253b47;
+  background: var(--bg--highlight);
+  color: var(--text);
   line-height: 1.5;
   font-weight: var(--font-weight--semibold);
 }

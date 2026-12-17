@@ -82,7 +82,7 @@ defineProps({
 
 <style scoped>
 /* Lesson 7 (Expedition Log). Colours come from the "dark" theme in
-   src/styles/themes.css (--exp-* variables). */
+   src/styles/base.css (role tokens). */
 
 .mission-window {
   --border-colour: var(--line);

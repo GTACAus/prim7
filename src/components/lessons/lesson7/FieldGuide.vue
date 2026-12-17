@@ -75,7 +75,7 @@ const inGroup = (group) => group.species.some((f) => f.id === props.selected);
 
 <style scoped>
 /* Lesson 7 (Expedition Log). Colours come from the "dark" theme in
-   src/styles/themes.css (--exp-* variables). */
+   src/styles/base.css (role tokens). */
 
 /* POKEDEX ELEMENTS */
 

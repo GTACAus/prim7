@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <aside class="label-example" aria-label="Worked example showing why scientific labels matter">
+  <aside class="label-example" data-theme="light" aria-label="Worked example showing why scientific labels matter">
     <h4>Why add labels?</h4>
     <div class="label-example-pair">
       <figure v-for="liquid in ['Water', 'Oil']" :key="liquid">
@@ -20,7 +20,7 @@
 </template>
 
 <style scoped>
-.label-example { margin: var(--margin--md) 0 var(--margin--lg); padding: var(--padding--md) var(--padding--lg); border: var(--border-width--md) solid #81b7ca; border-radius: var(--radius--sm); background: #f0faff; color: #183b4d; }
+.label-example { margin: var(--margin--md) 0 var(--margin--lg); padding: var(--padding--md) var(--padding--lg); border: var(--border-width--md) solid var(--line--info); border-radius: var(--radius--sm); background: var(--bg--info); color: var(--text); }
 .label-example h4 { margin: 0 0 var(--margin--sm); font-size: var(--font-size--base); font-weight: var(--font-weight--extrabold); }
 .label-example-pair { display: flex; justify-content: center; gap: var(--space--md); flex-wrap: wrap; }
 .label-example figure { margin: 0; width: min(138px, 43%); text-align: center; }

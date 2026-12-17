@@ -39,22 +39,22 @@ const afterPhoto = asset('images/lesson7/mission2/rust-experiment-after.png');
       <p class="rust-section-label">1. Make a reasoned prediction</p>
       <h4>Which liquid do you think will protect the steel wool best?</h4>
       <div class="prediction-options" role="radiogroup" aria-label="Predict which liquid causes the least rust">
-        <label v-for="liquid in ['Water', 'Saltwater', 'Oil']" :key="liquid" class="prediction-choice" :class="{ chosen: prediction === liquid }">
+        <label v-for="liquid in ['Water', 'Saltwater', 'Oil']" :key="liquid" class="prediction-choice" data-theme="light" :class="{ chosen: prediction === liquid }">
           <input type="radio" name="draft-rust-prediction" :value="liquid" :checked="prediction === liquid" :disabled="disabled || revealed || revealing" @change="emit('update:prediction', liquid)" />
           {{ liquid }}
         </label>
       </div>
       <label class="reason-label" for="rust-reason">I think this because...</label>
-      <textarea id="rust-reason" :value="reason" :disabled="disabled || revealed || revealing" maxlength="350" rows="2" placeholder="Explain your thinking..." @input="emit('update:reason', $event.target.value)"></textarea>
+      <textarea id="rust-reason" data-theme="light" :value="reason" :disabled="disabled || revealed || revealing" maxlength="350" rows="2" placeholder="Explain your thinking..." @input="emit('update:reason', $event.target.value)"></textarea>
       <p class="rust-note">Give a reason for your idea before seeing the results.</p>
     </div>
 
     <div class="rust-photo-row">
-      <figure class="rust-photo">
+      <figure class="rust-photo" data-theme="light">
         <figcaption>BEFORE THE TEST</figcaption>
         <img :src="firstPhoto" alt="Three jars before the test: steel wool in water, saltwater and oil" />
       </figure>
-      <figure v-if="revealed" class="rust-photo">
+      <figure v-if="revealed" class="rust-photo" data-theme="light">
         <figcaption>24 HOURS LATER</figcaption>
         <img :src="afterPhoto" alt="Three jars after 24 hours showing different amounts of rust" />
       </figure>
@@ -74,10 +74,10 @@ const afterPhoto = asset('images/lesson7/mission2/rust-experiment-after.png');
     <div v-else class="rust-observation">
       <p class="rust-section-label">2. Observe the results</p>
       <label for="rust-observation">Which jar has the least rust after 24 hours?</label>
-      <textarea id="rust-observation" :value="observation" :disabled="disabled" maxlength="350" rows="2" placeholder="Looking at the jars, I notice ..." @input="emit('update:observation', $event.target.value)"></textarea>
+      <textarea id="rust-observation" data-theme="light" :value="observation" :disabled="disabled" maxlength="350" rows="2" placeholder="Looking at the jars, I notice ..." @input="emit('update:observation', $event.target.value)"></textarea>
       <label class="rust-application-label">Which liquid would you use to help protect a metal surface from water?</label>
       <div class="prediction-options" role="radiogroup" aria-label="Choose the liquid that helped prevent rust">
-        <label v-for="liquid in ['Water', 'Saltwater', 'Oil']" :key="liquid" class="prediction-choice" :class="{ chosen: protection === liquid }">
+        <label v-for="liquid in ['Water', 'Saltwater', 'Oil']" :key="liquid" class="prediction-choice" data-theme="light" :class="{ chosen: protection === liquid }">
           <input type="radio" name="draft-rust-protection" :value="liquid" :checked="protection === liquid" :disabled="disabled" @change="emit('update:protection', liquid)" />
           {{ liquid }}
         </label>
@@ -91,31 +91,31 @@ const afterPhoto = asset('images/lesson7/mission2/rust-experiment-after.png');
 </template>
 
 <style scoped>
-.rust-results { color: #f2f7fa; display: grid; gap: 17px; }
-.rust-prediction,.rust-observation { background: #102f47; border: 1px solid #5b9eb9; border-radius: 13px; padding: 17px; }
-.rust-section-label { text-transform: uppercase; letter-spacing: .06em; color: #9bd9ee; font-weight: 800; font-size: .81rem; margin: 0 0 5px; }
+.rust-results { color: var(--text); display: grid; gap: 17px; }
+.rust-prediction,.rust-observation { background: var(--bg--panel); border: var(--border--sm); border-radius: 13px; padding: 17px; }
+.rust-section-label { text-transform: uppercase; letter-spacing: .06em; color: var(--text--accent); font-weight: 800; font-size: .81rem; margin: 0 0 5px; }
 .rust-prediction h4 { margin: 0 0 12px; font-size: 1.06rem; }
 .prediction-options { display: flex; flex-wrap: wrap; gap: 9px; margin: 8px 0 14px; }
-.prediction-choice { display: flex; gap: 7px; align-items: center; background: #f7fdff; color: #17415a; border: 2px solid transparent; border-radius: 9px; padding: 9px 14px; font-weight: 800; cursor: pointer; }
-.prediction-choice.chosen { border-color: #4ac6e4; background: #dff8ff; }
+.prediction-choice { display: flex; gap: 7px; align-items: center; background: var(--bg--card); color: var(--text); border: 2px solid transparent; border-radius: 9px; padding: 9px 14px; font-weight: 800; cursor: pointer; }
+.prediction-choice.chosen { border-color: var(--line--info); background: var(--bg--info); }
 .reason-label,.rust-observation label,.rust-application-label { display: block; font-weight: 800; margin: 6px 0 8px; }
-.rust-results textarea { width: 100%; box-sizing: border-box; border: 2px solid #8bc9de; border-radius: 9px; padding: 10px; background: white; color: #193a4b; font: inherit; resize: vertical; }
-.rust-results textarea:focus-visible,.rust-reveal-btn:focus-visible { outline: 3px solid #f0ba49; outline-offset: 2px; }
-.rust-note { font-size: .85rem; color: #c6e1ed; margin: 8px 0 0; }
+.rust-results textarea { width: 100%; box-sizing: border-box; border: 2px solid var(--line--info); border-radius: 9px; padding: 10px; background: var(--bg--card); color: var(--text); font: inherit; resize: vertical; }
+.rust-results textarea:focus-visible,.rust-reveal-btn:focus-visible { outline: 3px solid var(--line--highlight); outline-offset: 2px; }
+.rust-note { font-size: .85rem; color: var(--text--muted); margin: 8px 0 0; }
 .rust-photo-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; }
-.rust-photo { min-width: 0; padding: 8px; border-radius: 12px; background: #effaff; color: #1b455c; margin: 0; text-align: center; }
+.rust-photo { min-width: 0; padding: 8px; border-radius: 12px; background: var(--bg--info); color: var(--text); margin: 0; text-align: center; }
 .rust-photo figcaption { font-size: .83rem; font-weight: 800; margin: 4px 0 9px; }
-.rust-photo img { display: block; width: 100%; height: 240px; object-fit: contain; background: #fff; }
+.rust-photo img { display: block; width: 100%; height: 240px; object-fit: contain; background: var(--bg--card); }
 .rust-reveal { text-align: center; }
-.rust-reveal-btn { padding: 13px 24px; background: #143e58; color: white; border: 2px solid #75cdeb; border-radius: 11px; font: inherit; font-weight: 850; cursor: pointer; }
+.rust-reveal-btn { padding: 13px 24px; background: var(--bg--panel); color: var(--text); border: 2px solid var(--line); border-radius: 11px; font: inherit; font-weight: 850; cursor: pointer; }
 .rust-reveal-btn:disabled { opacity: .55; cursor: not-allowed; }
-.rust-reveal p { font-size: .84rem; color: #d9eff5; }
-.rust-clock { display: flex; align-items: center; justify-content: center; gap: 10px; color: #f6fafc; }
+.rust-reveal p { font-size: .84rem; color: var(--text); }
+.rust-clock { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text); }
 .rust-clock svg { width: 62px; height: 62px; }
 .clock-hand { transform-origin: 45px 45px; animation: rustClock 1.6s ease-in-out forwards; }
 @keyframes rustClock { from { transform: rotate(0deg); } to { transform: rotate(720deg); } }
 .rust-answer-feedback { font-weight: var(--font-weight--semibold); }
-.rust-fun-fact { margin: 12px 0; padding: 11px; border: 1px solid #8dc6db; border-radius: 9px; color: #eaf8ff; }
+.rust-fun-fact { margin: 12px 0; padding: 11px; border: var(--border--sm); border-radius: 9px; color: var(--text); }
 .rust-fun-fact summary { font-weight: 750; cursor: pointer; }
 .rust-fun-fact p { margin: 7px 0 0; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .clock-hand { animation: none; } }

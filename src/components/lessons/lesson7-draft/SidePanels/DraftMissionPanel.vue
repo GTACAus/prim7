@@ -387,7 +387,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   }
 
   .mission-button.active {
-    background: var(--soft-yellow);
+    background: var(--bg--highlight);
     color: var(--text);
     border-color: var(--line--highlight);
     box-shadow: inset 6px 0 0 var(--line--highlight);
@@ -609,7 +609,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
 
   .substage-button.active {
     background: rgba(255, 205, 29, 0.16);
-    color: var(--soft-yellow);
+    color: var(--line--highlight);
   }
 
   .substage-button.complete {

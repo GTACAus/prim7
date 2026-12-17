@@ -14,7 +14,7 @@ defineEmits(['update:modelValue']);
 <template>
   <section class="drawing-explore">
     <p class="explore-context">Scientists draw their setups so a test can be repeated. Look at this example of a <strong>fair test with rolling balls</strong>.</p>
-    <figure class="example-card">
+    <figure class="example-card" data-theme="light">
       <svg viewBox="0 0 750 340" role="img" aria-labelledby="ramp-title ramp-description">
         <title id="ramp-title">Two balls rolling down identical ramps</title>
         <desc id="ramp-description">A small ball and a larger ball roll from the same starting position down ramps of equal height and angle. Labels name the balls, ramps, starting points and distance travelled.</desc>
@@ -47,18 +47,18 @@ defineEmits(['update:modelValue']);
       <figcaption>Example: How does changing the size of a ball affect the distance it rolls?</figcaption>
     </figure>
     <label class="explore-question" for="draft-drawing-noticing">Has this drawing followed the checklist? What do you notice?</label>
-    <textarea id="draft-drawing-noticing" :value="modelValue" :disabled="disabled" rows="3" maxlength="350" placeholder="I notice ..." @input="$emit('update:modelValue', $event.target.value)"></textarea>
+    <textarea id="draft-drawing-noticing" data-theme="light" :value="modelValue" :disabled="disabled" rows="3" maxlength="350" placeholder="I notice ..." @input="$emit('update:modelValue', $event.target.value)"></textarea>
   </section>
 </template>
 
 <style scoped>
-.drawing-explore { color: #f1f9fc; }
-.explore-context { margin: 0 0 12px; color: #e9f4fa; line-height: 1.5; }
-.example-card { background: #fff; color: #19384a; padding: 12px; border-radius: 12px; border: 2px solid #7bc8dd; margin: 12px 0 20px; min-width: 0; }
+.drawing-explore { color: var(--text); }
+.explore-context { margin: 0 0 12px; color: var(--text); line-height: 1.5; }
+.example-card { background: var(--bg--card); color: var(--text); padding: 12px; border-radius: 12px; border: 2px solid var(--line--info); margin: 12px 0 20px; min-width: 0; }
 .example-card svg { display: block; width: 100%; height: auto; }
 .example-card figcaption { text-align: center; font-size: .9rem; font-weight: 700; margin-top: 8px; }
-.explore-question { display: block; font-weight: 800; margin-bottom: 9px; color: #f2fafc; }
-.drawing-explore textarea { box-sizing: border-box; width: 100%; border: 2px solid #81c8d7; border-radius: 10px; padding: 12px; font: inherit; color: #173448; background: #fff; resize: vertical; }
-.drawing-explore textarea:focus-visible { outline: 3px solid #f0ba49; outline-offset: 3px; }
+.explore-question { display: block; font-weight: 800; margin-bottom: 9px; color: var(--text); }
+.drawing-explore textarea { box-sizing: border-box; width: 100%; border: 2px solid var(--line--info); border-radius: 10px; padding: 12px; font: inherit; color: var(--text); background: var(--bg--card); resize: vertical; }
+.drawing-explore textarea:focus-visible { outline: 3px solid var(--line--highlight); outline-offset: 3px; }
 @media (max-width: 760px) { .example-card { padding: 6px; } .example-card figcaption { font-size: .8rem; } }
 </style>

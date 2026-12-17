@@ -1485,7 +1485,7 @@ onBeforeUnmount(() => {
                       <figcaption>Live camera feed: picture breaking up</figcaption>
                     </figure>
                   </div>
-                  <section class="draft-m1-inspection">
+                  <section class="draft-m1-inspection" data-theme="light">
                     <label for="draft-camera-observation"><strong>What damage do you notice?</strong></label>
                     <textarea
                       id="draft-camera-observation"
@@ -1520,17 +1520,17 @@ onBeforeUnmount(() => {
                     Rust has damaged the metal parts of our camera. We're getting a new one.
                     Let's investigate what affects rusting.
                   </p>
-                  <div class="draft-fair-test-question">
+                  <div class="draft-fair-test-question" data-theme="light">
                     <strong>Our fair-test question</strong>
                     <p>How does changing the type of liquid affect how much steel wool rusts?</p>
                     <small>We change the liquid: water, saltwater or oil. We look for orange-brown rust forming on the steel wool.</small>
                   </div>
                   <div class="rust-link-images">
-                    <figure class="rust-link-card">
+                    <figure class="rust-link-card" data-theme="light">
                       <img :src="IMG + 'mission2/rusted-hercules.png'" alt="Rusting underwater camera parts" />
                       <figcaption>THE PROBLEM: Rust on the camera</figcaption>
                     </figure>
-                    <figure class="rust-link-card">
+                    <figure class="rust-link-card" data-theme="light">
                       <img :src="IMG + 'mission2/rust-experiment.png'" alt="Three jars with steel wool in water, saltwater and oil" />
                       <figcaption>OUR FAIR TEST: Steel wool in three liquids</figcaption>
                     </figure>
@@ -1610,7 +1610,7 @@ onBeforeUnmount(() => {
                     Our replacement camera is ready! It has a watertight housing
                     and protected metal parts. Let's test it in shallow water.
                   </p>
-                  <p class="draft-camera-transition-note">The steel-wool test helped us understand rust. A sealed housing helps keep seawater away from the camera.</p>
+                  <p class="draft-camera-transition-note" data-theme="light">The steel-wool test helped us understand rust. A sealed housing helps keep seawater away from the camera.</p>
                   <div
                     v-if="state.selections.shallowWatersPressed"
                     class="shallow-waters-media"
@@ -1675,7 +1675,7 @@ onBeforeUnmount(() => {
                           />
                         </div>
                       </div>
-                      <aside class="draft-fish-observation">
+                      <aside class="draft-fish-observation" data-theme="light">
                         <h4>Look for</h4>
                         <ul class="draft-fish-feature-list">
                           <li>Body shape</li>
@@ -1897,7 +1897,7 @@ onBeforeUnmount(() => {
                   <p class="mission-subtitle">
                     No word bank this time. One label is done for you.
                   </p>
-                  <details class="draft-drawing-help draft-fin-hint">
+                  <details class="draft-drawing-help draft-fin-hint" data-theme="light">
                     <summary>Need a hint for the fins?</summary>
                     <p><strong>Pectoral</strong> means near the chest. <strong>Dorsal</strong> means on the back.</p>
                   </details>
@@ -2096,18 +2096,18 @@ onBeforeUnmount(() => {
 }
 
 /* Lesson 7 draft only; the standard Lesson 7 never imports this file. */
-.draft-drawing-help { margin: var(--margin--md) 0; padding: var(--padding--md); border: var(--border-width--md) solid #82bed3; border-radius: var(--radius--sm); background: #f2fbff; color: #133b4c; }
+.draft-drawing-help { margin: var(--margin--md) 0; padding: var(--padding--md); border: var(--border-width--md) solid var(--line--info); border-radius: var(--radius--sm); background: var(--bg--info); color: var(--text); }
 .draft-drawing-help summary { cursor: pointer; font-weight: 750; }
 .draft-drawing-help ol { margin: 9px 0; padding-left: 23px; }
 
   /* Mission 1: readable ocean-depth sequence and camera-problem bridge. */
   .draft-depth-list { display: grid; gap: 10px; }
-  .draft-depth-list > div { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 9px; background: rgba(119, 200, 223, .13); }
+  .draft-depth-list > div { display: flex; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 9px; background: var(--bg--tint); }
   .draft-depth-list strong { min-width: 125px; color: var(--text); }
   .draft-depth-list span { color: var(--text--muted); }
   .draft-camera-compare { align-items: stretch; }
   .draft-camera-compare .media-card { margin: 0; overflow: hidden; border-radius: 14px; }
-  .draft-camera-compare .media-card img { display: block; width: 100%; height: 240px; object-fit: contain; background: #0b2537; }
+  .draft-camera-compare .media-card img { display: block; width: 100%; height: 240px; object-fit: contain; background: var(--bg--card--alt); }
   .draft-camera-compare .glitch-frame img { object-fit: cover; }
   .draft-camera-compare figcaption { padding: 10px; }
   @media (max-width: 700px) {
@@ -2268,7 +2268,7 @@ onBeforeUnmount(() => {
     padding: var(--padding--lg);
     border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
-    background: var(--soft-blue, #dff3ff);
+    background: var(--bg--info);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
   }
 
@@ -2385,7 +2385,7 @@ onBeforeUnmount(() => {
 
 <style>
 /* Lesson 7 (Expedition Log). Colours come from the "dark" theme in
-   src/styles/themes.css (--exp-* variables).
+   src/styles/base.css (role tokens).
    Scoped to the lesson 7 page ([data-page]) rather than to this component:
    these rules also style the page around the game (Lesson7View, the header),
    the child components and the drag ghost, which lives on <body>. */
@@ -2401,11 +2401,6 @@ onBeforeUnmount(() => {
    ================================================== */
 
 [data-page="lesson7-draft"] {
-  --soft-yellow: #fff5d6;
-  --soft-green: #e0f7e9;
-  --soft-orange: #ffeadf;
-  --soft-blue: #e4f5ff;
-
   .expedition-page.page {
     padding: var(--padding--lg) 0 0;
 
@@ -2830,7 +2825,7 @@ onBeforeUnmount(() => {
 
   .start-card .start-eyebrow {
     margin: 0 0 var(--margin--md);
-    color: var(--soft-yellow);
+    color: var(--line--highlight);
     font-weight: var(--font-weight--extrabold);
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -3016,18 +3011,18 @@ onBeforeUnmount(() => {
   }
 
   .choice-card.selected {
-    background: var(--soft-yellow);
+    background: var(--bg--highlight);
     border-color: var(--line--accent);
     box-shadow: 0 var(--shadow--size--md) 0 var(--line--accent);
   }
 
   .choice-card.correct {
-    background: var(--soft-green);
+    background: var(--bg--success);
     border-color: var(--line--success);
   }
 
   .choice-card.incorrect {
-    background: var(--soft-orange);
+    background: var(--bg--danger);
     border-color: var(--line--danger);
   }
 
@@ -3362,7 +3357,7 @@ onBeforeUnmount(() => {
   }
 
   .damage-option.selected {
-    background: var(--soft-yellow);
+    background: var(--bg--highlight);
     border-color: var(--line--accent);
     box-shadow: inset 6px 0 0 var(--line--accent);
   }
@@ -3396,13 +3391,13 @@ onBeforeUnmount(() => {
   }
 
   .damage-option:has(.is-right) {
-    background: var(--soft-green);
+    background: var(--bg--success);
     border-color: var(--line--success);
     box-shadow: inset 6px 0 0 var(--line--success);
   }
 
   .damage-option:has(.is-wrong) {
-    background: var(--soft-orange);
+    background: var(--bg--danger);
     border-color: var(--line--danger);
     box-shadow: inset 6px 0 0 var(--line--danger);
   }
@@ -3724,7 +3719,7 @@ onBeforeUnmount(() => {
   /* ---------- Mission 4: shallow-water camera trials ---------- */
 
   .m4-preamble {
-    --ui-bg: var(--soft-blue);
+    --ui-bg: var(--bg--info);
     --ui-border-color: var(--line);
     --ui-border-width: var(--border-width--lg);
     --ui-border-left-width: var(--border-width--xl--bold);
@@ -4173,7 +4168,7 @@ onBeforeUnmount(() => {
   .frogfish-label-entry .frogfish-given-label {
     padding-right: var(--padding--md);
     border-color: var(--line--success);
-    background: var(--soft-green);
+    background: var(--bg--success);
   }
 
   /* the example: plain labels at the ends of the same lines */
@@ -4626,22 +4621,22 @@ onBeforeUnmount(() => {
   flex-direction: column;
   margin: 0;
   overflow: hidden;
-  border: 2px solid #65d0e9;
+  border: 2px solid var(--line--info);
   border-radius: 15px;
-  background: #f5fbff;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
+  background: var(--bg--card);
+  box-shadow: var(--shadow--sm);
 }
 .rust-link-card img {
   display: block;
   width: 100%;
   height: 270px;
   object-fit: contain;
-  background: #eef5f8;
+  background: var(--bg--info);
 }
 .rust-link-card figcaption {
   padding: 11px 13px;
-  color: #1c4053;
-  background: #d9f1f9;
+  color: var(--text);
+  background: var(--bg--info);
   font-size: .85rem;
   font-weight: 800;
   text-align: center;
@@ -4656,33 +4651,33 @@ onBeforeUnmount(() => {
 <style>
 /* Lesson 7 alternative v9: simplified task layout. Only affects this page. */
 [data-page="lesson7-draft"] {
-  .draft-ready-dive { margin: 12px 0 0; font-weight: 800; color: #eafaff; }
+  .draft-ready-dive { margin: 12px 0 0; font-weight: 800; color: var(--text); }
   .draft-camera-maintenance { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
   .draft-camera-maintenance .media-card { height: 100%; min-width: 0; }
   .draft-camera-maintenance .media-card img { height: clamp(245px, 26vw, 380px); object-fit: cover; }
-  .draft-m1-inspection { margin-top: 16px; padding: 16px; background: #edf8ff; color: #193c52; border: 2px solid #67c6e4; border-radius: 12px; }
+  .draft-m1-inspection { margin-top: 16px; padding: 16px; background: var(--bg--info); color: var(--text); border: 2px solid var(--line--info); border-radius: 12px; }
   .draft-m1-inspection label { display: block; margin-bottom: 8px; }
-  .draft-m1-inspection textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; padding: 10px; color: #173448; background: white; border: 2px solid #7daec8; border-radius: 8px; font: inherit; }
+  .draft-m1-inspection textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; padding: 10px; color: var(--text); background: var(--bg--card); border: 2px solid var(--line--info); border-radius: 8px; font: inherit; }
   .draft-m1-inspection details { margin: 10px 0; }
   .draft-m1-inspection summary { cursor: pointer; font-weight: 750; }
   .draft-m1-inspection p { margin: 10px 0 0; line-height: 1.5; }
-  .draft-fair-test-question { margin: 15px 0; padding: 14px 16px; border-radius: 12px; border-left: 6px solid #f4c04c; background: #e9f7fd; color: #19384b; line-height: 1.5; }
+  .draft-fair-test-question { margin: 15px 0; padding: 14px 16px; border-radius: 12px; border-left: 6px solid var(--line--highlight); background: var(--bg--info); color: var(--text); line-height: 1.5; }
   .draft-fair-test-question p { margin: 4px 0; font-size: 1.08rem; font-weight: 750; }
   .draft-fair-test-question small { display: block; line-height: 1.5; font-size: .88rem; }
-  .draft-test-next { font-weight: 700; color: #eaf8ff; margin-top: 14px; }
-  .draft-camera-transition-note { padding: 12px 16px; border-radius: 10px; background: #e9f8ff; color: #193a51; line-height: 1.5; }
+  .draft-test-next { font-weight: 700; color: var(--text); margin-top: 14px; }
+  .draft-camera-transition-note { padding: 12px 16px; border-radius: 10px; background: var(--bg--info); color: var(--text); line-height: 1.5; }
   .draft-fish-camera-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(220px, .75fr); gap: 14px; align-items: start; }
   .draft-fish-live,.draft-fish-observation { min-width: 0; }
-  .draft-fish-observation { padding: 13px; border-radius: 12px; background: #f1faff; color: #1a3d51; }
-  .draft-fish-observation h4 { margin: 0 0 8px; color: #17384c; }
+  .draft-fish-observation { padding: 13px; border-radius: 12px; background: var(--bg--info); color: var(--text); }
+  .draft-fish-observation h4 { margin: 0 0 8px; color: var(--text); }
   .draft-fish-feature-list { padding-left: 20px; margin: 8px 0; display: grid; gap: 5px; }
-  .draft-fish-placeholder { color: #35596e; font-size: .9rem; margin-top: 14px; }
-  .draft-fish-choice-label { margin: 14px 0 7px; font-weight: 800; color: #17384c; }
+  .draft-fish-placeholder { color: var(--text--muted); font-size: .9rem; margin-top: 14px; }
+  .draft-fish-choice-label { margin: 14px 0 7px; font-weight: 800; color: var(--text); }
   .draft-fish-observation .m4-fish-preview { width: 100%; margin: 12px 0 0; padding: 7px; box-sizing: border-box; }
   .draft-fish-observation .m4-fish-preview img { max-height: 230px; }
   /* Filled guided-label slots should look like a label, not an empty answer box. */
   .m4-batfish-target [data-dd-slot].dd-filled { border-color: transparent !important; background: transparent !important; }
-  .m4-batfish-target [data-dd-slot].dd-filled .label-token { border-radius: 7px; background: #e6f9ee !important; border: 1px solid #84bda2; }
+  .m4-batfish-target [data-dd-slot].dd-filled .label-token { border-radius: 7px; background: var(--bg--success) !important; border: 1px solid var(--line--success); }
   .draft-fin-hint { max-width: 450px; width: fit-content; padding: 9px 13px; margin: 10px 0 16px; }
   .draft-fin-hint p { margin: 6px 0 0; font-size: .94rem; }
   @media (max-width: 780px) {

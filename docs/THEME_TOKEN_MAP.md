@@ -210,6 +210,16 @@ Dropped without replacement: `--exp-cyan` (use `--line`, `--text--accent` or
   buttons, WindowHeader) and `SelectItems` has an `item-theme` prop. Snapshot
   compare of both Lesson 7 pages at 1280 and 390: no differences.
 
+- Step 6 done 2026-12-17: the draft-only files (DraftCameraInspection,
+  DraftDiagramDecisions, DraftDrawingExplore, DraftRustResults,
+  DraftScientificLabelExample, and the extra rules in DraftExpedition,
+  DraftMissionStage, DraftUnknownSpecies, DraftMissionPanel) use roles; light
+  boxes carry `data-theme="light"`. The page-local `--soft-yellow/-green/
+  -orange/-blue` are gone (-> `--bg--highlight/success/danger/info`). SVG
+  illustration fills stay hex. Visible changes: inks snap to `--text`, whites
+  to paper, pale blues to `--bg--info`; no size or layout changes at 1280 or
+  390.
+
 ## Original questions
 
 - A: dark `--line--soft` value (section 3).
