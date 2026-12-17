@@ -20,25 +20,23 @@ import Button from "../ui/Button.vue";
 <style scoped>
 .dev-pdf-preview {
   position: fixed;
-  left: 12px;
-  bottom: 12px;
+  left: var(--space--md);
+  bottom: var(--space--md);
   z-index: 2500;
 
-  padding: 6px 12px;
-  border: 2px dashed #c00;
-  border-radius: 8px;
+  padding: var(--padding--sm) var(--padding--md);
+  border: var(--border-width--md) dashed var(--line--danger);
+  border-radius: var(--radius--sm);
   background: var(--bg--danger);
-  --ui-color: black;
+  font-weight: var(--font-weight--bold);
   font:
-    600 0.8rem "Consolas",
+    var(--font-size--sm) "Consolas",
     monospace;
-  opacity: 0.85;
 
-  --button-color-hover: white;
-}
+  --ui-color: var(--text);
 
-.dev-pdf-preview:hover {
-  opacity: 1;
+  --button-color-hover: var(--text--on-bright, var(--text));
+  --button-bg-hover: var(--bg--bright, var(--bg--accent));
 }
 
 .dev-pdf-preview:disabled {

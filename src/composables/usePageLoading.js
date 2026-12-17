@@ -21,6 +21,10 @@ import { START_LOCATION } from "vue-router";
 export const pageLoading = ref(false);
 export const shownRoute = shallowRef(null);
 
+const THEME_KEY = "theme";
+// "light" | "dark" | null (no choice yet: use the page's own theme)
+export const userTheme = ref(localStorage.getItem(THEME_KEY));
+
 const SPINNER_DELAY = 0; // ms
 
 // Resolves when the page being navigated to starts entering; the router's
@@ -34,10 +38,21 @@ export function applyPage(route) {
   enterPage();
   const html = document.documentElement;
   html.dataset.page = route.name;
-  // colour theme for the page (see src/styles/themes.css)
-  if (route.meta.theme) html.dataset.theme = route.meta.theme;
+  // colour theme: the student's choice wins over the page's (themes.css)
+  const theme = userTheme.value ?? route.meta.theme;
+  if (theme) html.dataset.theme = theme;
   else delete html.dataset.theme;
   shownRoute.value = route;
+}
+
+// Header button: switch the whole site between light and dark. The choice is
+// remembered across pages and visits; light boxes inside a dark page keep their
+// own data-theme="light".
+export function toggleTheme() {
+  const html = document.documentElement;
+  userTheme.value = html.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem(THEME_KEY, userTheme.value);
+  html.dataset.theme = userTheme.value;
 }
 
 export function trackPageLoading(router) {

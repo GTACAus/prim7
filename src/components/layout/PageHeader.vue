@@ -2,6 +2,7 @@
 import Button from "@/components/ui/Button.vue";
 import { openGlossary } from "@/composables/useModal.js";
 import { saveLessonPDF, savingPDF } from "@/composables/useSaveLessonPDF.js";
+import { toggleTheme } from "@/composables/usePageLoading";
 
 defineProps({
   // show "Save my work" instead of "Home" (pretask)
@@ -22,11 +23,47 @@ defineProps({
       >
         {{ savingPDF ? "Saving…" : "Save my work" }}
       </Button>
-
-      <Button v-else class="home-button" to="/" symbol="🏠">Home</Button>
-
-      <Button class="glossary-button" @click="openGlossary" symbol="📖">
+      <Button
+        v-else
+        class="home-button"
+        :accent="{ color: 'line--highlight', top: 'lg--bold' }"
+        to="/"
+        symbol="🏠"
+      >
+        Home
+      </Button>
+      <Button
+        class="glossary-button"
+        :accent="{ color: 'line--accent', top: 'lg--bold' }"
+        @click="openGlossary"
+        symbol="📖"
+      >
         Vocabulary
+      </Button>
+      <Button
+        v-if="false"
+        class="theme-button"
+        :accent="{ color: 'line--accent--alt--2', top: 'lg--bold' }"
+        aria-label="Switch between light and dark theme"
+        @click="toggleTheme"
+      >
+        <template #symbol>
+          <svg
+            viewBox="0 0 64 64"
+            width="30"
+            height="30"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="32" cy="32" r="13" fill="currentColor" />
+
+            <path
+              d="M32 4V12 M32 52V60 M4 32H12 M52 32H60 M12 12L18 18 M46 46L52 52 M12 52L18 46 M46 18L52 12"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </template>
       </Button>
     </header>
   </div>
@@ -56,9 +93,8 @@ defineProps({
 }
 
 .home-button {
-  border-top: var(--border-width--lg--bold) solid
-    var(--line--bright, var(--line--highlight));
   pointer-events: auto;
+  --button-color-hover: var(--text--on-bright, var(--text));
   --button-bg-hover: var(--bg--bright, var(--bg--highlight));
   --button-bg-active: var(--bg--highlight--strong);
 }
@@ -67,11 +103,19 @@ defineProps({
   pointer-events: auto;
   justify-self: end;
 
-  border-top: var(--border-width--lg--bold) solid
-    var(--line--bright, var(--text--accent));
+  --button-color-hover: var(--text--on-bright, var(--text));
   --button-bg-hover: var(--bg--bright, var(--bg--accent));
   --button-bg-active: var(--bg--accent--strong);
   --button-color-active: var(--text--on-accent);
+}
+
+.theme-button {
+  grid-row: 2;
+  grid-column: 2;
+  pointer-events: auto;
+  justify-self: end;
+
+  --button-bg-hover: var(--bg--bright, var(--bg--danger));
 }
 
 .save-work-button {
@@ -81,8 +125,8 @@ defineProps({
   z-index: inherit;
   pointer-events: auto;
 
-  background: var(--bg--accent--strong) !important;
-  color: var(--text--on-accent) !important;
+  --ui-bg: var(--bg--accent--strong);
+  --ui-color: var(--text--on-accent);
 
   display: block;
   width: fit-content;
@@ -101,7 +145,8 @@ defineProps({
 }
 
 .home-button,
-.glossary-button {
+.glossary-button,
+.theme-button {
   --ui-bg: var(--bg--card);
   --ui-color: var(--text);
   --ui-border-color: var(--line--bright, var(--line));

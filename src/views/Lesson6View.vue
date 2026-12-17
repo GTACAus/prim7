@@ -195,18 +195,18 @@ const plants = ref(null);
           <h2>Drawing a line graph</h2>
 
           <FormulaCard>
-<FormulaStep
- v-for="(step, i) in graphSteps"
- :key="step.title"
- :number="i + 1"
- badge-color="bg--highlight--alt"
->
-                <strong>{{ step.title }}</strong>
-                <ul>
-                  <li v-for="point in step.points" :key="point">{{ point }}</li>
-                </ul>
-              </FormulaStep>
-</FormulaCard>
+            <FormulaStep
+              v-for="(step, i) in graphSteps"
+              :key="step.title"
+              :number="i + 1"
+              badge-color="bg--highlight--alt"
+            >
+              <strong>{{ step.title }}</strong>
+              <ul>
+                <li v-for="point in step.points" :key="point">{{ point }}</li>
+              </ul>
+            </FormulaStep>
+          </FormulaCard>
         </template>
       </LessonIntro>
     </template>
@@ -224,7 +224,6 @@ const plants = ref(null);
           fair tests:
         </p>
         <ol>
-          <
           <li>How does changing the temperature affect the growth of yeast?</li>
           <li>
             How does changing the amount of water affect the height of plants

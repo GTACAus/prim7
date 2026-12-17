@@ -78,9 +78,7 @@ function imagesLoaded(doc) {
 }
 
 function topOf(element, root) {
-  return (
-    element.getBoundingClientRect().top - root.getBoundingClientRect().top
-  );
+  return element.getBoundingClientRect().top - root.getBoundingClientRect().top;
 }
 
 // The parent that actually lays `element` out (display: contents is skipped).
@@ -115,7 +113,10 @@ function pushDown(element, amount, root) {
     element.before(row);
     let height = 0;
     grow = (px) => (cell.style.height = `${(height += px)}px`);
-  } else if (/flex|grid/.test(parentDisplay) || ownDisplay.startsWith("inline")) {
+  } else if (
+    /flex|grid/.test(parentDisplay) ||
+    ownDisplay.startsWith("inline")
+  ) {
     let margin = parseFloat(view.getComputedStyle(element).marginTop) || 0;
     grow = (px) => (element.style.marginTop = `${(margin += px)}px`);
   } else {
@@ -184,7 +185,8 @@ function overhang(element, view) {
   let most = 0;
   for (const part of element.querySelectorAll(":scope > *, :scope > * > *")) {
     const style = view.getComputedStyle(part);
-    if (style.position !== "absolute" || style.visibility === "hidden") continue;
+    if (style.position !== "absolute" || style.visibility === "hidden")
+      continue;
     const rect = part.getBoundingClientRect();
     if (rect.height === 0 || rect.width === 0) continue;
     const above = top - rect.top;
@@ -403,7 +405,10 @@ async function askWhereToSave(name) {
     return await window.showSaveFilePicker({
       suggestedName: name,
       types: [
-        { description: "PDF document", accept: { "application/pdf": [".pdf"] } },
+        {
+          description: "PDF document",
+          accept: { "application/pdf": [".pdf"] },
+        },
       ],
     });
   } catch (error) {
@@ -449,9 +454,7 @@ async function makePDF(root) {
       const page = document.createElement("canvas");
       page.width = canvas.width;
       page.height = Math.ceil(heightPx * SCALE);
-      page
-        .getContext("2d")
-        .drawImage(canvas, 0, -(pageTop - drawTop) * SCALE);
+      page.getContext("2d").drawImage(canvas, 0, -(pageTop - drawTop) * SCALE);
 
       if (pagesAdded > 0) pdf.addPage();
       pdf.addImage(
@@ -480,6 +483,7 @@ function lessonRoot() {
 async function withPDF(root, use) {
   savingPDF.value = true;
   root.setAttribute(ROOT_MARKER, "");
+  root.setAttribute("data-theme", "light");
   try {
     await use(await makePDF(root));
     return true;
