@@ -659,8 +659,8 @@ const posterCheck = ref(null);
 <style>
 [data-page="lesson8"] {
   --l8-pink: #f6c9de;
-  --l8-blue: var(--blue--soft);
-  --l8-orange: var(--orange--soft);
+  --l8-blue: var(--bg--info);
+  --l8-orange: var(--bg--danger);
 
   .l8-card h3 {
     margin-top: 0;

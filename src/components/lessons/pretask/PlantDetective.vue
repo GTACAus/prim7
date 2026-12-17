@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Plant Detective (shown in an iframe on the pre-task page): eight unhealthy
   plants in a random order. For each one, choose more or less water,
@@ -241,15 +242,16 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div
-        id="feedback"
-        class="detective-feedback"
-        role="status"
-        aria-live="polite"
-      >
-        <p v-if="solved" id="feedback-text" class="detective-feedback-text">
+      <div class="detective-feedback">
+        <Feedback
+          id="feedback"
+          class="detective-feedback-text"
+          :show="solved"
+          variant="success"
+          margin="0"
+        >
           🌟 Correct! Great job!
-        </p>
+        </Feedback>
       </div>
     </main>
 
@@ -586,19 +588,8 @@ onBeforeUnmount(() => {
 }
 
 .plant-detective-page .detective-feedback-text {
-  margin: 0;
-  padding: var(--padding--sm) var(--padding--md);
-
-  background: var(--bg--highlight--alt);
-  border: var(--border--md);
-  border-radius: var(--radius--pill);
-
-  color: var(--text);
-
   font-size: var(--font-size--base);
   font-weight: var(--font-weight--bold);
-
-  box-shadow: var(--shadow--sm);
 }
 
 .detective-complete-screen {

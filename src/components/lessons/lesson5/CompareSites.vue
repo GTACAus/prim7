@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Lesson 5 Part D: put Site 1 and Site 2 on one paired bar graph.
     1. Set both sites' bars with sliders (switching between the sites), then
@@ -271,16 +272,14 @@ defineExpose({ sectionClass });
       <template #header>
         <h3>Build the bars for each animal in both sites</h3>
       </template>
-      <Callout
+      <Feedback
         v-if="checkMessage && !barsDone"
-        class="challenge-feedback try-again"
-        role="status"
-        :background="{ color: 'bg--danger' }"
-        :accent="{ color: 'line--danger', left: 'xl' }"
+        class="challenge-feedback"
+        variant="try-again"
         margin="lg 0 xl"
       >
         {{ checkMessage }}
-      </Callout>
+      </Feedback>
       <template #complete>
         <Callout
           class="graph-builder-complete"

@@ -358,8 +358,8 @@ onBeforeUnmount(() => {
   min-height: 48px;
   padding: var(--padding--lg) var(--padding--xl);
 
-  background: var(--charcoal);
-  color: var(--text--on-accent);
+  background: var(--bg--inverse);
+  color: var(--text--inverse);
   --button-bg-active: var(--bg--accent--strong);
   border-radius: var(--radius--sm);
 

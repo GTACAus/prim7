@@ -150,7 +150,7 @@
       align-content: center;
       gap: var(--space--sm);
       min-height: 260px;
-      background: var(--cream);
+      background: var(--bg--card);
       text-align: center;
     }
 

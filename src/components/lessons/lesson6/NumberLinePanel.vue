@@ -253,7 +253,7 @@ function overlayStyle(spot) {
   padding: var(--space--xs) var(--padding--md);
   border: var(--border--sm);
   border-radius: var(--radius--pill);
-  background: var(--blue--soft, #d8eef3);
+  background: var(--bg--info);
   color: var(--text);
   font-size: var(--font-size--sm);
   font-weight: var(--font-weight--bold);
@@ -366,13 +366,13 @@ function overlayStyle(spot) {
    the first find, so the photo doesn't jump under the student's cursor.
    The ring highlights the search area without giving an animal away. */
 .animal-stage-wrap.is-search-coached {
-  border-color: var(--yellow, #ffcc25);
-  box-shadow: 0 0 0 4px var(--yellow--soft, #fff0a8);
+  border-color: var(--line--highlight);
+  box-shadow: 0 0 0 4px var(--bg--highlight);
   animation: quadrat-coach-pulse 2.6s ease-in-out infinite .65s;
 }
 @keyframes quadrat-coach-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px var(--yellow--soft, #fff0a8); }
-  50% { box-shadow: 0 0 0 8px var(--yellow--soft, #fff0a8); }
+  0%, 100% { box-shadow: 0 0 0 4px var(--bg--highlight); }
+  50% { box-shadow: 0 0 0 8px var(--bg--highlight); }
 }
 @media (prefers-reduced-motion: reduce) {
   .animal-stage-wrap.is-search-coached { animation: none; }
@@ -491,11 +491,11 @@ function overlayStyle(spot) {
 @keyframes nl-highlight-pulse {
   0%,
   100% {
-    filter: drop-shadow(0 0 0 var(--yellow));
+    filter: drop-shadow(0 0 0 var(--line--highlight));
   }
   50% {
-    filter: drop-shadow(0 0 10px var(--yellow))
-      drop-shadow(0 0 10px var(--yellow));
+    filter: drop-shadow(0 0 10px var(--line--highlight))
+      drop-shadow(0 0 10px var(--line--highlight));
   }
 }
 
@@ -508,7 +508,7 @@ function overlayStyle(spot) {
 @media (prefers-reduced-motion: reduce) {
   .animal-hotspot.highlighted:not(.found) img {
     animation: none;
-    filter: drop-shadow(0 0 8px var(--yellow));
+    filter: drop-shadow(0 0 8px var(--line--highlight));
   }
 
   .species-progress-count {
@@ -547,7 +547,7 @@ function overlayStyle(spot) {
   padding: 0;
   font-weight: var(--font-weight--semibold);
   line-height: 1.3;
-  color: var(--text, #30332f);
+  color: var(--text);
   font-size: var(--font-size--base);
 }
 .quadrat-task-copy { flex: 1 1 220px; min-width: 0; }
@@ -560,7 +560,7 @@ function overlayStyle(spot) {
   gap: var(--space--xs);
   min-height: 32px;
   padding: var(--space--xs) var(--padding--sm);
-  background: var(--blue--soft, #d8eef3);
+  background: var(--bg--info);
   white-space: nowrap;
 }
 .quadrat-task-tools .survey-clue-button:hover,
@@ -572,19 +572,19 @@ function overlayStyle(spot) {
   gap: var(--space--xs);
   flex: 0 0 auto;
   padding: var(--space--xs) var(--padding--sm);
-  border: var(--border-width--sm) solid var(--charcoal, #30332f);
+  border: var(--border-width--sm) solid var(--line);
   border-radius: var(--radius--pill);
-  background: var(--paper, #fffdfa);
+  background: var(--bg--card);
   font-size: var(--font-size--sm);
-  color: var(--text, #30332f);
+  color: var(--text);
   font-weight: var(--font-weight--semibold);
   white-space: nowrap;
 }
 .quadrat-count strong { font-size: var(--font-size--base); }
-.quadrat-count.is-complete { background: var(--green--soft, #d9f4ea); }
+.quadrat-count.is-complete { background: var(--bg--success); }
 .stage-panel { scroll-margin-top: 16px; }
 .stage-panel:focus { outline: none; }
-.stage-panel:focus-visible { outline: 2px solid var(--purple, #754bff); outline-offset: 3px; }
+.stage-panel:focus-visible { outline: 2px solid var(--line--accent); outline-offset: 3px; }
 @media (max-width: 480px) {
   .quadrat-task-row { justify-content: flex-start; }
   .quadrat-task-tools { justify-content: flex-start; }
@@ -603,7 +603,7 @@ function overlayStyle(spot) {
   inset: -3px -5px;
   z-index: -1;
   border-radius: 5px;
-  background: var(--yellow--soft, #fff0a8);
+  background: var(--bg--highlight);
   opacity: .5;
   pointer-events: none;
   animation: quadrat-task-breathe 2.6s ease-in-out infinite .45s;
@@ -632,7 +632,7 @@ function overlayStyle(spot) {
 /* Trial 11: open the close-up from the chosen point on the number line.
    Only the absolute-positioned photo contents animate. The frame, heading,
    map and graph stay in normal flow, and the photo/hotspots never misalign. */
-.animal-stage { background: var(--paper, #fffdfa); }
+.animal-stage { background: var(--bg--card); }
 .quadrat-photo-content {
   position: absolute;
   inset: 0;
@@ -660,8 +660,8 @@ function overlayStyle(spot) {
   padding: var(--padding--sm) var(--padding--md);
   border-radius: var(--radius--pill);
   background: rgba(255, 253, 248, .96);
-  border: var(--border-width--sm) solid var(--charcoal, #30332f);
-  color: var(--text, #30332f);
+  border: var(--border-width--sm) solid var(--line);
+  color: var(--text);
   font-size: var(--font-size--sm);
   font-weight: var(--font-weight--semibold);
 }
@@ -695,13 +695,13 @@ function overlayStyle(spot) {
   background: #f5f8f5;
   border: var(--border-width--sm) solid #b8c8c0;
   border-radius: var(--radius--sm);
-  color: var(--text, #30332f);
+  color: var(--text);
   font-size: var(--font-size--sm);
   font-weight: var(--font-weight--semibold);
 }
 .zero-observation .zero-record-button {
   border-color: #2c6b56;
-  background: var(--green--soft, #d4f2e7);
+  background: var(--bg--success);
   min-height: 38px;
   padding: var(--padding--sm) var(--padding--lg);
   font-size: var(--font-size--sm);

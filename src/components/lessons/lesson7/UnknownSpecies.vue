@@ -547,7 +547,7 @@ defineExpose({ clearTimers, resetSonar });
   border-radius: var(--radius--round);
   background: var(--bg--highlight);
   box-shadow:
-    0 0 8px var(--yellow),
+    0 0 8px var(--line--highlight),
     0 0 18px rgba(255, 205, 29, 0.85);
   animation: sonar-contact-pulse 1.7s ease-in-out infinite;
   animation-delay: var(--contact-delay, 0s);
@@ -851,7 +851,7 @@ defineExpose({ clearTimers, resetSonar });
 }
 
 .sonar-echo-wave {
-  border-color: var(--yellow--soft);
+  border-color: var(--line--highlight);
   border-style: dashed;
   animation: sonar-echo-in 1.6s ease-in forwards;
 }

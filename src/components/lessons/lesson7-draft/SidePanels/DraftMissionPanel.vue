@@ -388,7 +388,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     background: var(--soft-yellow);
     color: var(--text);
     border-color: var(--line--highlight);
-    box-shadow: inset 6px 0 0 var(--yellow);
+    box-shadow: inset 6px 0 0 var(--line--highlight);
   }
 
   .mission-button.complete {
@@ -402,7 +402,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     position: absolute;
     top: 8px;
     right: 10px;
-    color: var(--mint);
+    color: var(--line--highlight--alt);
     font-weight: var(--font-weight--black);
   }
 
@@ -528,9 +528,9 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
     border-radius: inherit;
     background: linear-gradient(
       180deg,
-      var(--blue),
-      var(--purple),
-      var(--orange)
+      var(--bg--info--strong),
+      var(--bg--accent--alt),
+      var(--bg--danger--strong)
     );
     transition: height 0.35s ease;
   }
@@ -611,7 +611,7 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
   }
 
   .substage-button.complete {
-    color: var(--mint);
+    color: var(--line--highlight--alt);
   }
 
   .substage-button.complete::before {

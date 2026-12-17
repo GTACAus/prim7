@@ -138,12 +138,12 @@ const emit = defineEmits(["update:confirm", "accept"]);
   background: #f5f8f5;
 }
 .survey-data-option.is-in-photo .survey-data-button {
-  background: var(--paper, #fffdfa);
-  color: var(--text, #30332f);
+  background: var(--bg--card);
+  color: var(--text);
 }
 .survey-data-option.is-in-photo .survey-data-button:hover,
 .survey-data-option.is-in-photo .survey-data-button:focus-visible {
-  background: var(--yellow--soft, #fff0a8);
+  background: var(--bg--highlight);
 }
 @media (max-width: 900px) {
   .survey-data-option.is-in-photo { width: 100%; }

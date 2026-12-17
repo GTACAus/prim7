@@ -32,7 +32,7 @@ defineExpose({ pressed });
         v-if="pressed"
         title="Answer"
         color="success"
-        title-color="paper"
+        title-color="text--inverse"
         class="stop-and-check-answer"
       >
         <slot name="answer" />

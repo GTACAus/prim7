@@ -245,7 +245,7 @@ watch(
     width: 20px;
     height: 20px;
     margin: 0;
-    accent-color: var(--green);
+    accent-color: var(--line--success);
   }
 
   .science-panel .checkpoint input:disabled:checked {

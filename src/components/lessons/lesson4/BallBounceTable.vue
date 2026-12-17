@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Lesson 4 "Observe the experiment and complete the table":
     - two video cards (hard / soft surface); Watch opens the video in a panel
@@ -352,18 +353,15 @@ defineExpose({ reset });
       </div>
     </Card>
 
-    <Card
+    <Feedback
       v-if="averageError"
-      class="activity-feedback table-activity-feedback feedback-try-again"
-      :background="{ color: 'bg--card' }"
-      :border="{ radius: 'md' }"
-      :shadow="{ size: 'soft', color: 'line--soft' }"
-      padding="lg"
+      class="table-activity-feedback"
+      variant="try-again"
+      title="Add all three results first."
       margin="lg auto 0"
     >
-      <strong>Add all three results first.</strong>
-      <span>The average can be calculated once each test has a number.</span>
-    </Card>
+      The average can be calculated once each test has a number.
+    </Feedback>
 
     <PredictionCheck
       v-if="allCalculated"

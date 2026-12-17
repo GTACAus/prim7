@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   PREDICTION CHECK
   The "Interpret the results" card used after a fair test: shows the
@@ -48,7 +49,6 @@ import MultipleChoice from "./MultipleChoice.vue";
 import McQuestion from "./McQuestion.vue";
 import McChoice from "./McChoice.vue";
 import Callout from "@/components/ui/Callout.vue";
-import { feedbackRole } from "@/utils/feedbackRole.js";
 
 const FINAL = "support";
 
@@ -151,21 +151,15 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
           </McChoice>
         </div>
 
-        <Callout
+        <Feedback
           v-if="feedbackFor(answered, correct)"
           class="challenge-feedback"
-          :class="feedbackFor(answered, correct).variant"
-          :background="{ color: `bg--${feedbackRole(feedbackFor(answered, correct).variant)}` }"
-          :accent="{ color: `line--${feedbackRole(feedbackFor(answered, correct).variant)}`, left: 'xl' }"
+          :variant="feedbackFor(answered, correct).variant"
+          :title="feedbackFor(answered, correct).title"
           margin="xs 0 0"
-          role="status"
-          aria-live="polite"
         >
-          <strong v-if="feedbackFor(answered, correct).title">
-            {{ feedbackFor(answered, correct).title }}
-          </strong>
           {{ feedbackFor(answered, correct).text }}
-        </Callout>
+        </Feedback>
       </McQuestion>
     </div>
   </MultipleChoice>
@@ -293,12 +287,6 @@ defineExpose({ isComplete, reset: () => mc.value?.reset() });
 
 .challenge-feedback {
   text-align: left;
-  line-height: 1.45;
-}
-
-.challenge-feedback strong {
-  display: block;
-  margin-bottom: var(--space--xs);
 }
 
 @keyframes prediction-buzz {

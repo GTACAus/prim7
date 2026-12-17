@@ -56,7 +56,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   <div class="item-match-activity">
     <div class="item-match-row">
       <!-- the part of the experiment to match -->
-      <section class="im-window im-photo-window" aria-live="polite">
+      <section class="im-window im-photo-window surface--light" aria-live="polite">
         <WindowHeader light center>
           {{
             complete
@@ -75,7 +75,7 @@ onBeforeUnmount(() => clearTimeout(timer));
       </section>
 
       <!-- this round's symbol choices -->
-      <section class="im-window">
+      <section class="im-window surface--light">
         <WindowHeader light center>Symbols</WindowHeader>
         <div
           class="im-window-body im-options"
@@ -104,7 +104,7 @@ onBeforeUnmount(() => clearTimeout(timer));
     </div>
 
     <!-- the notebook page: the diagram fills in with each matched symbol -->
-    <Card class="im-notebook">
+    <Card class="im-notebook surface--light">
       <div class="im-rings" aria-hidden="true">
         <span v-for="n in 28" :key="n"></span>
       </div>
@@ -126,7 +126,6 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <style scoped>
 .item-match-activity {
-  --im-ink: var(--charcoal, #30332f);
   margin-top: var(--margin--lg);
 }
 
@@ -142,7 +141,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: var(--border-width--lg) solid var(--im-ink);
+  border: var(--border-width--lg) solid var(--line);
   border-radius: var(--radius--sm);
   background: white;
   box-shadow: 0 var(--shadow--size--sm) 0 rgba(0, 0, 0, 0.35);
@@ -152,7 +151,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 .im-photo-window {
   border-color: var(--line--accent);
   box-shadow:
-    0 0 0 2px var(--im-ink),
+    0 0 0 2px var(--line),
     0 var(--shadow--size--sm) 0 rgba(0, 0, 0, 0.35);
 }
 
@@ -201,7 +200,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   border: var(--border-width--lg) solid transparent;
   border-radius: var(--radius--round);
   background: #d8eefc;
-  color: var(--im-ink);
+  color: var(--text);
   font: inherit;
   font-size: var(--font-size--base);
   font-weight: var(--font-weight--extrabold);
@@ -258,7 +257,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 .im-done {
   margin: 0;
-  color: var(--im-ink);
+  color: var(--text);
   font-size: var(--font-size--lg);
   font-weight: var(--font-weight--extrabold);
 }
@@ -267,7 +266,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 .im-notebook {
   --ui-bg: white;
-  --ui-border-color: var(--im-ink);
+  --ui-border-color: var(--line);
   --ui-border-width: var(--border-width--lg);
   --ui-radius: var(--radius--md);
   --ui-shadow: 0 var(--shadow--size--sm) 0 rgba(0, 0, 0, 0.35);
@@ -294,7 +293,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   flex: 0 0 auto;
   width: 10px;
   height: 24px;
-  border: var(--border-width--lg) solid var(--im-ink);
+  border: var(--border-width--lg) solid var(--line);
   border-bottom: 0;
   border-radius: 6px 6px 0 0;
 }
@@ -308,12 +307,12 @@ onBeforeUnmount(() => clearTimeout(timer));
   height: 11px;
   translate: -50% 0;
   border-radius: var(--radius--round);
-  background: var(--im-ink);
+  background: var(--line);
 }
 
 .im-notebook-title {
   margin: 0 0 var(--margin--sm);
-  color: var(--im-ink);
+  color: var(--text);
   font-family: "Share Tech Mono", "Courier New", monospace;
   font-size: var(--font-size--sm);
 }
@@ -322,7 +321,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   display: block;
   width: 100%;
   height: 240px;
-  color: var(--im-ink); /* the pieces draw in currentColor */
+  color: var(--text); /* the pieces draw in currentColor */
 }
 
 .im-placeholder {
@@ -331,7 +330,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   display: grid;
   place-items: center;
   margin: 0;
-  color: var(--im-ink);
+  color: var(--text);
   font-weight: var(--font-weight--semibold);
   opacity: 0.55;
   text-align: center;

@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Lesson 4 "Identify the variables in the fair test": pick the independent and
   dependent variables from dropdowns, tick the controlled variables, then
@@ -140,24 +141,17 @@ defineExpose({ reset, solved });
       </Card>
     </div>
 
-    <Card
+    <Feedback
       v-if="checked"
-      class="variable-feedback ball-bounce-variables-feedback pdf-exclude"
-      :class="correct ? 'feedback-success' : 'feedback-try-again'"
-      :background="{ color: correct ? 'bg--success' : 'bg--danger' }"
-      :border="{ radius: 'sm' }"
-      :shadow="{ size: 'none' }"
-      padding="lg"
-      margin="lg 0 0"
-      role="status"
-      aria-live="polite"
+      class="ball-bounce-variables-feedback pdf-exclude"
+      :variant="correct ? 'success' : 'try-again'"
     >
       {{
         correct
           ? "Correct! You identified the variables in the ball-bounce fair test."
           : "Not quite. Check what is changed, what is measured, and what needs to stay the same."
       }}
-    </Card>
+    </Feedback>
 
     <div class="reset-button-container">
       <Button v-if="!solved" @click="checked = true">Check Answers</Button>

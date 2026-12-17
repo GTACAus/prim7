@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Lesson 3 Part A "Build and complete the yeast data table":
     1. drag the labels into the table (<DragDrop>)
@@ -511,20 +512,16 @@ const choices = [
             </table>
           </div>
 
-          <Card
+          <Feedback
             v-if="feedback"
             id="yeastLabelFeedback"
-            class="yeast-label-feedback activity-feedback table-activity-feedback pdf-exclude"
-            :class="feedback.variant"
-            :background="{ color: 'bg--card' }"
-            :border="{ radius: 'md' }"
-            :shadow="{ size: 'soft', color: 'line--soft' }"
-            padding="lg"
+            class="yeast-label-feedback table-activity-feedback pdf-exclude"
+            :variant="feedback.variant"
+            :title="feedback.title"
             margin="lg auto 0"
           >
-            <strong>{{ feedback.title }}</strong>
-            <span>{{ feedback.text }}</span>
-          </Card>
+            {{ feedback.text }}
+          </Feedback>
         </Card>
       </DragDrop>
     </Card>
@@ -918,14 +915,7 @@ const choices = [
 /* ---------- Completion feedback ---------- */
 
 .table-activity-feedback {
-  margin-top: var(--margin--xl);
-  padding: var(--padding--lg);
   text-align: center;
-}
-
-.table-activity-feedback :deep(strong) {
-  margin-bottom: var(--space--xs);
-  font-size: var(--font-size--base);
 }
 
 /* ---------- Responsive ---------- */
@@ -955,12 +945,6 @@ const choices = [
   }
 }
 
-/* ---------- Success ---------- */
-
-.table-activity-feedback.feedback-success {
-  background: var(--bg--success);
-  border-color: var(--line--success);
-}
 
 .average-example-label {
   margin: 0 0 var(--margin--md);

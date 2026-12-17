@@ -6,6 +6,7 @@
  * DraftExpedition.vue. Do not import components from the original lesson7/.
  */
 import { computed, ref, watch } from 'vue';
+import Feedback from '@/components/ui/Feedback.vue';
 import { asset } from '@/utils/asset.js';
 import { DIAGRAM_DECISIONS } from './draftExpedition.js';
 
@@ -63,10 +64,14 @@ function continueRound() {
               <span class="builder-option-name">{{ option.name }}</span>
             </button>
           </div>
-          <div v-if="chosen" class="builder-feedback" :class="chosen.correct ? 'is-right' : 'is-wrong'" role="status" aria-live="polite">
-            <strong>{{ chosen.correct ? 'That works!' : 'Look again' }}</strong>
-            <span>{{ chosen.correct ? current.success : (chosen.feedback || current.tryAgain) }}</span>
-          </div>
+          <Feedback
+            v-if="chosen"
+            class="builder-feedback surface--light"
+            :variant="chosen.correct ? 'success' : 'try-again'"
+            :title="chosen.correct ? 'That works!' : 'Look again'"
+          >
+            {{ chosen.correct ? current.success : (chosen.feedback || current.tryAgain) }}
+          </Feedback>
           <button v-if="chosen?.correct" type="button" class="builder-continue" @click="continueRound">
             {{ index === DIAGRAM_DECISIONS.length - 1 ? 'COMPLETE DIAGRAM' : 'NEXT PART' }}
           </button>
@@ -143,9 +148,7 @@ function continueRound() {
 .builder-option-art { display: block; width: 100%; }
 .builder-option-art :deep(svg) { display: block; width: 100%; height: auto; max-height: 124px; }
 .builder-option-name { text-align: center; font-size: .77rem; font-weight: 750; line-height: 1.35; }
-.builder-feedback { display: grid; gap: 4px; padding: 10px 13px; margin: 13px 0 0; border-radius: 9px; font-size: .88rem; line-height: 1.4; }
-.builder-feedback.is-right { background: #dff8e9; border-left: 5px solid #15805a; color: #193c2e; }
-.builder-feedback.is-wrong { background: #fff0df; border-left: 5px solid #b5692f; color: #563a1f; }
+.builder-feedback { font-size: var(--font-size--sm); }
 .builder-continue { display: block; margin: 13px 0 0 auto; padding: 10px 16px; border: 2px solid #61c8e7; border-radius: 9px; background: #11364f; color: white; font: inherit; font-weight: 850; cursor: pointer; }
 .builder-finished { padding: 25px 8px; text-align: center; }
 .builder-finished strong { font-size: 1.2rem; }

@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
 }
 
 .drawing-upload-button {
-  --background-colour: var(--purple);
+  --background-colour: var(--bg--accent--strong);
   min-width: 0;
 }
 

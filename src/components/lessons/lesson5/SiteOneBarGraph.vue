@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Lesson 5 Part B: build the Site 1 bar graph step by step.
     1. Calculate the three-night averages in the table.
@@ -36,7 +37,6 @@ import {
   formatNumber,
   yOf,
 } from "./barGraph.js";
-import { feedbackRole } from "@/utils/feedbackRole.js";
 import Callout from "@/components/ui/Callout.vue";
 import Card from "@/components/ui/Card.vue";
 
@@ -639,21 +639,14 @@ defineExpose({ buildActive: calculated, reset });
               <span>{{ prompt.text }}</span>
             </div>
 
-            <Callout
+            <Feedback
               class="challenge-feedback"
-              :class="feedback.variant"
-              :background="{ color: `bg--${feedbackRole(feedback.variant)}` }"
-              :accent="{
-                color: `line--${feedbackRole(feedback.variant)}`,
-                left: 'xl',
-              }"
+              :variant="feedback.variant"
+              :title="feedback.title"
               margin="lg 0 xl"
-              role="status"
-              aria-live="polite"
             >
-              <strong>{{ feedback.title }}</strong
-              >{{ feedback.text }}
-            </Callout>
+              {{ feedback.text }}
+            </Feedback>
           </Card>
 
           <Card

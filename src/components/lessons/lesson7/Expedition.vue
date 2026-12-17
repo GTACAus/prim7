@@ -1,4 +1,5 @@
 <script setup>
+import Pill from "@/components/ui/Pill.vue";
 /*
   Lesson 7: the Expedition Log game. Four missions, each a series of stages
   shown one at a time in the centre console:
@@ -900,12 +901,10 @@ const controls = computed(() => {
 
   const reopensExample = s.id === "m4-frogfish-labels" && completed;
   let status;
-  if (!completed)
-    status = [`${s.label}`, " Press CHECK when ready."];
+  if (!completed) status = [`${s.label}`, " Press CHECK when ready."];
   else if (!isLast) status = ["Done!", " Press NEXT."];
   else if (finalMission) status = ["Expedition complete!", ""];
-  else
-    status = ["Mission complete!", " Press NEXT."];
+  else status = ["Mission complete!", " Press NEXT."];
 
   return {
     check: {
@@ -1456,9 +1455,8 @@ onBeforeUnmount(() => {
                 <p class="start-eyebrow">Expedition Log · Deep Sea Explorers</p>
                 <h3>Click start to dive into the deep</h3>
                 <p>
-                  <strong>CHECK</strong> your answer,
-                  <strong>RESET</strong> to try again, and
-                  <strong>NEXT</strong> to move on.
+                  <strong>CHECK</strong> your answer, <strong>RESET</strong> to
+                  try again, and <strong>NEXT</strong> to move on.
                 </p>
                 <button
                   type="button"
@@ -1509,9 +1507,15 @@ onBeforeUnmount(() => {
                       String(si + 1).padStart(2, "0")
                     }}</template>
                   </div>
-                  <span class="stage-progress-chip surface--light">
+                  <Pill
+                    class="stage-progress-chip surface--light"
+                    padding="xs md"
+                    :border="{ width: 'md', color: 'line' }"
+                    :background="{ color: 'bg--success' }"
+                    :text="{ color: 'text', size: 'xs', weight: 'extrabold' }"
+                  >
                     Stage {{ si + 1 }} of {{ mission.stages.length }}
-                  </span>
+                  </Pill>
                   <strong>{{ s.label }}</strong>
                   <p class="stage-progress-complete-label">Complete</p>
                 </button>
@@ -1548,8 +1552,8 @@ onBeforeUnmount(() => {
                   <p class="mission-subtitle">
                     The deep sea is hard to explore. Scientists use underwater
                     robots and cameras to discover what lives there.
-                    <strong>Biological taxonomists</strong> find and name species.
-                    Today, that is your job!
+                    <strong>Biological taxonomists</strong> find and name
+                    species. Today, that is your job!
                   </p>
                   <Grid cols="2" gap="lg">
                     <Media
@@ -1562,9 +1566,9 @@ onBeforeUnmount(() => {
                     <Card class="story-copy">
                       <p>
                         The <strong>Challenger Deep</strong> is almost
-                        <strong>11 kilometres</strong> below the surface!
-                        In 1960, Jacques Piccard and Don Walsh became the
-                        first people to reach it.
+                        <strong>11 kilometres</strong> below the surface! In
+                        1960, Jacques Piccard and Don Walsh became the first
+                        people to reach it.
                       </p>
                       <p>Many deep-sea animals have special ways to survive.</p>
                     </Card>
@@ -1626,8 +1630,8 @@ onBeforeUnmount(() => {
                   <Card class="story-copy" style="margin-top: 16px">
                     <h4>What happens if the image is lost?</h4>
                     <p>
-                      Cameras have a metal case and a glass window.
-                      High water pressure or leaks can cause them to fail.
+                      Cameras have a metal case and a glass window. High water
+                      pressure or leaks can cause them to fail.
                     </p>
                   </Card>
                   <Card class="story-copy" style="margin-top: 16px">
@@ -1660,8 +1664,8 @@ onBeforeUnmount(() => {
                 >
                   <h3>Inspect the camera</h3>
                   <p class="mission-subtitle">
-                    Our underwater robot (ROV) has found the camera.
-                    Let's see what happened!
+                    Our underwater robot (ROV) has found the camera. Let's see
+                    what happened!
                   </p>
                   <div class="rov-layout">
                     <div class="rov-video">
@@ -1692,7 +1696,8 @@ onBeforeUnmount(() => {
                         <span>↻ Replay footage</span>
                       </button>
                     </div>
-                    <Card tag="fieldset"
+                    <Card
+                      tag="fieldset"
                       class="damage-question"
                       :class="{ checked: Boolean(feedback['m2-rust-alert']) }"
                     >
@@ -1729,8 +1734,8 @@ onBeforeUnmount(() => {
                 >
                   <h3>Set up a fair test</h3>
                   <p class="mission-subtitle">
-                    The camera is rusty. Let's test how different liquids
-                    affect <strong>steel wool</strong>. In this
+                    The camera is rusty. Let's test how different liquids affect
+                    <strong>steel wool</strong>. In this
                     <strong>fair test</strong>, only the liquid changes.
                   </p>
                   <Media
@@ -1950,7 +1955,9 @@ onBeforeUnmount(() => {
                   />
                   <Card class="story-copy" style="margin-top: 16px">
                     <h4>What did you find?</h4>
-                    <p>Which liquid caused the most rust? Which caused the least?</p>
+                    <p>
+                      Which liquid caused the most rust? Which caused the least?
+                    </p>
                     <label class="terminal-input surface--light">
                       <span class="visually-hidden">Your conclusion</span>
                       <textarea
@@ -2040,8 +2047,8 @@ onBeforeUnmount(() => {
                 >
                   <h3>Camera ready — spot the fish!</h3>
                   <Callout class="m4-preamble surface--light">
-                    <strong>System update:</strong> We're in shallow water.
-                    The camera has spotted a fish!
+                    <strong>System update:</strong> We're in shallow water. The
+                    camera has spotted a fish!
                   </Callout>
                   <div class="m4-feature-cues" aria-label="Features to compare">
                     <span>Look at:</span>
@@ -2120,8 +2127,8 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Choose the best scientific drawing</h3>
                   <p class="mission-subtitle">
-                    A good scientific drawing shows the important features
-                    with clear, simple lines.
+                    A good scientific drawing shows the important features with
+                    clear, simple lines.
                   </p>
                   <div class="drawing-choice-grid">
                     <button
@@ -2173,8 +2180,8 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Label the red-lipped batfish</h3>
                   <p class="mission-subtitle">
-                    Scientists label body parts to show what they found.
-                    Let's practise with this unusual fish.
+                    Scientists label body parts to show what they found. Let's
+                    practise with this unusual fish.
                   </p>
                   <DragDrop
                     :ref="(el) => (batfishLabels = el)"
@@ -2272,8 +2279,8 @@ onBeforeUnmount(() => {
                   </div>
                   <h3>Label the frogfish</h3>
                   <p class="mission-subtitle">
-                    This time, there is <strong>no word bank</strong>.
-                    One label is done for you.
+                    This time, there is <strong>no word bank</strong>. One label
+                    is done for you.
                   </p>
                   <div class="frogfish-labelling-grid">
                     <div class="frogfish-image-stage surface--light">
@@ -2330,7 +2337,10 @@ onBeforeUnmount(() => {
                     Down here it's too dark to see far. Let's use
                     <strong>sonar</strong> to find an animal.
                   </p>
-                  <div class="depth-journey" aria-label="From sunny shallow water to dark deep water">
+                  <div
+                    class="depth-journey"
+                    aria-label="From sunny shallow water to dark deep water"
+                  >
                     <span>☀️ Shallow water</span>
                     <span aria-hidden="true">↓</span>
                     <span>🌑 Deep sea</span>
@@ -2496,7 +2506,6 @@ onBeforeUnmount(() => {
 [data-page="lesson7"] {
   .dd-activity {
     --dd-item-size: 68px;
-    --dd-ink: var(--charcoal, #30332f);
     --dd-accent: var(--line, #39d3ff);
     margin-top: var(--margin--lg);
   }
@@ -2512,7 +2521,7 @@ onBeforeUnmount(() => {
   .dd-target {
     position: relative;
     aspect-ratio: 4 / 3;
-    border: var(--border-width--lg) solid var(--dd-ink);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
     overflow: hidden;
@@ -2542,7 +2551,7 @@ onBeforeUnmount(() => {
     font-weight: var(--font-weight--extrabold);
     letter-spacing: var(--letter-spacing--sm);
     text-transform: uppercase;
-    color: var(--dd-ink);
+    color: var(--text);
     opacity: 0.6;
     pointer-events: none;
   }
@@ -2620,9 +2629,9 @@ onBeforeUnmount(() => {
     min-height: calc(var(--dd-item-size) + 28px);
     margin-top: var(--margin--lg);
     padding: var(--padding--lg);
-    border: var(--border-width--lg) solid var(--dd-ink);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
-    background: var(--blue--soft, #dff3ff);
+    background: var(--bg--info);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
   }
 
@@ -2632,7 +2641,7 @@ onBeforeUnmount(() => {
     box-sizing: border-box;
     width: var(--dd-item-size);
     height: var(--dd-item-size);
-    border: var(--border-width--lg) solid var(--dd-ink);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--round);
     background: white;
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.3);
@@ -2713,7 +2722,7 @@ onBeforeUnmount(() => {
   .im-diagram-piece text {
     font-size: var(--font-size--sm);
     font-weight: var(--font-weight--bold);
-    fill: var(--dd-ink, #30332f);
+    fill: var(--text);
   }
 }
 
@@ -2874,7 +2883,7 @@ onBeforeUnmount(() => {
   }
 
   .field-guide-button {
-    --background-colour: var(--yellow);
+    --background-colour: var(--line--highlight);
     color: var(--text--on-highlight) !important;
   }
 
@@ -2945,12 +2954,8 @@ onBeforeUnmount(() => {
     border-color: var(--line--highlight);
   }
 
-  .stage-overview-card.complete .stage-progress-chip {
-    background: var(--mint);
-  }
-
   .stage-overview-card .stage-progress-complete-label {
-    --background-colour: var(--mint);
+    --background-colour: var(--bg--highlight--alt);
     position: absolute;
     top: 5px;
     right: 5px;
@@ -3125,8 +3130,8 @@ onBeforeUnmount(() => {
     border-radius: var(--radius--round);
     background: var(--bg--success--strong);
     box-shadow:
-      18px 0 0 var(--yellow),
-      36px 0 0 var(--orange);
+      18px 0 0 var(--line--highlight),
+      36px 0 0 var(--line--danger);
     margin-right: 34px;
   }
 
@@ -3167,7 +3172,11 @@ onBeforeUnmount(() => {
   }
 
   .start-card {
-    --ui-bg: linear-gradient(145deg, rgba(10, 174, 217, 0.96), rgba(78, 50, 232, 0.88));
+    --ui-bg: linear-gradient(
+      145deg,
+      rgba(10, 174, 217, 0.96),
+      rgba(78, 50, 232, 0.88)
+    );
     --ui-border-color: var(--line);
     --ui-border-width: var(--border-width--lg);
     --ui-radius: var(--radius--lg);
@@ -3183,7 +3192,7 @@ onBeforeUnmount(() => {
 
   .start-card .start-eyebrow {
     margin: 0 0 var(--margin--md);
-    color: var(--yellow--soft);
+    color: var(--line--highlight);
     font-weight: var(--font-weight--extrabold);
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -3409,11 +3418,7 @@ onBeforeUnmount(() => {
 
     box-shadow:
       0 4px 0
-        color-mix(
-          in srgb,
-          var(--background-colour, var(--line)) 55%,
-          black 45%
-        ),
+        color-mix(in srgb, var(--background-colour, var(--line)) 55%, black 45%),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -4px 6px rgba(0, 0, 0, 0.18);
 
@@ -3469,7 +3474,7 @@ onBeforeUnmount(() => {
     inset: 3px;
     background: var(--bg--success--strong);
     box-shadow:
-      0 0 10px var(--green),
+      0 0 10px var(--line--success),
       0 0 28px rgba(0, 199, 122, 0.9);
   }
 
@@ -3559,18 +3564,6 @@ onBeforeUnmount(() => {
     .creature-feed img {
       animation: none !important;
     }
-  }
-
-  .stage-progress-chip {
-    display: inline-block;
-    padding: var(--space--xs) var(--padding--md);
-    border: var(--border--md);
-    border-radius: var(--radius--pill);
-    background: var(--mint);
-    color: var(--text);
-    font-size: var(--font-size--xs);
-    font-weight: var(--font-weight--extrabold);
-    text-transform: uppercase;
   }
 
   .media-compare {
@@ -3729,7 +3722,7 @@ onBeforeUnmount(() => {
   .damage-option.selected {
     background: var(--bg--highlight);
     border-color: var(--line--accent);
-    box-shadow: inset 6px 0 0 var(--purple);
+    box-shadow: inset 6px 0 0 var(--line--accent);
   }
 
   /* a tick box in front of each option, so several picks read as allowed */
@@ -3763,13 +3756,13 @@ onBeforeUnmount(() => {
   .damage-option:has(.is-right) {
     background: var(--bg--success);
     border-color: var(--line--success);
-    box-shadow: inset 6px 0 0 var(--green);
+    box-shadow: inset 6px 0 0 var(--line--success);
   }
 
   .damage-option:has(.is-wrong) {
     background: var(--bg--danger);
     border-color: var(--line--danger);
-    box-shadow: inset 6px 0 0 var(--orange);
+    box-shadow: inset 6px 0 0 var(--line--danger);
   }
 
   .damage-option-label.is-right::after,
@@ -4391,7 +4384,7 @@ onBeforeUnmount(() => {
   }
 
   .label-token {
-    --background-colour: var(--mint);
+    --background-colour: var(--line--highlight--alt);
 
     min-width: 110px;
     width: max-content;
@@ -4790,11 +4783,7 @@ onBeforeUnmount(() => {
   100% {
     box-shadow:
       0 4px 0
-        color-mix(
-          in srgb,
-          var(--background-colour, var(--line)) 55%,
-          black 45%
-        ),
+        color-mix(in srgb, var(--background-colour, var(--line)) 55%, black 45%),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -4px 6px rgba(0, 0, 0, 0.18),
       0 0 6px 1px
@@ -4807,11 +4796,7 @@ onBeforeUnmount(() => {
   50% {
     box-shadow:
       0 4px 0
-        color-mix(
-          in srgb,
-          var(--background-colour, var(--line)) 55%,
-          black 45%
-        ),
+        color-mix(in srgb, var(--background-colour, var(--line)) 55%, black 45%),
       inset 0 1px 0 rgba(255, 255, 255, 0.5),
       inset 0 -4px 6px rgba(0, 0, 0, 0.18),
       0 0 20px 7px

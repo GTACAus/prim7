@@ -10,9 +10,9 @@ import { resolveToken } from "@/utils/cssTokens.js";
   style prop (text, background, border, shadow, accent, padding, margin, tag).
 
     <Card
-      :eyebrow="{ content: 'Change', color: 'purple', size: 'sm' }"
-      :background="{ color: 'yellow--soft' }"
-      :accent="{ color: 'purple', top: 'xl' }"
+      :eyebrow="{ content: 'Change', color: 'text--accent', size: 'sm' }"
+      :background="{ color: 'bg--highlight' }"
+      :accent="{ color: 'line--accent', top: 'xl' }"
     >
       ...
     </Card>

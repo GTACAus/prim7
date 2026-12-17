@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Plant Lab — plan a plant fair test, write a testable question for it and
   make a reasoned prediction. Converted from public/legacy/plantkahuna.
@@ -12,7 +13,6 @@ import Page from "@/components/layout/Page.vue";
 import Section from "@/components/layout/Section.vue";
 import LessonIntro from "@/components/content/LessonIntro.vue";
 import Button from "@/components/ui/Button.vue";
-import Callout from "@/components/ui/Callout.vue";
 import Activity from "@/components/activities/Activity.vue";
 import InvestigationQuestion from "@/components/activities/InvestigationQuestion.vue";
 import PredictionTable from "@/components/activities/PredictionTable.vue";
@@ -183,25 +183,18 @@ watch(questionMatchesPlan, (valid, wasValid) => {
           />
           <!-- Counts towards the section: the question must match the plan -->
           <Activity name="question-check" :complete="questionMatchesPlan">
-            <Callout
+            <Feedback
               v-if="question.text"
               class="pk-writing-feedback"
-              :background="{
-                color: questionMatchesPlan ? 'bg--success' : 'bg--danger',
-              }"
-              :border="{ width: 'md', radius: 'sm' }"
-              :shadow="{ size: 'none' }"
-              padding="md lg"
+              :variant="questionMatchesPlan ? 'success' : 'try-again'"
               margin="0 0 md"
-              role="status"
-              aria-live="polite"
             >
               {{
                 questionMatchesPlan
                   ? "Your question matches the variables in your plant experiment."
                   : "Check your question. Choose the change and measurement from your experiment plan."
               }}
-            </Callout>
+            </Feedback>
           </Activity>
         </div>
       </Section>

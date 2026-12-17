@@ -53,9 +53,21 @@
     --bg--highlight--alt: var(--cyan);
     --text--on-highlight: var(--navy);
 
-    --variable--independent--soft: color-mix(in srgb, var(--variable--independent) 18%, var(--bg--card));
-    --variable--dependent--soft: color-mix(in srgb, var(--variable--dependent) 18%, var(--bg--card));
-    --variable--controlled--soft: color-mix(in srgb, var(--variable--controlled) 18%, var(--bg--card));
+    --variable--independent--soft: color-mix(
+      in srgb,
+      var(--variable--independent) 18%,
+      var(--bg--card)
+    );
+    --variable--dependent--soft: color-mix(
+      in srgb,
+      var(--variable--dependent) 18%,
+      var(--bg--card)
+    );
+    --variable--controlled--soft: color-mix(
+      in srgb,
+      var(--variable--controlled) 18%,
+      var(--bg--card)
+    );
 
     --shadow--sm: 0 var(--shadow--size--sm) 0 var(--cyan--soft);
     --shadow--md: 0 var(--shadow--size--md) 0 var(--cyan--soft);
@@ -221,7 +233,7 @@
     border-left: var(--border-width--lg--bold) solid var(--bg--accent--strong);
     box-shadow: none;
     margin: 0 0 var(--margin--md) 0;
--    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
     letter-spacing: -0.025em;
   }
 

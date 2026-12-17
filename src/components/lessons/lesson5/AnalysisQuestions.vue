@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   "Analyse the graph": multiple-choice questions asked one at a time, with one
   shared feedback box underneath (try-again text after a wrong pick; after a
@@ -20,8 +21,6 @@ import MultipleChoice from "@/components/activities/MultipleChoice.vue";
 import McQuestion from "@/components/activities/McQuestion.vue";
 import McChoice from "@/components/activities/McChoice.vue";
 import { CHOICE_CLASSES } from "./barGraph.js";
-import { feedbackRole } from "@/utils/feedbackRole.js";
-import Callout from "@/components/ui/Callout.vue";
 import Pill from "@/components/ui/Pill.vue";
 
 const props = defineProps({
@@ -101,19 +100,15 @@ defineExpose({ isComplete, solved, reset });
       </div>
     </McQuestion>
 
-    <Callout
+    <Feedback
       v-if="feedback && !isComplete"
       class="challenge-feedback"
-      :class="feedback.variant"
-      :background="{ color: `bg--${feedbackRole(feedback.variant)}` }"
-      :accent="{ color: `line--${feedbackRole(feedback.variant)}`, left: 'xl' }"
+      :variant="feedback.variant"
+      :title="feedback.title"
       margin="lg 0 xl"
-      role="status"
-      aria-live="polite"
     >
-      <strong v-if="feedback.title">{{ feedback.title }}</strong>
       {{ feedback.text }}
-    </Callout>
+    </Feedback>
   </MultipleChoice>
 </template>
 

@@ -5,6 +5,7 @@
  * Results remain hidden until the student chooses WAIT 24 HOURS.
  */
 import { ref, onBeforeUnmount } from 'vue';
+import Feedback from '@/components/ui/Feedback.vue';
 import { asset } from '@/utils/asset.js';
 
 const props = defineProps({
@@ -81,8 +82,8 @@ const afterPhoto = asset('images/lesson7/mission2/rust-experiment-after.png');
           {{ liquid }}
         </label>
       </div>
-      <p v-if="protection === 'Oil'" class="rust-answer-feedback" role="status">In this test, oil helped keep water and oxygen away from the steel wool, so it rusted least.</p>
-      <p v-else-if="protection" class="rust-answer-feedback is-try" role="status">Look at the jars again. Which liquid slowed rusting the most?</p>
+      <Feedback v-if="protection === 'Oil'" class="rust-answer-feedback surface--light" variant="success">In this test, oil helped keep water and oxygen away from the steel wool, so it rusted least.</Feedback>
+      <Feedback v-else-if="protection" class="rust-answer-feedback surface--light" variant="try-again">Look at the jars again. Which liquid slowed rusting the most?</Feedback>
       <details class="rust-fun-fact"><summary>Fun chemistry fact</summary><p>Rust forms when iron reacts with water and oxygen. It contains iron oxides. A protective coating helps stop water and oxygen reaching the metal.</p></details>
       <p class="rust-note">Press CHECK when you've recorded your observation and chosen a liquid.</p>
     </div>
@@ -113,8 +114,7 @@ const afterPhoto = asset('images/lesson7/mission2/rust-experiment-after.png');
 .rust-clock svg { width: 62px; height: 62px; }
 .clock-hand { transform-origin: 45px 45px; animation: rustClock 1.6s ease-in-out forwards; }
 @keyframes rustClock { from { transform: rotate(0deg); } to { transform: rotate(720deg); } }
-.rust-answer-feedback { margin: 10px 0; padding: 10px 13px; border-left: 4px solid #4db98e; border-radius: 7px; background: #dff8ea; color: #173e32; font-weight: 650; }
-.rust-answer-feedback.is-try { border-left-color: #d3a44b; background: #fff0ce; color: #44341f; }
+.rust-answer-feedback { font-weight: var(--font-weight--semibold); }
 .rust-fun-fact { margin: 12px 0; padding: 11px; border: 1px solid #8dc6db; border-radius: 9px; color: #eaf8ff; }
 .rust-fun-fact summary { font-weight: 750; cursor: pointer; }
 .rust-fun-fact p { margin: 7px 0 0; line-height: 1.5; }

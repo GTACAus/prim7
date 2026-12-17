@@ -7,7 +7,7 @@ import Pill from "./Pill.vue";
   FloatingTitleBox: a Card with a coloured top edge and a Pill title sitting
   on its top border ("STOP AND THINK", "Testable Question"...).
 
-    <FloatingTitleBox title="Answer" color="success" title-color="paper">
+    <FloatingTitleBox title="Answer" color="success" title-color="text--inverse">
       ...
     </FloatingTitleBox>
 

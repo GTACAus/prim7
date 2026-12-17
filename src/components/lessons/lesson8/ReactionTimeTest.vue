@@ -511,7 +511,7 @@ defineExpose({ reset, complete, results });
 .rtt-dash {
   width: 100%;
   margin-bottom: var(--margin--lg);
-  border-top: var(--border-width--md) dashed var(--mint);
+  border-top: var(--border-width--md) dashed var(--line--highlight--alt);
 }
 
 .rtt-card h3 {

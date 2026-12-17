@@ -78,14 +78,14 @@ defineProps({
   height: 12px;
   border: var(--border-width--md) solid var(--line);
   border-radius: var(--radius--round);
-  background: var(--orange);
+  background: var(--line--danger);
 }
 
 .window-dots span:nth-child(2) {
-  background: var(--yellow);
+  background: var(--line--highlight);
 }
 .window-dots span:nth-child(3) {
-  background: var(--green);
+  background: var(--line--success);
 }
 
 .light .window-dots span {

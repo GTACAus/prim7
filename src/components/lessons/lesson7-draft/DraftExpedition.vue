@@ -1,4 +1,5 @@
 <script setup>
+import Pill from "@/components/ui/Pill.vue";
 /*
   Lesson 7: the Expedition Log game. Four missions, each a series of stages
   shown one at a time in the centre console:
@@ -1211,7 +1212,7 @@ onBeforeUnmount(() => {
             ×
           </button>
         </div>
-        <div class="frogfish-image-stage frogfish-example-stage">
+        <div class="frogfish-image-stage frogfish-example-stage surface--light">
           <img
             :src="IMG + 'mission4/frogfish-diagram.png'"
             alt="Example frogfish scientific drawing with labels"
@@ -1360,9 +1361,15 @@ onBeforeUnmount(() => {
                       String(si + 1).padStart(2, "0")
                     }}</template>
                   </div>
-                  <span class="stage-progress-chip">
+                  <Pill
+                    class="stage-progress-chip surface--light"
+                    padding="xs md"
+                    :border="{ width: 'md', color: 'line' }"
+                    :background="{ color: 'bg--success' }"
+                    :text="{ color: 'text', size: 'xs', weight: 'extrabold' }"
+                  >
                     Stage {{ si + 1 }} of {{ mission.stages.length }}
-                  </span>
+                  </Pill>
                   <strong>{{ s.label }}</strong>
                   <p class="stage-progress-complete-label">Complete</p>
                 </button>
@@ -1888,7 +1895,7 @@ onBeforeUnmount(() => {
                     <p><strong>Pectoral</strong> means near the chest. <strong>Dorsal</strong> means on the back.</p>
                   </details>
                   <div class="frogfish-labelling-grid">
-                    <div class="frogfish-image-stage">
+                    <div class="frogfish-image-stage surface--light">
                       <img
                         class="m4-frogfish-diagram"
                         :src="IMG + 'mission4/frogfish-diagram.png'"
@@ -2128,7 +2135,6 @@ onBeforeUnmount(() => {
 [data-page="lesson7-draft"] {
   .dd-activity {
     --dd-item-size: 68px;
-    --dd-ink: var(--charcoal, #30332f);
     --dd-accent: var(--line, #39d3ff);
     margin-top: var(--margin--lg);
   }
@@ -2144,7 +2150,7 @@ onBeforeUnmount(() => {
   .dd-target {
     position: relative;
     aspect-ratio: 4 / 3;
-    border: var(--border-width--lg) solid var(--dd-ink);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
     overflow: hidden;
@@ -2174,7 +2180,7 @@ onBeforeUnmount(() => {
     font-weight: var(--font-weight--extrabold);
     letter-spacing: var(--letter-spacing--sm);
     text-transform: uppercase;
-    color: var(--dd-ink);
+    color: var(--text);
     opacity: 0.6;
     pointer-events: none;
   }
@@ -2252,7 +2258,7 @@ onBeforeUnmount(() => {
     min-height: calc(var(--dd-item-size) + 28px);
     margin-top: var(--margin--lg);
     padding: var(--padding--lg);
-    border: var(--border-width--lg) solid var(--dd-ink);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--md);
     background: var(--soft-blue, #dff3ff);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.2);
@@ -2264,7 +2270,7 @@ onBeforeUnmount(() => {
     box-sizing: border-box;
     width: var(--dd-item-size);
     height: var(--dd-item-size);
-    border: var(--border-width--lg) solid var(--dd-ink);
+    border: var(--border-width--lg) solid var(--line);
     border-radius: var(--radius--round);
     background: white;
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.3);
@@ -2345,7 +2351,7 @@ onBeforeUnmount(() => {
   .im-diagram-piece text {
     font-size: var(--font-size--sm);
     font-weight: var(--font-weight--bold);
-    fill: var(--dd-ink, #30332f);
+    fill: var(--text);
   }
 }
 
@@ -2511,7 +2517,7 @@ onBeforeUnmount(() => {
   }
 
   .field-guide-button {
-    --background-colour: var(--yellow);
+    --background-colour: var(--line--highlight);
     color: var(--text--on-highlight) !important;
   }
 
@@ -2582,12 +2588,8 @@ onBeforeUnmount(() => {
     border-color: var(--line--highlight);
   }
 
-  .stage-overview-card.complete .stage-progress-chip {
-    background: var(--mint);
-  }
-
   .stage-overview-card .stage-progress-complete-label {
-    --background-colour: var(--mint);
+    --background-colour: var(--bg--highlight--alt);
     position: absolute;
     top: 5px;
     right: 5px;
@@ -2762,8 +2764,8 @@ onBeforeUnmount(() => {
     border-radius: var(--radius--round);
     background: var(--bg--success--strong);
     box-shadow:
-      18px 0 0 var(--yellow),
-      36px 0 0 var(--orange);
+      18px 0 0 var(--line--highlight),
+      36px 0 0 var(--line--danger);
     margin-right: 34px;
   }
 
@@ -3106,7 +3108,7 @@ onBeforeUnmount(() => {
     inset: 3px;
     background: var(--bg--success--strong);
     box-shadow:
-      0 0 10px var(--green),
+      0 0 10px var(--line--success),
       0 0 28px rgba(0, 199, 122, 0.9);
   }
 
@@ -3196,18 +3198,6 @@ onBeforeUnmount(() => {
     .creature-feed img {
       animation: none !important;
     }
-  }
-
-  .stage-progress-chip {
-    display: inline-block;
-    padding: var(--space--xs) var(--padding--md);
-    border: var(--border-width--md) solid var(--charcoal);
-    border-radius: var(--radius--pill);
-    background: var(--mint);
-    color: var(--charcoal);
-    font-size: var(--font-size--xs);
-    font-weight: var(--font-weight--extrabold);
-    text-transform: uppercase;
   }
 
   .media-compare {
@@ -3366,7 +3356,7 @@ onBeforeUnmount(() => {
   .damage-option.selected {
     background: var(--soft-yellow);
     border-color: var(--line--accent);
-    box-shadow: inset 6px 0 0 var(--purple);
+    box-shadow: inset 6px 0 0 var(--line--accent);
   }
 
   /* a tick box in front of each option, so several picks read as allowed */
@@ -3400,13 +3390,13 @@ onBeforeUnmount(() => {
   .damage-option:has(.is-right) {
     background: var(--soft-green);
     border-color: var(--line--success);
-    box-shadow: inset 6px 0 0 var(--green);
+    box-shadow: inset 6px 0 0 var(--line--success);
   }
 
   .damage-option:has(.is-wrong) {
     background: var(--soft-orange);
     border-color: var(--line--danger);
-    box-shadow: inset 6px 0 0 var(--orange);
+    box-shadow: inset 6px 0 0 var(--line--danger);
   }
 
   .damage-option-label.is-right::after,
@@ -3441,7 +3431,7 @@ onBeforeUnmount(() => {
     border: var(--border-width--lg) solid #d8f7ff;
     border-radius: 4px;
     background: white;
-    color: var(--charcoal);
+    color: var(--text);
     font-family: "Share Tech Mono", "Courier New", monospace;
     font-size: var(--font-size--base);
     animation: terminal-pulse 1.1s ease-in-out infinite alternate;
@@ -4000,7 +3990,7 @@ onBeforeUnmount(() => {
   }
 
   .label-token {
-    --background-colour: var(--mint);
+    --background-colour: var(--line--highlight--alt);
 
     min-width: 110px;
     width: max-content;
@@ -4076,7 +4066,7 @@ onBeforeUnmount(() => {
     width: 100%;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border: var(--border-width--lg) solid var(--line);
+    border: var(--border-width--lg) solid var(--line--info);
     border-radius: var(--radius--md);
     background: #fbfbf8;
     box-shadow: 0 var(--shadow--size--sm) 0 var(--line--soft);
@@ -4119,7 +4109,7 @@ onBeforeUnmount(() => {
     border: var(--border-width--md) dashed rgba(10, 174, 217, 0.72);
     border-radius: var(--radius--sm);
     background: rgba(255, 255, 255, 0.96);
-    color: var(--charcoal);
+    color: var(--text);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.12);
     font: inherit;
     font-size: clamp(0.66rem, 1.15vw, 0.88rem);
@@ -4152,7 +4142,7 @@ onBeforeUnmount(() => {
     border: var(--border-width--md) solid var(--line--info);
     border-radius: var(--radius--sm);
     background: rgba(255, 255, 255, 0.98);
-    color: var(--charcoal);
+    color: var(--text);
     box-shadow: 0 var(--shadow--size--sm) 0 rgba(48, 51, 47, 0.12);
     font-size: clamp(0.66rem, 1.15vw, 0.88rem);
     font-weight: var(--font-weight--extrabold);
@@ -4181,16 +4171,16 @@ onBeforeUnmount(() => {
   /* the example: plain labels at the ends of the same lines */
   .frogfish-example-stage {
     margin: 0 auto;
-    border-color: var(--charcoal);
+    border-color: var(--line);
   }
 
   .frogfish-example-label {
     box-sizing: border-box;
     padding: var(--padding--sm) var(--padding--md);
-    border: var(--border-width--md) solid var(--charcoal);
+    border: var(--border-width--md) solid var(--line);
     border-radius: var(--radius--sm);
     background: white;
-    color: var(--charcoal);
+    color: var(--text);
     font-size: clamp(0.7rem, 1.4vw, 1rem);
     font-weight: var(--font-weight--extrabold);
     text-align: center;

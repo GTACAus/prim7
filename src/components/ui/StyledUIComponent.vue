@@ -14,11 +14,11 @@ import { resolveToken, tokenExists, SIZE_ALIASES } from "@/utils/cssTokens.js";
 
     <StyledUIComponent
       tag="section"
-      :text="{ color: 'purple', size: 'sm', weight: '700' }"
+      :text="{ color: 'text--accent', size: 'sm', weight: '700' }"
       :background="{ color: 'soft-yellow' }"
-      :border="{ color: 'orange', width: 'small', style: 'dashed', radius: 'md' }"
-      :shadow="{ size: 'sm', color: 'orange' }"
-      :accent="{ color: 'purple', top: 'xl' }"
+      :border="{ color: 'line--danger', width: 'small', style: 'dashed', radius: 'md' }"
+      :shadow="{ size: 'sm', color: 'line--danger' }"
+      :accent="{ color: 'line--accent', top: 'xl' }"
       padding="md lg"
       margin="0 0 lg"
     />

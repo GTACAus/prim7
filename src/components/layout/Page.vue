@@ -369,7 +369,7 @@ defineExpose({
   text-decoration: none;
   text-align: center;
   --ui-color: var(--text);
-  --ui-bg: var(--paper);
-  --button-bg-hover: var(--green--soft);
+  --ui-bg: var(--bg--card);
+  --button-bg-hover: var(--bg--success);
 }
 </style>

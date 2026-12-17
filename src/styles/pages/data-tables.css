@@ -416,47 +416,11 @@
     }
 
     /* ==================================================
-       LESSON 3 - ACTIVITY FEEDBACK CARDS
+       ACTIVITY FEEDBACK (the Feedback component under a table)
        ================================================== */
 
     .table-activity-feedback {
       width: min(620px, 100%);
-
-      color: var(--text);
-      text-align: left;
-      line-height: 1.45;
-
-      box-sizing: border-box;
-      animation: pop-fade-in 0.5s ease;
-    }
-
-    /* Keep hidden feedback completely out of the layout */
-    .table-activity-feedback[hidden] {
-      display: none;
-    }
-
-    /* Main feedback heading */
-    .table-activity-feedback strong {
-      display: block;
-      margin-bottom: var(--space--xs);
-
-      font-size: var(--font-size--base);
-      font-weight: var(--font-weight--bold);
-    }
-
-    /* Supporting text */
-    .table-activity-feedback span {
-      display: block;
-
-      color: var(--text--muted);
-      font-size: var(--font-size--base);
-    }
-
-    /* ---------- Try again / warning ---------- */
-
-    .table-activity-feedback.feedback-try-again {
-      background: var(--bg--danger);
-      border-color: var(--line--danger);
     }
 
     /* ==================================================

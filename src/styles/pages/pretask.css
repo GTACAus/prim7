@@ -223,7 +223,7 @@
     .part:hover {
       transform: scale(1.05);
       box-shadow: 0 var(--shadow--size--md) var(--shadow--size--md)
-        var(--charcoal);
+        var(--line);
     }
 
     @media (max-width: 1024px) {

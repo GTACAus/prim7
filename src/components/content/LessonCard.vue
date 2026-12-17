@@ -2,7 +2,7 @@
 import Card from "@/components/ui/Card.vue";
 
 // LessonCard's own look. Whatever the parent passes is spread on top, key by
-// key, so :accent="{ color: 'orange' }" keeps top: 'xl' and only adds the colour.
+// key, so :accent="{ color: 'line--accent' }" keeps top: 'xl' and only adds the colour.
 const DEFAULTS = {
   background: { color: "bg--card" },
   accent: { top: "xl" },

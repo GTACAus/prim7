@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Lesson 5 Part A spotlighting survey of Site 1.
     1. "Wait until night" darkens the forest photo; the pointer becomes a torch.
@@ -17,9 +18,7 @@ import { asset } from "@/utils/asset.js";
 import { computed, nextTick, onMounted, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Card from "@/components/ui/Card.vue";
-import Callout from "@/components/ui/Callout.vue";
 import Button from "@/components/ui/Button.vue";
-import { feedbackRole } from "@/utils/feedbackRole";
 
 const IMG = asset("images/lesson5/");
 
@@ -203,7 +202,7 @@ onMounted(() => {
     );
     const colour =
       el && getComputedStyle(el).getPropertyValue("--animal-colour").trim();
-    result[c.type] = colour || "var(--orange)";
+    result[c.type] = colour || "var(--series--7)";
   }
   colours.value = result;
 });
@@ -211,12 +210,12 @@ onMounted(() => {
 /* ---------- stacked counters ---------- */
 
 const PALETTE = [
-  "var(--yellow)",
-  "var(--mint)",
-  "var(--blue)",
-  "var(--lavender)",
-  "var(--green)",
-  "var(--purple)",
+  "var(--series--1)",
+  "var(--series--2)",
+  "var(--series--3)",
+  "var(--series--4)",
+  "var(--series--5)",
+  "var(--series--6)",
 ];
 const STRIPS = 12;
 const DIAMETER = 46;
@@ -349,24 +348,13 @@ defineExpose({ countsCorrect, reset });
       </div>
     </template>
 
-    <Callout
-      padding="xl md"
+    <Feedback
+      :variant="feedback.variant"
+      :title="feedback.title"
       margin="md 0"
-      :background="{
-        color: `bg--${feedbackRole(feedback.variant)}`,
-      }"
-      :border="{ color: 'md', radius: 'sm' }"
-      :accent="{
-        color: `line--${feedbackRole(feedback.variant)}`,
-        left: 'xl--bold',
-      }"
-      :class="feedback.variant"
-      role="status"
-      aria-live="polite"
     >
-      <strong>{{ feedback.title }}</strong
-      >{{ feedback.text }}
-    </Callout>
+      {{ feedback.text }}
+    </Feedback>
 
     <template v-if="countsCorrect">
       <Card ref="intro">
@@ -564,15 +552,15 @@ defineExpose({ countsCorrect, reset });
 }
 .wait-for-night-button {
   background: rgb(0, 0, 90);
-  border: var(--border-width--md) solid var(--paper);
-  box-shadow: 0 var(--shadow--size--sm) 0 var(--paper);
+  border: var(--border-width--md) solid var(--bg--card);
+  box-shadow: 0 var(--shadow--size--sm) 0 var(--bg--card);
 }
 .wait-for-night-button:hover {
   background: rgb(0, 0, 119);
-  box-shadow: 0 5px var(--paper);
+  box-shadow: 0 5px var(--bg--card);
 }
 .wait-for-night-button:active {
-  box-shadow: 0 1px var(--paper);
+  box-shadow: 0 1px var(--bg--card);
 }
 .stage.is-night .night-prompt {
   opacity: 0;
@@ -687,19 +675,19 @@ defineExpose({ countsCorrect, reset });
 
 /* One source of truth per animal type */
 .animal-hotspot[data-animal="Powerful Owl"] {
-  --animal-colour: color-mix(in srgb, var(--yellow) 85%, transparent);
+  --animal-colour: color-mix(in srgb, var(--series--1) 85%, transparent);
 }
 .animal-hotspot[data-animal="Yellow Bellied Glider"] {
-  --animal-colour: color-mix(in srgb, var(--blue) 85%, transparent);
+  --animal-colour: color-mix(in srgb, var(--series--3) 85%, transparent);
 }
 .animal-hotspot[data-animal="Leadbeater's Possum"] {
-  --animal-colour: color-mix(in srgb, var(--mint) 85%, transparent);
+  --animal-colour: color-mix(in srgb, var(--series--2) 85%, transparent);
 }
 .animal-hotspot[data-animal="Ringtail Possum"] {
-  --animal-colour: color-mix(in srgb, var(--lavender) 85%, transparent);
+  --animal-colour: color-mix(in srgb, var(--series--4) 85%, transparent);
 }
 .animal-hotspot[data-animal="Feral Cat"] {
-  --animal-colour: color-mix(in srgb, var(--green) 85%, transparent);
+  --animal-colour: color-mix(in srgb, var(--series--5) 85%, transparent);
 }
 
 /* Overlays just reference the variable — no repeated color-mix() per type */

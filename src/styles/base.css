@@ -79,6 +79,8 @@
     --bg--tint: var(--bg--surface); /* faint fill to set a block apart */
     --text: var(--charcoal);
     --text--muted: #62655f;
+    --bg--inverse: var(--text); /* dark fill (light in a dark theme) */
+    --text--inverse: var(--bg--card); /* text on a strong fill, e.g. a title tab */
     --line: var(--charcoal);
     --line--soft: rgba(48, 51, 47, 0.16); /* soft shadows */
 
@@ -143,6 +145,15 @@
     --variable--independent--soft: var(--yellow--soft);
     --variable--dependent--soft: var(--blue--soft);
     --variable--controlled--soft: var(--green--soft);
+
+    /* chart series: bars, counters and markers, in order */
+    --series--1: var(--yellow);
+    --series--2: var(--mint);
+    --series--3: var(--blue);
+    --series--4: var(--lavender);
+    --series--5: var(--green);
+    --series--6: var(--purple);
+    --series--7: var(--orange--soft);
 
     --radius--sm: 12px;
     --radius--md: 20px;

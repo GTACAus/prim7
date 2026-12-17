@@ -169,6 +169,38 @@ Dropped without replacement: `--exp-cyan` (use `--line`, `--text--accent` or
   2px borders (were 1px), intro cards now get the light layout (8px orange /
   purple top stripe, 2px sides) instead of a 3px cyan frame. Light change:
   glossary headings `#3f463f` → `--text`.
+- Step 4 started 2026-12-17. 151 palette references were left outside
+  base.css/themes.css. Shared area done: Page return-to-top button
+  (`--bg--card`, hover `--bg--success`), StopAndCheck answer title
+  (`title-color="text--inverse"`, new role `--text--inverse` = `--bg--card`),
+  DevPDFPreviewButton (`--bg--danger`), L5 species portrait cream →
+  `--bg--card`, pretask `.part:hover` shadow → `--line`, and the doc-comment
+  examples in Card/Callout/StyledUIComponent/FloatingTitleBox/LessonCard.
+  Only visible change: the L5 portrait (cream → paper). Left on purpose:
+  HomeView/HoverCard (another chat's files), L5 `barGraph.js` and
+  SpotlightSurvey animal colours (categorical palette).
+  Rest of step 4 done 2026-12-17: no palette reference is left in
+  components except HomeView/HoverCard (another chat's files) and the
+  cssTokens.js doc comment. New tokens: `--series--1..7` (chart series /
+  animal colours, L5 `barGraph.js` and SpotlightSurvey), `--bg--inverse`
+  (dark fill, L8 play button, with `--text--inverse`). PlantPlanner's
+  Change / Measure / Keep use `--variable--*` (Measure is now blue, the
+  dependent-variable colour). L6 hex fallbacks dropped. Lesson 7 and the
+  draft: colours that must stay the same in the dark theme use the role
+  whose dark value matches (yellow `--line--highlight`, mint
+  `--line--highlight--alt`, window dots `--line--danger/highlight/success`,
+  depth gradient middle `--bg--accent--alt`, lavender instead of purple);
+  `--dd-ink` / `--im-ink` removed (rules read `--line` / `--text` so light
+  boxes get dark ink); the rust-symbol windows and notebook (white) carry
+  `.surface--light`, as do the draft's progress chips and frogfish stages.
+  The label tray is a dark panel (`#12304a`), so its tokens use
+  `--line--highlight--alt` to stay mint. Visible dark changes: the depth
+  gauge's middle colour purple → lavender, Expedition's drawing-upload
+  button purple → the dark panel colour (`--bg--accent--strong`), start
+  eyebrow / active substage text soft yellow → yellow, rust-symbol photo
+  window border back to purple (light box). Light changes: L8 play button
+  text white → paper. A contrast sweep of both Lesson 7 pages (all sections
+  shown) found no text under 3:1.
 
 ## Original questions
 

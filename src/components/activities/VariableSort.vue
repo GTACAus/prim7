@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   VARIABLE SORT
   Pick a role (independent / dependent / controlled), then click the tiles
@@ -288,13 +289,9 @@ defineExpose({ reset, isComplete });
       </button>
     </div>
 
-    <div
-      class="variable-feedback pdf-exclude"
-      :class="feedback.variant"
-      role="status"
-      aria-live="polite"
-      v-html="feedback.text"
-    ></div>
+    <Feedback class="variable-feedback pdf-exclude" :variant="feedback.variant">
+      <span v-html="feedback.text"></span>
+    </Feedback>
 
     <div class="reset-button-container">
       <Button :is-reset="true" @click="reset" />
@@ -468,29 +465,8 @@ defineExpose({ reset, isComplete });
 /* ---------- Feedback ---------- */
 
 .variable-feedback {
-  margin-top: var(--margin--lg);
-  padding: var(--padding--lg);
-
-  background: rgba(255, 255, 255, 0.72);
-
-  border: var(--border-width--md) dashed var(--line);
-  border-radius: var(--radius--md);
-
-  color: var(--text);
-
   font-weight: var(--font-weight--bold);
   text-align: center;
-}
-
-.variable-feedback.feedback-success {
-  animation: pop-fade-in 0.5s ease-out;
-  background: var(--bg--success);
-  border-style: solid;
-}
-
-.variable-feedback.feedback-try-again {
-  background: var(--bg--danger);
-  border-style: solid;
 }
 
 /* ---------- Selected / completed colours ---------- */

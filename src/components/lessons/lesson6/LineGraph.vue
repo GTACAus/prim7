@@ -1777,14 +1777,14 @@ defineExpose({ complete, predictionComplete });
 }
 .linegraph-chart text {
   font-family: var(--font-family);
-  fill: var(--text, #30332f);
+  fill: var(--text);
 }
 .linegraph-chart .graph-grid-line {
   stroke: rgba(48, 51, 47, 0.16);
   stroke-width: 1;
 }
 .linegraph-chart .graph-axis {
-  stroke: var(--charcoal, #30332f);
+  stroke: var(--line);
   stroke-width: 3;
   stroke-linecap: round;
 }

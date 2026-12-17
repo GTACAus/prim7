@@ -116,16 +116,10 @@
       animation: choice-buzz 0.28s ease;
     }
 
-    /* :where() keeps these at their original specificity, so PredictionCheck's
-       own (scoped) feedback styles still win over them. */
+    /* :where() keeps this at its original specificity, so PredictionCheck's
+       own (scoped) feedback styles still win over it. */
     :where(.challenge-feedback) {
       min-height: 76px;
-      line-height: 1.45;
-    }
-
-    :where(.challenge-feedback) strong {
-      display: block;
-      margin-bottom: var(--space--xs);
     }
 
     .practice-table {

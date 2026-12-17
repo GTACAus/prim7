@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   Lesson 2 "select the picture showing a fair test": four pairs of balls, one
   of which changes only the ball size. Each card shows its own feedback once
@@ -11,7 +12,6 @@ import McQuestion from "@/components/activities/McQuestion.vue";
 import McChoice from "@/components/activities/McChoice.vue";
 import Button from "@/components/ui/Button.vue";
 import Grid from "@/components/layout/Grid.vue";
-import Card from "@/components/ui/Card.vue";
 import l2Mcq1Img from "@/assets/lesson2/l2-mcq1.png";
 import l2Mcq2Img from "@/assets/lesson2/l2-mcq2.png";
 import l2Mcq3Img from "@/assets/lesson2/l2-mcq3.png";
@@ -73,29 +73,20 @@ const classes = {
           <span class="ball-pair-images">
             <img class="ball-pair-image" :src="pair.image" :alt="pair.alt" />
           </span>
-          <Card
+          <Feedback
             tag="span"
             class="ball-pair-card-feedback"
-            :class="
-              selected
-                ? correct
-                  ? 'feedback-success'
-                  : 'feedback-try-again'
-                : null
-            "
-            :background="{ color: correct ? 'bg--success' : 'bg--danger' }"
-            :border="{ radius: 'sm' }"
-            :shadow="{ size: 'none' }"
-            padding="lg"
+            :show="Boolean(selected)"
+            :variant="correct ? 'success' : 'try-again'"
+            :title="selected ? pair.title : ''"
             margin="0"
-            role="status"
-            aria-live="polite"
           >
-            <template v-if="selected">
-              <strong class="ball-pair-feedback-title">{{ pair.title }}</strong>
-              <span class="ball-pair-feedback-text" v-html="pair.text"></span>
-            </template>
-          </Card>
+            <span
+              v-if="selected"
+              class="ball-pair-feedback-text"
+              v-html="pair.text"
+            ></span>
+          </Feedback>
         </McChoice>
       </Grid>
     </McQuestion>
@@ -185,23 +176,8 @@ const classes = {
 }
 
 .ball-pair-card-feedback {
-  display: none;
-}
-
-.ball-pair-card-feedback.feedback-success,
-.ball-pair-card-feedback.feedback-try-again {
   display: block;
-
   text-align: center;
-  line-height: 1.5;
-}
-
-.ball-pair-feedback-title {
-  display: block;
-  margin-bottom: var(--margin--sm);
-
-  font-size: var(--font-size--base);
-  font-weight: var(--font-weight--bold);
 }
 
 .ball-pair-feedback-text {

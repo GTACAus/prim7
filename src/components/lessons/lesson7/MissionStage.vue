@@ -1,5 +1,7 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 import WindowHeader from "./WindowHeader.vue";
+import Pill from "@/components/ui/Pill.vue";
 
 /*
   One stage of an expedition mission: the terminal-window frame around it,
@@ -45,26 +47,33 @@ defineProps({
         <WindowHeader :dots="dots">Expedition Log // {{ bar }}</WindowHeader>
         <div class="mission-window-body">
           <!-- The title bar already shows the mission, so only show stage progress. -->
-          <div v-if="chip" class="stage-progress-row">
-            <span class="stage-progress-chip surface--light">{{ chip }}</span>
-          </div>
+          <Pill
+            v-if="chip"
+            class="stage-progress-chip surface--light"
+            margin="0 0 lg 0"
+            padding="xs md"
+            :border="{ width: 'md', color: 'line' }"
+            :background="{ color: 'bg--success' }"
+            :text="{ color: 'text', size: 'xs', weight: 'extrabold' }"
+          >
+            {{ chip }}
+          </Pill>
 
           <slot />
 
-          <div
-            class="variable-feedback stage-feedback surface--light"
-            :class="feedback ? 'feedback-' + feedback.variant : null"
-            role="status"
-            aria-live="polite"
+          <Feedback
+            class="stage-feedback surface--light"
+            :show="Boolean(feedback)"
+            :variant="feedback?.variant"
+            :title="feedback?.title"
           >
-            <template v-if="feedback">
-              <strong class="ball-pair-feedback-title">{{
-                feedback.title
-              }}</strong>
-              <span class="ball-pair-feedback-text">{{ feedback.text }}</span>
-            </template>
-          </div>
-          <p v-if="prompt" class="activity-prompt surface--light" v-html="prompt"></p>
+            {{ feedback?.text }}
+          </Feedback>
+          <p
+            v-if="prompt"
+            class="activity-prompt surface--light"
+            v-html="prompt"
+          ></p>
         </div>
       </div>
     </div>
@@ -126,45 +135,6 @@ defineProps({
   }
 }
 
-.variable-feedback {
-  display: none;
-  gap: var(--space--xs);
-  margin-top: var(--margin--lg);
-  padding: var(--padding--lg);
-  border: var(--border--lg);
-  border-radius: var(--radius--sm);
-  line-height: 1.45;
-  animation: pop-fade-in 0.5s ease;
-}
-
-.variable-feedback {
-  color: var(--text);
-}
-
-/* Only show feedback after CHECK has given it a result */
-.variable-feedback.feedback-success,
-.variable-feedback.feedback-try-again {
-  display: grid;
-}
-
-.feedback-success {
-  background: var(--bg--success);
-  border-left: var(--border-width--xl--bold) solid var(--line--success);
-}
-
-.feedback-try-again {
-  background: var(--bg--danger);
-  border-left: var(--border-width--xl--bold) solid var(--line--danger);
-}
-
-.ball-pair-feedback-title {
-  font-weight: var(--font-weight--extrabold);
-}
-
-.ball-pair-feedback-text {
-  color: var(--text);
-}
-
 /* v-show hides inactive stages. Every stage sits in the same grid cell of
    its mission section (see .expedition-mission in Expedition.vue), so the
    stage swiping out and the one swiping in overlap instead of stacking. */
@@ -216,15 +186,6 @@ defineProps({
   color: var(--text);
   line-height: 1.5;
   font-weight: var(--font-weight--semibold);
-}
-
-.stage-progress-row {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  /* justify-content: space-between; */
-  gap: var(--space--md);
-  margin-bottom: var(--margin--lg);
 }
 
 @media (max-width: 520px) {

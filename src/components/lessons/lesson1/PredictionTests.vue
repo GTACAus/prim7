@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 import { computed, nextTick, ref } from "vue";
 import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
@@ -157,20 +158,14 @@ defineExpose({ reset, isComplete });
             </Button>
           </div>
 
-          <Card
+          <Feedback
             v-if="answers[i] !== undefined"
             class="prediction-feedback"
             :class="correct(i) ? 'feedback-correct' : 'feedback-incorrect'"
-            :background="{ color: correct(i) ? 'bg--success' : 'bg--danger' }"
-            :border="{ radius: 'sm' }"
-            :shadow="{ size: 'none' }"
-            padding="lg"
-            margin="lg 0 0"
-            role="status"
-            aria-live="polite"
+            :variant="correct(i) ? 'success' : 'try-again'"
           >
             {{ correct(i) ? test.correct : test.incorrect }}
-          </Card>
+          </Feedback>
         </Card>
       </Card>
     </div>
@@ -333,11 +328,6 @@ defineExpose({ reset, isComplete });
 
 .prediction-feedback {
   font-weight: var(--font-weight--semibold);
-  line-height: 1.55;
-}
-
-.prediction-feedback[hidden] {
-  display: none;
 }
 
 @media (max-width: 800px) {

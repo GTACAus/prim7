@@ -870,25 +870,25 @@ h2 {
     linear-gradient(
       -70deg,
       transparent 48%,
-      var(--charcoal) 52.5% 53.5%,
+      var(--line) 52.5% 53.5%,
       transparent 50%
     ),
     radial-gradient(
       circle at 2% 160%,
       transparent 56%,
-      var(--charcoal) 57% 58%,
+      var(--line) 57% 58%,
       transparent 60%
     ),
     radial-gradient(
       circle at 88% -60%,
       transparent 56%,
-      var(--charcoal) 57% 58%,
+      var(--line) 57% 58%,
       transparent 60%
     ),
     linear-gradient(
       20deg,
       transparent 46%,
-      var(--charcoal) 49.5% 51.5%,
+      var(--line) 49.5% 51.5%,
       transparent 50%
     ),
     #e88d25;

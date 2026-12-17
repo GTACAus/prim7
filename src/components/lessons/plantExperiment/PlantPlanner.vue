@@ -1,4 +1,5 @@
 <script setup>
+import Feedback from "@/components/ui/Feedback.vue";
 /*
   ==================================================
   PLANT EXPERIMENT PLANNER (fair test builder)
@@ -25,7 +26,6 @@ import Activity from "@/components/activities/Activity.vue";
 import Button from "@/components/ui/Button.vue";
 import NumberBadge from "@/components/ui/NumberBadge.vue";
 import Card from "@/components/ui/Card.vue";
-import Callout from "@/components/ui/Callout.vue";
 import Grid from "@/components/layout/Grid.vue";
 import PlantScene from "./PlantScene.vue";
 import { openImage } from "@/composables/useModal.js";
@@ -586,24 +586,19 @@ defineExpose({ reset, isComplete });
       </div>
       <div class="pk-check-row">
         <Button class="pk-check-button" @click="checkPlan">Check plan</Button>
-        <Callout
+        <Feedback
           v-if="checked"
           ref="feedback"
           class="pk-feedback"
-          :background="{ color: missing.length ? 'bg--danger' : 'bg--success' }"
-          :border="{ width: 'md', radius: 'sm' }"
-          :shadow="{ size: 'none' }"
-          padding="md lg"
+          :variant="missing.length ? 'try-again' : 'success'"
           margin="0"
-          role="status"
-          aria-live="polite"
         >
           {{
             missing.length
               ? `Almost there! Please ${missing.join("; ")}.`
               : "Your fair test plan is ready."
           }}
-        </Callout>
+        </Feedback>
       </div>
     </Card>
 
@@ -637,18 +632,18 @@ defineExpose({ reset, isComplete });
 <style scoped>
 /* Change / Measure / Keep the same each have an accent colour */
 .pk {
-  --pk-accent: var(--yellow);
-  --pk-soft: var(--yellow--soft);
+  --pk-accent: var(--variable--independent);
+  --pk-soft: var(--variable--independent--soft);
   color: var(--text);
   line-height: 1.5;
 }
 .pk--measure {
-  --pk-accent: var(--purple);
-  --pk-soft: var(--purple--soft);
+  --pk-accent: var(--variable--dependent);
+  --pk-soft: var(--variable--dependent--soft);
 }
 .pk--control {
-  --pk-accent: var(--green);
-  --pk-soft: var(--green--soft);
+  --pk-accent: var(--variable--controlled);
+  --pk-soft: var(--variable--controlled--soft);
 }
 
 .pk button,
