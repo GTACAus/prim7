@@ -252,12 +252,17 @@ function choose(stageId, value) {
   clearFeedback();
 }
 
+function choiceTheme(stageId, value) {
+  const s = stageById(stageId);
+  return state.selections[s.selectionKey] === value ? "light" : null;
+}
+
 function choiceClass(stageId, value) {
   const s = stageById(stageId);
   if (state.selections[s.selectionKey] !== value) return null;
   const mark =
     marks[stageId] ?? (state.completedStages[stageId] ? "correct" : null);
-  return ["selected", mark, "surface--light"];
+  return ["selected", mark];
 }
 
 const fishPreview = computed(() =>
@@ -1212,7 +1217,7 @@ onBeforeUnmount(() => {
             ×
           </button>
         </div>
-        <div class="frogfish-image-stage frogfish-example-stage surface--light">
+        <div class="frogfish-image-stage frogfish-example-stage" data-theme="light">
           <img
             :src="IMG + 'mission4/frogfish-diagram.png'"
             alt="Example frogfish scientific drawing with labels"
@@ -1362,7 +1367,7 @@ onBeforeUnmount(() => {
                     }}</template>
                   </div>
                   <Pill
-                    class="stage-progress-chip surface--light"
+                    class="stage-progress-chip" data-theme="light"
                     padding="xs md"
                     :border="{ width: 'md', color: 'line' }"
                     :background="{ color: 'bg--success' }"
@@ -1697,6 +1702,7 @@ onBeforeUnmount(() => {
                         type="button"
                         class="choice-card media-choice"
                         :class="choiceClass('m4-identify', c.value)"
+                        :data-theme="choiceTheme('m4-identify', c.value)"
                         :aria-pressed="
                           state.selections.shallowFish1 === c.value
                         "
@@ -1746,6 +1752,7 @@ onBeforeUnmount(() => {
                       type="button"
                       class="choice-card m4-clownfish-choice"
                       :class="choiceClass('m4-clownfish', c.value)"
+                      :data-theme="choiceTheme('m4-clownfish', c.value)"
                       :aria-pressed="
                         state.selections.clownfishDiagram === c.value
                       "
@@ -1895,7 +1902,7 @@ onBeforeUnmount(() => {
                     <p><strong>Pectoral</strong> means near the chest. <strong>Dorsal</strong> means on the back.</p>
                   </details>
                   <div class="frogfish-labelling-grid">
-                    <div class="frogfish-image-stage surface--light">
+                    <div class="frogfish-image-stage" data-theme="light">
                       <img
                         class="m4-frogfish-diagram"
                         :src="IMG + 'mission4/frogfish-diagram.png'"
@@ -1980,6 +1987,7 @@ onBeforeUnmount(() => {
                       type="button"
                       class="choice-card media-choice"
                       :class="choiceClass('m5-identify', c.value)"
+                      :data-theme="choiceTheme('m5-identify', c.value)"
                       :aria-pressed="state.selections.species === c.value"
                       @click="choose('m5-identify', c.value)"
                     >
@@ -1989,7 +1997,7 @@ onBeforeUnmount(() => {
                   </div>
                   <Card
                     v-if="state.completedStages['m5-identify']"
-                    class="m5-complete-card surface--light"
+                    class="m5-complete-card" data-theme="light"
                   >
                     <template
                       v-for="species in mission5SpeciesPool.filter(
@@ -2029,7 +2037,7 @@ onBeforeUnmount(() => {
                     Explore animals from different ocean depths.
                   </p>
                   <p
-                    class="activity-prompt surface--light"
+                    class="activity-prompt" data-theme="light"
                     v-html="promptOf('m5-field-guide')"
                   ></p>
 

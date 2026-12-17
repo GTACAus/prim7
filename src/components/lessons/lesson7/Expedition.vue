@@ -281,12 +281,17 @@ function choose(stageId, value) {
   clearFeedback();
 }
 
+function choiceTheme(stageId, value) {
+  const s = stageById(stageId);
+  return state.selections[s.selectionKey] === value ? "light" : null;
+}
+
 function choiceClass(stageId, value) {
   const s = stageById(stageId);
   if (state.selections[s.selectionKey] !== value) return null;
   const mark =
     marks[stageId] ?? (state.completedStages[stageId] ? "correct" : null);
-  return ["selected", mark, "surface--light"];
+  return ["selected", mark];
 }
 
 const fishPreview = computed(() =>
@@ -1359,7 +1364,7 @@ onBeforeUnmount(() => {
             ×
           </button>
         </div>
-        <div class="frogfish-image-stage frogfish-example-stage surface--light">
+        <div class="frogfish-image-stage frogfish-example-stage" data-theme="light">
           <img
             :src="IMG + 'mission4/frogfish-diagram.png'"
             alt="Example frogfish scientific drawing with labels"
@@ -1508,7 +1513,7 @@ onBeforeUnmount(() => {
                     }}</template>
                   </div>
                   <Pill
-                    class="stage-progress-chip surface--light"
+                    class="stage-progress-chip" data-theme="light"
                     padding="xs md"
                     :border="{ width: 'md', color: 'line' }"
                     :background="{ color: 'bg--success' }"
@@ -1637,7 +1642,7 @@ onBeforeUnmount(() => {
                   <Card class="story-copy" style="margin-top: 16px">
                     <h4>Think about it</h4>
                     <p>How else could scientists record what they see?</p>
-                    <label class="terminal-input surface--light">
+                    <label class="terminal-input" data-theme="light">
                       <span class="visually-hidden">Your answer</span>
                       <textarea
                         v-model="state.selections.backupAnswer"
@@ -1708,7 +1713,8 @@ onBeforeUnmount(() => {
                         :items="DAMAGE_OPTIONS"
                         type="button"
                         list-class="damage-options"
-                        item-class="damage-option surface--light"
+                        item-class="damage-option"
+                        item-theme="light"
                         @change="onDamageChange"
                       >
                         <template #item="{ item, selected }">
@@ -1787,7 +1793,7 @@ onBeforeUnmount(() => {
                   >
                     <div
                       :ref="(el) => (labelBoard = el)"
-                      class="diagram-label-board surface--light"
+                      class="diagram-label-board" data-theme="light"
                     >
                       <!-- the diagram built in the previous stage -->
                       <RustDiagram
@@ -1922,6 +1928,7 @@ onBeforeUnmount(() => {
                       :class="
                         choiceClass('m2-choose-scientific-drawing', c.value)
                       "
+                      :data-theme="choiceTheme('m2-choose-scientific-drawing', c.value)"
                       :aria-pressed="
                         state.selections.rustScientificDrawing === c.value
                       "
@@ -1958,7 +1965,7 @@ onBeforeUnmount(() => {
                     <p>
                       Which liquid caused the most rust? Which caused the least?
                     </p>
-                    <label class="terminal-input surface--light">
+                    <label class="terminal-input" data-theme="light">
                       <span class="visually-hidden">Your conclusion</span>
                       <textarea
                         v-model="state.selections.rustConclusion"
@@ -1993,7 +2000,7 @@ onBeforeUnmount(() => {
                     <p>Let's test it in shallow water before we dive deeper.</p>
                   </Card>
                   <p
-                    class="activity-prompt surface--light"
+                    class="activity-prompt" data-theme="light"
                     v-html="promptOf('m2-camera-fixed')"
                   ></p>
                   <div
@@ -2046,7 +2053,7 @@ onBeforeUnmount(() => {
                   :feedback="feedback['m4-identify']"
                 >
                   <h3>Camera ready — spot the fish!</h3>
-                  <Callout class="m4-preamble surface--light">
+                  <Callout class="m4-preamble" data-theme="light">
                     <strong>System update:</strong> We're in shallow water. The
                     camera has spotted a fish!
                   </Callout>
@@ -2087,6 +2094,7 @@ onBeforeUnmount(() => {
                         type="button"
                         class="choice-card media-choice"
                         :class="choiceClass('m4-identify', c.value)"
+                        :data-theme="choiceTheme('m4-identify', c.value)"
                         :aria-pressed="
                           state.selections.shallowFish1 === c.value
                         "
@@ -2137,6 +2145,7 @@ onBeforeUnmount(() => {
                       type="button"
                       class="choice-card m4-clownfish-choice"
                       :class="choiceClass('m4-clownfish', c.value)"
+                      :data-theme="choiceTheme('m4-clownfish', c.value)"
                       :aria-pressed="
                         state.selections.clownfishDiagram === c.value
                       "
@@ -2189,7 +2198,7 @@ onBeforeUnmount(() => {
                     @change="onPlacements('m4-batfish-labels', $event)"
                   >
                     <div class="dd-board">
-                      <div class="dd-target m4-batfish-target surface--light">
+                      <div class="dd-target m4-batfish-target" data-theme="light">
                         <span class="dd-caption">Scientific drawing</span>
                         <img
                           class="m4-batfish-diagram"
@@ -2283,7 +2292,7 @@ onBeforeUnmount(() => {
                     is done for you.
                   </p>
                   <div class="frogfish-labelling-grid">
-                    <div class="frogfish-image-stage surface--light">
+                    <div class="frogfish-image-stage" data-theme="light">
                       <img
                         class="m4-frogfish-diagram"
                         :src="IMG + 'mission4/frogfish-diagram.png'"
@@ -2372,6 +2381,7 @@ onBeforeUnmount(() => {
                       type="button"
                       class="choice-card media-choice"
                       :class="choiceClass('m5-identify', c.value)"
+                      :data-theme="choiceTheme('m5-identify', c.value)"
                       :aria-pressed="state.selections.species === c.value"
                       @click="choose('m5-identify', c.value)"
                     >
@@ -2381,7 +2391,7 @@ onBeforeUnmount(() => {
                   </div>
                   <Card
                     v-if="state.completedStages['m5-identify']"
-                    class="m5-complete-card surface--light"
+                    class="m5-complete-card" data-theme="light"
                   >
                     <template
                       v-for="species in mission5SpeciesPool.filter(
@@ -2421,7 +2431,7 @@ onBeforeUnmount(() => {
                     Explore animals from different ocean depths.
                   </p>
                   <p
-                    class="activity-prompt surface--light"
+                    class="activity-prompt" data-theme="light"
                     v-html="promptOf('m5-field-guide')"
                   ></p>
 

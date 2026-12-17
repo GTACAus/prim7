@@ -202,6 +202,14 @@ Dropped without replacement: `--exp-cyan` (use `--line`, `--text--accent` or
   text white → paper. A contrast sweep of both Lesson 7 pages (all sections
   shown) found no text under 3:1.
 
+- Step 5 done 2026-12-17: the dark tokens are scoped `[data-theme="dark"]`
+  (any element can set a theme; page decoration stays on `:root`), and the
+  light defaults are `:where(:root), [data-theme="light"]`. Every
+  `.surface--light` is now `data-theme="light"` (Lesson 7 and the draft); the
+  dynamic ones are `:data-theme` bindings (`choiceTheme()`, the mission
+  buttons, WindowHeader) and `SelectItems` has an `item-theme` prop. Snapshot
+  compare of both Lesson 7 pages at 1280 and 390: no differences.
+
 ## Original questions
 
 - A: dark `--line--soft` value (section 3).

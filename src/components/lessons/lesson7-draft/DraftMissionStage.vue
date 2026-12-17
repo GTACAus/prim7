@@ -49,7 +49,7 @@ defineProps({
           <!-- The title bar already shows the mission, so only show stage progress. -->
           <Pill
             v-if="chip"
-            class="stage-progress-chip surface--light"
+            class="stage-progress-chip" data-theme="light"
             margin="0 0 lg 0"
             padding="xs md"
             :border="{ width: 'md', color: 'line' }"
@@ -62,7 +62,7 @@ defineProps({
           <slot />
 
           <Feedback
-            class="stage-feedback surface--light"
+            class="stage-feedback" data-theme="light"
             :show="Boolean(feedback)"
             :variant="feedback?.variant"
             :title="feedback?.title"

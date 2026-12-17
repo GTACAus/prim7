@@ -66,7 +66,7 @@ function continueRound() {
           </div>
           <Feedback
             v-if="chosen"
-            class="builder-feedback surface--light"
+            class="builder-feedback" data-theme="light"
             :variant="chosen.correct ? 'success' : 'try-again'"
             :title="chosen.correct ? 'That works!' : 'Look again'"
           >

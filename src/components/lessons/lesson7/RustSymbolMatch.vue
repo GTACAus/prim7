@@ -56,7 +56,7 @@ onBeforeUnmount(() => clearTimeout(timer));
   <div class="item-match-activity">
     <div class="item-match-row">
       <!-- the part of the experiment to match -->
-      <section class="im-window im-photo-window surface--light" aria-live="polite">
+      <section class="im-window im-photo-window" data-theme="light" aria-live="polite">
         <WindowHeader light center>
           {{
             complete
@@ -75,7 +75,7 @@ onBeforeUnmount(() => clearTimeout(timer));
       </section>
 
       <!-- this round's symbol choices -->
-      <section class="im-window surface--light">
+      <section class="im-window" data-theme="light">
         <WindowHeader light center>Symbols</WindowHeader>
         <div
           class="im-window-body im-options"
@@ -104,7 +104,7 @@ onBeforeUnmount(() => clearTimeout(timer));
     </div>
 
     <!-- the notebook page: the diagram fills in with each matched symbol -->
-    <Card class="im-notebook surface--light">
+    <Card class="im-notebook" data-theme="light">
       <div class="im-rings" aria-hidden="true">
         <span v-for="n in 28" :key="n"></span>
       </div>

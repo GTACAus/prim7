@@ -82,8 +82,8 @@ const afterPhoto = asset('images/lesson7/mission2/rust-experiment-after.png');
           {{ liquid }}
         </label>
       </div>
-      <Feedback v-if="protection === 'Oil'" class="rust-answer-feedback surface--light" variant="success">In this test, oil helped keep water and oxygen away from the steel wool, so it rusted least.</Feedback>
-      <Feedback v-else-if="protection" class="rust-answer-feedback surface--light" variant="try-again">Look at the jars again. Which liquid slowed rusting the most?</Feedback>
+      <Feedback v-if="protection === 'Oil'" class="rust-answer-feedback" data-theme="light" variant="success">In this test, oil helped keep water and oxygen away from the steel wool, so it rusted least.</Feedback>
+      <Feedback v-else-if="protection" class="rust-answer-feedback" data-theme="light" variant="try-again">Look at the jars again. Which liquid slowed rusting the most?</Feedback>
       <details class="rust-fun-fact"><summary>Fun chemistry fact</summary><p>Rust forms when iron reacts with water and oxygen. It contains iron oxides. A protective coating helps stop water and oxygen reaching the metal.</p></details>
       <p class="rust-note">Press CHECK when you've recorded your observation and chosen a liquid.</p>
     </div>

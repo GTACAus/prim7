@@ -45,7 +45,7 @@ onBeforeUnmount(() => {
     >
       <span>📷 {{ preview ? "Change photo" : label }}</span>
     </button>
-    <Card tag="figure" v-if="preview" class="drawing-upload-preview surface--light">
+    <Card tag="figure" v-if="preview" class="drawing-upload-preview" data-theme="light">
       <img :src="preview" alt="Photo of your scientific drawing" />
       <figcaption>{{ fileName }}</figcaption>
     </Card>

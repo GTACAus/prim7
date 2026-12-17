@@ -37,12 +37,13 @@
 @layer reset, tokens, base, components, pages, utilities;
 
 @layer tokens {
-  /* .surface--light: a light box inside a dark theme (a white card, a yellow
-     prompt...). It re-declares every token with its default value, so
+  /* data-theme="light": a light box inside a dark theme (a white card, a
+     yellow prompt...). It re-declares every token with its default value, so
      everything inside uses the light roles (dark text, dark lines) whatever
-     the page theme says. */
-  :root,
-  .surface--light {
+     the page theme says. :where(:root) has no specificity, so a theme set on
+     <html> (themes.css) always beats these defaults. */
+  :where(:root),
+  [data-theme="light"] {
     /* Core GTAC palette */
     --cream: #f9f6e7;
     --paper: #fffdf4;
@@ -297,9 +298,10 @@
 }
 
 @layer base {
-  /* A light box's own text colour: color is inherited as a value, not a token,
-     so without this it keeps the dark theme's white from its parent. */
-  .surface--light {
+  /* A themed box's own text colour: color is inherited as a value, not a
+     token, so without this a light box keeps the dark theme's white. */
+  [data-theme="light"],
+  [data-theme="dark"] {
     color: var(--text);
   }
 

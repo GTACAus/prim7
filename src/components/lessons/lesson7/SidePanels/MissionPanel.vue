@@ -91,9 +91,11 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
           class="mission-button"
           :class="{
             active: state.started && i === state.currentMissionIndex,
-            'surface--light': state.started && i === state.currentMissionIndex,
             complete: state.completedMissions[i],
           }"
+          :data-theme="
+            state.started && i === state.currentMissionIndex ? 'light' : null
+          "
           :data-number="m.nav.number"
           :disabled="i > state.unlockedMissionIndex || !missionAvailable"
           @click="emit('select-mission', i)"
@@ -192,9 +194,9 @@ const isBelowMaxDepth = computed(() => depthFraction.value < 1);
           class="mission-button"
           :class="{
             active: state.started,
-            'surface--light': state.started,
             complete: state.completedMissions[state.currentMissionIndex],
           }"
+          :data-theme="state.started ? 'light' : null"
           :data-number="mission.nav.number"
           :disabled="!missionAvailable"
           @click="emit('select-mission', state.currentMissionIndex)"

@@ -18,7 +18,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="mission-window-bar" :class="{ light, center, 'surface--light': light }">
+  <div class="mission-window-bar" :class="{ light, center }" :data-theme="light ? 'light' : null">
     <div v-if="dots" class="window-dots" aria-hidden="true">
       <span></span><span></span><span></span>
     </div>

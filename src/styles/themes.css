@@ -10,8 +10,9 @@
    components use (--text, --line, --paper, --bg--card,
    --bg--surface, --bg--accent--strong, --bg--highlight--strong ...), so the intro,
    modals and header restyle themselves. Light boxes on
-   a themed page carry .surface--light to get the light
-   values back (see base.css).
+   a themed page carry data-theme="light" to get the light
+   values back (see base.css). A theme can be set on any
+   element, not just <html>.
 
    The token overrides are in the tokens layer; the
    theme's other rules are in components.
@@ -20,7 +21,7 @@
 /* ---------- Expedition (lesson 7): dark deep-sea theme ---------- */
 
 @layer tokens {
-  :root[data-theme="dark"] {
+  [data-theme="dark"] {
     /* ----- Role values -----
        Every role has one base colour; its soft tint is derived from it
        (base 18% on the card), so changing a base recolours the whole role. */

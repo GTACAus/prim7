@@ -216,7 +216,7 @@ defineExpose({ clearTimers, resetSonar });
        the detected contacts can be selected. -->
   <div v-if="m5.phase === 'sonar'" class="m5-phase">
     <Card class="m5-panel">
-      <Callout class="m5-status-strip surface--light">
+      <Callout class="m5-status-strip" data-theme="light">
         <span><span class="m5-status-light"></span>Sonar online</span>
         <span>{{ sonarPinged ? 'Echoes found' : 'Ready to scan' }}</span>
       </Callout>
@@ -250,7 +250,7 @@ defineExpose({ clearTimers, resetSonar });
         </div>
         <Card
           tag="article"
-          class="sonar-instructions surface--light"
+          class="sonar-instructions" data-theme="light"
           style="--ui-bg: var(--soft-blue)"
         >
           <h4>How does sonar work?</h4>
@@ -286,7 +286,7 @@ defineExpose({ clearTimers, resetSonar });
 
   <div v-else-if="m5.phase === 'observe'" class="m5-phase">
     <Card class="m5-panel">
-      <Callout class="m5-status-strip surface--light">
+      <Callout class="m5-status-strip" data-theme="light">
         <span><span class="m5-status-light"></span>Live observation feed</span>
         <span>{{
           m5.contactId ? `Contact ${m5.contactId} acquired` : "Contact acquired"
@@ -351,7 +351,7 @@ defineExpose({ clearTimers, resetSonar });
           alt="Static image of the deep-sea organism for scientific drawing"
         />
       </div>
-      <Card tag="article" class="drawing-instructions-card surface--light">
+      <Card tag="article" class="drawing-instructions-card" data-theme="light">
         <div class="record-steps" aria-label="Photo and drawing steps">
           <span class="record-step-done">✓ Photo taken</span>
           <span class="record-step-current">2. Draw it!</span>
